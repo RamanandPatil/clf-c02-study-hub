@@ -397,6 +397,213 @@
       ]
     },
     {
+      "id": "S-connect",
+      "objectiveIds": [
+        "3.8.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/connect/latest/adminguide/what-is-amazon-connect.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Connect",
+      "category": "Business Applications",
+      "listStatus": "in-scope",
+      "purpose": "A contact center in the cloud, with phone calls, chat and routing to agents. AWS now calls this product Amazon Connect Customer, and the exam guide says Amazon Connect.",
+      "whenToUse": [
+        "A company needs a customer service hotline without buying telephone equipment.",
+        "The number of agents changes a lot, and you want to pay only for use."
+      ],
+      "whenNotToUse": [
+        "You only need a chatbot. Use Amazon Lex. It can also work inside Connect.",
+        "You only send email to customers. Use Amazon SES."
+      ],
+      "similar": [
+        "S-lex",
+        "S-ses",
+        "S-sns"
+      ],
+      "clues": [
+        "\"contact center\"",
+        "\"call center\"",
+        "\"customer service agents\""
+      ]
+    },
+    {
+      "id": "S-ses",
+      "objectiveIds": [
+        "3.8.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/ses/latest/dg/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Simple Email Service (Amazon SES)",
+      "category": "Business Applications",
+      "listStatus": "in-scope",
+      "purpose": "Sends and receives email in large amounts from your own addresses and domains.",
+      "whenToUse": [
+        "A shop sends order confirmations and password emails.",
+        "Marketing sends newsletters and special offers to many customers."
+      ],
+      "whenNotToUse": [
+        "The operations team needs alerts from AWS. Use Amazon SNS.",
+        "Employees need mailboxes. Amazon SES is a sending platform, not an office mail product."
+      ],
+      "similar": [
+        "S-sns",
+        "S-connect"
+      ],
+      "clues": [
+        "\"marketing emails\"",
+        "\"transactional emails\"",
+        "\"bulk email\""
+      ]
+    },
+    {
+      "id": "S-budgets",
+      "objectiveIds": [
+        "4.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Budgets",
+      "category": "Cloud Financial Management",
+      "listStatus": "in-scope",
+      "purpose": "Compares your cost or usage with a limit that you set and sends an alert. It can alert on the real and on the forecast amount, and can start an action.",
+      "whenToUse": [
+        "You want an email before the monthly cost goes above a limit.",
+        "You want to stop new resources automatically when a budget is used up."
+      ],
+      "whenNotToUse": [
+        "You want to look at past costs and find the reason for a rise. Use AWS Cost Explorer.",
+        "You want the price of something that you have not built yet. Use AWS Pricing Calculator."
+      ],
+      "similar": [
+        "S-cost-explorer",
+        "S-cost-and-usage-reports",
+        "S-organizations"
+      ],
+      "clues": [
+        "\"alert when costs exceed\"",
+        "\"forecasted to exceed\"",
+        "\"set a threshold\""
+      ]
+    },
+    {
+      "id": "S-cost-and-usage-reports",
+      "objectiveIds": [
+        "4.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html",
+        "https://docs.aws.amazon.com/cur/latest/userguide/what-is-data-exports.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Cost and Usage Reports",
+      "category": "Cloud Financial Management",
+      "listStatus": "in-scope",
+      "purpose": "The most detailed cost and usage data of your account, delivered as files to an S3 bucket. AWS now recommends the new version, CUR 2.0, which is part of AWS Data Exports.",
+      "whenToUse": [
+        "You need every cost line, by hour, resource or tag.",
+        "You want to analyze billing data with your own tools, for example Athena or Quick."
+      ],
+      "whenNotToUse": [
+        "You want a quick chart in the console. Use AWS Cost Explorer.",
+        "You want a warning about high cost. Use AWS Budgets."
+      ],
+      "similar": [
+        "S-cost-explorer",
+        "S-budgets",
+        "S-athena"
+      ],
+      "clues": [
+        "\"most detailed\"",
+        "\"most comprehensive cost data\"",
+        "\"line items\"",
+        "\"delivered to Amazon S3\""
+      ]
+    },
+    {
+      "id": "S-cost-explorer",
+      "objectiveIds": [
+        "4.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Cost Explorer",
+      "category": "Cloud Financial Management",
+      "listStatus": "in-scope",
+      "purpose": "Charts and filters for your past costs and usage, with a forecast. The console is free of charge.",
+      "whenToUse": [
+        "You want to know which service or account caused last month's cost.",
+        "You want to see trends, or a forecast of future cost."
+      ],
+      "whenNotToUse": [
+        "You want an alert at a limit. Use AWS Budgets.",
+        "You want an estimate before you use AWS. Use AWS Pricing Calculator."
+      ],
+      "similar": [
+        "S-budgets",
+        "S-cost-and-usage-reports",
+        "S-compute-optimizer"
+      ],
+      "clues": [
+        "\"visualize costs over time\"",
+        "\"analyze spending\"",
+        "\"cost trends\"",
+        "\"forecast\""
+      ]
+    },
+    {
+      "id": "S-marketplace",
+      "objectiveIds": [
+        "4.3.8",
+        "2.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Marketplace",
+      "category": "Cloud Financial Management",
+      "listStatus": "in-scope",
+      "purpose": "A catalog of software, data and services from other companies. You buy there, and the charges appear on your AWS bill.",
+      "whenToUse": [
+        "You want a third-party product, for example a firewall, that is ready to start on AWS.",
+        "You want flexible terms, for example hourly, yearly or with your own license."
+      ],
+      "whenNotToUse": [
+        "You want a catalog of approved products for your own teams. Use AWS Service Catalog.",
+        "You need people to plan and carry out a project. Look for an AWS Partner or AWS Professional Services."
+      ],
+      "similar": [
+        "S-service-catalog",
+        "S-license-manager",
+        "S-artifact"
+      ],
+      "clues": [
+        "\"third-party software\"",
+        "\"independent software vendor (ISV)\"",
+        "\"one AWS bill\""
+      ]
+    },
+    {
       "id": "S-elastic-load-balancing",
       "objectiveIds": [
         "3.3.5"
