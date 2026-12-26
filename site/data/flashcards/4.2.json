@@ -1,6 +1,329 @@
 {
   "schemaVersion": 1,
   "taskId": "4.2",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "F-4.2.1-01",
+      "objectiveIds": [
+        "4.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "AWS Budgets or AWS Cost Explorer: which one sends an alert at a spending limit?",
+      "back": "AWS Budgets. Cost Explorer is for looking at graphs and trends."
+    },
+    {
+      "id": "F-4.2.1-02",
+      "objectiveIds": [
+        "4.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which tool shows which service made last month's AWS bill higher?",
+      "back": "AWS Cost Explorer. Group the costs by service."
+    },
+    {
+      "id": "F-4.2.1-03",
+      "objectiveIds": [
+        "4.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-controls.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "EC2 instances of a test account should stop when a monthly limit is reached. What do you use?",
+      "back": "AWS Budgets with a budget action."
+    },
+    {
+      "id": "F-4.2.1-04",
+      "objectiveIds": [
+        "4.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What can AWS Budgets watch besides cost?",
+      "back": "Usage, and how well Reserved Instances and Savings Plans are used or cover your usage."
+    },
+    {
+      "id": "F-4.2.1-05",
+      "objectiveIds": [
+        "4.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "The money is not spent yet, but the month will probably end over the limit. How can you know early?",
+      "back": "Create an alert in AWS Budgets on the forecasted cost."
+    },
+    {
+      "id": "F-4.2.2-01",
+      "objectiveIds": [
+        "4.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which free tool estimates the monthly cost of an AWS solution before you build it?",
+      "back": "AWS Pricing Calculator. The public version needs no account."
+    },
+    {
+      "id": "F-4.2.2-02",
+      "objectiveIds": [
+        "4.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "AWS Pricing Calculator or Cost Explorer: which one is for a solution that does not exist yet?",
+      "back": "The Pricing Calculator. Cost Explorer needs real usage."
+    },
+    {
+      "id": "F-4.2.2-03",
+      "objectiveIds": [
+        "4.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/s3/pricing/",
+        "https://aws.amazon.com/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "You need the exact price of S3 Standard storage in one Region. Where do you look?",
+      "back": "On the Amazon S3 pricing page."
+    },
+    {
+      "id": "F-4.2.2-04",
+      "objectiveIds": [
+        "4.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is NOT included in an estimate of the AWS Pricing Calculator?",
+      "back": "Taxes. The estimate also depends on the usage that you enter."
+    },
+    {
+      "id": "F-4.2.3-01",
+      "objectiveIds": [
+        "4.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is consolidated billing?",
+      "back": "A free feature of AWS Organizations: the management account pays one bill for all accounts."
+    },
+    {
+      "id": "F-4.2.3-02",
+      "objectiveIds": [
+        "4.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html",
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/useconsolidatedbilling-effective.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "Three accounts each use 5 TB of S3. How can they get the volume price for 15 TB?",
+      "back": "Join one organization. Consolidated billing adds up the usage of all accounts."
+    },
+    {
+      "id": "F-4.2.3-03",
+      "objectiveIds": [
+        "4.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Management account or member account: who can see the charges of all accounts?",
+      "back": "The management account. A member account sees only its own charges."
+    },
+    {
+      "id": "F-4.2.3-04",
+      "objectiveIds": [
+        "4.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html",
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which AWS service gives a company with 40 accounts a single bill at no extra cost?",
+      "back": "AWS Organizations, with consolidated billing."
+    },
+    {
+      "id": "F-4.2.4-01",
+      "objectiveIds": [
+        "4.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/activating-tags.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "You added tags to all servers, but they are missing in Cost Explorer. What did you forget?",
+      "back": "To activate them as cost allocation tags in the billing console. Then wait up to 24 hours."
+    },
+    {
+      "id": "F-4.2.4-02",
+      "objectiveIds": [
+        "4.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/aws-tags.html",
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/custom-tags.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "AWS-generated or user-defined tag: which one is `aws:createdBy`?",
+      "back": "AWS-generated. Tags that you create start with `user:` in the reports."
+    },
+    {
+      "id": "F-4.2.4-03",
+      "objectiveIds": [
+        "4.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which report has the most detailed AWS cost data and is delivered to your S3 bucket?",
+      "back": "AWS Cost and Usage Report (CUR)."
+    },
+    {
+      "id": "F-4.2.4-04",
+      "objectiveIds": [
+        "4.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is a cost allocation tag?",
+      "back": "A label on a resource that is activated for billing, so that costs can be grouped by it."
+    },
+    {
+      "id": "F-4.2.5-01",
+      "objectiveIds": [
+        "4.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-get-answers.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A customer with Basic Support finds a wrong charge. How can AWS help, and what does it cost?",
+      "back": "The customer creates an account and billing case in the Support Center. It is free."
+    },
+    {
+      "id": "F-4.2.5-02",
+      "objectiveIds": [
+        "4.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is the AWS Billing and Cost Management console for?",
+      "back": "To see and pay bills, manage payment methods and credits, and analyze costs."
+    },
+    {
+      "id": "F-4.2.5-03",
+      "objectiveIds": [
+        "4.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Free or paid account plan: which one can never create a charge?",
+      "back": "The free account plan. It ends after 6 months or when the credits are used."
+    },
+    {
+      "id": "F-4.2.5-04",
+      "objectiveIds": [
+        "4.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier.html",
+        "https://aws.amazon.com/free/free-tier-faqs/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What does the AWS Free Tier offer to new customers today?",
+      "back": "USD 100 in credits, up to USD 100 more for activities, and always-free services up to monthly limits."
+    }
+  ]
 }
