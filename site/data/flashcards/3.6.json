@@ -1,6 +1,446 @@
 {
   "schemaVersion": 1,
   "taskId": "3.6",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "F-3.6.1-01",
+      "objectiveIds": [
+        "3.6.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compare/the-difference-between-block-file-object-storage/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is object storage?",
+      "back": "Storage that keeps each file as a whole object with a key and metadata, reached over the network with an API."
+    },
+    {
+      "id": "F-3.6.1-02",
+      "objectiveIds": [
+        "3.6.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which AWS service is object storage with practically unlimited capacity?",
+      "back": "Amazon S3."
+    },
+    {
+      "id": "F-3.6.1-03",
+      "objectiveIds": [
+        "3.6.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Durability or availability: which one tells you how safe the data is from being lost?",
+      "back": "Durability. S3 is designed for 11 nines of durability."
+    },
+    {
+      "id": "F-3.6.1-04",
+      "objectiveIds": [
+        "3.6.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "Somebody deleted an important object from an S3 bucket. Which feature lets you restore the earlier version?",
+      "back": "S3 Versioning, if it was turned on before."
+    },
+    {
+      "id": "F-3.6.2-01",
+      "objectiveIds": [
+        "3.6.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which S3 storage class fits data that is read often?",
+      "back": "S3 Standard. It is also the default class."
+    },
+    {
+      "id": "F-3.6.2-02",
+      "objectiveIds": [
+        "3.6.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "S3 Standard-IA or S3 One Zone-IA: which one uses only one Availability Zone?",
+      "back": "S3 One Zone-IA. Use it for data that you can create again."
+    },
+    {
+      "id": "F-3.6.2-03",
+      "objectiveIds": [
+        "3.6.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which S3 storage class has the lowest storage cost, with a restore time of 9 to 48 hours?",
+      "back": "S3 Glacier Deep Archive."
+    },
+    {
+      "id": "F-3.6.2-04",
+      "objectiveIds": [
+        "3.6.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "You do not know how often objects will be read. Which S3 storage class fits?",
+      "back": "S3 Intelligent-Tiering. It moves objects between tiers automatically."
+    },
+    {
+      "id": "F-3.6.2-05",
+      "objectiveIds": [
+        "3.6.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "Medical scans are read about once in three months, but must open in milliseconds. Which archive class fits?",
+      "back": "S3 Glacier Instant Retrieval."
+    },
+    {
+      "id": "F-3.6.3-01",
+      "objectiveIds": [
+        "3.6.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compare/the-difference-between-block-file-object-storage/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is block storage?",
+      "back": "Storage divided into blocks. A server uses it like a disk and can change single blocks."
+    },
+    {
+      "id": "F-3.6.3-02",
+      "objectiveIds": [
+        "3.6.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-lifetime.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Amazon EBS or instance store: where does the data stay when the instance stops?",
+      "back": "On Amazon EBS. Instance store loses its data at a stop."
+    },
+    {
+      "id": "F-3.6.3-03",
+      "objectiveIds": [
+        "3.6.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is an EBS snapshot?",
+      "back": "A backup of an EBS volume at one point in time. It is incremental."
+    },
+    {
+      "id": "F-3.6.3-04",
+      "objectiveIds": [
+        "3.6.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "An EC2 application needs very fast space for temporary files that may be lost. Which storage fits?",
+      "back": "EC2 instance store."
+    },
+    {
+      "id": "F-3.6.4-01",
+      "objectiveIds": [
+        "3.6.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compare/the-difference-between-block-file-object-storage/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is file storage?",
+      "back": "Storage with folders and files that many servers can use at the same time over a network."
+    },
+    {
+      "id": "F-3.6.4-02",
+      "objectiveIds": [
+        "3.6.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
+        "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Amazon EFS or Amazon FSx for Windows File Server: which one fits Linux servers with NFS?",
+      "back": "Amazon EFS. FSx for Windows File Server uses SMB for Windows."
+    },
+    {
+      "id": "F-3.6.4-03",
+      "objectiveIds": [
+        "3.6.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "High performance computing needs a very fast shared file system. Which service fits?",
+      "back": "Amazon FSx for Lustre."
+    },
+    {
+      "id": "F-3.6.4-04",
+      "objectiveIds": [
+        "3.6.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "Twenty Linux EC2 instances must work with the same files. Which AWS storage service fits?",
+      "back": "Amazon EFS."
+    },
+    {
+      "id": "F-3.6.5-01",
+      "objectiveIds": [
+        "3.6.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/storagegateway/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "An on-premises application needs cloud storage with a local cache. Which AWS service fits?",
+      "back": "AWS Storage Gateway."
+    },
+    {
+      "id": "F-3.6.5-02",
+      "objectiveIds": [
+        "3.6.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is a cached file system?",
+      "back": "A file system that stores data in one place and keeps often-used data in a fast cache near the user."
+    },
+    {
+      "id": "F-3.6.5-03",
+      "objectiveIds": [
+        "3.6.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/storagegateway/latest/tgw/WhatIsStorageGateway.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A company wants to stop using physical backup tapes but keep its backup software. Which service helps?",
+      "back": "AWS Storage Gateway, with a Tape Gateway."
+    },
+    {
+      "id": "F-3.6.5-04",
+      "objectiveIds": [
+        "3.6.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/storagegateway/",
+        "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Storage Gateway or Direct Connect: which one provides storage?",
+      "back": "Storage Gateway. Direct Connect is only a network connection."
+    },
+    {
+      "id": "F-3.6.6-01",
+      "objectiveIds": [
+        "3.6.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Transition or expiration: which lifecycle action moves an object to a cheaper storage class?",
+      "back": "Transition. Expiration deletes the object."
+    },
+    {
+      "id": "F-3.6.6-02",
+      "objectiveIds": [
+        "3.6.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is an S3 Lifecycle policy?",
+      "back": "A set of rules that moves objects to cheaper classes or deletes them when they reach a certain age."
+    },
+    {
+      "id": "F-3.6.6-03",
+      "objectiveIds": [
+        "3.6.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "Invoices are read for 90 days and must be deleted after seven years. Which S3 feature does this automatically?",
+      "back": "An S3 Lifecycle policy with a transition and an expiration."
+    },
+    {
+      "id": "F-3.6.6-04",
+      "objectiveIds": [
+        "3.6.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "Nobody can predict when files in S3 are read. Is a lifecycle rule the best way to save money?",
+      "back": "No. S3 Intelligent-Tiering fits better, because it reacts to the real access."
+    },
+    {
+      "id": "F-3.6.7-01",
+      "objectiveIds": [
+        "3.6.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which AWS service lets you manage backups of many AWS services with one plan?",
+      "back": "AWS Backup."
+    },
+    {
+      "id": "F-3.6.7-02",
+      "objectiveIds": [
+        "3.6.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/drs/latest/userguide/what-is-drs.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Servers in a data center must start in AWS within minutes after a disaster. Which service fits?",
+      "back": "AWS Elastic Disaster Recovery."
+    },
+    {
+      "id": "F-3.6.7-03",
+      "objectiveIds": [
+        "3.6.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/disaster-recovery-dr-objectives.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "RTO or RPO: which one says how long a system may be down?",
+      "back": "RTO, the recovery time objective. RPO says how much data, in time, may be lost."
+    },
+    {
+      "id": "F-3.6.7-04",
+      "objectiveIds": [
+        "3.6.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/drs/latest/userguide/what-is-drs.html",
+        "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "AWS Backup or AWS Elastic Disaster Recovery: which one copies whole servers continuously?",
+      "back": "AWS Elastic Disaster Recovery. AWS Backup makes backups by a plan."
+    }
+  ]
 }

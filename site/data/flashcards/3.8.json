@@ -1,6 +1,555 @@
 {
   "schemaVersion": 1,
   "taskId": "3.8",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "F-3.8.1-01",
+      "objectiveIds": [
+        "3.8.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/sns-or-sqs-or-eventbridge.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "SQS or SNS: which one pushes, and which one waits?",
+      "back": "SNS pushes a message to many subscribers at once. In SQS the message waits until a worker pulls it."
+    },
+    {
+      "id": "F-3.8.1-02",
+      "objectiveIds": [
+        "3.8.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html",
+        "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-saas.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which AWS service sends events from AWS services and SaaS partners to targets by rules?",
+      "back": "Amazon EventBridge."
+    },
+    {
+      "id": "F-3.8.1-03",
+      "objectiveIds": [
+        "3.8.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which AWS service runs several steps in a defined order, with retries?",
+      "back": "AWS Step Functions."
+    },
+    {
+      "id": "F-3.8.1-04",
+      "objectiveIds": [
+        "3.8.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What does decoupling mean?",
+      "back": "Parts of a system are separated, so one can fail or slow down without stopping the other."
+    },
+    {
+      "id": "F-3.8.1-05",
+      "objectiveIds": [
+        "3.8.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html",
+        "https://docs.aws.amazon.com/sns/latest/dg/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A CloudWatch alarm should send an email and an SMS to the team. Which AWS service delivers them?",
+      "back": "Amazon SNS. The alarm sends its message to an SNS topic."
+    },
+    {
+      "id": "F-3.8.1-06",
+      "objectiveIds": [
+        "3.8.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-queue-types.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "When do you choose an SQS FIFO queue?",
+      "back": "When messages must be processed in order and not twice."
+    },
+    {
+      "id": "F-3.8.1-07",
+      "objectiveIds": [
+        "3.8.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sns/latest/dg/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is fanout?",
+      "back": "One message goes to an SNS topic, which copies it to several receivers, for example SQS queues."
+    },
+    {
+      "id": "F-3.8.2-01",
+      "objectiveIds": [
+        "3.8.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/connect/latest/adminguide/what-is-amazon-connect.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which AWS service is a contact center in the cloud?",
+      "back": "Amazon Connect. AWS now calls it Amazon Connect Customer."
+    },
+    {
+      "id": "F-3.8.2-02",
+      "objectiveIds": [
+        "3.8.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/ses/latest/dg/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which AWS service sends order confirmations and newsletters by email?",
+      "back": "Amazon SES (Simple Email Service)."
+    },
+    {
+      "id": "F-3.8.2-03",
+      "objectiveIds": [
+        "3.8.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/connect/latest/adminguide/what-is-amazon-connect.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "What is the difference between Amazon Connect and AWS Direct Connect?",
+      "back": "Amazon Connect is a contact center. AWS Direct Connect is a private network line to AWS."
+    },
+    {
+      "id": "F-3.8.2-04",
+      "objectiveIds": [
+        "3.8.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/ses/latest/dg/Welcome.html",
+        "https://docs.aws.amazon.com/sns/latest/dg/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "SES or SNS: which one is for customers, and which one is for alerts?",
+      "back": "SES sends designed emails to customers. SNS sends short notifications to subscribers."
+    },
+    {
+      "id": "F-3.8.2-05",
+      "objectiveIds": [
+        "3.8.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/ses/latest/dg/request-production-access.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is the SES sandbox?",
+      "back": "The start mode of a new account: you can send only to verified addresses and in small numbers."
+    },
+    {
+      "id": "F-3.8.3-01",
+      "objectiveIds": [
+        "3.8.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awssupport/latest/user/case-management.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A customer with Basic Support wants to open a technical case. Is this possible?",
+      "back": "No. Technical cases need a paid plan, starting with Business Support+."
+    },
+    {
+      "id": "F-3.8.3-02",
+      "objectiveIds": [
+        "3.8.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/customer-enablement.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What does \"customer enablement\" mean in the exam guide?",
+      "back": "A service category for help and guidance, so that customers use AWS well. Example: AWS Support."
+    },
+    {
+      "id": "F-3.8.3-03",
+      "objectiveIds": [
+        "3.8.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awssupport/latest/user/case-management.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "Which three types of cases exist in the AWS Support Center?",
+      "back": "Account and billing, service limit increase, and technical."
+    },
+    {
+      "id": "F-3.8.3-04",
+      "objectiveIds": [
+        "3.8.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/professional-services/",
+        "https://aws.amazon.com/premiumsupport/faqs/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A company wants consultants to design its AWS environment. Whom should it ask?",
+      "back": "AWS Professional Services or an AWS Partner. AWS Support answers questions but does not do projects."
+    },
+    {
+      "id": "F-3.8.3-05",
+      "objectiveIds": [
+        "3.8.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/premiumsupport/plans/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "Which support plan does AWS recommend as the minimum for production workloads?",
+      "back": "AWS Business Support+."
+    },
+    {
+      "id": "F-3.8.4-01",
+      "objectiveIds": [
+        "3.8.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/codebuild/latest/userguide/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which AWS service compiles code and runs tests without your own build server?",
+      "back": "AWS CodeBuild."
+    },
+    {
+      "id": "F-3.8.4-02",
+      "objectiveIds": [
+        "3.8.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which AWS service automates all steps of a software release?",
+      "back": "AWS CodePipeline. It is a continuous delivery service."
+    },
+    {
+      "id": "F-3.8.4-03",
+      "objectiveIds": [
+        "3.8.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which AWS service traces a request through many microservices?",
+      "back": "AWS X-Ray."
+    },
+    {
+      "id": "F-3.8.4-04",
+      "objectiveIds": [
+        "3.8.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html",
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "AWS X-Ray or Amazon CloudWatch: what does each one show?",
+      "back": "X-Ray: the path of a request and its slow parts. CloudWatch: metrics, logs and alarms."
+    },
+    {
+      "id": "F-3.8.4-05",
+      "objectiveIds": [
+        "3.8.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/codepipeline/latest/userguide/concepts-continuous-delivery-integration.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "What is the difference between continuous integration and continuous delivery?",
+      "back": "Integration: build and test each change automatically. Delivery: automate the whole release process up to production."
+    },
+    {
+      "id": "F-3.8.5-01",
+      "objectiveIds": [
+        "3.8.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/workspaces/latest/adminguide/amazon-workspaces.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which AWS service gives employees a full virtual desktop?",
+      "back": "Amazon WorkSpaces."
+    },
+    {
+      "id": "F-3.8.5-02",
+      "objectiveIds": [
+        "3.8.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/workspaces/applications/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is the new name of Amazon AppStream 2.0?",
+      "back": "Amazon WorkSpaces Applications. It streams single desktop applications."
+    },
+    {
+      "id": "F-3.8.5-03",
+      "objectiveIds": [
+        "3.8.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/workspaces/latest/adminguide/amazon-workspaces.html",
+        "https://docs.aws.amazon.com/appstream2/latest/developerguide/what-is-appstream.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "WorkSpaces or AppStream 2.0: how much does the user get?",
+      "back": "WorkSpaces: a whole personal desktop. AppStream 2.0: single applications."
+    },
+    {
+      "id": "F-3.8.5-04",
+      "objectiveIds": [
+        "3.8.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/workspaces-web/latest/adminguide/what-is-workspaces-secure-browser.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What does Amazon WorkSpaces Secure Browser do?",
+      "back": "It streams a browser from AWS, so users reach internal websites and no web content stays on the device."
+    },
+    {
+      "id": "F-3.8.5-05",
+      "objectiveIds": [
+        "3.8.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/workspaces-web/latest/adminguide/workspaces-secure-browser-maintenance-mode.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A new company wants to start with WorkSpaces Secure Browser. What is the problem?",
+      "back": "It is closed to new customers since 29 October 2026. AWS suggests WorkSpaces Applications."
+    },
+    {
+      "id": "F-3.8.6-01",
+      "objectiveIds": [
+        "3.8.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/mobile-services.html",
+        "https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which in-scope AWS service helps to create and deploy frontend and mobile applications?",
+      "back": "AWS Amplify."
+    },
+    {
+      "id": "F-3.8.6-02",
+      "objectiveIds": [
+        "3.8.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A frontend team wants its web app online quickly, with user sign-in, and has little AWS knowledge. Which service?",
+      "back": "AWS Amplify. It hosts the app and can add sign-in, data and an API."
+    },
+    {
+      "id": "F-3.8.6-03",
+      "objectiveIds": [
+        "3.8.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/amplify/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "AWS Amplify or AWS Elastic Beanstalk: what does each one run?",
+      "back": "Amplify: web and mobile apps of frontend teams. Elastic Beanstalk: server applications on EC2 instances."
+    },
+    {
+      "id": "F-3.8.6-04",
+      "objectiveIds": [
+        "3.8.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/amplify/hosting/userguide/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What happens in Amplify when a developer pushes new code to the connected Git repository?",
+      "back": "Amplify builds the app again and deploys the new version automatically."
+    },
+    {
+      "id": "F-3.8.7-01",
+      "objectiveIds": [
+        "3.8.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/iot/latest/developerguide/aws-iot-how-it-works.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What does Internet of Things (IoT) mean?",
+      "back": "Physical devices, such as sensors and machines, that are connected to the internet and exchange data."
+    },
+    {
+      "id": "F-3.8.7-02",
+      "objectiveIds": [
+        "3.8.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/iot-core/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which AWS service connects sensors and machines securely to the cloud?",
+      "back": "AWS IoT Core."
+    },
+    {
+      "id": "F-3.8.7-03",
+      "objectiveIds": [
+        "3.8.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/iot/latest/developerguide/iot-rules.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What does the rules engine of AWS IoT Core do?",
+      "back": "It sends device data to other AWS services, for example S3, Lambda, DynamoDB or SNS."
+    },
+    {
+      "id": "F-3.8.7-04",
+      "objectiveIds": [
+        "3.8.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/iot/latest/developerguide/iot-device-shadows.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A device is offline, but an app wants its last known state. Which part of AWS IoT helps?",
+      "back": "The device shadow. It stores the last reported state in the cloud."
+    },
+    {
+      "id": "F-3.8.7-05",
+      "objectiveIds": [
+        "3.8.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html",
+        "https://aws.amazon.com/kinesis/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "AWS IoT Core or Amazon Kinesis: which one is for devices?",
+      "back": "IoT Core connects and talks to devices. Kinesis collects data streams for analysis."
+    }
+  ]
 }

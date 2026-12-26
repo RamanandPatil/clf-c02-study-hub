@@ -1,6 +1,1553 @@
 {
   "schemaVersion": 1,
   "taskId": "3.8",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "Q-3.8.1-01",
+      "objectiveIds": [
+        "3.8.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which AWS service stores messages in a queue until another application is ready to process them?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon SQS",
+          "explanation": "The Simple Queue Service holds each message until a receiver takes and deletes it."
+        },
+        {
+          "id": "b",
+          "text": "Amazon SNS",
+          "explanation": "It pushes messages to subscribers. It is not a waiting line."
+        },
+        {
+          "id": "c",
+          "text": "Amazon SES",
+          "explanation": "It sends and receives emails."
+        },
+        {
+          "id": "d",
+          "text": "Amazon EventBridge",
+          "explanation": "It sends events to targets. The queue with waiting workers is another service."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The word \"queue\" is part of the service name."
+    },
+    {
+      "id": "Q-3.8.1-02",
+      "objectiveIds": [
+        "3.8.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sns/latest/dg/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A ski lift stops because of strong wind. Within seconds, the technicians need an SMS, the office needs an email, and a web application must receive the same message. Which AWS service does this with ONE message?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon SNS",
+          "explanation": "All three subscribe to one topic. SNS pushes the message to each of them."
+        },
+        {
+          "id": "b",
+          "text": "Amazon SQS",
+          "explanation": "A queue waits until a receiver asks. It does not send an SMS or an email."
+        },
+        {
+          "id": "c",
+          "text": "Amazon SES",
+          "explanation": "It could send the email, but not the SMS and not the message to the web application."
+        },
+        {
+          "id": "d",
+          "text": "AWS Step Functions",
+          "explanation": "It controls steps in order. Here, everybody must be told at the same time."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "One message, many different receivers, right now."
+    },
+    {
+      "id": "Q-3.8.1-03",
+      "objectiveIds": [
+        "3.8.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A rental company for boats uses a SaaS ticket system that is an AWS partner. When a ticket is created there, one of several AWS Lambda functions should run, depending on the type of ticket. Which AWS service should receive and route these events?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon EventBridge",
+          "explanation": "It can receive events from SaaS partners and routes each one to a target by its content."
+        },
+        {
+          "id": "b",
+          "text": "Amazon SQS",
+          "explanation": "A queue does not decide by content which function should get a message."
+        },
+        {
+          "id": "c",
+          "text": "AWS CodePipeline",
+          "explanation": "It automates software releases. A ticket is not a release."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Kinesis Video Streams",
+          "explanation": "It takes in video from devices."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"SaaS partner\" and \"depending on the type\" are the two clues."
+    },
+    {
+      "id": "Q-3.8.1-04",
+      "objectiveIds": [
+        "3.8.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sns/latest/dg/welcome.html",
+        "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/sns-or-sqs-or-eventbridge.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "An online theater shop publishes each sale once. The accounting system and the seat system must BOTH get every sale, and each must be able to work later if it is offline. Which design is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "One Amazon SNS topic that sends to two Amazon SQS queues",
+          "explanation": "SNS copies the sale to both queues, and each queue keeps it until its system is ready."
+        },
+        {
+          "id": "b",
+          "text": "One Amazon SQS queue that both systems share",
+          "explanation": "Each message is processed once by one receiver, so each system would miss some sales."
+        },
+        {
+          "id": "c",
+          "text": "One Amazon SNS topic that sends directly to both systems",
+          "explanation": "Both would get the sale at once, but a system that is offline for long can miss it."
+        },
+        {
+          "id": "d",
+          "text": "Two Amazon SES addresses, one for each system",
+          "explanation": "Emails are for people. This is not a reliable way to connect two systems."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Both get every sale\" needs a copy for each. \"Work later\" needs a place to wait."
+    },
+    {
+      "id": "Q-3.8.1-05",
+      "objectiveIds": [
+        "3.8.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/sns-or-sqs-or-eventbridge.html",
+        "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html",
+        "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Which TWO pairs of need and service are correct? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Run five steps in a fixed order: AWS Step Functions",
+          "explanation": "A workflow with an order and retries is the purpose of Step Functions."
+        },
+        {
+          "id": "b",
+          "text": "Let slow workers take tasks when they are ready: Amazon SQS",
+          "explanation": "Tasks wait in the queue, and workers pull them."
+        },
+        {
+          "id": "c",
+          "text": "Hold tasks for one worker for up to 14 days: Amazon SNS",
+          "explanation": "SNS pushes messages at once. Up to 14 days of waiting is a feature of SQS."
+        },
+        {
+          "id": "d",
+          "text": "Send a text message to 500 phones: AWS Step Functions",
+          "explanation": "Notifications to many people belong to Amazon SNS."
+        },
+        {
+          "id": "e",
+          "text": "Send a designed newsletter to customers: Amazon EventBridge",
+          "explanation": "Newsletters are emails to customers, so Amazon SES fits."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Use the four words: wait, tell, route, order."
+    },
+    {
+      "id": "Q-3.8.2-01",
+      "objectiveIds": [
+        "3.8.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/ses/latest/dg/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What is Amazon SES made for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sending and receiving emails at large scale",
+          "explanation": "Applications use it for transactional emails, marketing emails and newsletters."
+        },
+        {
+          "id": "b",
+          "text": "Storing large files for many years at a low price",
+          "explanation": "This is a job for Amazon S3 and its archive classes."
+        },
+        {
+          "id": "c",
+          "text": "Sending messages between microservices through a queue",
+          "explanation": "This is Amazon SQS."
+        },
+        {
+          "id": "d",
+          "text": "Showing sales numbers to managers on one page",
+          "explanation": "This is a dashboard in Amazon Quick."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The E stands for email."
+    },
+    {
+      "id": "Q-3.8.2-02",
+      "objectiveIds": [
+        "3.8.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/connect/latest/adminguide/what-is-amazon-connect.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A chain of dental clinics has five old phone systems. It wants ONE solution in which staff in all cities answer patients by phone and chat. It does not want to buy phone hardware. Which AWS service fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Connect",
+          "explanation": "It is a cloud contact center. The staff can work from any place with a browser."
+        },
+        {
+          "id": "b",
+          "text": "AWS Direct Connect",
+          "explanation": "It is a private network line between a building and AWS. Patients cannot call it."
+        },
+        {
+          "id": "c",
+          "text": "Amazon SES",
+          "explanation": "It handles emails, not phone calls and chats."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Transcribe",
+          "explanation": "It could write down the calls, but it does not answer or distribute them."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Staff\", \"phone and chat\" and \"no hardware\" describe a contact center in the cloud."
+    },
+    {
+      "id": "Q-3.8.2-03",
+      "objectiveIds": [
+        "3.8.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/connect/latest/adminguide/amazon-lex.html",
+        "https://docs.aws.amazon.com/connect/latest/adminguide/what-is-amazon-connect.html",
+        "https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A parcel company already uses Amazon Connect. Half of the callers only ask \"Where is my parcel?\". The company wants a voice bot to answer this question, and employees should take the other calls. What should it add?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Lex",
+          "explanation": "Lex builds the bot, and it works together with Amazon Connect."
+        },
+        {
+          "id": "b",
+          "text": "Amazon SES",
+          "explanation": "It could send an email, but the callers are on the phone."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Rekognition",
+          "explanation": "It analyzes images and videos. A phone call has none."
+        },
+        {
+          "id": "d",
+          "text": "AWS Direct Connect",
+          "explanation": "It is a network line and does not answer questions."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Voice bot\" is the clue. The contact center itself already exists."
+    },
+    {
+      "id": "Q-3.8.2-04",
+      "objectiveIds": [
+        "3.8.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/ses/latest/dg/Welcome.html",
+        "https://docs.aws.amazon.com/sns/latest/dg/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A shop for garden plants has two needs. Customers should get a colorful email with spring offers. The administrator should get a short message when the website is down. Which pair fits, in this order?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon SES and Amazon SNS",
+          "explanation": "SES sends the designed marketing email. SNS sends the alert."
+        },
+        {
+          "id": "b",
+          "text": "Amazon SNS and Amazon SES",
+          "explanation": "The services are right, but the order is wrong."
+        },
+        {
+          "id": "c",
+          "text": "Amazon SES and Amazon SQS",
+          "explanation": "SES is right. A queue does not send a message to a person."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Connect and Amazon SNS",
+          "explanation": "SNS is right. But for a pure email campaign from an application, SES is the matching service."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "First the customers, then the administrator."
+    },
+    {
+      "id": "Q-3.8.2-05",
+      "objectiveIds": [
+        "3.8.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/connect/latest/adminguide/what-is-amazon-connect.html",
+        "https://docs.aws.amazon.com/ses/latest/dg/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A travel agency plans its customer communication on AWS. Which TWO tasks belong to Amazon Connect and NOT to Amazon SES? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Leading an incoming call to a free employee",
+          "explanation": "Finding the right employee for a contact is a main function of a contact center."
+        },
+        {
+          "id": "b",
+          "text": "Showing the manager how long callers wait",
+          "explanation": "Connect has reports and dashboards about the work of the contact center."
+        },
+        {
+          "id": "c",
+          "text": "Sending 80,000 newsletters in one night",
+          "explanation": "Mass emails from an application are a task for SES."
+        },
+        {
+          "id": "d",
+          "text": "Sending an email when a customer changes the password",
+          "explanation": "This is a transactional email from an application, so SES."
+        },
+        {
+          "id": "e",
+          "text": "Proving that the agency owns its email domain for sending",
+          "explanation": "This is part of the setup of SES."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Look for calls and employees on one side, and automatic emails on the other."
+    },
+    {
+      "id": "Q-3.8.3-01",
+      "objectiveIds": [
+        "3.8.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which service gives customers help from AWS with technical problems, depending on the plan they choose?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Support",
+          "explanation": "Its plans go from Basic to Unified Operations, and technical help starts with Business Support+."
+        },
+        {
+          "id": "b",
+          "text": "AWS Marketplace",
+          "explanation": "It is a store for software from third parties."
+        },
+        {
+          "id": "c",
+          "text": "AWS Artifact",
+          "explanation": "It offers compliance reports of AWS."
+        },
+        {
+          "id": "d",
+          "text": "AWS Budgets",
+          "explanation": "It warns you about costs and usage."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Depending on the plan\" is the clue."
+    },
+    {
+      "id": "Q-3.8.3-02",
+      "objectiveIds": [
+        "3.8.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awssupport/latest/user/case-management.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A student has a new AWS account with Basic Support. The bill shows a service that the student does not know. What is the MOST cost-effective way to get an answer from AWS?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Open an account and billing case with Basic Support",
+          "explanation": "Every customer can do this at no additional charge."
+        },
+        {
+          "id": "b",
+          "text": "Upgrade to Business Support+ and open a case",
+          "explanation": "This costs at least 29 USD per month and is not needed for a billing question."
+        },
+        {
+          "id": "c",
+          "text": "Hire an AWS Partner to explain the bill",
+          "explanation": "A partner can help, but this is not the cheapest way for one question."
+        },
+        {
+          "id": "d",
+          "text": "Upgrade to Enterprise Support and ask the TAM",
+          "explanation": "This costs thousands of dollars per month for a single question."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "A billing question does not need a paid plan."
+    },
+    {
+      "id": "Q-3.8.3-03",
+      "objectiveIds": [
+        "3.8.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/premiumsupport/plans/",
+        "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A company runs emergency calls for a whole country on AWS. It needs designated specialists who know its applications, constant monitoring by AWS and a response within 5 minutes. Which support plan fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Unified Operations",
+          "explanation": "It has domain specialists, monitoring around the clock and a response in under 5 minutes."
+        },
+        {
+          "id": "b",
+          "text": "AWS Enterprise Support",
+          "explanation": "It has a TAM, but the plan itself promises a first response within 15 minutes."
+        },
+        {
+          "id": "c",
+          "text": "AWS Business Support+",
+          "explanation": "It has no designated persons, and the response takes up to 30 minutes."
+        },
+        {
+          "id": "d",
+          "text": "Basic Support",
+          "explanation": "It offers no technical cases at all."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"5 minutes\" and \"specialists who know its applications\" fit only the highest plan."
+    },
+    {
+      "id": "Q-3.8.3-04",
+      "objectiveIds": [
+        "3.8.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "An IT manager learned the support plans in 2023. For a new account in February 2027, the manager wants to order \"Developer Support\". What is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The plan has ended, and Business Support+ is now the first paid plan.",
+          "explanation": "Developer Support ends on 1 January 2027. AWS names Business Support+ as the next step."
+        },
+        {
+          "id": "b",
+          "text": "The plan still exists, but only customers with a TAM can order it now.",
+          "explanation": "A TAM belongs to Enterprise Support and Unified Operations, not to Developer Support."
+        },
+        {
+          "id": "c",
+          "text": "The plan has a new name, and it is now a free part of Basic Support.",
+          "explanation": "Basic Support still has no technical cases. Developer Support did not become a part of it."
+        },
+        {
+          "id": "d",
+          "text": "The plan has ended, and Enterprise Support is now the first paid plan.",
+          "explanation": "Enterprise Support is a higher plan. Business Support+ costs much less."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The date in the question matters: 2027 is after the change."
+    },
+    {
+      "id": "Q-3.8.3-05",
+      "objectiveIds": [
+        "3.8.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/premiumsupport/faqs/",
+        "https://docs.aws.amazon.com/awssupport/latest/user/case-management.html",
+        "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A bicycle rental company has AWS Business Support+. Which TWO requests are right for AWS Support? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Why does our Amazon EC2 instance not answer after a restart?",
+          "explanation": "Problems with AWS resources are the core of technical support."
+        },
+        {
+          "id": "b",
+          "text": "How should we configure an AWS service for our use case?",
+          "explanation": "Guidance about AWS services is part of a paid plan."
+        },
+        {
+          "id": "c",
+          "text": "Please write the new booking function of our website.",
+          "explanation": "AWS Support does not develop custom code."
+        },
+        {
+          "id": "d",
+          "text": "Please log in and install the updates on our servers.",
+          "explanation": "System administration and remote access are not part of AWS Support."
+        },
+        {
+          "id": "e",
+          "text": "Please find new customers for our company in Spain.",
+          "explanation": "This is not a topic for AWS Support."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Support explains and helps with AWS. It does not do your work for you."
+    },
+    {
+      "id": "Q-3.8.4-01",
+      "objectiveIds": [
+        "3.8.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which AWS service is a continuous delivery service that models and automates software releases?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS CodePipeline",
+          "explanation": "It moves each change through fixed stages up to the release."
+        },
+        {
+          "id": "b",
+          "text": "AWS CodeBuild",
+          "explanation": "It does the build and the tests, which are only a part of a release."
+        },
+        {
+          "id": "c",
+          "text": "AWS CloudFormation",
+          "explanation": "It creates AWS resources from templates."
+        },
+        {
+          "id": "d",
+          "text": "AWS Step Functions",
+          "explanation": "It runs general workflows between services. It is not the dedicated tool for software releases."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Continuous delivery\" is the fixed clue."
+    },
+    {
+      "id": "Q-3.8.4-02",
+      "objectiveIds": [
+        "3.8.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/codebuild/latest/userguide/welcome.html",
+        "https://aws.amazon.com/codebuild/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A team of three compiles its app on an old computer under a desk. The computer often fails, and it does nothing for most of the day. The team wants a managed solution and wants to pay only for real build time. Which AWS service fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS CodeBuild",
+          "explanation": "AWS runs the build environment, and you pay for the time that a build takes."
+        },
+        {
+          "id": "b",
+          "text": "Amazon EC2",
+          "explanation": "The team would have a new build server that it must maintain, now in the cloud."
+        },
+        {
+          "id": "c",
+          "text": "AWS X-Ray",
+          "explanation": "It analyzes running applications. It cannot compile code."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Lightsail",
+          "explanation": "It offers simple virtual servers with a monthly price, so idle time also costs money."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Only for real build time\" and \"managed\" exclude every kind of server."
+    },
+    {
+      "id": "Q-3.8.4-03",
+      "objectiveIds": [
+        "3.8.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome-what-can-I-do.html",
+        "https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A maker of hearing aids wants every software change to be built, tested and released in the same way. Before the release, the quality manager must approve it. Which AWS service controls this process?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS CodePipeline",
+          "explanation": "It runs the same stages for each change and can wait for a manual approval."
+        },
+        {
+          "id": "b",
+          "text": "AWS CodeBuild",
+          "explanation": "It can build and test, but it does not control the approval and the release."
+        },
+        {
+          "id": "c",
+          "text": "AWS X-Ray",
+          "explanation": "It shows what happens to requests after the release."
+        },
+        {
+          "id": "d",
+          "text": "AWS Trusted Advisor",
+          "explanation": "It recommends improvements for an AWS account. It does not release software."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"The same way\" for \"every change\" plus an approval describes a pipeline."
+    },
+    {
+      "id": "Q-3.8.4-04",
+      "objectiveIds": [
+        "3.8.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html",
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "After an update, customers of a hotel portal report errors. CloudWatch shows that the error rate is higher, but not which of the ten microservices causes the errors. What should the team use next?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS X-Ray, to follow failed requests through the services",
+          "explanation": "It shows on a map in which service the requests fail."
+        },
+        {
+          "id": "b",
+          "text": "AWS CloudTrail, to list the actions of all users in the account",
+          "explanation": "It shows API activity in the account. It does not follow customer requests."
+        },
+        {
+          "id": "c",
+          "text": "AWS CodeBuild, to compile the ten microservices once again",
+          "explanation": "A new build does not show where the error is."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Athena, to ask the microservices questions in SQL",
+          "explanation": "It queries data in Amazon S3. It cannot question running services."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "CloudWatch already said THAT something is wrong. Now the team asks WHERE."
+    },
+    {
+      "id": "Q-3.8.4-05",
+      "objectiveIds": [
+        "3.8.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/codebuild/latest/userguide/welcome.html",
+        "https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html",
+        "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Which TWO descriptions match the service that is named with them? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS CodeBuild: runs tests and creates packages from source code",
+          "explanation": "This is the build step of a release."
+        },
+        {
+          "id": "b",
+          "text": "AWS X-Ray: shows how requests travel through an application",
+          "explanation": "It collects traces and draws a map of the services."
+        },
+        {
+          "id": "c",
+          "text": "AWS CodePipeline: stores backups of a database for ten years",
+          "explanation": "It automates releases. Backups belong to AWS Backup."
+        },
+        {
+          "id": "d",
+          "text": "AWS CodeBuild: sends an SMS to the team when a server fails",
+          "explanation": "Such alerts come from Amazon SNS."
+        },
+        {
+          "id": "e",
+          "text": "AWS X-Ray: checks the account for unused resources and high costs",
+          "explanation": "Recommendations for the account come from AWS Trusted Advisor."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Think of the verbs: build, release, look inside."
+    },
+    {
+      "id": "Q-3.8.5-01",
+      "objectiveIds": [
+        "3.8.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/appstream2/latest/developerguide/what-is-appstream.html",
+        "https://docs.aws.amazon.com/workspaces/latest/adminguide/amazon-workspaces.html",
+        "https://docs.aws.amazon.com/workspaces-web/latest/adminguide/what-is-workspaces-secure-browser.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which group of AWS services shows the output of virtual machines on the devices of users?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon AppStream 2.0, WorkSpaces, WorkSpaces Secure Browser",
+          "explanation": "All three run software on AWS and stream the picture. This is end-user computing."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Athena, Amazon Redshift, Amazon OpenSearch Service",
+          "explanation": "These services query and search data. They belong to analytics."
+        },
+        {
+          "id": "c",
+          "text": "AWS CodeBuild, AWS CodePipeline, AWS X-Ray",
+          "explanation": "These are developer tools."
+        },
+        {
+          "id": "d",
+          "text": "Amazon SNS, Amazon SQS, Amazon EventBridge, AWS Step Functions",
+          "explanation": "These services connect applications with messages, events and workflows."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The guide calls this category \"end-user computing\"."
+    },
+    {
+      "id": "Q-3.8.5-02",
+      "objectiveIds": [
+        "3.8.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/workspaces/latest/adminguide/amazon-workspaces.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A tax office hires 80 helpers from February to May. They work at home on their private computers and need a full Windows desktop. In June, all access must end. The office does not want to buy laptops. Which AWS service fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon WorkSpaces",
+          "explanation": "It provides virtual desktops quickly, and you can remove users when the season ends."
+        },
+        {
+          "id": "b",
+          "text": "AWS Client VPN",
+          "explanation": "It gives a protected connection to a network, but no desktop."
+        },
+        {
+          "id": "c",
+          "text": "Amazon EC2 Auto Scaling",
+          "explanation": "It changes the number of servers. It gives nobody a desktop."
+        },
+        {
+          "id": "d",
+          "text": "AWS Amplify",
+          "explanation": "It hosts web and mobile applications, not Windows desktops."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Full Windows desktop\" without a laptop is a virtual desktop."
+    },
+    {
+      "id": "Q-3.8.5-03",
+      "objectiveIds": [
+        "3.8.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/workspaces/applications/",
+        "https://docs.aws.amazon.com/appstream2/latest/developerguide/what-is-appstream.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A software company sells a Windows program for architects. Customers ask for a version that runs in the browser. The company does not want to rewrite the code. Which AWS service helps?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon AppStream 2.0",
+          "explanation": "It streams the existing desktop application to a browser without code changes."
+        },
+        {
+          "id": "b",
+          "text": "AWS CodeBuild",
+          "explanation": "It compiles code. It does not turn a Windows program into a browser service."
+        },
+        {
+          "id": "c",
+          "text": "Amazon API Gateway",
+          "explanation": "It offers APIs to other programs. It does not show a desktop program."
+        },
+        {
+          "id": "d",
+          "text": "AWS Elastic Beanstalk",
+          "explanation": "It runs web applications, but this Windows desktop program would have to be rewritten first."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Desktop program in the browser\" and \"no rewrite\" mean streaming the application."
+    },
+    {
+      "id": "Q-3.8.5-04",
+      "objectiveIds": [
+        "3.8.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/workspaces/latest/adminguide/amazon-workspaces.html",
+        "https://docs.aws.amazon.com/appstream2/latest/developerguide/what-is-appstream.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A design school compares two services. The five teachers need their own desktop with all their files every day. The 400 students open one drawing program for an hour a week. Which pair fits, in this order?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon WorkSpaces and Amazon AppStream 2.0",
+          "explanation": "The teachers get lasting desktops, and the students get one streamed application."
+        },
+        {
+          "id": "b",
+          "text": "Amazon AppStream 2.0 and Amazon WorkSpaces",
+          "explanation": "The order is wrong. 400 personal desktops for one program would be a waste."
+        },
+        {
+          "id": "c",
+          "text": "Amazon WorkSpaces and Amazon Connect",
+          "explanation": "WorkSpaces is right. Amazon Connect is a contact center and streams no program."
+        },
+        {
+          "id": "d",
+          "text": "AWS Direct Connect and Amazon AppStream 2.0",
+          "explanation": "AppStream 2.0 is right. Direct Connect is a network line, not a desktop."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Compare \"own desktop, all files\" with \"one program\"."
+    },
+    {
+      "id": "Q-3.8.5-05",
+      "objectiveIds": [
+        "3.8.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/workspaces/latest/adminguide/amazon-workspaces.html",
+        "https://docs.aws.amazon.com/appstream2/latest/developerguide/what-is-appstream.html",
+        "https://docs.aws.amazon.com/workspaces-web/latest/adminguide/what-is-workspaces-secure-browser.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A law firm wants to give external experts access with Amazon WorkSpaces. The experts use their private laptops. Which TWO advantages does the firm get? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "The desktop and its data run on AWS, not on the private laptop.",
+          "explanation": "The laptop shows only the picture, so a lost laptop loses no files of the firm."
+        },
+        {
+          "id": "b",
+          "text": "The firm can add and remove experts without shipping hardware.",
+          "explanation": "Desktops are created and deleted in the cloud, as needs change."
+        },
+        {
+          "id": "c",
+          "text": "The experts can work for many hours without a network connection.",
+          "explanation": "The desktop is streamed, so a connection is needed."
+        },
+        {
+          "id": "d",
+          "text": "The service removes viruses from the private laptop of each expert.",
+          "explanation": "WorkSpaces does not manage or clean the private device."
+        },
+        {
+          "id": "e",
+          "text": "The firm no longer has to decide who may use the desktops.",
+          "explanation": "Access control stays the job of the customer."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Ask where the software runs and what stays on the laptop."
+    },
+    {
+      "id": "Q-3.8.6-01",
+      "objectiveIds": [
+        "3.8.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/mobile-services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What can developers do with AWS Amplify?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Build, deploy and host web and mobile applications",
+          "explanation": "This is the purpose of the service, including a backend when it is needed."
+        },
+        {
+          "id": "b",
+          "text": "Increase the power of a virtual server with one click",
+          "explanation": "The name sounds like it, but changing the size of a server belongs to Amazon EC2."
+        },
+        {
+          "id": "c",
+          "text": "Make old audio recordings louder and easier to hear",
+          "explanation": "The name is a trap. Amplify has nothing to do with sound."
+        },
+        {
+          "id": "d",
+          "text": "Send one message to a very large number of receivers",
+          "explanation": "This is Amazon SNS."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Do not guess from the name. Think of apps."
+    },
+    {
+      "id": "Q-3.8.6-02",
+      "objectiveIds": [
+        "3.8.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html",
+        "https://aws.amazon.com/amplify/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A start-up for dog walkers has three frontend developers and nobody who knows AWS. The app needs hosting, user sign-in and a database. The founders want to start with the LEAST setup work. Which AWS service should they use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Amplify",
+          "explanation": "It brings hosting, sign-in and a database together for frontend teams."
+        },
+        {
+          "id": "b",
+          "text": "Amazon EC2 with a self-installed web server and database",
+          "explanation": "Everything is possible there, but the team must set up and maintain it all."
+        },
+        {
+          "id": "c",
+          "text": "AWS CloudFormation with a template for each service",
+          "explanation": "The team would first have to learn the services and write the templates."
+        },
+        {
+          "id": "d",
+          "text": "Amazon EKS with containers for the app and the database",
+          "explanation": "Kubernetes needs a lot of knowledge that this team does not have."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Frontend developers\" plus \"least setup work\" is the clue."
+    },
+    {
+      "id": "Q-3.8.6-03",
+      "objectiveIds": [
+        "3.8.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/amplify/hosting/userguide/welcome.html",
+        "https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A magazine wants to see each change of its web app in a separate preview before readers see it. The code is in a Git repository, and the team wants hosting and previews from ONE service. Which service fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Amplify",
+          "explanation": "It hosts the app and can show a preview of a change before the release."
+        },
+        {
+          "id": "b",
+          "text": "Amazon AppStream 2.0",
+          "explanation": "It streams desktop applications. It does not host web apps from Git."
+        },
+        {
+          "id": "c",
+          "text": "AWS CloudTrail",
+          "explanation": "It records actions in the account and shows no preview of a website."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Quick",
+          "explanation": "Its main job is dashboards and AI answers from business data. It does not host apps from Git."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Web app\", \"Git\" and \"hosting\" together lead to one service."
+    },
+    {
+      "id": "Q-3.8.6-04",
+      "objectiveIds": [
+        "3.8.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/mobile-services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A company has two projects: an old Java web application that needs servers, and a new mobile app for its customers. The team wants managed services and little infrastructure work. Which pair fits, in this order?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Elastic Beanstalk and AWS Amplify",
+          "explanation": "Elastic Beanstalk runs the Java application and manages the servers. Amplify is made for the mobile app."
+        },
+        {
+          "id": "b",
+          "text": "AWS Amplify and AWS Elastic Beanstalk",
+          "explanation": "The order is wrong. Amplify is not the typical home of an old Java server application."
+        },
+        {
+          "id": "c",
+          "text": "AWS Elastic Beanstalk and AWS CodeBuild",
+          "explanation": "The first part is right. CodeBuild compiles code but gives a mobile app no backend."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Lightsail and AWS X-Ray",
+          "explanation": "Lightsail could run a server, but the team would manage it. X-Ray only analyzes applications."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "One project is a server application, the other one is a mobile app."
+    },
+    {
+      "id": "Q-3.8.6-05",
+      "objectiveIds": [
+        "3.8.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/mobile-services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Which TWO needs are a good reason to choose AWS Amplify? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Host a web app that is built from a Git repository",
+          "explanation": "Building and hosting from Git is a main function."
+        },
+        {
+          "id": "b",
+          "text": "Add user sign-in to an app without managing servers",
+          "explanation": "Sign-in is one of the backend functions that Amplify can create."
+        },
+        {
+          "id": "c",
+          "text": "Store the backups of a company database for seven years",
+          "explanation": "This is a job for AWS Backup and Amazon S3."
+        },
+        {
+          "id": "d",
+          "text": "Connect an office to AWS with a private network line",
+          "explanation": "This is AWS Direct Connect."
+        },
+        {
+          "id": "e",
+          "text": "Run Apache Spark jobs on a large cluster of servers",
+          "explanation": "This is Amazon EMR."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Both correct needs are about an app and its users."
+    },
+    {
+      "id": "Q-3.8.7-01",
+      "objectiveIds": [
+        "3.8.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html",
+        "https://aws.amazon.com/iot-core/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which protocol for small devices is typical for AWS IoT Core?",
+      "options": [
+        {
+          "id": "a",
+          "text": "MQTT",
+          "explanation": "It is a light message protocol for devices with little power and a weak network."
+        },
+        {
+          "id": "b",
+          "text": "SMTP",
+          "explanation": "This is the protocol to send email, for example with Amazon SES."
+        },
+        {
+          "id": "c",
+          "text": "SQL",
+          "explanation": "This is a query language for databases, not a protocol for devices."
+        },
+        {
+          "id": "d",
+          "text": "NFS",
+          "explanation": "This protocol is for shared file storage such as Amazon EFS."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Think of a protocol for messages between things."
+    },
+    {
+      "id": "Q-3.8.7-02",
+      "objectiveIds": [
+        "3.8.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html",
+        "https://aws.amazon.com/iot-core/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A farmer has 900 cows with a digital collar. Each collar sends the position and the body temperature. The farmer wants to connect all collars to AWS securely without running servers. Which AWS service fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS IoT Core",
+          "explanation": "It is a managed service that connects devices securely and scales with their number."
+        },
+        {
+          "id": "b",
+          "text": "Amazon EC2",
+          "explanation": "The farmer could run an own message server there, but would have to maintain it."
+        },
+        {
+          "id": "c",
+          "text": "AWS Direct Connect",
+          "explanation": "It is a private line for a data center or office, not for collars on a field."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Rekognition",
+          "explanation": "It can analyze pictures of cows, but it does not connect collars."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "A collar with a sensor is a \"thing\" in the Internet of Things."
+    },
+    {
+      "id": "Q-3.8.7-03",
+      "objectiveIds": [
+        "3.8.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/iot/latest/developerguide/iot-rules.html",
+        "https://docs.aws.amazon.com/sns/latest/dg/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A museum has humidity sensors that are connected to AWS IoT Core. If the air is too wet, the restorer must get a text message. What is the way with the LEAST effort?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An IoT rule that sends the message to Amazon SNS",
+          "explanation": "Rules can pass device data directly to SNS, and SNS sends the text message."
+        },
+        {
+          "id": "b",
+          "text": "An EC2 instance that asks each sensor every minute",
+          "explanation": "This needs an own program and a server that runs all day."
+        },
+        {
+          "id": "c",
+          "text": "A dashboard in Amazon Quick that the restorer opens hourly",
+          "explanation": "The restorer would have to look all the time. The need is an automatic message."
+        },
+        {
+          "id": "d",
+          "text": "A new contact center in Amazon Connect with one employee",
+          "explanation": "A contact center is far too much for one automatic warning."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The sensors are already connected. Only the reaction is missing."
+    },
+    {
+      "id": "Q-3.8.7-04",
+      "objectiveIds": [
+        "3.8.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html",
+        "https://aws.amazon.com/kinesis/",
+        "https://docs.aws.amazon.com/connect/latest/adminguide/what-is-amazon-connect.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A company lists three needs: let customers call an employee, let 5,000 water pumps report their status to AWS, and analyze the clicks on a website in real time. Which services fit, in this order?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Connect, AWS IoT Core, Amazon Kinesis",
+          "explanation": "People who call, things that report, and a data stream to analyze: one service for each."
+        },
+        {
+          "id": "b",
+          "text": "AWS IoT Core, Amazon Connect, Amazon Kinesis",
+          "explanation": "The first two are in the wrong order. Pumps do not call an employee."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Connect, Amazon Kinesis, AWS IoT Core",
+          "explanation": "The last two are in the wrong order. Clicks come from a website, not from devices like pumps."
+        },
+        {
+          "id": "d",
+          "text": "AWS Direct Connect, AWS IoT Core, Amazon Kinesis",
+          "explanation": "The first is wrong. AWS Direct Connect is a private network line, not a call center."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Ask each time who is speaking: a person, a thing or a website."
+    },
+    {
+      "id": "Q-3.8.7-05",
+      "objectiveIds": [
+        "3.8.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/iot/latest/developerguide/iot-security.html",
+        "https://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A producer of door locks connects its locks to AWS IoT Core. Which TWO tasks stay with the producer? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Manage the certificates and identities of the locks",
+          "explanation": "The customer is responsible for the credentials of its devices."
+        },
+        {
+          "id": "b",
+          "text": "Decide which messages each lock may send and receive",
+          "explanation": "The customer writes the policies that give permissions to the devices."
+        },
+        {
+          "id": "c",
+          "text": "Maintain the servers of the message broker",
+          "explanation": "IoT Core is a managed service, so AWS runs the broker."
+        },
+        {
+          "id": "d",
+          "text": "Protect the data centers in which IoT Core runs",
+          "explanation": "The security of the buildings is always the job of AWS."
+        },
+        {
+          "id": "e",
+          "text": "Add servers to the service when more locks are sold",
+          "explanation": "The service scales without work for the customer."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "This is the shared responsibility model for a managed service: identities and permissions stay with you."
+    }
+  ]
 }
