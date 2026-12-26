@@ -1,6 +1,1351 @@
 {
   "schemaVersion": 1,
   "taskId": "3.3",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "Q-3.3.1-01",
+      "objectiveIds": [
+        "3.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What does the instance type of an Amazon EC2 instance determine?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The hardware that the instance can use",
+          "explanation": "The type sets the compute, memory, storage and network resources."
+        },
+        {
+          "id": "b",
+          "text": "The country in which the instance runs",
+          "explanation": "You decide this with the Region."
+        },
+        {
+          "id": "c",
+          "text": "The people who can log in to the instance",
+          "explanation": "Access is controlled with keys, permissions and network rules."
+        },
+        {
+          "id": "d",
+          "text": "The software that is already installed",
+          "explanation": "This comes from the Amazon Machine Image (AMI)."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Think of the data sheet of a server."
+    },
+    {
+      "id": "Q-3.3.1-02",
+      "objectiveIds": [
+        "3.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/ec2/instance-types/",
+        "https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A film studio trains a machine learning model that recognizes faces in old films. The training is far too slow on normal processors, and the software supports GPUs. Which EC2 instance family should the studio choose?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Accelerated computing",
+          "explanation": "It offers GPUs and other special chips, which calculate this kind of work much faster."
+        },
+        {
+          "id": "b",
+          "text": "Compute optimized",
+          "explanation": "It has strong processors, but no GPUs. The text says that processors are too slow."
+        },
+        {
+          "id": "c",
+          "text": "Memory optimized",
+          "explanation": "More memory does not give the software a GPU."
+        },
+        {
+          "id": "d",
+          "text": "General purpose",
+          "explanation": "A balanced server has the normal processors that are already too slow."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"GPUs\" is the clue word for one family."
+    },
+    {
+      "id": "Q-3.3.1-03",
+      "objectiveIds": [
+        "3.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/ec2/instance-types/",
+        "https://docs.aws.amazon.com/ec2/latest/instancetypes/so.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A mobile phone company writes and reads several terabytes of call records each hour. The software keeps them on the local disks of the server and needs many thousands of disk operations per second. Which instance family is the BEST match?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Storage optimized",
+          "explanation": "It is designed for high read and write access to very large data sets on local storage."
+        },
+        {
+          "id": "b",
+          "text": "Memory optimized",
+          "explanation": "The records are on disk, not in memory. The disk speed is the limit."
+        },
+        {
+          "id": "c",
+          "text": "Compute optimized",
+          "explanation": "Processors are not the limit in this story."
+        },
+        {
+          "id": "d",
+          "text": "Accelerated computing",
+          "explanation": "GPUs do not make local disks faster."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Local disks\" and \"disk operations per second\" name the bottleneck."
+    },
+    {
+      "id": "Q-3.3.1-04",
+      "objectiveIds": [
+        "3.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/ec2/instance-types/",
+        "https://docs.aws.amazon.com/ec2/latest/instancetypes/co.html",
+        "https://docs.aws.amazon.com/ec2/latest/instancetypes/gp.html",
+        "https://docs.aws.amazon.com/ec2/latest/instancetypes/mo.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A company moves three applications to EC2. Application 1 converts sound files all night with full processors. Application 2 is a small internal website. Application 3 analyzes a large data set that it holds in memory. Which families fit, in this order?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Compute optimized, general purpose, memory optimized",
+          "explanation": "Full processors, a balanced need, and a large data set in memory match these three families."
+        },
+        {
+          "id": "b",
+          "text": "Storage optimized, general purpose, compute optimized",
+          "explanation": "Converting sound files needs processors, not fast disks, and application 3 is limited by memory."
+        },
+        {
+          "id": "c",
+          "text": "Memory optimized, compute optimized, general purpose",
+          "explanation": "A small website does not need extra processor power, and application 3 needs more memory."
+        },
+        {
+          "id": "d",
+          "text": "General purpose, memory optimized, storage optimized",
+          "explanation": "A small website does not need extra memory, and application 3 keeps its data in memory, not on disk."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Match \"full processors\", \"small\" and \"in memory\"."
+    },
+    {
+      "id": "Q-3.3.1-05",
+      "objectiveIds": [
+        "3.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Which TWO statements about paying for an On-Demand EC2 instance are correct? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "A running instance is billed, even if nobody uses it.",
+          "explanation": "Billing starts when the instance runs. It does not matter if it does useful work."
+        },
+        {
+          "id": "b",
+          "text": "A stopped instance is not billed for instance usage.",
+          "explanation": "You do not pay for the instance in this state. Its EBS disks still cost money."
+        },
+        {
+          "id": "c",
+          "text": "An instance is billed only while a user is logged in.",
+          "explanation": "Logins do not matter. The running state decides."
+        },
+        {
+          "id": "d",
+          "text": "A terminated On-Demand instance is billed for a year.",
+          "explanation": "Billing for the instance ends when it is terminated."
+        },
+        {
+          "id": "e",
+          "text": "An idle instance changes to a cheaper type by itself.",
+          "explanation": "You decide about the type. AWS Compute Optimizer can recommend a better one."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Look at the state of the instance: running or stopped."
+    },
+    {
+      "id": "Q-3.3.2-01",
+      "objectiveIds": [
+        "3.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html",
+        "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html",
+        "https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which service should a company choose when it wants AWS to run a Kubernetes control plane?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Elastic Kubernetes Service",
+          "explanation": "Amazon EKS is the managed Kubernetes service. AWS runs the control plane."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Elastic Container Service",
+          "explanation": "Amazon ECS is an orchestrator made by AWS. It does not use Kubernetes."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Elastic Container Registry",
+          "explanation": "Amazon ECR stores images. It does not run a control plane."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Elastic Block Store",
+          "explanation": "Amazon EBS offers disks for instances."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "One of the full names contains the answer."
+    },
+    {
+      "id": "Q-3.3.2-02",
+      "objectiveIds": [
+        "3.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-container-service.html",
+        "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "Two developers of a parking app have packed it into three containers. They have no Kubernetes knowledge and want AWS to start the containers and replace failed ones. They want the LEAST operational effort. Which solution fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon ECS with AWS Fargate",
+          "explanation": "ECS manages the containers with simple settings, and Fargate removes the work with servers."
+        },
+        {
+          "id": "b",
+          "text": "Amazon EKS with EC2 instances",
+          "explanation": "They would have to learn Kubernetes and look after the instances."
+        },
+        {
+          "id": "c",
+          "text": "Amazon ECR with a daily script",
+          "explanation": "ECR stores the images. A script does not replace a failed container during the day."
+        },
+        {
+          "id": "d",
+          "text": "One EC2 instance with Docker",
+          "explanation": "They must install, patch and watch everything themselves, and one instance can fail."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"No Kubernetes knowledge\" and \"least operational effort\" remove the other ways."
+    },
+    {
+      "id": "Q-3.3.2-03",
+      "objectiveIds": [
+        "3.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-container-service.html",
+        "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "The software of a print shop works on the laptop of the developer, but fails on the test server, because a library has another version there. The shop wants the application to behave the same way everywhere. What should the developer do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pack the application and its libraries in a container",
+          "explanation": "The library version is part of the container, so it is the same on each machine."
+        },
+        {
+          "id": "b",
+          "text": "Move the test server to another Availability Zone",
+          "explanation": "The zone does not change the version of a library."
+        },
+        {
+          "id": "c",
+          "text": "Change the test server to a memory optimized type",
+          "explanation": "The problem is a wrong version, not a lack of memory."
+        },
+        {
+          "id": "d",
+          "text": "Put a load balancer in front of the test server",
+          "explanation": "A load balancer sends traffic to servers. The library is still the wrong one."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Behave the same way everywhere\" is the main promise of one technology."
+    },
+    {
+      "id": "Q-3.3.2-04",
+      "objectiveIds": [
+        "3.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html",
+        "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html",
+        "https://aws.amazon.com/ecs/pricing/",
+        "https://aws.amazon.com/eks/pricing/",
+        "https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A company compares Amazon ECS and Amazon EKS. Which TWO statements are correct? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "EKS charges an hourly fee for each cluster.",
+          "explanation": "This fee is for the Kubernetes control plane. The compute is paid separately."
+        },
+        {
+          "id": "b",
+          "text": "Both can run containers on AWS Fargate.",
+          "explanation": "Fargate works with ECS and with EKS."
+        },
+        {
+          "id": "c",
+          "text": "ECS needs Kubernetes files from the user.",
+          "explanation": "ECS uses its own settings, called task definitions."
+        },
+        {
+          "id": "d",
+          "text": "EKS stores images, and ECS only runs them.",
+          "explanation": "Images are stored in Amazon ECR. Both ECS and EKS run containers."
+        },
+        {
+          "id": "e",
+          "text": "ECS can run only one container at a time.",
+          "explanation": "ECS is made to run and manage many containers."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Compare three things: the price, the place to run, and the tool behind each service."
+    },
+    {
+      "id": "Q-3.3.2-05",
+      "objectiveIds": [
+        "3.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html",
+        "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html",
+        "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A team explains its setup: \"We upload a new image to service 1. Service 2 sees that five containers must run. Service 3 gives them processors and memory, without servers that we manage.\" Which services are 1, 2 and 3?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon ECR, Amazon ECS, AWS Fargate",
+          "explanation": "ECR stores the image, ECS keeps the wanted number of containers, and Fargate runs them."
+        },
+        {
+          "id": "b",
+          "text": "Amazon ECS, AWS Fargate, Amazon ECR",
+          "explanation": "ECS does not store images, and ECR does not provide compute."
+        },
+        {
+          "id": "c",
+          "text": "AWS Fargate, Amazon ECR, Amazon ECS",
+          "explanation": "Fargate does not store images, and ECR does not decide what must run."
+        },
+        {
+          "id": "d",
+          "text": "Amazon ECR, AWS Fargate, Amazon ECS",
+          "explanation": "The last two are swapped. ECS manages the containers, and Fargate gives the compute."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Store, manage, run: three verbs for three services."
+    },
+    {
+      "id": "Q-3.3.3-01",
+      "objectiveIds": [
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
+        "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which TWO AWS services are serverless compute options? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Lambda",
+          "explanation": "It runs functions without servers that the customer manages."
+        },
+        {
+          "id": "b",
+          "text": "AWS Fargate",
+          "explanation": "It runs containers without servers that the customer manages."
+        },
+        {
+          "id": "c",
+          "text": "Amazon EC2",
+          "explanation": "The customer chooses, patches and scales the virtual servers."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Lightsail",
+          "explanation": "It is a simple virtual server with a monthly price. It is still a server."
+        },
+        {
+          "id": "e",
+          "text": "AWS Outposts",
+          "explanation": "It is AWS hardware in the building of the customer."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Look for the services where you never see a server."
+    },
+    {
+      "id": "Q-3.3.3-02",
+      "objectiveIds": [
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html",
+        "https://docs.aws.amazon.com/eks/latest/userguide/fargate.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "What is the role of AWS Fargate?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It runs containers without servers that the customer manages",
+          "explanation": "You state the processor and memory for a container, and AWS provides the servers."
+        },
+        {
+          "id": "b",
+          "text": "It stores container images and scans them for weaknesses",
+          "explanation": "This is a function of Amazon ECR."
+        },
+        {
+          "id": "c",
+          "text": "It replaces Kubernetes with a simpler tool made by AWS",
+          "explanation": "The orchestrator made by AWS is Amazon ECS. Fargate can also run containers for EKS."
+        },
+        {
+          "id": "d",
+          "text": "It moves servers from a data center to the AWS Cloud",
+          "explanation": "This is the task of AWS Application Migration Service."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Fargate is the \"run\" part of a container setup."
+    },
+    {
+      "id": "Q-3.3.3-03",
+      "objectiveIds": [
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "An insurance broker wants to send a thank-you message each time a new customer record is saved. Some days there are no new customers, and after a TV show there may be 3,000 in an hour. Nobody in the office can manage servers. Which compute service fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Lambda",
+          "explanation": "A new record starts the function. It scales to thousands of runs, and costs nothing for compute on quiet days."
+        },
+        {
+          "id": "b",
+          "text": "Amazon EC2 with one large instance",
+          "explanation": "It costs money on quiet days, and somebody must manage it."
+        },
+        {
+          "id": "c",
+          "text": "Amazon EC2 with ten small instances",
+          "explanation": "Most of them wait without work, and there are ten servers to manage instead of one."
+        },
+        {
+          "id": "d",
+          "text": "Amazon EKS with a new cluster",
+          "explanation": "Kubernetes needs skills that the office does not have, and the cluster has an hourly fee."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Each time a record is saved\" is an event, and the number of events changes a lot."
+    },
+    {
+      "id": "Q-3.3.3-04",
+      "objectiveIds": [
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html",
+        "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-compute-service.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A bank has software that needs a special driver in the Linux kernel. The software runs all day with the same load. A manager asks for serverless compute, \"because it is modern\". What is the BEST recommendation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon EC2, because the bank needs control of the system",
+          "explanation": "With EC2, the bank controls the operating system and can install the driver. The steady load also removes the main cost benefit of serverless."
+        },
+        {
+          "id": "b",
+          "text": "AWS Lambda, because it removes the work with servers",
+          "explanation": "It also removes the control of the kernel, which the software needs."
+        },
+        {
+          "id": "c",
+          "text": "AWS Fargate, because containers bring their own kernel",
+          "explanation": "Containers use the kernel of the host, and with Fargate the bank does not control that host."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Lightsail, because the price is easy to predict",
+          "explanation": "A predictable price is nice, but the text asks for control of the kernel, not for a simple start."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Special driver in the kernel\" asks for control of the operating system."
+    },
+    {
+      "id": "Q-3.3.3-05",
+      "objectiveIds": [
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
+        "https://aws.amazon.com/lambda/pricing/",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A website for exam results is empty for 11 months and has short, irregular visits in July. How does the compute bill of AWS Lambda differ from that of an EC2 instance that is always on?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lambda charges for the visits. EC2 charges for all hours.",
+          "explanation": "Lambda bills requests and running time. The instance is billed while it runs, also in the empty months."
+        },
+        {
+          "id": "b",
+          "text": "Lambda charges for all hours. EC2 charges for the visits.",
+          "explanation": "It is the other way round."
+        },
+        {
+          "id": "c",
+          "text": "Lambda charges only in July. EC2 charges only in July too.",
+          "explanation": "An instance that is always on is billed in all twelve months."
+        },
+        {
+          "id": "d",
+          "text": "Lambda has one yearly fee. EC2 has one fee for each visit.",
+          "explanation": "Neither of them is priced like this."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Ask what costs money when nobody visits the site."
+    },
+    {
+      "id": "Q-3.3.4-01",
+      "objectiveIds": [
+        "3.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/autoscaling/pricing/",
+        "https://aws.amazon.com/autoscaling/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "How is AWS Auto Scaling charged?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It has no additional charge of its own",
+          "explanation": "You pay for the resources that run and for CloudWatch monitoring."
+        },
+        {
+          "id": "b",
+          "text": "It has a fixed fee for each new server",
+          "explanation": "You pay for the server as usual, without a fee for the scaling action."
+        },
+        {
+          "id": "c",
+          "text": "It has a yearly fee for each AWS account",
+          "explanation": "There is no yearly fee for this service."
+        },
+        {
+          "id": "d",
+          "text": "It has a fee for each user of the website",
+          "explanation": "Your visitors do not change the price of the scaling service."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The service saves money. Ask what remains on the bill."
+    },
+    {
+      "id": "Q-3.3.4-02",
+      "objectiveIds": [
+        "3.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Which TWO tasks can Amazon EC2 Auto Scaling do? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace an instance that is unhealthy",
+          "explanation": "The group checks the health of its instances and starts new ones."
+        },
+        {
+          "id": "b",
+          "text": "Remove instances when demand is low",
+          "explanation": "This is called scaling in, and it lowers the cost."
+        },
+        {
+          "id": "c",
+          "text": "Send each visitor to the best server",
+          "explanation": "Elastic Load Balancing does this."
+        },
+        {
+          "id": "d",
+          "text": "Find weaknesses in the application code",
+          "explanation": "Amazon Inspector looks for security weaknesses."
+        },
+        {
+          "id": "e",
+          "text": "Lower the price of an hour of each server",
+          "explanation": "The price per hour depends on the instance and the purchasing option."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Both correct tasks are about keeping the right number of healthy servers."
+    },
+    {
+      "id": "Q-3.3.4-03",
+      "objectiveIds": [
+        "3.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html",
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "An online exam portal has 200 students on normal days. Before each deadline, up to 20,000 students come, but nobody knows the exact day. Today, 40 servers run all the time. The school wants to pay less and stay fast. What should it do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use an Auto Scaling group that reacts to the load",
+          "explanation": "A few servers run on normal days, and more start when students arrive."
+        },
+        {
+          "id": "b",
+          "text": "Reduce the number of servers from 40 to 20 for good",
+          "explanation": "It costs less, but the portal is too slow before a deadline."
+        },
+        {
+          "id": "c",
+          "text": "Ask an engineer to start more servers by hand at night",
+          "explanation": "Nobody knows the day, so the engineer would often be too late."
+        },
+        {
+          "id": "d",
+          "text": "Replace the 40 servers with one very large server",
+          "explanation": "It costs a lot on quiet days, and it is a single point of failure."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Nobody knows the exact day\" removes every fixed or manual plan."
+    },
+    {
+      "id": "Q-3.3.4-04",
+      "objectiveIds": [
+        "3.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/autoscaling/",
+        "https://docs.aws.amazon.com/autoscaling/plans/userguide/what-is-a-scaling-plan.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A meal kit company runs its shop on EC2 instances and stores orders in Amazon DynamoDB. In the evening, both need more capacity. The company wants to set up the scaling of both in one place. Which service fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Auto Scaling",
+          "explanation": "Its scaling plans can cover EC2 Auto Scaling groups and DynamoDB tables together."
+        },
+        {
+          "id": "b",
+          "text": "Elastic Load Balancing",
+          "explanation": "It spreads traffic over the instances. It does not change the capacity of a database table."
+        },
+        {
+          "id": "c",
+          "text": "AWS Compute Optimizer",
+          "explanation": "It recommends better sizes. It does not add capacity in the evening."
+        },
+        {
+          "id": "d",
+          "text": "Amazon CloudFront",
+          "explanation": "It delivers content from edge locations. It does not scale servers or tables."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Both\" and \"in one place\" point to the service that covers more than EC2."
+    },
+    {
+      "id": "Q-3.3.4-05",
+      "objectiveIds": [
+        "3.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html",
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A review of an application lists four facts. Which fact shows elasticity, and not high availability?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It runs 3 servers at night and 12 at noon, and pays for these only.",
+          "explanation": "The capacity goes up and down with demand. This is elasticity."
+        },
+        {
+          "id": "b",
+          "text": "It runs in two zones, and one of them can fail without an outage.",
+          "explanation": "Surviving the failure of a zone is high availability."
+        },
+        {
+          "id": "c",
+          "text": "It has a second database copy that takes over after a failure.",
+          "explanation": "Taking over after a failure is high availability."
+        },
+        {
+          "id": "d",
+          "text": "It has a load balancer that avoids servers which do not answer.",
+          "explanation": "Avoiding failed servers keeps the application available."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Three facts talk about failures. One talks about demand."
+    },
+    {
+      "id": "Q-3.3.5-01",
+      "objectiveIds": [
+        "3.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which TWO are benefits of using a load balancer? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Traffic goes only to servers that are healthy.",
+          "explanation": "Health checks find servers that do not answer, and the load balancer avoids them."
+        },
+        {
+          "id": "b",
+          "text": "No single server has to handle all requests.",
+          "explanation": "The requests are spread over all healthy servers."
+        },
+        {
+          "id": "c",
+          "text": "New servers start when the traffic grows.",
+          "explanation": "Auto scaling starts servers. A load balancer uses those that exist."
+        },
+        {
+          "id": "d",
+          "text": "Files are stored in cities near the users.",
+          "explanation": "This is a benefit of edge locations with Amazon CloudFront."
+        },
+        {
+          "id": "e",
+          "text": "The data in the database is copied daily.",
+          "explanation": "Copies are the job of a backup service."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Think of two problems: one server with too much work, and one server that is broken."
+    },
+    {
+      "id": "Q-3.3.5-02",
+      "objectiveIds": [
+        "3.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html",
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Over which locations can one Elastic Load Balancing load balancer spread its traffic?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Over targets in several Availability Zones of a Region",
+          "explanation": "AWS recommends enabling several zones, so that the failure of one zone does not stop the traffic."
+        },
+        {
+          "id": "b",
+          "text": "Over targets in all AWS Regions of the world at once",
+          "explanation": "For several Regions, use Amazon Route 53 or AWS Global Accelerator in front."
+        },
+        {
+          "id": "c",
+          "text": "Over targets in exactly one data center of one zone",
+          "explanation": "This would be a single point of failure. Several zones are possible and recommended."
+        },
+        {
+          "id": "d",
+          "text": "Over targets in all edge locations of a continent",
+          "explanation": "Targets are, for example, EC2 instances and containers. They do not run in edge locations."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The size between \"one data center\" and \"the world\" is correct."
+    },
+    {
+      "id": "Q-3.3.5-03",
+      "objectiveIds": [
+        "3.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html",
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A comic book shop has four identical web servers. Customers use the address of server 1, so it is overloaded while the other three do almost nothing. What should the shop add?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A load balancer in front of the four servers",
+          "explanation": "It gives customers one address and shares the requests between all four servers."
+        },
+        {
+          "id": "b",
+          "text": "A fifth server with the same configuration",
+          "explanation": "Customers would still use the address of server 1."
+        },
+        {
+          "id": "c",
+          "text": "A larger disk for the server that is overloaded",
+          "explanation": "The problem is the number of requests, not the space on a disk."
+        },
+        {
+          "id": "d",
+          "text": "A second Region with four more web servers",
+          "explanation": "This adds more servers that nobody uses, and more cost."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "There is enough capacity. It is only not shared."
+    },
+    {
+      "id": "Q-3.3.5-04",
+      "objectiveIds": [
+        "3.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html",
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A city runs an application for parking permits. Two complaints arrive. First: \"When one server fails, some users see errors.\" Second: \"On the first day of the month, all servers are too busy.\" The city has two servers and gives users the address of both. Which solution removes BOTH complaints?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A load balancer together with an Auto Scaling group",
+          "explanation": "The load balancer avoids failed servers. The group starts more servers when the load is high."
+        },
+        {
+          "id": "b",
+          "text": "A load balancer together with a daily database backup",
+          "explanation": "Failed servers are avoided, but nothing adds capacity on the busy day."
+        },
+        {
+          "id": "c",
+          "text": "An Auto Scaling group and a list with all addresses",
+          "explanation": "Capacity grows, but users still choose a server from the list, also a failed one."
+        },
+        {
+          "id": "d",
+          "text": "A content delivery network and one very large server",
+          "explanation": "Permits are created for each user, so a cache helps little, and one server is a single point of failure."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "One complaint is about \"which server\", the other about \"how many servers\"."
+    },
+    {
+      "id": "Q-3.3.5-05",
+      "objectiveIds": [
+        "3.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html",
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html",
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "Four services stand between a user and an application. Which description fits Elastic Load Balancing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It checks servers and shares requests between those that work",
+          "explanation": "This is the task of a load balancer."
+        },
+        {
+          "id": "b",
+          "text": "It turns a name such as example.com into a network address",
+          "explanation": "This describes Amazon Route 53."
+        },
+        {
+          "id": "c",
+          "text": "It keeps copies of images in many cities close to the users",
+          "explanation": "This describes Amazon CloudFront."
+        },
+        {
+          "id": "d",
+          "text": "It starts new servers when the processors become too busy",
+          "explanation": "This describes Amazon EC2 Auto Scaling."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Look for the two words \"check\" and \"share\"."
+    },
+    {
+      "id": "Q-3.3.6-01",
+      "objectiveIds": [
+        "3.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What does a developer provide to AWS Elastic Beanstalk to get a running web application?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The code of the application",
+          "explanation": "Elastic Beanstalk creates and manages the environment in which the code runs."
+        },
+        {
+          "id": "b",
+          "text": "A template of all AWS resources",
+          "explanation": "AWS CloudFormation starts from a template. Here, the service chooses the resources."
+        },
+        {
+          "id": "c",
+          "text": "A list of the servers to start",
+          "explanation": "The service starts the servers and changes their number when the load changes."
+        },
+        {
+          "id": "d",
+          "text": "A set of rules for each request",
+          "explanation": "Rules for requests belong to a load balancer, which the service can set up for you."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Remember the seed from which the beanstalk grows."
+    },
+    {
+      "id": "Q-3.3.6-02",
+      "objectiveIds": [
+        "3.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-compute-service.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "An electricity company calculates the invoices of two million homes on the last night of each month. The work consists of many independent jobs that take between 40 and 90 minutes. The company does not want to manage a system for planning the jobs. Which service is the BEST fit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Batch",
+          "explanation": "It keeps the jobs in a queue, starts the right amount of compute, and stops it afterwards."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Lightsail",
+          "explanation": "It offers simple servers. The company would have to plan the jobs itself."
+        },
+        {
+          "id": "c",
+          "text": "Elastic Load Balancing",
+          "explanation": "It spreads incoming requests over servers. It does not plan jobs."
+        },
+        {
+          "id": "d",
+          "text": "AWS Elastic Beanstalk",
+          "explanation": "It is made to deploy and run web applications."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Many independent jobs\" on one night is a typical batch workload."
+    },
+    {
+      "id": "Q-3.3.6-03",
+      "objectiveIds": [
+        "3.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/lightsail/latest/userguide/what-is-amazon-lightsail.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+        "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-compute-service.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "The owner of a riding school wants a WordPress website. He has no IT staff, needs one server, and wants to know today what he will pay each month. An IT friend suggests Amazon EKS with three nodes. Which option BEST meets the needs?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Lightsail",
+          "explanation": "It has a ready-made WordPress setup, is simple to use, and has a predictable monthly price."
+        },
+        {
+          "id": "b",
+          "text": "Amazon EKS, as suggested",
+          "explanation": "It could run WordPress, but Kubernetes is far too much work for one small site."
+        },
+        {
+          "id": "c",
+          "text": "Amazon EC2 On-Demand",
+          "explanation": "It works, but he must choose and set up each part, and the bill changes with the use."
+        },
+        {
+          "id": "d",
+          "text": "AWS Batch",
+          "explanation": "It runs jobs that end. A website must be online all the time."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Three needs: no IT staff, one server, and a price that is known today."
+    },
+    {
+      "id": "Q-3.3.6-04",
+      "objectiveIds": [
+        "3.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+        "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-compute-service.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A shipyard plans two systems. System 1 is an old application that needs a special setting in the Windows operating system. System 2 must run on AWS infrastructure inside the shipyard, close to the machines. Which TWO services should it choose? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon EC2 for system 1",
+          "explanation": "With EC2, the shipyard controls the operating system and its settings."
+        },
+        {
+          "id": "b",
+          "text": "AWS Outposts for system 2",
+          "explanation": "It brings AWS hardware and services into the building of the customer."
+        },
+        {
+          "id": "c",
+          "text": "AWS Lambda for system 1",
+          "explanation": "Lambda gives no control of the operating system, and an old application is not a small function."
+        },
+        {
+          "id": "d",
+          "text": "Amazon CloudFront for system 2",
+          "explanation": "It delivers content from edge locations of AWS, not from inside the shipyard."
+        },
+        {
+          "id": "e",
+          "text": "Amazon Lightsail for system 2",
+          "explanation": "Lightsail servers run in AWS Regions, not in the building of a customer."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Look for \"operating system\" in the first need and \"inside the shipyard\" in the second."
+    },
+    {
+      "id": "Q-3.3.6-05",
+      "objectiveIds": [
+        "3.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html",
+        "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-compute-service.html",
+        "https://docs.aws.amazon.com/lightsail/latest/userguide/what-is-amazon-lightsail.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "Three teams describe what they want. Team 1: \"Here is our Java code. Please run it as a website.\" Team 2: \"Here is a file that describes our network, servers and database.\" Team 3: \"We want one small server for a fixed price.\" Which services fit, in this order?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Elastic Beanstalk, CloudFormation, Lightsail",
+          "explanation": "Code goes to Elastic Beanstalk, a description of resources to CloudFormation, and a simple server to Lightsail."
+        },
+        {
+          "id": "b",
+          "text": "CloudFormation, Elastic Beanstalk, Lightsail",
+          "explanation": "The first two are swapped. CloudFormation needs a template, not only the code of an application."
+        },
+        {
+          "id": "c",
+          "text": "Lightsail, CloudFormation, Elastic Beanstalk",
+          "explanation": "Team 3 does not ask for an application platform, and team 1 does not ask for a small server."
+        },
+        {
+          "id": "d",
+          "text": "Elastic Beanstalk, Lightsail, CloudFormation",
+          "explanation": "A file that describes resources is a template, and Lightsail does not start from a template."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Look at what each team brings: code, a description, or only a wish for a server."
+    }
+  ]
 }

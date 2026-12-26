@@ -1,6 +1,1903 @@
 {
   "schemaVersion": 1,
   "taskId": "3.3",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "L-3.3.1",
+      "objectiveIds": [
+        "3.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+        "https://aws.amazon.com/ec2/instance-types/",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html",
+        "https://docs.aws.amazon.com/ec2/latest/instancetypes/gp.html",
+        "https://docs.aws.amazon.com/ec2/latest/instancetypes/co.html",
+        "https://docs.aws.amazon.com/ec2/latest/instancetypes/mo.html",
+        "https://docs.aws.amazon.com/ec2/latest/instancetypes/so.html",
+        "https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "EC2 instance types",
+      "minutes": 11,
+      "oneSentence": "Amazon EC2 gives you virtual servers, and the **instance type** decides what the server is good at: a balance of everything, processor power, memory, local storage, or special chips.",
+      "whyItMatters": "A server that is good at one job can be a bad and expensive choice for another. A database that keeps all data in memory needs a lot of memory. A program that calculates all day needs processors. If you pick the wrong type, you pay for something that you do not use, and the part that you need is still too small.\n\nThe exam gives you a workload and asks for the family of instance types. You do not need the names of single types. You need the five families and their clue words.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Find what the workload needs most",
+            "text": "Is it processor, memory, fast local disks, or graphics chips? Or a bit of everything?"
+          },
+          {
+            "title": "Choose the family",
+            "text": "Each family is made for one of these needs."
+          },
+          {
+            "title": "Choose the size",
+            "text": "Each type has several sizes. A larger size has more of everything."
+          },
+          {
+            "title": "Launch the instance",
+            "text": "You pick an **AMI**, a template with the operating system, and start the server."
+          },
+          {
+            "title": "Measure and correct",
+            "text": "Look at the real use. You can stop the instance, change its type and start it again."
+          }
+        ],
+        "diagram": {
+          "alt": "Five needs lead to five families: a balance to general purpose, processor to compute optimized, memory to memory optimized, local disks to storage optimized, and GPUs to accelerated computing.",
+          "lines": [
+            "NEED               FAMILY",
+            "a balance       -> General purpose",
+            "processor       -> Compute optimized",
+            "memory          -> Memory optimized",
+            "fast local disk -> Storage optimized",
+            "GPU, AI chips   -> Accelerated comp."
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Amazon EC2",
+          "meaning": "Amazon Elastic Compute Cloud. Virtual servers in the cloud, called **instances**. You choose the operating system, the size and the network settings."
+        },
+        {
+          "term": "General purpose",
+          "meaning": "A balance of compute, memory and network. For web servers, code repositories and small to medium databases."
+        },
+        {
+          "term": "Compute optimized",
+          "meaning": "More processor power. For batch processing, media transcoding, high performance web servers and dedicated game servers."
+        },
+        {
+          "term": "Memory optimized",
+          "meaning": "More memory. For workloads that process large data sets in memory, such as in-memory databases and analytics."
+        },
+        {
+          "term": "Storage optimized",
+          "meaning": "Very fast reading and writing on local disks. For large data sets, high-throughput databases and data streaming."
+        },
+        {
+          "term": "Accelerated computing",
+          "meaning": "Extra chips, such as GPUs, next to the processor. For graphics, machine learning and heavy number calculations."
+        },
+        {
+          "term": "HPC optimized",
+          "meaning": "A sixth family on the AWS page, for large scientific simulations. HPC means high performance computing. The exam guide does not name it."
+        },
+        {
+          "term": "Amazon Machine Image (AMI)",
+          "meaning": "A template with the operating system and software for a new instance."
+        }
+      ],
+      "analogy": "You make the same choice for nodes in a Kubernetes cluster. A cache wants nodes with much memory, a video encoder wants nodes with many cores, and a training job wants nodes with GPUs. Most services run well on normal nodes. The analogy stops here: in a cluster, a scheduler places the work for you. With plain EC2, you choose the type yourself.",
+      "onAws": [
+        {
+          "service": "Amazon EC2",
+          "listStatus": "in-scope",
+          "what": "Virtual servers with many instance types.",
+          "chooseWhen": "You need control over the operating system and the hardware profile."
+        },
+        {
+          "service": "AWS Compute Optimizer",
+          "listStatus": "in-scope",
+          "what": "Looks at the real use and recommends a better type or size.",
+          "chooseWhen": "You think that an instance is too large, too small or the wrong family."
+        },
+        {
+          "service": "Amazon EBS",
+          "listStatus": "in-scope",
+          "what": "Disks for EC2 instances that keep the data when the instance stops.",
+          "chooseWhen": "The data must survive a stop of the instance."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "You pay while the instance runs, also when it does nothing. A stopped instance is not billed, but its EBS disks are."
+        },
+        {
+          "aspect": "speed",
+          "text": "The right family can finish the same job faster for less money. A larger size of the wrong family often wastes money."
+        },
+        {
+          "aspect": "risk",
+          "text": "Local instance store disks lose their data when the instance stops. Keep important data somewhere else."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"balanced\", \"web server\" or \"small database\"",
+            "pointsTo": "General purpose"
+          },
+          {
+            "clue": "\"batch processing\", \"video transcoding\" or \"game server\"",
+            "pointsTo": "Compute optimized"
+          },
+          {
+            "clue": "\"in-memory database\" or \"large data sets in memory\"",
+            "pointsTo": "Memory optimized"
+          },
+          {
+            "clue": "\"high sequential read and write on local storage\"",
+            "pointsTo": "Storage optimized"
+          },
+          {
+            "clue": "\"GPU\", \"graphics rendering\" or \"machine learning training\"",
+            "pointsTo": "Accelerated computing"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Choosing storage optimized because the application stores many files.",
+            "truth": "Storage optimized is about **very fast local disks**. To store many files, use a storage service such as Amazon S3."
+          },
+          {
+            "trap": "Choosing memory optimized for each database.",
+            "truth": "A small or medium database fits general purpose. Look for \"in memory\" or \"large data sets in memory\"."
+          },
+          {
+            "trap": "Mixing up the family and the way of paying.",
+            "truth": "On-Demand, Spot and Reserved are **purchasing options**. They say how you pay, not what the server is good at."
+          },
+          {
+            "trap": "As an engineer, thinking about exact type names.",
+            "truth": "The exam asks for the **family**. Letters such as C or R can help you remember, but you do not need them."
+          }
+        ]
+      },
+      "memoryHook": "**\"Good Cooks Make Super Apples\"**: **G**eneral purpose, **C**ompute, **M**emory, **S**torage, **A**ccelerated.",
+      "rememberThis": [
+        "Amazon EC2 = virtual servers. The instance type decides the hardware profile.",
+        "No special need? General purpose.",
+        "Batch and transcoding: compute optimized. In-memory data: memory optimized.",
+        "Fast local disks: storage optimized. GPUs: accelerated computing.",
+        "The family says what the server is good at. The purchasing option says how you pay."
+      ],
+      "altExplanation": "Think of renting a vehicle. A **normal car** is fine for most trips: that is general purpose. For a race you want a **strong engine**: compute optimized. For a school trip you want **many seats**, so that everybody is inside at the same time: memory optimized. For a warehouse you want a truck with a **fast loading ramp**, where goods move in and out all day: storage optimized. And for digging a tunnel you need a **special machine** that no normal car can replace: accelerated computing.\n\nA bigger car is not always the answer. If you need seats, a stronger engine does not help. First choose the **kind** of vehicle, then the **size**. How you pay for it, by the day or with a long contract, is a separate question.",
+      "check": [
+        {
+          "id": "C-3.3.1-01",
+          "objectiveIds": [
+            "3.3.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/ec2/instance-types/",
+            "https://docs.aws.amazon.com/ec2/latest/instancetypes/gp.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which EC2 instance family offers a balance of compute, memory and network resources?",
+          "options": [
+            {
+              "id": "a",
+              "text": "General purpose",
+              "explanation": "This family fits applications that need these resources in similar amounts, such as web servers."
+            },
+            {
+              "id": "b",
+              "text": "Storage optimized",
+              "explanation": "This family is made for very fast access to large data sets on local disks."
+            },
+            {
+              "id": "c",
+              "text": "Memory optimized",
+              "explanation": "This family has extra memory for large data sets that are kept in memory."
+            },
+            {
+              "id": "d",
+              "text": "Accelerated computing",
+              "explanation": "This family adds special chips such as GPUs."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Balance\" means that no single resource stands out."
+        },
+        {
+          "id": "C-3.3.1-02",
+          "objectiveIds": [
+            "3.3.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/ec2/instance-types/",
+            "https://docs.aws.amazon.com/ec2/latest/instancetypes/mo.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "An airline keeps all seat data of the next month in the memory of one server, so that searches are very fast. The data set is large. Which instance family fits BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Memory optimized",
+              "explanation": "It is designed for workloads that process large data sets in memory."
+            },
+            {
+              "id": "b",
+              "text": "Compute optimized",
+              "explanation": "It offers more processor power, but the problem here is the space in memory."
+            },
+            {
+              "id": "c",
+              "text": "Storage optimized",
+              "explanation": "It is for fast access to local disks. The airline keeps the data in memory."
+            },
+            {
+              "id": "d",
+              "text": "General purpose",
+              "explanation": "It works for small amounts of data. A large data set in memory needs more memory per server."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"In the memory\" and \"large\" say it directly."
+        },
+        {
+          "id": "C-3.3.1-03",
+          "objectiveIds": [
+            "3.3.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/ec2/instance-types/",
+            "https://docs.aws.amazon.com/ec2/latest/instancetypes/co.html",
+            "https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "Which pair of workload and instance family is correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Video transcoding: compute optimized",
+              "explanation": "Transcoding needs strong processors, and AWS names it as an example for this family."
+            },
+            {
+              "id": "b",
+              "text": "Graphics rendering on GPUs: storage optimized",
+              "explanation": "GPUs belong to accelerated computing."
+            },
+            {
+              "id": "c",
+              "text": "In-memory database: compute optimized",
+              "explanation": "A database in memory needs a memory optimized instance."
+            },
+            {
+              "id": "d",
+              "text": "Small company website: accelerated computing",
+              "explanation": "A simple website needs no special chips. General purpose is enough."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Ask for each pair which resource is used first: processor, memory, disk or special chip."
+        }
+      ]
+    },
+    {
+      "id": "L-3.3.2",
+      "objectiveIds": [
+        "3.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html",
+        "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html",
+        "https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-container-service.html",
+        "https://aws.amazon.com/ecs/pricing/",
+        "https://aws.amazon.com/eks/pricing/",
+        "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html",
+        "https://docs.aws.amazon.com/eks/latest/userguide/fargate.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Container options",
+      "minutes": 11,
+      "oneSentence": "A container packs an application with everything it needs. On AWS, **ECR stores** the images, **ECS or EKS manages** the containers, and **EC2 or Fargate runs** them.",
+      "whyItMatters": "\"It works on my machine\" is an old problem. The test server has another version of a library, and the application fails. A **container** solves this, because the application and its libraries travel together.\n\nWith one container, you can start it by hand. With 200 containers, you need a manager that starts them, replaces failed ones and spreads them over servers. AWS has two such managers, and the exam asks when to choose each: **Amazon ECS** or **Amazon EKS**.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Build an image",
+            "text": "The **image** is a package with the application and its libraries."
+          },
+          {
+            "title": "Store it in Amazon ECR",
+            "text": "The registry keeps the images and their versions."
+          },
+          {
+            "title": "Choose the orchestrator",
+            "text": "**Amazon ECS** is the AWS way and needs less knowledge. **Amazon EKS** is managed Kubernetes."
+          },
+          {
+            "title": "Choose where containers run",
+            "text": "On EC2 instances, or on **AWS Fargate** without servers to manage."
+          },
+          {
+            "title": "The orchestrator does the daily work",
+            "text": "It starts the containers, replaces failed ones and adds more when needed."
+          }
+        ],
+        "diagram": {
+          "alt": "An image is stored in ECR. ECS or EKS decides what runs. The containers run on EC2 or on Fargate.",
+          "lines": [
+            "STORE     Amazon ECR (images)",
+            "              |",
+            "              v",
+            "MANAGE    Amazon ECS or Amazon EKS",
+            "              |",
+            "              v",
+            "RUN       Amazon EC2 or AWS Fargate"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Container",
+          "meaning": "A package of an application with its code, libraries and settings, which runs the same way in every environment."
+        },
+        {
+          "term": "Container image",
+          "meaning": "The stored file from which containers are started."
+        },
+        {
+          "term": "Orchestrator",
+          "meaning": "Software that starts, stops, spreads and replaces many containers."
+        },
+        {
+          "term": "Amazon ECS",
+          "meaning": "Amazon Elastic Container Service. A managed orchestrator made by AWS. You do not manage a control plane."
+        },
+        {
+          "term": "Amazon EKS",
+          "meaning": "Amazon Elastic Kubernetes Service. Managed **Kubernetes** on AWS."
+        },
+        {
+          "term": "Amazon ECR",
+          "meaning": "Amazon Elastic Container Registry. A managed place to store and share container images."
+        },
+        {
+          "term": "Kubernetes",
+          "meaning": "A popular open source orchestrator that also runs outside AWS."
+        }
+      ],
+      "analogy": "You know the parts. ECR is your private image registry. EKS gives you the Kubernetes API with a control plane that AWS runs. ECS does a similar job with its own, simpler words: a task is close to a pod, and a service keeps the wanted number of tasks alive. The analogy stops here: ECS has no Kubernetes API, so your existing manifests and tools do not work there.",
+      "onAws": [
+        {
+          "service": "Amazon ECS",
+          "listStatus": "in-scope",
+          "what": "Runs and manages containers with a simple AWS service.",
+          "chooseWhen": "You want containers on AWS with little operational work, and you do not need Kubernetes."
+        },
+        {
+          "service": "Amazon EKS",
+          "listStatus": "in-scope",
+          "what": "Runs managed Kubernetes.",
+          "chooseWhen": "Your team already uses Kubernetes, or needs its tools and open standard."
+        },
+        {
+          "service": "Amazon ECR",
+          "listStatus": "in-scope",
+          "what": "Stores container images.",
+          "chooseWhen": "You need a private registry for your images."
+        },
+        {
+          "service": "AWS Fargate",
+          "listStatus": "in-scope",
+          "what": "Runs containers without servers that you manage. Works with ECS and EKS.",
+          "chooseWhen": "You do not want to manage EC2 instances under your containers."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "ECS has no additional charge with EC2 or Fargate. EKS has an hourly fee for each cluster. Both also need compute, which you pay for."
+        },
+        {
+          "aspect": "speed",
+          "text": "Containers start faster than virtual machines, because they share the operating system of the host."
+        },
+        {
+          "aspect": "risk",
+          "text": "EKS keeps you close to an open standard, but it needs Kubernetes skills. ECS is easier to learn, but its settings work only with AWS."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"Kubernetes\" or \"existing Kubernetes tools\"",
+            "pointsTo": "Amazon EKS"
+          },
+          {
+            "clue": "\"containers\" and \"simple\" or \"no Kubernetes knowledge\"",
+            "pointsTo": "Amazon ECS"
+          },
+          {
+            "clue": "\"store container images\" or \"registry\"",
+            "pointsTo": "Amazon ECR"
+          },
+          {
+            "clue": "\"containers\" and \"no servers to manage\"",
+            "pointsTo": "AWS Fargate, with ECS or EKS"
+          },
+          {
+            "clue": "\"same behavior in every environment\" or \"portable\"",
+            "pointsTo": "Containers"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Choosing ECR to run containers.",
+            "truth": "ECR only **stores** images. ECS or EKS runs them."
+          },
+          {
+            "trap": "Treating ECS and Fargate as two choices for the same thing.",
+            "truth": "ECS **manages** containers. Fargate is a place where they **run**. They work together."
+          },
+          {
+            "trap": "Choosing EKS because it is the more powerful tool.",
+            "truth": "As an engineer with Kubernetes experience, you may prefer it. If the question does not name Kubernetes and asks for little work, choose ECS."
+          },
+          {
+            "trap": "Thinking that managed Kubernetes means no costs for the control plane.",
+            "truth": "EKS has an hourly fee for each cluster."
+          }
+        ]
+      },
+      "memoryHook": "Look at the last letter. **EC-R** is the **R**egistry. **EC-S** is **S**imple. **E-K-S** has the **K** of **K**ubernetes.",
+      "rememberThis": [
+        "Container = application plus its libraries in one package.",
+        "ECR stores images. ECS and EKS manage containers. EC2 and Fargate run them.",
+        "Kubernetes in the question? Amazon EKS.",
+        "Containers with the least effort and no Kubernetes? Amazon ECS, often with Fargate.",
+        "ECS has no extra charge with EC2 or Fargate. EKS has a fee per cluster."
+      ],
+      "altExplanation": "Think of a port. A **shipping container** can hold anything, and each ship and each truck can carry it, because it has a standard shape. That is a software container.\n\nThe **warehouse** at the port keeps the containers until they are needed: that is ECR. A **port manager** decides which container goes to which place, and sends a new one when one is damaged: that is the orchestrator. You can choose between two managers. One works only in this port, speaks a simple language and starts today: ECS. The other follows an international rule book that is used in ports all over the world: EKS with Kubernetes. It is a good choice when your people already know the book.\n\nThe containers travel on **your own trucks**, which you repair yourself: EC2. Or you call a **transport company** and never see a truck: Fargate.",
+      "check": [
+        {
+          "id": "C-3.3.2-01",
+          "objectiveIds": [
+            "3.3.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which AWS service stores container images?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Amazon ECR",
+              "explanation": "Elastic Container Registry is the managed registry for images."
+            },
+            {
+              "id": "b",
+              "text": "Amazon ECS",
+              "explanation": "It runs and manages containers. It gets the images from a registry."
+            },
+            {
+              "id": "c",
+              "text": "Amazon EKS",
+              "explanation": "It runs Kubernetes. The images are stored in a registry such as ECR."
+            },
+            {
+              "id": "d",
+              "text": "Amazon EBS",
+              "explanation": "It provides disks for EC2 instances."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Stores\" points to a registry."
+        },
+        {
+          "id": "C-3.3.2-02",
+          "objectiveIds": [
+            "3.3.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html",
+            "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-container-service.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A music service runs Kubernetes in its own data center. The team knows it well and wants to move to AWS without learning another tool. AWS should run the Kubernetes control plane. Which service fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Amazon EKS",
+              "explanation": "It is managed Kubernetes, so the knowledge and the tools of the team stay useful."
+            },
+            {
+              "id": "b",
+              "text": "Amazon ECS",
+              "explanation": "It manages containers too, but it does not use Kubernetes."
+            },
+            {
+              "id": "c",
+              "text": "Amazon ECR",
+              "explanation": "It stores images and does not manage running containers."
+            },
+            {
+              "id": "d",
+              "text": "AWS Elastic Beanstalk",
+              "explanation": "It deploys web applications for you. It is not a service for managing your own Kubernetes setup."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The name of the open source tool is in the question."
+        },
+        {
+          "id": "C-3.3.2-03",
+          "objectiveIds": [
+            "3.3.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html",
+            "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html",
+            "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-container-service.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "How do Amazon ECS and AWS Fargate work together?",
+          "options": [
+            {
+              "id": "a",
+              "text": "ECS manages the containers, and Fargate provides the compute to run them",
+              "explanation": "ECS decides what runs. With Fargate, you do not manage servers under the containers."
+            },
+            {
+              "id": "b",
+              "text": "ECS stores the images, and Fargate manages the versions of these images",
+              "explanation": "Images and their versions are stored in Amazon ECR."
+            },
+            {
+              "id": "c",
+              "text": "ECS runs the containers in test, and Fargate runs them in production",
+              "explanation": "Both are used in every environment. They have different tasks."
+            },
+            {
+              "id": "d",
+              "text": "ECS is the older service, and Fargate is the new name of the same service",
+              "explanation": "They are two services that exist side by side."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Separate the manager from the place where the work happens."
+        }
+      ]
+    },
+    {
+      "id": "L-3.3.3",
+      "objectiveIds": [
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
+        "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html",
+        "https://aws.amazon.com/lambda/pricing/",
+        "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html",
+        "https://aws.amazon.com/fargate/pricing/",
+        "https://docs.aws.amazon.com/eks/latest/userguide/fargate.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-compute-service.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Serverless compute",
+      "minutes": 11,
+      "oneSentence": "**Serverless** means that servers exist, but AWS manages them: with **AWS Lambda** you bring a function, and with **AWS Fargate** you bring a container.",
+      "whyItMatters": "With EC2, somebody must choose the server, install updates, and add more servers when traffic grows. For a small team, this work can take more time than the product itself.\n\nServerless compute gives this work to AWS. It also changes the bill: no idle server waits for work. The exam asks two things. First, when is serverless the right idea? Second, is it a case for **Lambda** or for **Fargate**?",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "You bring the code",
+            "text": "For Lambda, a **function** with your code. For Fargate, a **container** image and the amount of processor and memory."
+          },
+          {
+            "title": "Something starts it",
+            "text": "An **event** starts a Lambda function, such as a new file, a web request or a time. On Fargate, ECS or EKS starts the container."
+          },
+          {
+            "title": "AWS finds the capacity",
+            "text": "You do not choose or see a server. AWS also patches the servers."
+          },
+          {
+            "title": "It scales with the demand",
+            "text": "Many events start many copies of a function at the same time. With no events, nothing runs."
+          },
+          {
+            "title": "You pay for the use",
+            "text": "Lambda: number of requests and running time. Fargate: processor and memory for the time that the container runs."
+          }
+        ],
+        "diagram": {
+          "alt": "An event starts a Lambda function, which runs for a short time and stops. A container on Fargate is started by ECS or EKS and can run for as long as needed.",
+          "lines": [
+            "event -> LAMBDA function -> stops",
+            "         (max 30 minutes)",
+            "--------------------------------",
+            "ECS or EKS -> FARGATE container",
+            "              (can run all day)",
+            "--------------------------------",
+            "Both: no servers for you to manage"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Serverless",
+          "meaning": "You run code without managing servers. AWS handles the servers, the patches and the scaling."
+        },
+        {
+          "term": "AWS Lambda",
+          "meaning": "A service that runs your code when an event happens. One run of a function can take up to 30 minutes. Older material says 15 minutes, which was the limit before."
+        },
+        {
+          "term": "AWS Fargate",
+          "meaning": "A way to run containers without servers that you manage. It works with Amazon ECS and Amazon EKS."
+        },
+        {
+          "term": "Event",
+          "meaning": "Something that happens and starts a function, such as an uploaded file, a request or a schedule."
+        },
+        {
+          "term": "Function",
+          "meaning": "A small piece of code that does one job."
+        }
+      ],
+      "analogy": "A Lambda function is like a message handler in a backend where you never see the process. A message comes in, the handler runs, and nothing stays in memory that you can rely on. Fargate is like a pod on a node that somebody else runs. The analogy stops here: your own consumer runs all the time and costs money while it waits. A function that is not called costs nothing for compute.",
+      "onAws": [
+        {
+          "service": "AWS Lambda",
+          "listStatus": "in-scope",
+          "what": "Runs a function when an event happens, and scales automatically.",
+          "chooseWhen": "The work is short, starts with an event, or comes irregularly."
+        },
+        {
+          "service": "AWS Fargate",
+          "listStatus": "in-scope",
+          "what": "Runs containers without servers to manage.",
+          "chooseWhen": "You have a container, or a service that runs for a long time, and want no server work."
+        },
+        {
+          "service": "Amazon API Gateway",
+          "listStatus": "in-scope",
+          "what": "Receives web requests and can pass them to a Lambda function.",
+          "chooseWhen": "You build a web API without servers."
+        },
+        {
+          "service": "Amazon EventBridge",
+          "listStatus": "in-scope",
+          "what": "Sends events and schedules to targets such as Lambda.",
+          "chooseWhen": "A function should start at a fixed time or after an event in another system."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Serverless is cheap for irregular work, because you do not pay for waiting. With high traffic all day, EC2 can cost less."
+        },
+        {
+          "aspect": "speed",
+          "text": "You start quickly and scale automatically. The first run of a function after a pause can be a little slower."
+        },
+        {
+          "aspect": "risk",
+          "text": "You give up control of the server. If you need special settings in the operating system, choose EC2."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"run code when a file arrives\" or \"event\"",
+            "pointsTo": "AWS Lambda"
+          },
+          {
+            "clue": "\"no servers to manage\" and \"containers\"",
+            "pointsTo": "AWS Fargate"
+          },
+          {
+            "clue": "\"pay only when the code runs\"",
+            "pointsTo": "AWS Lambda"
+          },
+          {
+            "clue": "\"runs for many hours\" without servers to manage",
+            "pointsTo": "AWS Fargate, not a Lambda function"
+          },
+          {
+            "clue": "\"control of the operating system\"",
+            "pointsTo": "Not serverless: Amazon EC2"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Thinking that serverless means that there are no servers.",
+            "truth": "There are servers. **AWS** manages them, and you do not see them."
+          },
+          {
+            "trap": "Choosing a Lambda function for a job that runs for ten hours.",
+            "truth": "One run of a function can take up to 30 minutes. A long job fits Fargate, AWS Batch or EC2."
+          },
+          {
+            "trap": "Choosing Fargate as the manager of containers.",
+            "truth": "Fargate only runs them. ECS or EKS manages them."
+          },
+          {
+            "trap": "Learning the old limit of 15 minutes.",
+            "truth": "AWS raised it to 30 minutes. Good questions use clear cases: a few seconds, or many hours."
+          }
+        ]
+      },
+      "memoryHook": "**Lambda is a light with a motion sensor.** It goes on when something happens, and off again. **Fargate carries the freight**: it moves your containers, and you never see the truck.",
+      "rememberThis": [
+        "Serverless = AWS manages the servers, the scaling and the patches.",
+        "Lambda = a function, started by an event, short work.",
+        "Fargate = containers without servers, managed by ECS or EKS.",
+        "You pay for use: requests and running time, or processor and memory.",
+        "Need control of the operating system? Use EC2."
+      ],
+      "altExplanation": "Think of transport. With **your own car**, you buy it, repair it and park it, and it costs money when it stands still. That is EC2.\n\nA **taxi** is different. You call it, it takes you there, and you pay for the ride. You never think about oil or tires. If ten friends call at once, ten taxis come. If nobody calls, nobody pays. That is Lambda: short rides, started by a call.\n\nFor moving a whole house, a taxi is too small and the ride is too long. You pack your things in boxes and call a **moving company with a driver**. The truck is yours for the day, but you do not own or repair it. That is Fargate: your boxes are the containers.\n\nIn both cases vehicles exist. They are just not your problem. That is the meaning of serverless.",
+      "check": [
+        {
+          "id": "C-3.3.3-01",
+          "objectiveIds": [
+            "3.3.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "What does \"serverless\" mean on AWS?",
+          "options": [
+            {
+              "id": "a",
+              "text": "AWS manages the servers, so the customer does not have to",
+              "explanation": "Servers still exist, but AWS handles capacity, patches and scaling."
+            },
+            {
+              "id": "b",
+              "text": "The code runs on the device of each user and not on servers",
+              "explanation": "The code runs in AWS data centers."
+            },
+            {
+              "id": "c",
+              "text": "The customer rents a server without an operating system on it",
+              "explanation": "This would still be a server that the customer has to manage."
+            },
+            {
+              "id": "d",
+              "text": "The application works without a connection to any network",
+              "explanation": "Serverless functions are usually started by events and requests over a network."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Ask who does the server work, not if servers exist."
+        },
+        {
+          "id": "C-3.3.3-02",
+          "objectiveIds": [
+            "3.3.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
+            "https://aws.amazon.com/lambda/pricing/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A hotel receives about 30 booking forms each day at random times. Each form needs two seconds of processing. Today, a server waits for the forms all day. Which AWS service lets the hotel pay only for the processing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "AWS Lambda",
+              "explanation": "It runs the code when a form arrives and charges for the request and the running time."
+            },
+            {
+              "id": "b",
+              "text": "Amazon EC2",
+              "explanation": "An instance costs money while it runs, also between the forms."
+            },
+            {
+              "id": "c",
+              "text": "Amazon Lightsail",
+              "explanation": "It has a monthly price for a server that also waits all day."
+            },
+            {
+              "id": "d",
+              "text": "AWS Outposts",
+              "explanation": "It places AWS hardware in a building. This is far too much for 30 short tasks."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Random times\" and \"two seconds\" mean that a server would mostly be idle."
+        },
+        {
+          "id": "C-3.3.3-03",
+          "objectiveIds": [
+            "3.3.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
+            "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html",
+            "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A team has a container that reads a queue without a break, day and night. It wants no servers to manage. Why is AWS Fargate a better fit than an AWS Lambda function?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The container runs all the time, and one function run has a time limit",
+              "explanation": "Fargate can run a container for as long as needed. A function run ends after 30 minutes at most."
+            },
+            {
+              "id": "b",
+              "text": "The container needs a server, and Fargate lets the team log in to it",
+              "explanation": "With Fargate, the team does not manage a server. This is not the reason."
+            },
+            {
+              "id": "c",
+              "text": "The queue is on AWS, and a Lambda function cannot react to AWS services",
+              "explanation": "Lambda works with many AWS services, also with queues."
+            },
+            {
+              "id": "d",
+              "text": "The team wants to pay less, and Fargate is free of charge for containers",
+              "explanation": "Fargate charges for processor and memory while the container runs."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Without a break, day and night\" is about time."
+        }
+      ]
+    },
+    {
+      "id": "L-3.3.4",
+      "objectiveIds": [
+        "3.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html",
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/scale-your-group.html",
+        "https://aws.amazon.com/autoscaling/",
+        "https://docs.aws.amazon.com/autoscaling/plans/userguide/what-is-a-scaling-plan.html",
+        "https://aws.amazon.com/autoscaling/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Auto scaling",
+      "minutes": 10,
+      "oneSentence": "**Auto scaling** adds capacity when demand rises and removes it when demand falls, so it gives your application **elasticity** without manual work.",
+      "whyItMatters": "Traffic is almost never flat. With a fixed number of servers you have two bad choices: pay for the busiest hour all day, or be too slow in the busiest hour.\n\nAuto scaling follows the demand. It also replaces servers that fail, which helps availability. The exam often says \"demand changes\" or \"unpredictable traffic\", and the answer is auto scaling, or the benefit that it brings: **elasticity**.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Create a group",
+            "text": "An **Auto Scaling group** is a set of EC2 instances that belong together."
+          },
+          {
+            "title": "Set three numbers",
+            "text": "The **minimum**, the **maximum** and the **desired** number of instances."
+          },
+          {
+            "title": "Say when to scale",
+            "text": "For example: keep the average processor use near 50%, or start more servers each day at 8 am."
+          },
+          {
+            "title": "Demand rises: scale out",
+            "text": "New instances start, but never more than the maximum."
+          },
+          {
+            "title": "Demand falls: scale in",
+            "text": "Instances are stopped for good, but never fewer than the minimum. You no longer pay for them."
+          },
+          {
+            "title": "An instance fails",
+            "text": "The group notices it and starts a new one."
+          }
+        ],
+        "diagram": {
+          "alt": "At night two servers run. At noon there are six. In the evening there are three. The number follows the demand, between a minimum of two and a maximum of eight.",
+          "lines": [
+            "min 2                          max 8",
+            "night    [#][#]",
+            "morning  [#][#][#][#]",
+            "noon     [#][#][#][#][#][#]",
+            "evening  [#][#][#]",
+            "--------------------------------------",
+            "You pay only for the [#] that run"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Auto scaling",
+          "meaning": "Changing the amount of capacity automatically, by rules, as demand changes."
+        },
+        {
+          "term": "Elasticity",
+          "meaning": "The ability to get resources when you need them and to release them when you do not. Auto scaling is how you reach it."
+        },
+        {
+          "term": "Amazon EC2 Auto Scaling",
+          "meaning": "The service that keeps the right number of EC2 instances in a group and replaces unhealthy ones."
+        },
+        {
+          "term": "AWS Auto Scaling",
+          "meaning": "A service that sets up scaling for several kinds of resources in one place: EC2 groups, Spot Fleets, ECS tasks, DynamoDB tables and Aurora replicas."
+        },
+        {
+          "term": "Horizontal scaling",
+          "meaning": "More or fewer servers: scale **out** and scale **in**. Auto scaling groups work this way."
+        },
+        {
+          "term": "Vertical scaling",
+          "meaning": "A larger or smaller server: scale **up** and scale **down**."
+        }
+      ],
+      "analogy": "It is the same idea as the Horizontal Pod Autoscaler in Kubernetes: a metric, a target, a minimum and a maximum. Here the unit is a virtual server, so a new one needs more time to start than a pod. The analogy stops here: the pod autoscaler does not lower your bill if the nodes keep running. When an Auto Scaling group removes an instance, you stop paying for it.",
+      "onAws": [
+        {
+          "service": "AWS Auto Scaling",
+          "listStatus": "in-scope",
+          "what": "Sets up scaling for several services with one plan.",
+          "chooseWhen": "Your application uses, for example, EC2 and DynamoDB, and both must follow the demand."
+        },
+        {
+          "service": "Amazon EC2",
+          "listStatus": "in-scope",
+          "what": "The servers that are added and removed.",
+          "chooseWhen": "Your application runs on virtual servers."
+        },
+        {
+          "service": "Amazon CloudWatch",
+          "listStatus": "in-scope",
+          "what": "Measures values such as processor use. Scaling rules use these numbers.",
+          "chooseWhen": "You want to scale on real usage."
+        },
+        {
+          "service": "Elastic Load Balancing",
+          "listStatus": "legacy-or-unlisted",
+          "what": "Sends traffic to all running instances, also to the new ones.",
+          "chooseWhen": "More than one instance answers the users."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "AWS Auto Scaling has no additional charge. You pay for the resources and for CloudWatch monitoring. A maximum protects you from a very high bill."
+        },
+        {
+          "aspect": "speed",
+          "text": "A new server needs some time to start. For a known rush hour, start it earlier with a schedule."
+        },
+        {
+          "aspect": "risk",
+          "text": "Data that exists only on one server is lost when the group removes it. Keep user data in a database or in shared storage."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"demand changes\" or \"unpredictable traffic\"",
+            "pointsTo": "Auto scaling"
+          },
+          {
+            "clue": "\"match capacity to demand\"",
+            "pointsTo": "Elasticity"
+          },
+          {
+            "clue": "\"replace unhealthy instances automatically\"",
+            "pointsTo": "Amazon EC2 Auto Scaling"
+          },
+          {
+            "clue": "\"scale EC2, ECS and DynamoDB together\"",
+            "pointsTo": "AWS Auto Scaling"
+          },
+          {
+            "clue": "\"spread traffic over instances\"",
+            "pointsTo": "Not scaling: this is a load balancer"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Mixing up auto scaling and load balancing.",
+            "truth": "Auto scaling changes **how many** servers exist. A load balancer decides **which** server gets a request."
+          },
+          {
+            "trap": "Thinking that auto scaling only adds servers.",
+            "truth": "It also removes them. Without this, there is no elasticity and no saving."
+          },
+          {
+            "trap": "Answering \"high availability\" when the question describes changing demand.",
+            "truth": "Changing demand points to **elasticity**. Surviving a failure points to availability."
+          },
+          {
+            "trap": "Choosing a larger instance for a peak of two hours.",
+            "truth": "A larger instance costs more all day. More instances for two hours are elastic."
+          }
+        ]
+      },
+      "memoryHook": "**Auto scaling is an accordion.** It opens when the music gets loud, and closes when it gets quiet. The minimum and maximum are how far your arms can go.",
+      "rememberThis": [
+        "Auto scaling gives elasticity: capacity goes up and down with demand.",
+        "A group has a minimum, a desired and a maximum number of instances.",
+        "It also replaces failed instances, which helps availability.",
+        "Auto scaling = how many servers. Load balancer = which server gets the request.",
+        "AWS Auto Scaling itself has no additional charge."
+      ],
+      "altExplanation": "Think of the checkouts in a supermarket. On Tuesday morning, two are open. On Saturday, the line grows, and the manager opens six more. In the evening they close again. Nobody pays eight cashiers on a quiet Tuesday.\n\nAuto scaling is this manager. The **rule** is \"open a checkout when more than five people wait\". The **minimum** is two, so the shop always works. The **maximum** is eight, because there is no more money. When a cashier becomes ill, the manager calls another one: that is the **replacement of a failed instance**.\n\nThe manager does not tell each customer which line to take. Another person at the front does that: the **load balancer**. The shop needs both.",
+      "check": [
+        {
+          "id": "C-3.3.4-01",
+          "objectiveIds": [
+            "3.3.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html",
+            "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which benefit does auto scaling give to an application?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Elasticity: capacity follows the demand",
+              "explanation": "Resources are added when needed and removed when not."
+            },
+            {
+              "id": "b",
+              "text": "Sovereignty: data stays in one country",
+              "explanation": "This depends on the Region that you choose."
+            },
+            {
+              "id": "c",
+              "text": "Encryption: data is unreadable for others",
+              "explanation": "This comes from encryption services and settings."
+            },
+            {
+              "id": "d",
+              "text": "Portability: code runs in each environment",
+              "explanation": "This is a benefit of containers."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Auto scaling works in both directions, up and down."
+        },
+        {
+          "id": "C-3.3.4-02",
+          "objectiveIds": [
+            "3.3.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
+            "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A radio website runs on four EC2 instances in an Auto Scaling group with a minimum of four. At night, one instance fails. What happens?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The group starts a new instance to replace it",
+              "explanation": "The group watches the health of its instances and keeps the wanted number."
+            },
+            {
+              "id": "b",
+              "text": "The group waits until an engineer repairs it",
+              "explanation": "No person is needed. This is the advantage of the group."
+            },
+            {
+              "id": "c",
+              "text": "The group changes the other three to a larger type",
+              "explanation": "A group adds or removes instances. It does not make the others larger."
+            },
+            {
+              "id": "d",
+              "text": "The group moves the website to another Region",
+              "explanation": "An Auto Scaling group works inside one Region."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The minimum is four, and only three are left."
+        },
+        {
+          "id": "C-3.3.4-03",
+          "objectiveIds": [
+            "3.3.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
+            "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "What is the difference between Amazon EC2 Auto Scaling and a load balancer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Auto Scaling changes the number of servers. A load balancer shares the traffic.",
+              "explanation": "One decides how many servers run. The other decides which one answers a request."
+            },
+            {
+              "id": "b",
+              "text": "Auto Scaling shares the traffic. A load balancer changes the number of servers.",
+              "explanation": "The two tasks are swapped."
+            },
+            {
+              "id": "c",
+              "text": "Auto Scaling works with containers only. A load balancer works with servers only.",
+              "explanation": "EC2 Auto Scaling manages EC2 instances, and a load balancer can also send traffic to containers."
+            },
+            {
+              "id": "d",
+              "text": "Auto Scaling makes one server larger. A load balancer makes one server smaller.",
+              "explanation": "Neither of them changes the size of a server."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"How many\" compared with \"which one\"."
+        }
+      ]
+    },
+    {
+      "id": "L-3.3.5",
+      "objectiveIds": [
+        "3.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html",
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html",
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html",
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/introduction.html",
+        "https://aws.amazon.com/elasticloadbalancing/pricing/",
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Load balancers",
+      "minutes": 10,
+      "oneSentence": "A **load balancer** is one entry point for your users that **spreads requests over several healthy servers**, so no server is overloaded and a failed one is skipped.",
+      "whyItMatters": "Imagine three servers without a load balancer. Which address do you give to your users? If they all use the first one, it is overloaded while the others do nothing. If that server fails, the users see an error.\n\nA load balancer solves both problems. It stands in front, accepts all requests, and passes each one to a server that works. The AWS service for this is **Elastic Load Balancing (ELB)**. The exam asks for its **purpose**, not for its settings.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Users send requests to one address",
+            "text": "They do not know how many servers are behind it."
+          },
+          {
+            "title": "The load balancer checks the servers",
+            "text": "It sends small test requests, called **health checks**."
+          },
+          {
+            "title": "It passes on each request",
+            "text": "Only healthy servers get traffic, in one or more Availability Zones."
+          },
+          {
+            "title": "A server fails",
+            "text": "The load balancer stops sending requests to it. When it works again, it gets traffic again."
+          },
+          {
+            "title": "Servers are added or removed",
+            "text": "Together with auto scaling, new servers join and old ones leave, and users notice nothing."
+          }
+        ],
+        "diagram": {
+          "alt": "Users send requests to the load balancer. It sends them to server 1 and server 3. Server 2 failed its health check and gets no traffic.",
+          "lines": [
+            "            users",
+            "              |",
+            "        load balancer",
+            "       /      |      \\",
+            "  server 1 server 2 server 3",
+            "   (ok)    (failed)  (ok)",
+            "  traffic    none    traffic"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Load balancer",
+          "meaning": "A component that receives traffic and spreads it over several targets."
+        },
+        {
+          "term": "Elastic Load Balancing",
+          "meaning": "The AWS service for load balancers. It scales itself with the traffic. It is not named on the exam service list, but the exam guide asks for the purpose of load balancers."
+        },
+        {
+          "term": "Target",
+          "meaning": "A place that receives the traffic, such as an EC2 instance, a container or an IP address."
+        },
+        {
+          "term": "Health check",
+          "meaning": "A regular test that shows if a target can answer."
+        },
+        {
+          "term": "Application Load Balancer",
+          "meaning": "For web traffic (HTTP and HTTPS). It can look at the content of a request, such as the path, to choose a target."
+        },
+        {
+          "term": "Network Load Balancer",
+          "meaning": "For very many connections with TCP or UDP and very low delay."
+        },
+        {
+          "term": "Gateway Load Balancer",
+          "meaning": "For security devices, such as firewalls from other companies."
+        }
+      ],
+      "analogy": "You know this as a reverse proxy or as a Kubernetes service in front of several pods: one stable address, several replicas, and a readiness check. The analogy stops here: with your own proxy you must run and scale the proxy, and it can fail too. Elastic Load Balancing is managed, and it runs in each zone that you enable.",
+      "onAws": [
+        {
+          "service": "Elastic Load Balancing",
+          "listStatus": "legacy-or-unlisted",
+          "what": "Spreads incoming traffic over healthy targets in one or more zones.",
+          "chooseWhen": "More than one server or container answers the same users."
+        },
+        {
+          "service": "AWS Auto Scaling",
+          "listStatus": "in-scope",
+          "what": "Changes how many servers exist.",
+          "chooseWhen": "The number of servers behind the load balancer should follow the demand."
+        },
+        {
+          "service": "Amazon Route 53",
+          "listStatus": "in-scope",
+          "what": "DNS. Leads a domain name to an address, for example that of a load balancer.",
+          "chooseWhen": "Users need a name, or traffic must go to different Regions."
+        },
+        {
+          "service": "AWS Global Accelerator",
+          "listStatus": "in-scope",
+          "what": "Leads traffic to the best Region over the AWS network.",
+          "chooseWhen": "The same application runs in several Regions."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "You pay for each hour that a load balancer runs and for the traffic that it handles. One small test server does not need it."
+        },
+        {
+          "aspect": "speed",
+          "text": "Each request makes one more stop, but the servers are less busy, so users usually get faster answers."
+        },
+        {
+          "aspect": "risk",
+          "text": "A load balancer removes the server as a single point of failure, but only if at least two healthy servers exist."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"distribute incoming traffic\"",
+            "pointsTo": "Elastic Load Balancing"
+          },
+          {
+            "clue": "\"send requests only to healthy instances\"",
+            "pointsTo": "Load balancer with health checks"
+          },
+          {
+            "clue": "\"single point of contact for clients\"",
+            "pointsTo": "Load balancer"
+          },
+          {
+            "clue": "\"add servers without changing the address\"",
+            "pointsTo": "Load balancer with auto scaling"
+          },
+          {
+            "clue": "\"add and remove servers with demand\"",
+            "pointsTo": "Not a load balancer: auto scaling"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Thinking that a load balancer starts new servers.",
+            "truth": "It only uses servers that exist. **Auto scaling** starts new ones."
+          },
+          {
+            "trap": "Using a load balancer to connect users to different Regions.",
+            "truth": "A load balancer spreads traffic over zones in **one Region**. Between Regions, think of Route 53 or Global Accelerator."
+          },
+          {
+            "trap": "Thinking that a load balancer repairs a failed server.",
+            "truth": "It only stops the traffic to it."
+          },
+          {
+            "trap": "As an engineer, thinking about which type to choose first.",
+            "truth": "At this level, questions ask what a load balancer is **for**. Only the simple match counts: web traffic goes with the Application Load Balancer."
+          }
+        ]
+      },
+      "memoryHook": "**A load balancer is the host at a restaurant door.** The host knows which waiters are working, and leads each guest to one with a free table.",
+      "rememberThis": [
+        "Purpose: spread traffic over several healthy targets.",
+        "Health checks: a failed target gets no traffic.",
+        "It gives users one address, while servers behind it come and go.",
+        "It works over several Availability Zones in one Region.",
+        "Load balancer = shares traffic. Auto scaling = changes the number of servers."
+      ],
+      "altExplanation": "Think of the check-in area at an airport. There is **one entrance** for all passengers. A helper stands there, looks at the eight counters, and sends each passenger to a counter that is open and not too busy.\n\nWithout the helper, everybody would run to the first counter. The line there would be endless, and the other seven people would have nothing to do. That is **uneven load**. When the computer at counter 4 breaks, the helper sees it and sends nobody there: that is a **health check**. When it works again, passengers go there again.\n\nThe helper does not repair the computer and does not open new counters. The manager does that: **auto scaling**. The passengers never need to know how many counters are open. They only know the entrance.",
+      "check": [
+        {
+          "id": "C-3.3.5-01",
+          "objectiveIds": [
+            "3.3.5"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "What is the main purpose of a load balancer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "To spread incoming traffic over several servers",
+              "explanation": "It accepts the requests and passes each one to a healthy server."
+            },
+            {
+              "id": "b",
+              "text": "To store copies of files close to all of the users",
+              "explanation": "This is the job of a content delivery network such as Amazon CloudFront."
+            },
+            {
+              "id": "c",
+              "text": "To translate a domain name into a network address",
+              "explanation": "This is the job of a DNS service such as Amazon Route 53."
+            },
+            {
+              "id": "d",
+              "text": "To encrypt the disks of all servers in one zone",
+              "explanation": "Disk encryption is a feature of the storage service."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The word \"balance\" describes the result: an even load."
+        },
+        {
+          "id": "C-3.3.5-02",
+          "objectiveIds": [
+            "3.3.5"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html",
+            "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A pet insurance site runs on three EC2 instances behind a load balancer. One instance stops answering. What does the load balancer do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It sends the requests to the two other instances",
+              "explanation": "The health check fails, so this instance gets no traffic until it works again."
+            },
+            {
+              "id": "b",
+              "text": "It starts a new instance to replace the failed one",
+              "explanation": "Auto scaling starts instances. A load balancer only uses those that exist."
+            },
+            {
+              "id": "c",
+              "text": "It sends an error to each third visitor of the site",
+              "explanation": "It avoids the failed instance, so visitors reach one that works."
+            },
+            {
+              "id": "d",
+              "text": "It moves the site to another Region and informs all",
+              "explanation": "A load balancer does not move applications between Regions."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Health checks decide who gets traffic."
+        },
+        {
+          "id": "C-3.3.5-03",
+          "objectiveIds": [
+            "3.3.5"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
+            "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html",
+            "https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/introduction.html",
+            "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A company wants to spread the web requests (HTTPS) of its shop over several containers, depending on the path in the address. Which load balancer type is made for this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Application Load Balancer",
+              "explanation": "It works with HTTP and HTTPS and can use the path of a request to choose a target."
+            },
+            {
+              "id": "b",
+              "text": "Network Load Balancer",
+              "explanation": "It works at the connection level (TCP and UDP) and does not choose by the path."
+            },
+            {
+              "id": "c",
+              "text": "Gateway Load Balancer",
+              "explanation": "It is for security devices such as firewalls."
+            },
+            {
+              "id": "d",
+              "text": "Classic Load Balancer",
+              "explanation": "This is the previous generation. AWS recommends moving to a current type."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"HTTPS\" and \"path in the address\" belong to the application level."
+        }
+      ]
+    },
+    {
+      "id": "L-3.3.6",
+      "objectiveIds": [
+        "3.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-compute-service.html",
+        "https://docs.aws.amazon.com/lightsail/latest/userguide/what-is-amazon-lightsail.html",
+        "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html",
+        "https://aws.amazon.com/elasticbeanstalk/pricing/",
+        "https://aws.amazon.com/elasticbeanstalk/faqs/",
+        "https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html",
+        "https://aws.amazon.com/batch/pricing/",
+        "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+        "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
+        "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html",
+        "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Choosing a compute service",
+      "minutes": 13,
+      "oneSentence": "Choose the compute service by asking **how much control you need and how much work you want to give to AWS**: from EC2, where you manage the server, to Lambda, where you bring only code.",
+      "whyItMatters": "AWS has many ways to run code, and several of them would work for the same task. The exam does not ask which one could work. It asks which one fits **BEST**: with the least effort, the lowest cost, or the most control.\n\nFour services are easy to forget, because engineers often go directly to EC2 or containers: **Amazon Lightsail**, **AWS Elastic Beanstalk**, **AWS Batch** and **AWS Outposts**. Each has one clear purpose, and that purpose is usually written in the question.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Must it run in your own building?",
+            "text": "Choose **AWS Outposts**."
+          },
+          {
+            "title": "Is it a large number of jobs without users who wait?",
+            "text": "Choose **AWS Batch**. It finds the capacity, runs the jobs and stops."
+          },
+          {
+            "title": "Is it a short piece of code, started by an event?",
+            "text": "Choose **AWS Lambda**."
+          },
+          {
+            "title": "Is it in containers?",
+            "text": "Choose **Amazon ECS** or **Amazon EKS**, with Fargate if you want no servers."
+          },
+          {
+            "title": "Is it a web application, and you want to upload only the code?",
+            "text": "Choose **AWS Elastic Beanstalk**. It creates the servers, the load balancer and the scaling."
+          },
+          {
+            "title": "Is it a small website with a fixed monthly price?",
+            "text": "Choose **Amazon Lightsail**."
+          },
+          {
+            "title": "Do you need full control of the server?",
+            "text": "Choose **Amazon EC2**."
+          }
+        ],
+        "diagram": {
+          "alt": "A line from most control to least work: EC2, then ECS and EKS on EC2, then Elastic Beanstalk, then Fargate, then Lambda.",
+          "lines": [
+            "MORE CONTROL, MORE WORK",
+            "  ^   EC2",
+            "  |   ECS or EKS on EC2",
+            "  |   Elastic Beanstalk",
+            "  |   Fargate (containers)",
+            "  v   Lambda (functions)",
+            "LESS CONTROL, LESS WORK",
+            "--------------------------------",
+            "Simple site, fixed price: Lightsail",
+            "Many jobs in a queue:     Batch",
+            "In your own building:     Outposts"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Amazon Lightsail",
+          "meaning": "Simple virtual servers, databases and more in ready-made bundles, for a low and predictable monthly price."
+        },
+        {
+          "term": "AWS Elastic Beanstalk",
+          "meaning": "You upload the code of a web application. The service creates and manages what it needs, such as servers, load balancing, scaling and health monitoring."
+        },
+        {
+          "term": "AWS Batch",
+          "meaning": "Runs large numbers of computing jobs. It starts the compute resources that the jobs need and stops them afterwards."
+        },
+        {
+          "term": "AWS Outposts",
+          "meaning": "AWS hardware and services in your own building, managed by AWS."
+        },
+        {
+          "term": "Batch job",
+          "meaning": "Work that runs from start to end without a user who waits for it, such as the calculation of invoices at night."
+        },
+        {
+          "term": "Managed service",
+          "meaning": "AWS does a part of the work, such as setup, patches or scaling, so you do less."
+        }
+      ],
+      "analogy": "Compare it with ways to run your Spring Boot application. On a plain server you control everything, and you do everything. A platform where you push the code and get a URL is like Elastic Beanstalk. A scheduler for heavy nightly jobs is like AWS Batch. A small hosting package with a fixed price is like Lightsail. The analogy stops here: with Elastic Beanstalk, you can still open and change the EC2 instances behind it, which many hosted platforms do not allow.",
+      "onAws": [
+        {
+          "service": "Amazon EC2",
+          "listStatus": "in-scope",
+          "what": "Virtual servers with full control.",
+          "chooseWhen": "You need a special operating system setting, or you move an old application as it is."
+        },
+        {
+          "service": "AWS Elastic Beanstalk",
+          "listStatus": "in-scope",
+          "what": "Deploys web applications from your code and manages the environment.",
+          "chooseWhen": "Developers want to deploy without building the infrastructure."
+        },
+        {
+          "service": "Amazon Lightsail",
+          "listStatus": "in-scope",
+          "what": "Simple servers and websites with a predictable monthly price.",
+          "chooseWhen": "A small project, a blog or a first step on AWS."
+        },
+        {
+          "service": "AWS Batch",
+          "listStatus": "in-scope",
+          "what": "Plans and runs large numbers of batch jobs.",
+          "chooseWhen": "Thousands of jobs can wait in a queue, and no user waits."
+        },
+        {
+          "service": "AWS Outposts",
+          "listStatus": "in-scope",
+          "what": "AWS infrastructure on your premises.",
+          "chooseWhen": "The workload must stay in your building."
+        },
+        {
+          "service": "AWS Lambda",
+          "listStatus": "in-scope",
+          "what": "Runs functions after events.",
+          "chooseWhen": "The work is short and starts with an event."
+        },
+        {
+          "service": "Amazon ECS",
+          "listStatus": "in-scope",
+          "what": "Runs and manages containers.",
+          "chooseWhen": "The application is packed in containers."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Elastic Beanstalk and AWS Batch have no additional charge. You pay for the resources that they create. Lightsail has a fixed monthly price for each bundle."
+        },
+        {
+          "aspect": "speed",
+          "text": "The more AWS manages, the sooner you can start. The more you control, the more you must set up."
+        },
+        {
+          "aspect": "risk",
+          "text": "Less control also means more limits. A growing project can become too big for Lightsail and must then move to EC2 or another service."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"upload the code\" or \"developers do not want to manage infrastructure\"",
+            "pointsTo": "AWS Elastic Beanstalk"
+          },
+          {
+            "clue": "\"simple website\" and \"predictable monthly price\"",
+            "pointsTo": "Amazon Lightsail"
+          },
+          {
+            "clue": "\"thousands of jobs\", \"queue of jobs\" or \"batch\"",
+            "pointsTo": "AWS Batch"
+          },
+          {
+            "clue": "\"in our own data center\" with AWS services",
+            "pointsTo": "AWS Outposts"
+          },
+          {
+            "clue": "\"full control of the operating system\"",
+            "pointsTo": "Amazon EC2"
+          },
+          {
+            "clue": "\"after an event\", \"short code\"",
+            "pointsTo": "AWS Lambda"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Mixing up Elastic Beanstalk and CloudFormation.",
+            "truth": "Elastic Beanstalk starts from your **application code**. CloudFormation starts from a **template** of any AWS resources."
+          },
+          {
+            "trap": "Mixing up Lightsail and EC2.",
+            "truth": "Both are virtual servers. Lightsail is simple with a fixed price. EC2 has all choices."
+          },
+          {
+            "trap": "Choosing Lambda for each job without a user.",
+            "truth": "Large calculations that run for hours fit **AWS Batch**. A function run has a time limit."
+          },
+          {
+            "trap": "As an engineer, choosing the solution that you would build.",
+            "truth": "Kubernetes may be good engineering, but for a small shop that wants a website today, the exam expects Lightsail or Elastic Beanstalk."
+          }
+        ]
+      },
+      "memoryHook": "**B**eanstalk **grows** your app from a seed: the code. **L**ightsail is a **light** boat for one person. **B**atch works through a **pile**. An **Outpost** is AWS **outside** its own land.",
+      "rememberThis": [
+        "Full control: Amazon EC2. Only code after an event: AWS Lambda.",
+        "Upload a web application, and AWS builds the environment: AWS Elastic Beanstalk.",
+        "Simple site with a predictable monthly price: Amazon Lightsail.",
+        "Large numbers of jobs without waiting users: AWS Batch.",
+        "AWS in your own building: AWS Outposts."
+      ],
+      "altExplanation": "Think of ways to get dinner. You can **cook in your own kitchen**: every detail is your choice, and you wash the dishes. That is EC2. You can give your **recipe to a cook**, who buys the food, cooks and serves: that is Elastic Beanstalk, and the recipe is your code. You can buy a **menu at a fixed price** with few choices: that is Lightsail. You can order **one snack** exactly when you are hungry: that is Lambda.\n\nA wedding with 2,000 meals needs something else: a **catering kitchen** that works through a long list and closes when the last meal is ready. That is AWS Batch. And when guests may not leave the house, the restaurant **builds its own kitchen in your cellar**: that is AWS Outposts.\n\nAll of these end with food on a plate. The right choice depends on how much you want to decide, how much you want to do, and how many plates you need.",
+      "check": [
+        {
+          "id": "C-3.3.6-01",
+          "objectiveIds": [
+            "3.3.6"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/lightsail/latest/userguide/what-is-amazon-lightsail.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which AWS service offers simple virtual servers and websites for a low, predictable monthly price?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Amazon Lightsail",
+              "explanation": "It is made for simple projects, with ready-made bundles at a monthly price."
+            },
+            {
+              "id": "b",
+              "text": "AWS Batch",
+              "explanation": "It runs large numbers of jobs. The cost depends on the resources that the jobs use."
+            },
+            {
+              "id": "c",
+              "text": "AWS Outposts",
+              "explanation": "It places AWS hardware in your building, which is not a small project."
+            },
+            {
+              "id": "d",
+              "text": "Amazon EKS",
+              "explanation": "It runs Kubernetes, which is not a simple start for a website."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Simple\" and \"predictable monthly price\" are the clue words of one service."
+        },
+        {
+          "id": "C-3.3.6-02",
+          "objectiveIds": [
+            "3.3.6"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html",
+            "https://aws.amazon.com/elasticbeanstalk/faqs/",
+            "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-compute-service.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A developer has finished a Python web application for a tennis club. She wants to upload the code and let AWS create the servers, the load balancing and the scaling. She still wants to be able to look at the servers. Which service fits BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "AWS Elastic Beanstalk",
+              "explanation": "She provides the code. The service builds the environment, and she can still access the resources in it."
+            },
+            {
+              "id": "b",
+              "text": "AWS CloudFormation",
+              "explanation": "She would first have to write a template that describes all the resources."
+            },
+            {
+              "id": "c",
+              "text": "Amazon ECR",
+              "explanation": "It stores container images. It does not run a web application."
+            },
+            {
+              "id": "d",
+              "text": "AWS Batch",
+              "explanation": "It is for jobs that run and end, not for a website that waits for visitors."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Upload the code\" and \"let AWS create\" are the idea of one service."
+        },
+        {
+          "id": "C-3.3.6-03",
+          "objectiveIds": [
+            "3.3.6"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html",
+            "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
+            "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html",
+            "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-compute-service.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A research team has 50,000 simulations. Each one runs for about three hours, and nobody waits for a single result. Why is AWS Batch a better choice than AWS Lambda?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Batch is made for many long jobs, and a function run has a time limit",
+              "explanation": "Three hours are longer than the limit for one run of a function. Batch puts the jobs in a queue and provides the capacity."
+            },
+            {
+              "id": "b",
+              "text": "Batch can run jobs in parallel, and Lambda runs one function at a time",
+              "explanation": "Lambda can also run many copies of a function at the same time. This is not the difference."
+            },
+            {
+              "id": "c",
+              "text": "Batch starts after an event in seconds, and Lambda waits in a job queue",
+              "explanation": "It is the other way round. Lambda reacts to events, and Batch works with job queues."
+            },
+            {
+              "id": "d",
+              "text": "Batch is free with all its servers, and Lambda has a fixed monthly fee",
+              "explanation": "Batch has no charge of its own, but the servers cost money. Lambda has no monthly fee."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Look at the number of jobs and the length of each one."
+        }
+      ]
+    }
+  ]
 }

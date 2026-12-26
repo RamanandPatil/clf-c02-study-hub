@@ -1,6 +1,893 @@
 {
   "schemaVersion": 1,
   "taskId": "2.4",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "Q-2.4.1-01",
+      "objectiveIds": [
+        "2.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html",
+        "https://aws.amazon.com/shield/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which protection against DDoS attacks do all AWS customers receive automatically and without additional cost?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Shield Standard",
+          "explanation": "It is on for all customers and protects against common attacks on the network and transport layers."
+        },
+        {
+          "id": "b",
+          "text": "AWS Shield Advanced",
+          "explanation": "It is a paid subscription that you must choose."
+        },
+        {
+          "id": "c",
+          "text": "AWS Firewall Manager",
+          "explanation": "It manages protections in many accounts and must be set up first."
+        },
+        {
+          "id": "d",
+          "text": "Amazon GuardDuty",
+          "explanation": "You must enable it, and it detects threats. It does not absorb traffic floods."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Automatically\" and \"without additional cost\" exclude a paid subscription."
+    },
+    {
+      "id": "Q-2.4.1-02",
+      "objectiveIds": [
+        "2.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html",
+        "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "Last night, Amazon GuardDuty reported that credentials of an employee were misused. The security team at a brewery wants to see which resources the person touched, and how the incident developed over the last weeks. Which service should the team use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Detective",
+          "explanation": "It connects log data over time and shows the activity around a finding."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Inspector",
+          "explanation": "It scans for vulnerable software, not for the history of an incident."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Macie",
+          "explanation": "It finds sensitive data in Amazon S3."
+        },
+        {
+          "id": "d",
+          "text": "AWS WAF",
+          "explanation": "It filters web requests. It does not investigate an incident."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The threat is already reported. The question is about the history and the cause."
+    },
+    {
+      "id": "Q-2.4.1-03",
+      "objectiveIds": [
+        "2.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-advanced-summary-capabilities.html",
+        "https://aws.amazon.com/shield/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A ticket platform is often the target of large DDoS attacks. The management wants access to AWS experts during an attack and some protection against extra costs that an attack causes. What should it choose?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Shield Advanced",
+          "explanation": "The subscription includes help from the Shield Response Team and cost protection for protected resources."
+        },
+        {
+          "id": "b",
+          "text": "AWS Shield Standard",
+          "explanation": "It protects against common DDoS attacks, but includes neither the response team nor cost protection."
+        },
+        {
+          "id": "c",
+          "text": "AWS WAF with a rule for each attacker",
+          "explanation": "WAF filters web requests, but does not include a response team."
+        },
+        {
+          "id": "d",
+          "text": "Amazon GuardDuty with all protection plans",
+          "explanation": "GuardDuty reports threats. It is not a DDoS protection service."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Basic protection is there already. \"AWS experts\" and \"extra costs\" are the deciding words."
+    },
+    {
+      "id": "Q-2.4.1-04",
+      "objectiveIds": [
+        "2.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
+        "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
+        "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A security officer has this question: \"Is somebody behaving suspiciously in our AWS account right now?\" Which service answers it BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon GuardDuty",
+          "explanation": "It continuously analyzes activity and logs, and reports suspicious behavior."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Inspector",
+          "explanation": "It answers a different question: do our workloads have known vulnerabilities?"
+        },
+        {
+          "id": "c",
+          "text": "Amazon Macie",
+          "explanation": "It answers: where in Amazon S3 is sensitive data?"
+        },
+        {
+          "id": "d",
+          "text": "AWS Shield",
+          "explanation": "It answers: are we protected against a flood of traffic?"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The question is about behavior, not about software versions or stored data."
+    },
+    {
+      "id": "Q-2.4.1-05",
+      "objectiveIds": [
+        "2.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
+        "https://docs.aws.amazon.com/waf/latest/developerguide/fms-chapter.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A shoe shop puts AWS WAF in front of its website. The owner has a list of five wishes. Which TWO wishes can AWS WAF fulfill? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Block requests that contain cross-site scripting code",
+          "explanation": "WAF can inspect the request and block harmful scripts."
+        },
+        {
+          "id": "b",
+          "text": "Limit how many requests one IP address may send",
+          "explanation": "A rate-based rule acts when a source sends more requests than the limit."
+        },
+        {
+          "id": "c",
+          "text": "Encrypt the files that customers upload",
+          "explanation": "Encryption is not a job of a web application firewall."
+        },
+        {
+          "id": "d",
+          "text": "Find credit card numbers in an S3 bucket",
+          "explanation": "Amazon Macie finds sensitive data in Amazon S3."
+        },
+        {
+          "id": "e",
+          "text": "Install security patches on the web server",
+          "explanation": "WAF filters traffic. It does not change the server."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "WAF works with web requests and with rules."
+    },
+    {
+      "id": "Q-2.4.2-01",
+      "objectiveIds": [
+        "2.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What is AWS Marketplace?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A digital catalog of third-party software, data and services",
+          "explanation": "Customers find, buy, deploy and manage products of other companies there."
+        },
+        {
+          "id": "b",
+          "text": "A place where customers sell their old servers to AWS",
+          "explanation": "AWS does not buy used hardware there."
+        },
+        {
+          "id": "c",
+          "text": "A list of all AWS services with their current prices",
+          "explanation": "Prices of AWS services are on the AWS pricing pages."
+        },
+        {
+          "id": "d",
+          "text": "A forum where customers ask technical questions",
+          "explanation": "AWS re:Post is the community for questions."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Think of a catalog with many sellers."
+    },
+    {
+      "id": "Q-2.4.2-02",
+      "objectiveIds": [
+        "2.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html",
+        "https://aws.amazon.com/marketplace/solutions/security"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A law firm runs its document system on Amazon EC2. A client asks for endpoint protection from a specific security vendor. The firm wants to deploy it quickly and first try it for two weeks. Where should it look?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In AWS Marketplace, for an offer with a free trial",
+          "explanation": "Many vendors sell there, and a free trial is one of the possible pricing options."
+        },
+        {
+          "id": "b",
+          "text": "In AWS Trusted Advisor, in the security category",
+          "explanation": "It shows recommendations for the account, not vendor software."
+        },
+        {
+          "id": "c",
+          "text": "In AWS Artifact, under third-party reports",
+          "explanation": "Reports are documents. They do not protect a server."
+        },
+        {
+          "id": "d",
+          "text": "In Amazon GuardDuty, as a protection plan",
+          "explanation": "Its protection plans are AWS features, not a product of this vendor."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"A specific security vendor\" and \"first try it\" point to a catalog with trial offers."
+    },
+    {
+      "id": "Q-2.4.2-03",
+      "objectiveIds": [
+        "2.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A hospital already owns yearly licenses for a network security product. It wants to run the same product on AWS and does not want to pay for the license again. Which option in AWS Marketplace fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An offer with Bring Your Own License (BYOL)",
+          "explanation": "The hospital uses its own license, and pays for the AWS resources."
+        },
+        {
+          "id": "b",
+          "text": "An offer with an hourly software price",
+          "explanation": "The hourly price includes a new license, so the hospital would pay twice."
+        },
+        {
+          "id": "c",
+          "text": "An offer with a yearly software price",
+          "explanation": "This is also a new license, only for a longer time."
+        },
+        {
+          "id": "d",
+          "text": "An offer with a free trial",
+          "explanation": "A trial ends, and it does not use the existing licenses."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The license is already paid."
+    },
+    {
+      "id": "Q-2.4.2-04",
+      "objectiveIds": [
+        "2.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html",
+        "https://aws.amazon.com/security/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A security manager compares an AWS security service with a third-party product from AWS Marketplace. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The third-party product is made by a vendor, also when it runs on AWS",
+          "explanation": "AWS runs the catalog and the billing. The vendor makes and supports the product."
+        },
+        {
+          "id": "b",
+          "text": "The third-party product may not be used together with AWS security services",
+          "explanation": "These products are meant to complement the AWS services."
+        },
+        {
+          "id": "c",
+          "text": "The third-party product is always cheaper than the AWS service",
+          "explanation": "Prices differ. You have to compare them for each case."
+        },
+        {
+          "id": "d",
+          "text": "The third-party product moves all security tasks to the vendor",
+          "explanation": "The customer still configures the product and protects data and access."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Ask who makes the product and who runs it."
+    },
+    {
+      "id": "Q-2.4.2-05",
+      "objectiveIds": [
+        "2.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html",
+        "https://docs.aws.amazon.com/marketplace/latest/buyerguide/buyer-paying-for-products.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A logistics company buys security software directly from four vendors, with a separate contract and invoice for each. It thinks about AWS Marketplace instead. Which TWO benefits can it expect? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "The software charges are part of the AWS bill",
+          "explanation": "The company does not need a separate payment process for each vendor."
+        },
+        {
+          "id": "b",
+          "text": "There are several pricing models, such as hourly or yearly",
+          "explanation": "The company can choose an offer that fits its use."
+        },
+        {
+          "id": "c",
+          "text": "AWS guarantees that the software stops every attack",
+          "explanation": "No product or provider can promise this."
+        },
+        {
+          "id": "d",
+          "text": "The software works without any configuration",
+          "explanation": "The customer still has to set up the product."
+        },
+        {
+          "id": "e",
+          "text": "The AWS resources for the software have no cost",
+          "explanation": "Resources such as EC2 instances are charged in addition."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Think about how you buy and how you pay."
+    },
+    {
+      "id": "Q-2.4.3-01",
+      "objectiveIds": [
+        "2.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/security/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What do you find in the AWS Security Blog?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Articles about new security features and best practices",
+          "explanation": "AWS experts announce features there and explain how to use them."
+        },
+        {
+          "id": "b",
+          "text": "A list of the open support cases of your company",
+          "explanation": "Your cases are in the AWS Support Center."
+        },
+        {
+          "id": "c",
+          "text": "A score for the security of your AWS account",
+          "explanation": "A blog knows nothing about your account."
+        },
+        {
+          "id": "d",
+          "text": "Certificates for the encryption of your website",
+          "explanation": "AWS Certificate Manager provides SSL/TLS certificates."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "A blog has dated articles."
+    },
+    {
+      "id": "Q-2.4.3-02",
+      "objectiveIds": [
+        "2.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/about-aws/whats-new/2023/03/aws-re-post-includes-knowledge-center-articles/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A junior administrator at a zoo cannot connect to an Amazon EC2 instance. The error is common, and the zoo has only the Basic Support plan. Which free source is the BEST place to start?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The AWS Knowledge Center",
+          "explanation": "It has articles and videos from AWS for frequent technical problems."
+        },
+        {
+          "id": "b",
+          "text": "The AWS Security Bulletins",
+          "explanation": "They describe vulnerabilities, not connection problems of one user."
+        },
+        {
+          "id": "c",
+          "text": "A technical support case with an AWS engineer",
+          "explanation": "Technical cases need a paid support plan."
+        },
+        {
+          "id": "d",
+          "text": "AWS Artifact",
+          "explanation": "It contains compliance documents."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"The error is common\" and \"free\" are the deciding words."
+    },
+    {
+      "id": "Q-2.4.3-03",
+      "objectiveIds": [
+        "2.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/security/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A security architect wants to read every week how other teams use new AWS security features, with examples to follow. Which source fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The AWS Security Blog",
+          "explanation": "It publishes dated articles with announcements and step-by-step examples."
+        },
+        {
+          "id": "b",
+          "text": "The AWS Knowledge Center",
+          "explanation": "It answers single questions. It is not a source for weekly news."
+        },
+        {
+          "id": "c",
+          "text": "The AWS Security Bulletins",
+          "explanation": "They are about vulnerabilities, not about ideas for new features."
+        },
+        {
+          "id": "d",
+          "text": "The AWS Health Dashboard",
+          "explanation": "It shows events and the state of AWS services."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Every week\", \"new features\" and \"examples to follow\" describe articles."
+    },
+    {
+      "id": "Q-2.4.3-04",
+      "objectiveIds": [
+        "2.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/about-aws/whats-new/2023/03/aws-re-post-includes-knowledge-center-articles/",
+        "https://aws.amazon.com/security/",
+        "https://aws.amazon.com/blogs/security/",
+        "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A manager wants to know if the security groups in the own AWS account are too open. An employee suggests four sources. Which one can answer this question?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Trusted Advisor",
+          "explanation": "It checks the resources in the account, also security groups with open ports."
+        },
+        {
+          "id": "b",
+          "text": "AWS Security Center",
+          "explanation": "It gives general information about security on AWS."
+        },
+        {
+          "id": "c",
+          "text": "AWS Security Blog",
+          "explanation": "An article can explain good rules, but cannot see your settings."
+        },
+        {
+          "id": "d",
+          "text": "AWS Knowledge Center",
+          "explanation": "It can explain how to change a rule, but not which of your rules are too open."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Public pages do not know the settings of your account."
+    },
+    {
+      "id": "Q-2.4.3-05",
+      "objectiveIds": [
+        "2.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/about-aws/whats-new/2023/03/aws-re-post-includes-knowledge-center-articles/",
+        "https://aws.amazon.com/security/security-bulletins/",
+        "https://aws.amazon.com/security/",
+        "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Which TWO needs are matched with the correct source? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Answer to a frequent technical question: AWS Knowledge Center",
+          "explanation": "Its articles and videos cover the most frequent questions."
+        },
+        {
+          "id": "b",
+          "text": "Official notice about a vulnerability: AWS Security Bulletins",
+          "explanation": "They are published on the AWS security pages."
+        },
+        {
+          "id": "c",
+          "text": "Download of a SOC report: AWS Security Blog",
+          "explanation": "Compliance reports are in AWS Artifact."
+        },
+        {
+          "id": "d",
+          "text": "Estimate of a monthly bill: AWS Security Center",
+          "explanation": "The AWS Pricing Calculator makes cost estimates."
+        },
+        {
+          "id": "e",
+          "text": "Rotation of a password: AWS Knowledge Center",
+          "explanation": "AWS Secrets Manager can rotate passwords. The Knowledge Center has articles."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Check each pair by its type of content: answer, notice, article or report."
+    },
+    {
+      "id": "Q-2.4.4-01",
+      "objectiveIds": [
+        "2.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html",
+        "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which support plan includes ALL AWS Trusted Advisor checks?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Business Support+",
+          "explanation": "It includes all checks. Enterprise Support and Unified Operations include them too."
+        },
+        {
+          "id": "b",
+          "text": "Basic Support",
+          "explanation": "It includes the service limit checks and only selected others."
+        },
+        {
+          "id": "c",
+          "text": "No plan, because each check is bought separately",
+          "explanation": "Checks are not sold one by one."
+        },
+        {
+          "id": "d",
+          "text": "Every plan, because all checks are always free",
+          "explanation": "Only a small set is available to all customers."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Look for a paid plan that is still offered in 2027."
+    },
+    {
+      "id": "Q-2.4.4-02",
+      "objectiveIds": [
+        "2.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awssupport/latest/user/security-checks.html",
+        "https://docs.aws.amazon.com/awssupport/latest/user/get-started-with-aws-trusted-advisor.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Which TWO problems can the security checks of AWS Trusted Advisor find? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "A security group that allows access from everywhere to a risky port",
+          "explanation": "There is a check for ports that are open without a restriction."
+        },
+        {
+          "id": "b",
+          "text": "An RDS snapshot that is public",
+          "explanation": "There is a check for public snapshots of Amazon RDS."
+        },
+        {
+          "id": "c",
+          "text": "A weak point in the source code of your own application",
+          "explanation": "Trusted Advisor does not read your code."
+        },
+        {
+          "id": "d",
+          "text": "An employee who sends a password by private email",
+          "explanation": "This happens outside AWS."
+        },
+        {
+          "id": "e",
+          "text": "A broken lock at the door of an AWS data center",
+          "explanation": "Physical security is the job of AWS, and Trusted Advisor checks your account."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Trusted Advisor checks settings in the account."
+    },
+    {
+      "id": "Q-2.4.4-03",
+      "objectiveIds": [
+        "2.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html",
+        "https://docs.aws.amazon.com/awssupport/latest/user/get-started-with-aws-trusted-advisor.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A radio station gets an error when it starts more servers, because the account reached a service quota. The team wants an early warning next time. It has only the Basic Support plan. Which service helps with the LEAST effort?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Trusted Advisor",
+          "explanation": "Its service limit checks are included in Basic Support and warn when usage comes close to a limit."
+        },
+        {
+          "id": "b",
+          "text": "AWS CloudTrail",
+          "explanation": "It records who made a request. It does not warn before a quota is reached."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Inspector",
+          "explanation": "It looks for vulnerabilities, not for quotas."
+        },
+        {
+          "id": "d",
+          "text": "AWS Shield Advanced",
+          "explanation": "It is a paid protection against DDoS attacks."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Service quota\", \"early warning\" and \"Basic Support\" fit one category of checks."
+    },
+    {
+      "id": "Q-2.4.4-04",
+      "objectiveIds": [
+        "2.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html",
+        "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
+        "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A wine dealer uses Amazon EC2 instances with an old version of a web server. The dealer wants to know if the installed software has known security problems. An employee suggests AWS Trusted Advisor. Which service fits BETTER?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Inspector",
+          "explanation": "It scans EC2 instances for software with known vulnerabilities."
+        },
+        {
+          "id": "b",
+          "text": "Amazon GuardDuty",
+          "explanation": "It detects threats and suspicious behavior, not old software versions."
+        },
+        {
+          "id": "c",
+          "text": "AWS Firewall Manager",
+          "explanation": "It manages protections in many accounts."
+        },
+        {
+          "id": "d",
+          "text": "AWS Artifact",
+          "explanation": "It offers compliance documents."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The question is about installed software, not about account settings."
+    },
+    {
+      "id": "Q-2.4.4-05",
+      "objectiveIds": [
+        "2.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html",
+        "https://docs.aws.amazon.com/awssupport/latest/user/get-started-with-aws-trusted-advisor.html",
+        "https://docs.aws.amazon.com/awssupport/latest/user/security-checks.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "Trusted Advisor marks an Amazon S3 bucket of a travel blog in red, because everybody can read it. The bucket contains only the public pictures of the website, and the team made it public on purpose. What is the BEST next step?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Confirm that the data is public, and exclude the bucket in the check",
+          "explanation": "The team made a conscious decision. An excluded item no longer hides new problems."
+        },
+        {
+          "id": "b",
+          "text": "Ignore all security checks from now on",
+          "explanation": "One intended exception does not make the other checks useless."
+        },
+        {
+          "id": "c",
+          "text": "Wait until Trusted Advisor changes the bucket to private",
+          "explanation": "Trusted Advisor does not change settings."
+        },
+        {
+          "id": "d",
+          "text": "Delete the bucket, because red always means an attack",
+          "explanation": "Red means \"action recommended\". It is not a sign of an attack."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The check is right about the setting, but the setting is intended."
+    }
+  ]
 }

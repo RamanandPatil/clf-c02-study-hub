@@ -1,6 +1,959 @@
 {
   "schemaVersion": 1,
   "taskId": "3.1",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "L-3.1.1",
+      "objectiveIds": [
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/accessing-aws-services.html",
+        "https://docs.aws.amazon.com/awsconsolehelpdocs/latest/gsg/what-is.html",
+        "https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/security-creds-programmatic-access.html",
+        "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html",
+        "https://aws.amazon.com/what-is/iac/",
+        "https://docs.aws.amazon.com/cdk/v2/guide/home.html",
+        "https://docs.aws.amazon.com/cloudshell/latest/userguide/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Ways to access AWS",
+      "minutes": 11,
+      "oneSentence": "You can control AWS by **clicking in a web page, typing commands, calling it from code, or describing everything in a template**, and the right choice depends on who does the work and how often.",
+      "whyItMatters": "A manager who wants to look at one server and a program that starts 200 servers every night have different needs. Clicking is easy to learn, but nobody can click the same 40 steps correctly every day. Code is exact and fast, but it takes time to write.\n\nThe exam describes a person or a program and asks which way of access fits: the **console**, the **AWS CLI**, an **SDK**, or **infrastructure as code**. The words in the question tell you if the work is done once, repeated, or built into an application.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Every service has an API",
+            "text": "An **API** is the set of requests that a service accepts, such as \"start an instance\". The other ways of access use it for you."
+          },
+          {
+            "title": "People click in the console",
+            "text": "The **AWS Management Console** is a website. You sign in, look around, and fill in forms."
+          },
+          {
+            "title": "People type or script in the CLI",
+            "text": "The **AWS CLI** turns one typed command into an API request. You can save commands in a script and run it again."
+          },
+          {
+            "title": "Applications use an SDK",
+            "text": "An **SDK** is a library for a programming language, such as Java or Python. Your code calls a method, and the SDK sends the request."
+          },
+          {
+            "title": "Templates describe the result",
+            "text": "With **infrastructure as code**, you write down the resources that you want. AWS CloudFormation creates them."
+          },
+          {
+            "title": "AWS checks who is asking",
+            "text": "The console uses a sign-in. The CLI and the SDKs sign requests with credentials. AWS recommends temporary credentials where possible."
+          }
+        ],
+        "diagram": {
+          "alt": "The console, the CLI, the SDKs and CloudFormation all send requests to the same AWS APIs, which control the AWS services.",
+          "lines": [
+            "person clicks  -> Console --------+",
+            "person types   -> AWS CLI --------+",
+            "your code      -> SDK ------------+",
+            "template       -> CloudFormation -+",
+            "                                  |",
+            "                                  v",
+            "                          AWS APIs",
+            "                                  |",
+            "                                  v",
+            "                          AWS services"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Programmatic access",
+          "meaning": "Access to AWS from outside the console, through the AWS CLI, an SDK or direct API requests. It needs credentials that can sign the requests."
+        },
+        {
+          "term": "API",
+          "meaning": "Application programming interface. The defined set of requests that a service accepts. AWS services are controlled through their APIs."
+        },
+        {
+          "term": "SDK",
+          "meaning": "Software development kit. A library that lets code in one programming language use AWS services without building API requests by hand."
+        },
+        {
+          "term": "AWS CLI",
+          "meaning": "AWS Command Line Interface. One open source tool that controls many AWS services with commands in a terminal, and in scripts."
+        },
+        {
+          "term": "AWS Management Console",
+          "meaning": "The web-based interface to AWS. You sign in with a browser and manage services with pages and forms."
+        },
+        {
+          "term": "Infrastructure as code (IaC)",
+          "meaning": "You describe servers, networks and other resources in a file, and a tool creates them. No manual steps are needed."
+        },
+        {
+          "term": "Access key",
+          "meaning": "An access key ID and a secret access key, used to sign programmatic requests. Long-term keys do not expire, so AWS recommends temporary credentials instead."
+        }
+      ],
+      "analogy": "You already know this from a database. You can open a graphical tool and click, type SQL in a terminal, call it through a driver in your application, or keep migration files in Git that build the schema. The database is the same each time. For AWS these are the console, the CLI, the SDK and infrastructure as code. The analogy stops here: a migration file lists changes in order, while a CloudFormation template describes the final state.",
+      "onAws": [
+        {
+          "service": "AWS Management Console",
+          "listStatus": "in-scope",
+          "what": "A website to view and manage AWS services.",
+          "chooseWhen": "You explore, learn, check something, or do a task once."
+        },
+        {
+          "service": "AWS CLI",
+          "listStatus": "in-scope",
+          "what": "A command line tool for many AWS services.",
+          "chooseWhen": "You want quick commands or scripts, without writing an application."
+        },
+        {
+          "service": "AWS CloudFormation",
+          "listStatus": "in-scope",
+          "what": "Creates and changes the resources that you describe in a template.",
+          "chooseWhen": "You need the same setup several times, or in several places."
+        },
+        {
+          "service": "AWS CloudShell",
+          "listStatus": "legacy-or-unlisted",
+          "what": "A command line in the browser, already signed in with your console identity.",
+          "chooseWhen": "You want to run AWS CLI commands without installing anything."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "speed",
+          "text": "The console is the fastest way to do something once. From the second or third time on, a script or template is usually faster."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "Manual clicks lead to small differences and forgotten steps. Code does the same thing on every run."
+        },
+        {
+          "aspect": "risk",
+          "text": "Programmatic access needs credentials. A leaked long-term access key can be used by anybody, so prefer temporary credentials."
+        },
+        {
+          "aspect": "cost",
+          "text": "These ways of access add no extra charge for AWS resources. You pay for what you create, and for the time to write and maintain the code."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"visual\", \"browser\" or \"no command line skills\"",
+            "pointsTo": "AWS Management Console"
+          },
+          {
+            "clue": "\"from a terminal\", \"shell script\" or \"automate with commands\"",
+            "pointsTo": "AWS CLI"
+          },
+          {
+            "clue": "\"from the application code\" or \"developers use Python\"",
+            "pointsTo": "AWS SDK"
+          },
+          {
+            "clue": "\"template\", \"same environment again\" or \"version control\"",
+            "pointsTo": "Infrastructure as code: AWS CloudFormation"
+          },
+          {
+            "clue": "\"access from outside the console\"",
+            "pointsTo": "Programmatic access"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Choosing an SDK for an administrator who writes shell scripts.",
+            "truth": "Shell scripts use the **AWS CLI**. An SDK is for code in a programming language, inside an application."
+          },
+          {
+            "trap": "Thinking that the CLI can do less than the console.",
+            "truth": "AWS says that all IaaS administration functions in the console are also available through the API and the CLI."
+          },
+          {
+            "trap": "Calling a CLI script infrastructure as code in every question.",
+            "truth": "A script lists **steps**. A template describes the **result**. When the question says \"template\" or \"define resources\", think of CloudFormation."
+          },
+          {
+            "trap": "As an engineer, always choosing automation.",
+            "truth": "For a one-time look or a single small task, the console is the simplest correct answer."
+          }
+        ]
+      },
+      "memoryHook": "**Click, Type, Code, Copy.** Click in the console. Type in the CLI. Code with an SDK. Copy whole environments with infrastructure as code.",
+      "rememberThis": [
+        "Console = browser. CLI = terminal and scripts. SDK = inside your application code.",
+        "Infrastructure as code = describe the result in a file, and AWS CloudFormation builds it.",
+        "CLI, SDKs and direct API calls are programmatic access.",
+        "All of them reach the same AWS APIs.",
+        "Use temporary credentials instead of long-term access keys when you can."
+      ],
+      "altExplanation": "Think of ordering food from the same kitchen. You can sit down and **point at the menu**: easy, and good for a first visit. That is the console. You can **phone in a short order** that you know by heart: that is the CLI. A company can connect its **own ordering app** to the kitchen: that is an SDK. Or it can send a **written plan for a complete banquet**, and use the same plan in every city: that is infrastructure as code.\n\nThe kitchen receives an order in one standard form each time. That form is the API. The food is the same. Only the way of asking changes.",
+      "check": [
+        {
+          "id": "C-3.1.1-01",
+          "objectiveIds": [
+            "3.1.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/awsconsolehelpdocs/latest/gsg/what-is.html",
+            "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/accessing-aws-services.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which way to access AWS is a website where you manage services with pages and forms?",
+          "options": [
+            {
+              "id": "a",
+              "text": "AWS Management Console",
+              "explanation": "The console is web-based. You sign in with a browser and see your services on screen."
+            },
+            {
+              "id": "b",
+              "text": "AWS CLI",
+              "explanation": "The CLI is a tool for typed commands in a terminal. It has no pages or forms."
+            },
+            {
+              "id": "c",
+              "text": "AWS SDK for Python",
+              "explanation": "An SDK is a code library. Developers use it inside a program."
+            },
+            {
+              "id": "d",
+              "text": "AWS CloudFormation template",
+              "explanation": "A template is a text file that describes resources. It is not an interface for browsing services."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Website\" and \"forms\" describe a graphical interface in the browser."
+        },
+        {
+          "id": "C-3.1.1-02",
+          "objectiveIds": [
+            "3.1.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/accessing-aws-services.html",
+            "https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A weather station has a Java application. The application itself must save a report in Amazon S3 after each measurement. How should the developers connect the application to AWS?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Use the AWS SDK in the application code",
+              "explanation": "An SDK gives Java code ready-made methods for AWS services, so the application can save the report itself."
+            },
+            {
+              "id": "b",
+              "text": "Use the AWS Management Console after each measurement",
+              "explanation": "A person would have to upload each report by hand. The application must do it."
+            },
+            {
+              "id": "c",
+              "text": "Use an AWS CloudFormation template",
+              "explanation": "A template creates resources, such as the bucket. It does not save a report after each measurement."
+            },
+            {
+              "id": "d",
+              "text": "Use the AWS Console Mobile Application",
+              "explanation": "This app lets a person view and manage some resources on a phone. It is not part of a Java program."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"The application itself\" and \"Java\" point to a library inside the code."
+        },
+        {
+          "id": "C-3.1.1-03",
+          "objectiveIds": [
+            "3.1.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html",
+            "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html",
+            "https://aws.amazon.com/what-is/iac/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "Which statement describes the difference between an AWS CLI command and an AWS CloudFormation template?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The command asks for an action. The template describes the wanted resources.",
+              "explanation": "You tell the CLI what to do now. In a template you write the end result, and CloudFormation works out the steps."
+            },
+            {
+              "id": "b",
+              "text": "The command works in a browser only. The template works in a terminal only.",
+              "explanation": "CLI commands run in a terminal. A template can be used from the console, the CLI or code."
+            },
+            {
+              "id": "c",
+              "text": "The command changes real resources. The template only estimates their cost.",
+              "explanation": "Creating a stack from a template creates real resources. Cost estimates come from other tools."
+            },
+            {
+              "id": "d",
+              "text": "The command is for Linux servers. The template is for Windows servers.",
+              "explanation": "Neither is tied to one operating system. The CLI runs on Linux, macOS and Windows."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Compare \"do this step\" with \"this is the result that I want\"."
+        }
+      ]
+    },
+    {
+      "id": "L-3.1.2",
+      "objectiveIds": [
+        "3.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html",
+        "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html",
+        "https://docs.aws.amazon.com/servicecatalog/latest/adminguide/introduction.html",
+        "https://docs.aws.amazon.com/servicequotas/latest/userguide/intro.html",
+        "https://docs.aws.amazon.com/awsconsolehelpdocs/latest/gsg/what-is.html",
+        "https://aws.amazon.com/what-is/iac/",
+        "https://aws.amazon.com/cloudformation/pricing/",
+        "https://aws.amazon.com/servicecatalog/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "One-time operations and repeatable processes",
+      "minutes": 11,
+      "oneSentence": "Do a task **by hand when you need it once**, and turn it into **code or an approved product when you need it again**, so that every result is the same.",
+      "whyItMatters": "Starting one server by hand takes a few minutes. Building the same system for test, training and production by hand takes days, and the three copies will not be equal. Later, nobody knows which setting was changed or why.\n\nAWS has tools for repeatable work, and the exam asks you to decide: is this a **one-time operation** or a **repeatable process**? It also expects you to know the services behind the second answer: **AWS CloudFormation** for templates and **AWS Service Catalog** for self-service with rules.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Ask how often it happens",
+            "text": "A single test or a quick look is a **one-time operation**. A setup for every new customer, team or Region is a **repeatable process**."
+          },
+          {
+            "title": "One time: use the console",
+            "text": "Create the resource with a few clicks, or with one CLI command. Delete it when you are done."
+          },
+          {
+            "title": "Repeatable: write a template",
+            "text": "List the resources and their settings in a CloudFormation **template**."
+          },
+          {
+            "title": "Create a stack",
+            "text": "CloudFormation reads the template and creates the resources in the right order. Together they are a **stack**: you update or delete them as one unit."
+          },
+          {
+            "title": "Share it safely",
+            "text": "Put the approved setup in **Service Catalog**. Other teams can then start it themselves, but only inside your rules."
+          },
+          {
+            "title": "Check your quotas",
+            "text": "An account has a maximum for many resources. Look in **Service Quotas** before you create a large number."
+          }
+        ],
+        "diagram": {
+          "alt": "A task that happens once goes to the console. A task that repeats becomes a template, and CloudFormation creates equal stacks for test, production and a second Region.",
+          "lines": [
+            "one time?  -> console -> 1 resource",
+            "--------------------------------",
+            "repeat?    -> template",
+            "                 |",
+            "           CloudFormation",
+            "            |      |      |",
+            "            v      v      v",
+            "          test   prod   other Region",
+            "          (all with the same setup)"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Provisioning",
+          "meaning": "Creating and setting up a resource, such as a server or a database, so that it is ready to use."
+        },
+        {
+          "term": "One-time operation",
+          "meaning": "Work that you do once and do not expect to repeat, such as a quick test. Doing it by hand is fine."
+        },
+        {
+          "term": "Repeatable process",
+          "meaning": "Work that must give the same result every time. You define it once in code or a template and run it again."
+        },
+        {
+          "term": "AWS CloudFormation",
+          "meaning": "The AWS service for infrastructure as code. It creates, updates and deletes the resources that a template describes."
+        },
+        {
+          "term": "Template and stack",
+          "meaning": "The template is the text file with the description. The stack is the set of real resources that CloudFormation creates from it."
+        },
+        {
+          "term": "Drift",
+          "meaning": "A difference between the real resources and the template, usually because somebody changed a resource by hand. CloudFormation can detect it."
+        },
+        {
+          "term": "AWS Service Catalog",
+          "meaning": "A service where an organization publishes approved products, such as a standard database setup. Users start them without knowing the details."
+        },
+        {
+          "term": "Service Quotas",
+          "meaning": "A central place to see the maximum values for your account, also called limits, and to request an increase."
+        }
+      ],
+      "analogy": "It is like deploying software. A quick manual fix on one machine works once. For real releases you use a pipeline, because every environment must get the same result. A template is the build definition, and a stack is one deployment. Service Catalog is close to an internal platform with approved starter projects. The analogy stops here: a deleted deployment can be restored from the build, but data in a deleted database is gone unless you made a backup.",
+      "onAws": [
+        {
+          "service": "AWS CloudFormation",
+          "listStatus": "in-scope",
+          "what": "Creates a group of resources from a template, and manages them as one unit.",
+          "chooseWhen": "You need the same environment more than once."
+        },
+        {
+          "service": "AWS Service Catalog",
+          "listStatus": "in-scope",
+          "what": "A catalog of approved products that users can start themselves.",
+          "chooseWhen": "Many teams need resources, and the company wants control over what they create."
+        },
+        {
+          "service": "Service Quotas",
+          "listStatus": "in-scope",
+          "what": "Shows the quotas of AWS services in your account and takes requests for increases.",
+          "chooseWhen": "You plan a large rollout, or an error says that a limit is reached."
+        },
+        {
+          "service": "AWS Management Console",
+          "listStatus": "in-scope",
+          "what": "A website to manage AWS services by hand.",
+          "chooseWhen": "The task happens once."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "speed",
+          "text": "A template takes longer to write than a few clicks. It pays back from the second use."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "A template gives the same setup each time. Manual changes afterwards cause drift."
+        },
+        {
+          "aspect": "cost",
+          "text": "CloudFormation has no additional charge for AWS resource types. You pay for the resources. Service Catalog is priced by API calls, with a free amount each month."
+        },
+        {
+          "aspect": "risk",
+          "text": "Deleting a stack deletes its resources together. This is clean for a test environment and dangerous for production."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"template\", \"consistent\" or \"again in another Region\"",
+            "pointsTo": "AWS CloudFormation"
+          },
+          {
+            "clue": "\"approved products\", \"self-service\" or \"governed catalog\"",
+            "pointsTo": "AWS Service Catalog"
+          },
+          {
+            "clue": "\"maximum number of instances\" or \"request an increase\"",
+            "pointsTo": "Service Quotas"
+          },
+          {
+            "clue": "\"a single test\" or \"only once\"",
+            "pointsTo": "One-time operation in the console"
+          },
+          {
+            "clue": "\"somebody changed the setup by hand\"",
+            "pointsTo": "CloudFormation drift detection"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Mixing up CloudFormation and Service Catalog.",
+            "truth": "CloudFormation **builds** resources from a template. Service Catalog **offers approved** products to users and controls who may start them."
+          },
+          {
+            "trap": "Thinking that CloudFormation costs extra for each AWS resource.",
+            "truth": "There is no additional charge for AWS resource types. You pay for the resources that it creates."
+          },
+          {
+            "trap": "Thinking that Service Quotas is about cost.",
+            "truth": "It shows the **maximum number or rate**, not money. AWS Budgets and Cost Explorer are about money."
+          },
+          {
+            "trap": "As an engineer, writing a template for everything.",
+            "truth": "If the question says \"once\" and \"quickly\", a manual step in the console is the expected answer."
+          }
+        ]
+      },
+      "memoryHook": "**Once: click. Twice: code. For everyone: catalog.** Then check the quota before you start a hundred.",
+      "rememberThis": [
+        "One-time operation: console or a single command. Repeatable process: template.",
+        "CloudFormation creates a stack of resources from a template, in the same way each time.",
+        "Service Catalog gives users approved products to start themselves.",
+        "Service Quotas shows the limits of your account and takes requests for increases.",
+        "Drift = the real resources no longer match the template."
+      ],
+      "altExplanation": "Think of baking. For **one birthday cake**, you follow your feeling in your own kitchen. That is a one-time operation.\n\nA bakery with ten shops cannot work like that. It writes an **exact recipe**, and every shop bakes the same cake. The recipe is the template, each baked cake is a stack, and CloudFormation is the baker who follows the recipe. If one shop secretly adds more sugar, the cake is different from the recipe: that is **drift**.\n\nThe head office also prints a **menu of approved cakes**. Shop staff can only order from this menu: that is Service Catalog. And the oven holds at most 20 cakes. If a shop needs more, it must ask first: that is Service Quotas.",
+      "check": [
+        {
+          "id": "C-3.1.2-01",
+          "objectiveIds": [
+            "3.1.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which AWS service creates resources from a template?",
+          "options": [
+            {
+              "id": "a",
+              "text": "AWS CloudFormation",
+              "explanation": "You describe the resources in a template, and CloudFormation creates and configures them."
+            },
+            {
+              "id": "b",
+              "text": "Service Quotas",
+              "explanation": "This service shows the maximum values in your account. It creates no resources."
+            },
+            {
+              "id": "c",
+              "text": "AWS Cost Explorer",
+              "explanation": "This tool shows what you spent. It does not create servers or networks."
+            },
+            {
+              "id": "d",
+              "text": "AWS Artifact",
+              "explanation": "This service gives access to compliance reports. It has nothing to do with provisioning."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Template\" is the key word for infrastructure as code."
+        },
+        {
+          "id": "C-3.1.2-02",
+          "objectiveIds": [
+            "3.1.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/awsconsolehelpdocs/latest/gsg/what-is.html",
+            "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A developer wants to try an AWS service for 20 minutes to see what it looks like. Nobody will need the resource again. Which way of working is the MOST suitable?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Create the resource once in the console, then delete it",
+              "explanation": "This is a one-time operation. Clicking is the fastest way, and there is nothing to repeat."
+            },
+            {
+              "id": "b",
+              "text": "Write a template and store it in a version control system first",
+              "explanation": "A template is useful when a setup is repeated. For a 20-minute look, it is more work than the task."
+            },
+            {
+              "id": "c",
+              "text": "Publish the resource as a product in Service Catalog",
+              "explanation": "A catalog is for many users who start approved products. Here, one person has a short look."
+            },
+            {
+              "id": "d",
+              "text": "Request a higher quota for the service in all Regions",
+              "explanation": "Quotas matter when you need more than the maximum. One small test does not reach it."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Nobody will need the resource again\" describes a one-time operation."
+        },
+        {
+          "id": "C-3.1.2-03",
+          "objectiveIds": [
+            "3.1.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/servicecatalog/latest/adminguide/introduction.html",
+            "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html",
+            "https://docs.aws.amazon.com/servicequotas/latest/userguide/intro.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A company wants its 30 project teams to start databases themselves. They may use only three setups that the security team has approved. Which service is made for this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "AWS Service Catalog",
+              "explanation": "Administrators publish approved products and set rules. Users choose one and start it on their own."
+            },
+            {
+              "id": "b",
+              "text": "AWS CloudFormation",
+              "explanation": "It can build the databases, but by itself it gives teams no list of approved products to choose from."
+            },
+            {
+              "id": "c",
+              "text": "Service Quotas",
+              "explanation": "It shows how many databases an account may have. It does not define which setups are allowed."
+            },
+            {
+              "id": "d",
+              "text": "AWS Management Console",
+              "explanation": "It lets users with permission create many kinds of databases. It is not a catalog of three setups."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Themselves\" together with \"only approved\" means self-service with rules."
+        }
+      ]
+    },
+    {
+      "id": "L-3.1.3",
+      "objectiveIds": [
+        "3.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html",
+        "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html",
+        "https://aws.amazon.com/outposts/rack/",
+        "https://aws.amazon.com/outposts/rack/faqs/",
+        "https://docs.aws.amazon.com/outposts/latest/server-userguide/what-is-outposts.html",
+        "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Cloud deployment models",
+      "minutes": 10,
+      "oneSentence": "A system can run **fully in the cloud**, **fully in your own building**, or **in both places connected together**, which is called hybrid.",
+      "whyItMatters": "Not every company can move everything to the cloud at once. A factory machine may need an answer in milliseconds. A contract may say that data stays in one building. An old system may be too expensive to change this year.\n\nThe three **deployment models** describe where the parts of a system run. The exam gives you a short story and asks for the model. It also asks which AWS service brings AWS into your own building: **AWS Outposts**.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Ask where each part runs",
+            "text": "List the application, the data and the users. Is each part on AWS, or in your own building?"
+          },
+          {
+            "title": "All parts on AWS: cloud",
+            "text": "The full application runs in the cloud. It was created there or moved there."
+          },
+          {
+            "title": "All parts in your building: on-premises",
+            "text": "You run everything in your own data center, often with virtual machines. AWS also calls this **private cloud**."
+          },
+          {
+            "title": "Parts in both: hybrid",
+            "text": "Cloud resources and your own systems are connected and work together."
+          },
+          {
+            "title": "Need AWS inside your building?",
+            "text": "**AWS Outposts** puts AWS hardware in your building. You use the same APIs and tools as in the Region."
+          }
+        ],
+        "diagram": {
+          "alt": "In the cloud model everything is on AWS. On premises, everything is in your building. In the hybrid model, your building and AWS are connected.",
+          "lines": [
+            "CLOUD         [ AWS: app + data ]",
+            "--------------------------------------",
+            "ON-PREMISES   [ your DC: app + data ]",
+            "--------------------------------------",
+            "HYBRID        [ your DC: data ]",
+            "                      |",
+            "                  connection",
+            "                      |",
+            "               [ AWS: app ]"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Cloud deployment",
+          "meaning": "All parts of the application run in the cloud."
+        },
+        {
+          "term": "Hybrid deployment",
+          "meaning": "Cloud resources are connected with resources outside the cloud, most often in the company's own data center."
+        },
+        {
+          "term": "On-premises deployment",
+          "meaning": "All resources run in your own data center. It is sometimes called private cloud. You keep the hardware work and most of the cost of ownership."
+        },
+        {
+          "term": "AWS Outposts",
+          "meaning": "A managed service that places AWS hardware in your building. AWS owns, monitors and maintains it. It stays connected to an AWS Region. AWS now sells it as racks. The small Outposts servers are no longer sold."
+        },
+        {
+          "term": "Data residency",
+          "meaning": "A rule that data must stay in a defined place, such as one country or one building."
+        }
+      ],
+      "analogy": "Think of a system with a remote cache or an edge node. Most of the work happens in the central cluster, but one node stands close to the machines, because the distance would be too slow. It has the same API and is managed from the center. That is AWS Outposts in a hybrid design. The analogy stops here: an edge node can often work alone, while an Outpost relies on its connection to the AWS Region.",
+      "onAws": [
+        {
+          "service": "AWS Outposts",
+          "listStatus": "in-scope",
+          "what": "AWS hardware, services and APIs inside your own building, managed by AWS.",
+          "chooseWhen": "You need AWS services on site, for low latency, local data processing or data residency."
+        },
+        {
+          "service": "AWS Direct Connect",
+          "listStatus": "in-scope",
+          "what": "A dedicated network connection between your site and AWS.",
+          "chooseWhen": "A hybrid system needs a private connection with steady performance."
+        },
+        {
+          "service": "AWS Site-to-Site VPN",
+          "listStatus": "in-scope",
+          "what": "An encrypted connection over the internet between your network and AWS.",
+          "chooseWhen": "A hybrid system needs a connection quickly."
+        },
+        {
+          "service": "AWS Storage Gateway",
+          "listStatus": "in-scope",
+          "what": "Gives on-premises applications access to storage on AWS.",
+          "chooseWhen": "Your own servers should use cloud storage."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "The cloud model needs no hardware of your own. On premises you pay for buildings and machines. With hybrid you pay for both sides and the connection."
+        },
+        {
+          "aspect": "speed",
+          "text": "Systems close to a machine or a user answer faster. This is a typical reason for hybrid or Outposts."
+        },
+        {
+          "aspect": "risk",
+          "text": "Hybrid lets you move step by step, but two environments are harder to manage and secure than one."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"all parts run on AWS\" or \"closed its data center\"",
+            "pointsTo": "Cloud deployment"
+          },
+          {
+            "clue": "\"keeps some systems in its data center and connects them to AWS\"",
+            "pointsTo": "Hybrid deployment"
+          },
+          {
+            "clue": "\"virtual machines in its own data center only\"",
+            "pointsTo": "On-premises deployment (private cloud)"
+          },
+          {
+            "clue": "\"AWS services inside our own building\" or \"same APIs on site\"",
+            "pointsTo": "AWS Outposts"
+          },
+          {
+            "clue": "\"must stay in the factory\" together with \"use AWS tools\"",
+            "pointsTo": "Hybrid with AWS Outposts"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Calling a system hybrid because it uses two Regions.",
+            "truth": "Two Regions are both AWS. That is still the **cloud** model. Hybrid needs a part **outside** the cloud."
+          },
+          {
+            "trap": "Thinking that a private cloud is a part of AWS.",
+            "truth": "In this exam, private cloud means **on-premises** resources with virtualization tools."
+          },
+          {
+            "trap": "Thinking that Outposts hardware belongs to the customer.",
+            "truth": "AWS owns and manages it. The customer provides the space, the power and the network."
+          },
+          {
+            "trap": "Choosing Outposts for a site without a network connection.",
+            "truth": "An Outpost needs its connection to an AWS Region. It is not made for disconnected sites."
+          }
+        ]
+      },
+      "memoryHook": "**All out, all in, or both.** All out in the cloud, all in your building, or hybrid. **Outposts = AWS posted out to your building.**",
+      "rememberThis": [
+        "Cloud = everything runs on AWS.",
+        "On-premises (private cloud) = everything runs in your own data center.",
+        "Hybrid = both, connected.",
+        "AWS Outposts = AWS hardware and services in your building, owned and managed by AWS.",
+        "Two Regions are not hybrid."
+      ],
+      "altExplanation": "Think of where you eat. You can **always eat in a restaurant**: no kitchen, no dishes. That is the cloud model. You can **always cook at home**: you buy the oven and you clean it. That is on-premises. Or you **cook some meals and go out for others**: that is hybrid.\n\nNow imagine that the restaurant places **its own small kitchen in your house**. The restaurant owns it, repairs it and uses the same menu. You only give it a room and electricity. That is AWS Outposts. The kitchen still gets its instructions from the main restaurant, so the connection must work.",
+      "check": [
+        {
+          "id": "C-3.1.3-01",
+          "objectiveIds": [
+            "3.1.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which deployment model connects cloud resources with systems in a company's own data center?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Hybrid",
+              "explanation": "A hybrid deployment has parts in the cloud and parts outside it, and connects them."
+            },
+            {
+              "id": "b",
+              "text": "Cloud",
+              "explanation": "In this model, all parts of the application run in the cloud."
+            },
+            {
+              "id": "c",
+              "text": "Private cloud",
+              "explanation": "AWS uses this name for resources that run on premises. There is no cloud part."
+            },
+            {
+              "id": "d",
+              "text": "Multi-Region",
+              "explanation": "This means several AWS Regions. All of them are in the cloud."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Connects\" the two worlds is the definition of hybrid."
+        },
+        {
+          "id": "C-3.1.3-02",
+          "objectiveIds": [
+            "3.1.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html",
+            "https://aws.amazon.com/outposts/rack/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A car factory needs to run EC2 instances inside its own building, because its robots cannot wait for a distant Region. The team wants the same AWS APIs and tools as in the cloud. Which service fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "AWS Outposts",
+              "explanation": "AWS installs and manages its own hardware in the building, and the team uses the usual APIs and tools."
+            },
+            {
+              "id": "b",
+              "text": "Amazon CloudFront",
+              "explanation": "It delivers content from edge locations. It does not place EC2 instances in a factory."
+            },
+            {
+              "id": "c",
+              "text": "AWS Direct Connect",
+              "explanation": "It improves the connection to a Region, but the instances still run far away."
+            },
+            {
+              "id": "d",
+              "text": "Amazon Lightsail",
+              "explanation": "It offers simple servers in AWS Regions, not in the building of a customer."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Inside its own building\" and \"same AWS APIs\" belong together."
+        },
+        {
+          "id": "C-3.1.3-03",
+          "objectiveIds": [
+            "3.1.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A chain of gyms runs its app in two AWS Regions and has closed its last server room. Which deployment model does it use?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Cloud",
+              "explanation": "All parts run on AWS. The number of Regions does not change the model."
+            },
+            {
+              "id": "b",
+              "text": "Hybrid",
+              "explanation": "Hybrid needs a part outside the cloud, such as an own server room. The chain has none."
+            },
+            {
+              "id": "c",
+              "text": "On-premises",
+              "explanation": "The chain runs nothing in its own building anymore."
+            },
+            {
+              "id": "d",
+              "text": "Private cloud",
+              "explanation": "This is another name for on-premises resources, which the chain has given up."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Closed its last server room\" means that nothing is left outside the cloud."
+        }
+      ]
+    }
+  ]
 }
