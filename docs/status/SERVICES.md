@@ -62,6 +62,8 @@ Smaller features on the AWS lists that the entries do not mention, because this 
 
 ## Requests
 
+Both done by AUDIT-SITE on 26 December 2026.
+
 - **AUDIT-SITE:** `tests/extras/browser.mjs`, step "services: search and category", still uses the category `Security` and the number 6 of the AIF-C01 site. Here the category is `Security, Identity, and Compliance`, with 18 services.
 - **AUDIT-SITE:** the same file opens `CMP-ai-services`, `LAB-01` and other IDs that REFERENCE will write.
 

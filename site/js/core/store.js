@@ -4,10 +4,13 @@
 // VERSION and add one step to MIGRATIONS. Never edit an old step.
 
 import { addDays, dayString, daysBetween, isDay } from './dates.js';
+import { ID_PATTERNS } from './ids.js';
 import { GAPS } from './review.js';
 
 export const STORAGE_KEY = 'clfc02.progress';
 export const VERSION = 4;
+/** Only in backup files, never in the saved progress. The backup of another study site has the same form. */
+export const EXAM = 'CLF-C02';
 
 /** Dates ending in `At` are ISO timestamps. `examDate` and `due` are 'YYYY-MM-DD'. */
 export function emptyProgress() {
@@ -123,6 +126,19 @@ export function normalize(data, migrations = MIGRATIONS, version = VERSION) {
   return current;
 }
 
+/** False for a backup from before the mark existed, and for one from another study site. */
+export const isMarkedBackup = (text) => JSON.parse(text).exam === EXAM;
+
+const OTHER_EXAM = 'This backup is from another study site, not from this one.';
+
+/** Refuses the backup of another exam. It would replace all progress with objectives that mean something else. */
+function refuseOtherExam({ exam }, progress) {
+  if (exam !== undefined && exam !== EXAM) throw new ProgressError(OTHER_EXAM);
+  const ids = [...Object.keys(progress.lessons), ...[...progress.attempts, ...Object.values(progress.mistakes)].map((entry) => entry.objectiveId)];
+  const unknown = ids.find((id) => !ID_PATTERNS.objective.test(id));
+  if (unknown) throw new ProgressError(`${OTHER_EXAM} This exam has no objective "${unknown}".`);
+}
+
 const BLOCKED = 'This browser blocks saving, so your progress will be lost when you close the page.';
 const NOT_SAVED = 'Your last change was not saved, because the browser storage is full or blocked. Export your progress in Settings now.';
 
@@ -217,14 +233,17 @@ export function createStore(storage, now = () => new Date()) {
     /** The backup file as text. Also records the time, for the 7-day reminder. */
     exportText() {
       this.update((next) => { next.lastExportAt = now().toISOString(); });
-      return JSON.stringify(progress, null, 2);
+      return JSON.stringify({ exam: EXAM, ...progress }, null, 2);
     },
 
     /** Checks a backup file and returns its progress, without changing anything. Throws ProgressError. */
     readBackup(text) {
       let data;
       try { data = JSON.parse(text); } catch { throw new ProgressError('This file is not valid JSON.'); }
-      return normalize(data);
+      const backup = normalize(data);
+      refuseOtherExam(data, backup);
+      delete backup.exam;
+      return backup;
     },
 
     /** Replaces all progress. Throws ProgressError and changes nothing when the file is not valid. */

@@ -124,7 +124,8 @@ const tests = {
     const text = page.locator('#notices', { hasText: 'You see the copy from your last visit' });
     await go('#/today', '?sw=1');
     await page.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 20_000 });
-    await page.waitForFunction(async () => (await navigator.serviceWorker.getRegistration()).active?.state === 'activated');
+    // Not waitForFunction: it does not wait for an async function.
+    await page.evaluate(async () => { const { active } = await navigator.serviceWorker.ready; if (active.state !== 'activated') await new Promise((done) => active.addEventListener('statechange', done)); });
     assert.equal(await text.count(), 0);
     await context.setOffline(true);
     await text.waitFor();

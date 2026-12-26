@@ -400,7 +400,15 @@ await step('another browser imports the file; a bad file changes nothing; reset 
   const input = laptop.getByLabel('Import a backup file');
   await input.setInputFiles({ name: 'bad.json', mimeType: 'application/json', buffer: Buffer.from('{"a":') });
   await laptop.locator('.form-problem', { hasText: 'Nothing was changed' }).waitFor();
+  // The backup of the AIF-C01 site has the same form, but five domains and no name of the exam.
+  const other = (lessons) => ({ name: 'aif-c01-progress.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ version: 4, lessons })) });
+  await input.setInputFiles(other({ '5.1.1': { completedAt: '2026-12-01T10:00:00.000Z' } }));
+  await laptop.locator('.form-problem', { hasText: 'from another study site' }).waitFor();
+  await input.setInputFiles(other({ '1.1.1': { completedAt: '2026-12-01T10:00:00.000Z' } }));
+  await laptop.getByText('This file does not say which exam it is for').waitFor();
+  await look(laptop, 'import-other');
   await input.setInputFiles(backup);
+  await laptop.getByText('This file does not say which exam it is for').waitFor({ state: 'detached' });
   await laptop.getByText('Replace the progress on this device?').waitFor();
   await look(laptop, 'import-confirm');
   await button(laptop, 'Cancel').click();

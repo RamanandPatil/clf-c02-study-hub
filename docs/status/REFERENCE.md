@@ -43,6 +43,8 @@ Nothing in this package. The audits solve the questions again and check the fact
 
 ## Requests
 
+All done by AUDIT-SITE on 26 December 2026.
+
 For AUDIT-SITE (files that REFERENCE does not own):
 
 1. `tests/extras/browser.mjs`, line 207: the test for printing all cheat sheets expects 6 pages. There are 5 sheets on 5 pages, so 5 is correct.

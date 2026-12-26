@@ -68,7 +68,7 @@ export function answerState(question, selected = []) {
 
 /**
  * A first guess at why a question went wrong. The learner can correct it.
- * @param serviceNames short service names, such as ['Bedrock', 'Lex']
+ * @param serviceNames short service names, such as ['Athena', 'Lex']
  * @returns {'blank'|'misread'|'confused'|'gap'}
  */
 export function suggestReason(question, selected = [], serviceNames = []) {
