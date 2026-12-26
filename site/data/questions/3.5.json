@@ -1,6 +1,1133 @@
 {
   "schemaVersion": 1,
   "taskId": "3.5",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "Q-3.5.1-01",
+      "objectiveIds": [
+        "3.5.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which part of a VPC contains the rules that decide where network traffic is directed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Route table",
+          "explanation": "Each rule in it is a route with a destination and a target."
+        },
+        {
+          "id": "b",
+          "text": "Subnet",
+          "explanation": "A subnet is a range of IP addresses. It follows the rules of a route table."
+        },
+        {
+          "id": "c",
+          "text": "Internet gateway",
+          "explanation": "The gateway is a target for traffic. It does not hold the list of routes."
+        },
+        {
+          "id": "d",
+          "text": "Elastic IP address",
+          "explanation": "This is a fixed public address, not a set of rules."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Where traffic is directed\" is the definition of routing."
+    },
+    {
+      "id": "Q-3.5.1-02",
+      "objectiveIds": [
+        "3.5.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html",
+        "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html",
+        "https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which VPC component allows two-way traffic between a public subnet and the internet?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Internet gateway",
+          "explanation": "It connects the VPC to the internet, for traffic in both directions."
+        },
+        {
+          "id": "b",
+          "text": "NAT gateway",
+          "explanation": "It is made for connections that start inside. Outside users cannot start one."
+        },
+        {
+          "id": "c",
+          "text": "Virtual private gateway",
+          "explanation": "It is the AWS side of a VPN to your own network, not to the public internet."
+        },
+        {
+          "id": "d",
+          "text": "VPC peering connection",
+          "explanation": "It connects two VPCs with each other."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Two-way\" and \"internet\" together."
+    },
+    {
+      "id": "Q-3.5.1-03",
+      "objectiveIds": [
+        "3.5.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A travel agency runs a public website and a customer database on AWS. Visitors must reach the web servers. The database must not be reachable from the internet. Which design is BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Web servers public, database in a private subnet",
+          "explanation": "The web servers have a route to the internet gateway. The database has none."
+        },
+        {
+          "id": "b",
+          "text": "Web servers in a private subnet, database in a public subnet",
+          "explanation": "This exposes the database and hides the website."
+        },
+        {
+          "id": "c",
+          "text": "Web servers and the database in the same public subnet",
+          "explanation": "The database would have a direct route to the internet without any need."
+        },
+        {
+          "id": "d",
+          "text": "Web servers and the database in the same private subnet",
+          "explanation": "The database is protected, but visitors have no direct way to the web servers."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Decide for each part: must the internet reach it?"
+    },
+    {
+      "id": "Q-3.5.1-04",
+      "objectiveIds": [
+        "3.5.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A company builds a private subnet for its reporting servers. The servers must get data from a partner on the internet, but the internet must not connect to them. Which TWO steps are part of a correct solution? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Create a NAT gateway for outgoing connections",
+          "explanation": "It carries the outgoing connections and refuses connections that start outside."
+        },
+        {
+          "id": "b",
+          "text": "Send the internet traffic of the private subnet to the NAT gateway in the route table",
+          "explanation": "Without this route, the servers do not use the NAT gateway."
+        },
+        {
+          "id": "c",
+          "text": "Give each reporting server a public IP address and a route to the internet gateway",
+          "explanation": "The subnet would become public, and the servers could be reached."
+        },
+        {
+          "id": "d",
+          "text": "Move the reporting servers to an edge location",
+          "explanation": "Edge locations deliver content. You do not place your servers there."
+        },
+        {
+          "id": "e",
+          "text": "Delete the route table of the private subnet",
+          "explanation": "Every subnet needs a route table."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "You need the component and the route to it."
+    },
+    {
+      "id": "Q-3.5.1-05",
+      "objectiveIds": [
+        "3.5.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A startup created two subnets in the same Availability Zone and put one web server in each. It tells its investors: \"We are now protected against the failure of an Availability Zone.\" What is wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both subnets fail together, so the second one must be in another Availability Zone",
+          "explanation": "A subnet is in one zone. Two subnets in one zone share the same risk."
+        },
+        {
+          "id": "b",
+          "text": "Nothing is wrong, because two subnets are always in two Availability Zones",
+          "explanation": "You choose the zone of each subnet. Two subnets can be in the same one."
+        },
+        {
+          "id": "c",
+          "text": "Two web servers can never be in the same VPC, so one of them does not work",
+          "explanation": "A VPC can hold many servers."
+        },
+        {
+          "id": "d",
+          "text": "A subnet protects only databases, so web servers need a VPC peering connection",
+          "explanation": "Peering connects VPCs. It does not protect against the failure of a zone."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"In the same Availability Zone\" is the problem, not the number of subnets."
+    },
+    {
+      "id": "Q-3.5.2-01",
+      "objectiveIds": [
+        "3.5.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which types of rules can a security group contain?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Allow rules only",
+          "explanation": "Traffic that no rule allows is blocked, so deny rules are not needed."
+        },
+        {
+          "id": "b",
+          "text": "Deny rules only",
+          "explanation": "A group with only deny rules does not exist in a VPC."
+        },
+        {
+          "id": "c",
+          "text": "Allow rules and deny rules",
+          "explanation": "This describes a network ACL."
+        },
+        {
+          "id": "d",
+          "text": "Rules for SQL injection only",
+          "explanation": "AWS WAF looks for such patterns in web requests."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "This is one of the differences between the two VPC firewalls."
+    },
+    {
+      "id": "Q-3.5.2-02",
+      "objectiveIds": [
+        "3.5.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "What does \"stateless\" mean for a network ACL?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Return traffic needs its own rule",
+          "explanation": "The network ACL does not remember the request, so the answer must be allowed separately."
+        },
+        {
+          "id": "b",
+          "text": "Return traffic is always allowed",
+          "explanation": "This is stateful behavior, as in a security group."
+        },
+        {
+          "id": "c",
+          "text": "The rules are deleted every night",
+          "explanation": "The rules stay. Stateless is about connections, not about the rules."
+        },
+        {
+          "id": "d",
+          "text": "It works without any rules at all",
+          "explanation": "A network ACL decides with its rules. Without a match, it cannot allow anything."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Stateless means: no memory of earlier traffic."
+    },
+    {
+      "id": "Q-3.5.2-03",
+      "objectiveIds": [
+        "3.5.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html",
+        "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "An EC2 instance runs a database. Only the application servers of the company may connect to it on the database port. Which control should the team set up FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A security group rule that allows only these servers",
+          "explanation": "A security group is the main control at the instance. All other traffic stays blocked."
+        },
+        {
+          "id": "b",
+          "text": "An Amazon Inspector scan that runs on the database server",
+          "explanation": "A scan can show open paths, but it does not limit who can connect."
+        },
+        {
+          "id": "c",
+          "text": "A security group rule that denies the rest of the internet",
+          "explanation": "A security group has no deny rules. What is not allowed is blocked anyway."
+        },
+        {
+          "id": "d",
+          "text": "A VPC Flow Logs record of all connections to the server",
+          "explanation": "Flow logs show the traffic. They do not stop it."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Only the application servers may connect\" is an allow rule at one instance."
+    },
+    {
+      "id": "Q-3.5.2-04",
+      "objectiveIds": [
+        "3.5.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
+        "https://docs.aws.amazon.com/inspector/latest/user/findings-types.html",
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A company wants to find EC2 instances that can be reached from the internet by mistake, and instances with outdated packages that have known vulnerabilities. It wants an AWS service that scans continuously. Which service fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Inspector",
+          "explanation": "It scans EC2 instances for software vulnerabilities and unintended network exposure."
+        },
+        {
+          "id": "b",
+          "text": "AWS Shield",
+          "explanation": "It protects against DDoS attacks. It does not look for outdated packages."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Route 53",
+          "explanation": "It is a DNS service."
+        },
+        {
+          "id": "d",
+          "text": "AWS Artifact",
+          "explanation": "It gives you compliance reports about AWS, not scans of your instances."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Two findings, \"reachable by mistake\" and \"known vulnerabilities\", from one scanner."
+    },
+    {
+      "id": "Q-3.5.2-05",
+      "objectiveIds": [
+        "3.5.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "An architect compares the two firewalls of a VPC. Which TWO statements are correct? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "A network ACL can deny traffic, but a security group cannot",
+          "explanation": "Only the network ACL has deny rules."
+        },
+        {
+          "id": "b",
+          "text": "A network ACL protects a subnet, and a security group protects a resource",
+          "explanation": "They work at different levels, so you can use both."
+        },
+        {
+          "id": "c",
+          "text": "A network ACL is stateful, and a security group is stateless",
+          "explanation": "It is the other way around."
+        },
+        {
+          "id": "d",
+          "text": "A network ACL checks all rules, and a security group stops at the first match",
+          "explanation": "It is the other way around. The network ACL stops at the first matching rule."
+        },
+        {
+          "id": "e",
+          "text": "A network ACL costs extra, and a security group is free",
+          "explanation": "Neither of them has an additional charge."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Check level, rule type and memory for each one."
+    },
+    {
+      "id": "Q-3.5.3-01",
+      "objectiveIds": [
+        "3.5.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html",
+        "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which AWS service can a company use to register a new domain name?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Route 53",
+          "explanation": "Domain registration is one of its three main functions."
+        },
+        {
+          "id": "b",
+          "text": "Amazon VPC",
+          "explanation": "It provides an isolated network, not domain names."
+        },
+        {
+          "id": "c",
+          "text": "AWS Certificate Manager",
+          "explanation": "It provides TLS certificates for a domain that you already have."
+        },
+        {
+          "id": "d",
+          "text": "AWS Transit Gateway",
+          "explanation": "It connects networks with each other."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Domain name\" belongs to DNS."
+    },
+    {
+      "id": "Q-3.5.3-02",
+      "objectiveIds": [
+        "3.5.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html",
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html",
+        "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What does a Route 53 health check do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It tests whether a resource is reachable and works",
+          "explanation": "Route 53 sends automatic requests and can stop sending users to an unhealthy resource."
+        },
+        {
+          "id": "b",
+          "text": "It scans an EC2 instance for outdated software packages",
+          "explanation": "This is a task of Amazon Inspector."
+        },
+        {
+          "id": "c",
+          "text": "It checks if the AWS bill is higher than planned",
+          "explanation": "AWS Budgets can warn you about costs."
+        },
+        {
+          "id": "d",
+          "text": "It repairs a web server that has crashed",
+          "explanation": "A health check only notices the problem. It does not repair a server."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Health\" here means: does the endpoint answer?"
+    },
+    {
+      "id": "Q-3.5.3-03",
+      "objectiveIds": [
+        "3.5.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A museum launches a new version of its website. For the first week, only one of ten visitors should see it. The team wants to control this share with DNS. Which Route 53 routing policy fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Weighted routing",
+          "explanation": "The team gives the old and the new version different weights, for example 90 and 10."
+        },
+        {
+          "id": "b",
+          "text": "Failover routing",
+          "explanation": "It sends users to a second site only when the first one is unhealthy."
+        },
+        {
+          "id": "c",
+          "text": "Latency routing",
+          "explanation": "It chooses by speed, so the team cannot set a share."
+        },
+        {
+          "id": "d",
+          "text": "Geolocation routing",
+          "explanation": "It chooses by the location of the visitor, not by a share."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"One of ten\" is a proportion."
+    },
+    {
+      "id": "Q-3.5.3-04",
+      "objectiveIds": [
+        "3.5.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A streaming company may show certain films only in some countries. Users in Canada must always get the Canadian site, even if another Region is faster for them. Which Route 53 routing policy fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Geolocation routing",
+          "explanation": "The answer depends on the location of the user, which is the rule here."
+        },
+        {
+          "id": "b",
+          "text": "Latency routing",
+          "explanation": "It would send some Canadian users to another Region if that is faster."
+        },
+        {
+          "id": "c",
+          "text": "Multivalue answer routing",
+          "explanation": "It returns several healthy records at random and does not look at countries."
+        },
+        {
+          "id": "d",
+          "text": "Weighted routing",
+          "explanation": "It splits users by numbers. A Canadian user could get any site."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Users in Canada must always\" is about location and not about speed."
+    },
+    {
+      "id": "Q-3.5.3-05",
+      "objectiveIds": [
+        "3.5.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html",
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html",
+        "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "Users of an online shop report two problems. First, the name shop.example.com does not lead to the shop. Second, product photos load slowly for users in other continents. Which TWO services match these problems? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Route 53 for the domain name",
+          "explanation": "A name that does not lead to the site is a DNS problem."
+        },
+        {
+          "id": "b",
+          "text": "Amazon CloudFront for the product photos",
+          "explanation": "It keeps copies of the photos at edge locations near the users."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Route 53 for caching the photos",
+          "explanation": "Route 53 gives addresses. It does not store content."
+        },
+        {
+          "id": "d",
+          "text": "A VPC route table for the domain name",
+          "explanation": "A route table directs traffic in a VPC. It does not know domain names of users."
+        },
+        {
+          "id": "e",
+          "text": "Amazon Inspector for the slow photos",
+          "explanation": "Inspector finds vulnerabilities. It does not deliver content."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "One problem is about finding the site, the other about delivering content."
+    },
+    {
+      "id": "Q-3.5.4-01",
+      "objectiveIds": [
+        "3.5.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html",
+        "https://aws.amazon.com/directconnect/faqs/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which statement describes AWS Direct Connect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A private network connection from a company site to AWS",
+          "explanation": "It is a physical connection that does not use the public internet."
+        },
+        {
+          "id": "b",
+          "text": "An encrypted tunnel to AWS over the public internet",
+          "explanation": "This is AWS Site-to-Site VPN."
+        },
+        {
+          "id": "c",
+          "text": "A hub that connects many VPCs with each other",
+          "explanation": "This is AWS Transit Gateway."
+        },
+        {
+          "id": "d",
+          "text": "A program that connects one laptop to a VPC",
+          "explanation": "This is AWS Client VPN."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Direct\" means: not through the internet."
+    },
+    {
+      "id": "Q-3.5.4-02",
+      "objectiveIds": [
+        "3.5.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/what-is.html",
+        "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html",
+        "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A design studio has 40 employees who work from home. They need secure access to a private file server in a VPC. The studio wants a managed AWS service. Which one fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Client VPN",
+          "explanation": "Each employee connects with a VPN program, and AWS manages the service."
+        },
+        {
+          "id": "b",
+          "text": "AWS Direct Connect",
+          "explanation": "A physical line to each home would be slow to install and very expensive."
+        },
+        {
+          "id": "c",
+          "text": "AWS Site-to-Site VPN",
+          "explanation": "It connects a network with a gateway device. The employees are single users in 40 places."
+        },
+        {
+          "id": "d",
+          "text": "An internet gateway",
+          "explanation": "It would connect the VPC to the public internet, but it gives no secure access for employees."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Single people in many places."
+    },
+    {
+      "id": "Q-3.5.4-03",
+      "objectiveIds": [
+        "3.5.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html",
+        "https://aws.amazon.com/directconnect/faqs/",
+        "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html",
+        "https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A TV company sends 80 TB of video from its studio to AWS every week. The VPN over the internet is too slow in the evening and its speed changes a lot. The company needs steady performance for years. Which option fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Direct Connect",
+          "explanation": "A private line avoids the internet and gives a more consistent speed."
+        },
+        {
+          "id": "b",
+          "text": "AWS Client VPN",
+          "explanation": "It is for single users, and it also runs over the internet."
+        },
+        {
+          "id": "c",
+          "text": "A second Site-to-Site VPN",
+          "explanation": "It uses the same kind of internet path, so the speed still changes."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Route 53",
+          "explanation": "It can give the best address, but it does not provide a connection."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Steady performance\" and large volumes for years."
+    },
+    {
+      "id": "Q-3.5.4-04",
+      "objectiveIds": [
+        "3.5.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/directconnect/latest/UserGuide/encryption-in-transit.html",
+        "https://aws.amazon.com/directconnect/faqs/",
+        "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html",
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A bank already uses AWS Direct Connect. A new rule says that all traffic between the bank and AWS must be encrypted. The bank also wants a second path if the line fails. Which TWO statements are correct? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "A VPN over Direct Connect can encrypt the traffic",
+          "explanation": "Direct Connect and Site-to-Site VPN work together and give an encrypted private connection."
+        },
+        {
+          "id": "b",
+          "text": "A VPN over the internet can be the backup path",
+          "explanation": "If the private line fails, traffic can move to the VPN connection."
+        },
+        {
+          "id": "c",
+          "text": "Direct Connect already encrypts all traffic by default",
+          "explanation": "It is private, but it does not encrypt by default."
+        },
+        {
+          "id": "d",
+          "text": "A larger EC2 instance encrypts the private line",
+          "explanation": "The size of a server has no effect on the line."
+        },
+        {
+          "id": "e",
+          "text": "Amazon CloudFront replaces the private line for the bank",
+          "explanation": "CloudFront delivers content to users. It does not connect a data center."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Private is not the same as encrypted."
+    },
+    {
+      "id": "Q-3.5.4-05",
+      "objectiveIds": [
+        "3.5.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html",
+        "https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html",
+        "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A software vendor runs an application in its own AWS account. A customer wants to use it from a VPC, without the public internet. The two companies do NOT want to join their networks. Which option fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS PrivateLink",
+          "explanation": "The customer reaches only this one application through a private endpoint."
+        },
+        {
+          "id": "b",
+          "text": "VPC peering",
+          "explanation": "It would connect the two VPCs as networks, which both companies want to avoid."
+        },
+        {
+          "id": "c",
+          "text": "AWS Transit Gateway",
+          "explanation": "It is a hub that joins networks. This is more than access to one application."
+        },
+        {
+          "id": "d",
+          "text": "NAT gateway",
+          "explanation": "It is made for outgoing connections, and a public NAT gateway leads to the internet."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Access to one application, but no joined networks."
+    },
+    {
+      "id": "Q-3.5.5-01",
+      "objectiveIds": [
+        "3.5.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What is an \"origin\" in Amazon CloudFront?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The source of the original content",
+          "explanation": "For example, an Amazon S3 bucket or a web server. CloudFront gets files from it that are not in the cache."
+        },
+        {
+          "id": "b",
+          "text": "The country in which a user lives",
+          "explanation": "CloudFront can see where a user is, but this is not called the origin."
+        },
+        {
+          "id": "c",
+          "text": "The first user who opens a web page",
+          "explanation": "The first request can cause a cache miss, but the user is not the origin."
+        },
+        {
+          "id": "d",
+          "text": "The AWS account that pays the bill",
+          "explanation": "The account owns the distribution. It is not the source of the content."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "CloudFront needs a place from which it gets the files."
+    },
+    {
+      "id": "Q-3.5.5-02",
+      "objectiveIds": [
+        "3.5.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html",
+        "https://aws.amazon.com/global-accelerator/faqs/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "What does AWS Global Accelerator provide by default for an application?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Static IP addresses",
+          "explanation": "Users connect to these fixed addresses, and the traffic enters the AWS network at the edge."
+        },
+        {
+          "id": "b",
+          "text": "A cache for images",
+          "explanation": "Global Accelerator stores no content. CloudFront caches images."
+        },
+        {
+          "id": "c",
+          "text": "A new domain name for each country",
+          "explanation": "Domain names are registered in services such as Route 53."
+        },
+        {
+          "id": "d",
+          "text": "A managed relational database",
+          "explanation": "This is Amazon RDS. Global Accelerator is a network service."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Think of what a customer could put on a firewall allow list."
+    },
+    {
+      "id": "Q-3.5.5-03",
+      "objectiveIds": [
+        "3.5.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+        "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html",
+        "https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A sports club stores training videos in an Amazon S3 bucket in Ireland. Fans in Australia and Brazil complain that the videos start slowly. The same videos are watched thousands of times. What is the BEST solution?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Deliver the videos with Amazon CloudFront",
+          "explanation": "CloudFront keeps copies at edge locations near the fans, so popular videos start quickly."
+        },
+        {
+          "id": "b",
+          "text": "Connect the fans with AWS Client VPN",
+          "explanation": "A VPN gives secure access to a private network. It does not bring videos closer."
+        },
+        {
+          "id": "c",
+          "text": "Put Amazon API Gateway in front of the bucket",
+          "explanation": "It manages API calls. It is not made to deliver popular videos worldwide."
+        },
+        {
+          "id": "d",
+          "text": "Move the bucket into a private subnet",
+          "explanation": "S3 buckets are not placed in subnets, and this would not help fans far away."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The same content for many users who are far away."
+    },
+    {
+      "id": "Q-3.5.5-04",
+      "objectiveIds": [
+        "3.5.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html",
+        "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html",
+        "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html",
+        "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A weather company sells its data to other software companies. It wants one managed entry point where partners call its service over HTTPS. Each partner needs its own permission, and nobody may send too many requests. Which service fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon API Gateway",
+          "explanation": "It publishes the API, controls access and manages the traffic."
+        },
+        {
+          "id": "b",
+          "text": "AWS Direct Connect",
+          "explanation": "A private line to each partner is expensive, and it does not manage API calls."
+        },
+        {
+          "id": "c",
+          "text": "Amazon ElastiCache",
+          "explanation": "It keeps data in memory for the application. It is not an entry point for partners."
+        },
+        {
+          "id": "d",
+          "text": "AWS Transit Gateway",
+          "explanation": "It connects networks. The partners only want to call one service."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Partners \"call\" the service, with permissions and limits."
+    },
+    {
+      "id": "Q-3.5.5-05",
+      "objectiveIds": [
+        "3.5.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/global-accelerator/faqs/",
+        "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html",
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "Which TWO requirements point to AWS Global Accelerator and NOT to Amazon CloudFront? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Voice traffic over UDP needs a fast path to a healthy Region",
+          "explanation": "It is live, non-HTTP traffic. There is nothing to cache, but the path can be better."
+        },
+        {
+          "id": "b",
+          "text": "Partners need two fixed IP addresses for an application in two Regions",
+          "explanation": "Static IP addresses in front of several Regions are a typical reason for Global Accelerator."
+        },
+        {
+          "id": "c",
+          "text": "Product photos must be stored at edge locations, because users download them again and again",
+          "explanation": "Storing copies at the edge is the task of CloudFront."
+        },
+        {
+          "id": "d",
+          "text": "The web server should get fewer requests for the same style sheets",
+          "explanation": "A cache takes these requests. Global Accelerator would pass all of them on."
+        },
+        {
+          "id": "e",
+          "text": "A static website in Amazon S3 must load quickly in many countries",
+          "explanation": "This is content delivery, which fits CloudFront."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Look for live traffic and fixed addresses, not for content that can be copied."
+    }
+  ]
 }

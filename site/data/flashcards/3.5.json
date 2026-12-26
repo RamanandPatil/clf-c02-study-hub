@@ -1,6 +1,341 @@
 {
   "schemaVersion": 1,
   "taskId": "3.5",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "F-3.5.1-01",
+      "objectiveIds": [
+        "3.5.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is an Amazon VPC?",
+      "back": "A logically isolated virtual network that you define in AWS."
+    },
+    {
+      "id": "F-3.5.1-02",
+      "objectiveIds": [
+        "3.5.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Internet gateway or NAT gateway: which one lets private servers connect out but blocks connections from outside?",
+      "back": "The NAT gateway. An internet gateway allows traffic in both directions."
+    },
+    {
+      "id": "F-3.5.1-03",
+      "objectiveIds": [
+        "3.5.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What does a route table do?",
+      "back": "It decides where network traffic from a subnet or gateway is directed."
+    },
+    {
+      "id": "F-3.5.1-04",
+      "objectiveIds": [
+        "3.5.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A database must not be reachable from the internet. In which type of subnet do you put it?",
+      "back": "In a private subnet. It has no direct route to an internet gateway."
+    },
+    {
+      "id": "F-3.5.1-05",
+      "objectiveIds": [
+        "3.5.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "You want to survive the failure of one Availability Zone. How do you plan your subnets?",
+      "back": "Create subnets in at least two Availability Zones. Each subnet is in only one."
+    },
+    {
+      "id": "F-3.5.2-01",
+      "objectiveIds": [
+        "3.5.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Security group or network ACL: which one is stateful?",
+      "back": "The security group. It allows the answer to an allowed request automatically."
+    },
+    {
+      "id": "F-3.5.2-02",
+      "objectiveIds": [
+        "3.5.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Security group or network ACL: which one works at the subnet level?",
+      "back": "The network ACL. A security group works at the level of the instance."
+    },
+    {
+      "id": "F-3.5.2-03",
+      "objectiveIds": [
+        "3.5.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "You must block traffic from one IP address to a subnet. Which VPC feature can deny it?",
+      "back": "A network ACL. Security groups have only allow rules."
+    },
+    {
+      "id": "F-3.5.2-04",
+      "objectiveIds": [
+        "3.5.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which service scans EC2 instances for software vulnerabilities and unintended network exposure?",
+      "back": "Amazon Inspector."
+    },
+    {
+      "id": "F-3.5.3-01",
+      "objectiveIds": [
+        "3.5.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What are the three main functions of Amazon Route 53?",
+      "back": "Domain registration, DNS routing and health checking."
+    },
+    {
+      "id": "F-3.5.3-02",
+      "objectiveIds": [
+        "3.5.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Latency or geolocation routing: which one uses the location of the user?",
+      "back": "Geolocation. Latency routing chooses the Region with the best latency."
+    },
+    {
+      "id": "F-3.5.3-03",
+      "objectiveIds": [
+        "3.5.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "You want to send 5% of your users to a new version of a website with DNS. Which routing policy fits?",
+      "back": "Weighted routing. It splits the traffic in the proportions that you set."
+    },
+    {
+      "id": "F-3.5.3-04",
+      "objectiveIds": [
+        "3.5.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Amazon Route 53 or a VPC route table: which one answers DNS questions?",
+      "back": "Amazon Route 53. A route table directs network traffic of a VPC."
+    },
+    {
+      "id": "F-3.5.4-01",
+      "objectiveIds": [
+        "3.5.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpn-connections.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Site-to-Site VPN or Client VPN: which one connects an office network to AWS?",
+      "back": "AWS Site-to-Site VPN. Client VPN connects single users."
+    },
+    {
+      "id": "F-3.5.4-02",
+      "objectiveIds": [
+        "3.5.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html",
+        "https://aws.amazon.com/directconnect/faqs/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "A company needs a dedicated private connection to AWS with consistent performance. Which service fits?",
+      "back": "AWS Direct Connect."
+    },
+    {
+      "id": "F-3.5.4-03",
+      "objectiveIds": [
+        "3.5.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which AWS service is a central hub for many VPCs and on-premises networks?",
+      "back": "AWS Transit Gateway."
+    },
+    {
+      "id": "F-3.5.4-04",
+      "objectiveIds": [
+        "3.5.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "A VPC must reach a service privately, without an internet gateway or NAT. Which service fits?",
+      "back": "AWS PrivateLink."
+    },
+    {
+      "id": "F-3.5.4-05",
+      "objectiveIds": [
+        "3.5.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/directconnect/latest/UserGuide/encryption-in-transit.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A rule says that all traffic over AWS Direct Connect must be encrypted. Is this the default?",
+      "back": "No. You must add encryption, for example with AWS Site-to-Site VPN on top."
+    },
+    {
+      "id": "F-3.5.5-01",
+      "objectiveIds": [
+        "3.5.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is Amazon CloudFront?",
+      "back": "The AWS content delivery network. It delivers web content through edge locations near the users."
+    },
+    {
+      "id": "F-3.5.5-02",
+      "objectiveIds": [
+        "3.5.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/global-accelerator/faqs/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "CloudFront or Global Accelerator: which one caches content?",
+      "back": "CloudFront. Global Accelerator only improves the network path."
+    },
+    {
+      "id": "F-3.5.5-03",
+      "objectiveIds": [
+        "3.5.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "An application in several Regions needs static IP addresses for its users. Which service fits?",
+      "back": "AWS Global Accelerator."
+    },
+    {
+      "id": "F-3.5.5-04",
+      "objectiveIds": [
+        "3.5.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which service lets you create, publish, secure and monitor APIs?",
+      "back": "Amazon API Gateway."
+    }
+  ]
 }
