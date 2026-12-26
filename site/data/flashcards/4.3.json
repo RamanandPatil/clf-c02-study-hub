@@ -1,6 +1,596 @@
 {
   "schemaVersion": 1,
   "taskId": "4.3",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "F-4.3.1-01",
+      "objectiveIds": [
+        "4.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Where do you find the user guide of an AWS service?",
+      "back": "In the AWS documentation, docs.aws.amazon.com."
+    },
+    {
+      "id": "F-4.3.1-02",
+      "objectiveIds": [
+        "4.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/whitepapers/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What are AWS whitepapers?",
+      "back": "Free in-depth texts by AWS and its community about topics such as architecture, security and cost."
+    },
+    {
+      "id": "F-4.3.1-03",
+      "objectiveIds": [
+        "4.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/",
+        "https://docs.aws.amazon.com/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "AWS documentation or AWS blogs: where do you read about a new feature with a practical example?",
+      "back": "AWS blogs. Documentation is the reference for how a service works."
+    },
+    {
+      "id": "F-4.3.1-04",
+      "objectiveIds": [
+        "4.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/whitepapers/",
+        "https://docs.aws.amazon.com/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A small team without a paid support plan wants AWS best practices in writing. What does it cost?",
+      "back": "Nothing. Documentation, whitepapers and blogs are free and public."
+    },
+    {
+      "id": "F-4.3.2-01",
+      "objectiveIds": [
+        "4.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/prescriptive-guidance/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which free library has strategies, guides and patterns for a migration to AWS?",
+      "back": "AWS Prescriptive Guidance."
+    },
+    {
+      "id": "F-4.3.2-02",
+      "objectiveIds": [
+        "4.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/aws/aws-repost-a-reimagined-qa-experience-for-the-aws-community/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is AWS re:Post?",
+      "back": "The public question and answer site of AWS. Customers, partners and AWS employees answer."
+    },
+    {
+      "id": "F-4.3.2-03",
+      "objectiveIds": [
+        "4.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/about-aws/whats-new/2023/03/aws-re-post-includes-knowledge-center-articles/",
+        "https://aws.amazon.com/blogs/aws/aws-repost-a-reimagined-qa-experience-for-the-aws-community/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "AWS Knowledge Center or AWS re:Post: who writes the answers?",
+      "back": "Knowledge Center articles come from AWS. On re:Post, the whole community answers. Both are on one site now."
+    },
+    {
+      "id": "F-4.3.2-04",
+      "objectiveIds": [
+        "4.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/aws/aws-repost-a-reimagined-qa-experience-for-the-aws-community/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "You have an unusual technical question, no paid support plan, and no urgency. Where do you ask?",
+      "back": "On AWS re:Post, without private account data."
+    },
+    {
+      "id": "F-4.3.3-01",
+      "objectiveIds": [
+        "4.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html",
+        "https://aws.amazon.com/premiumsupport/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Business Support+ or Enterprise Support: which one includes a designated Technical Account Manager?",
+      "back": "Enterprise Support, from USD 5,000 per month. Business Support+ has no designated TAM."
+    },
+    {
+      "id": "F-4.3.3-02",
+      "objectiveIds": [
+        "4.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html",
+        "https://docs.aws.amazon.com/awssupport/latest/user/getting-started.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What does Basic Support include?",
+      "back": "Account and billing help, quota increases, documentation, core Trusted Advisor checks. No technical cases. It is free."
+    },
+    {
+      "id": "F-4.3.3-03",
+      "objectiveIds": [
+        "4.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/premiumsupport/plans/unified-operations/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which support plan has a 5-minute response and AWS monitoring for mission-critical workloads?",
+      "back": "AWS Unified Operations."
+    },
+    {
+      "id": "F-4.3.3-04",
+      "objectiveIds": [
+        "4.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/premiumsupport/plans/business-plus/",
+        "https://aws.amazon.com/premiumsupport/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A small shop needs 24/7 technical help by phone at the lowest price. Which plan?",
+      "back": "AWS Business Support+, from USD 29 per month for each account."
+    },
+    {
+      "id": "F-4.3.3-05",
+      "objectiveIds": [
+        "4.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awssupport/latest/user/support-plans-eos.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "Which three AWS Support plans end on 1 January 2027?",
+      "back": "Developer Support, Business Support and Enterprise On-Ramp."
+    },
+    {
+      "id": "F-4.3.3-06",
+      "objectiveIds": [
+        "4.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awssupport/latest/user/case-management.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Where do you create and follow AWS support cases?",
+      "back": "In the AWS Support Center in the AWS console."
+    },
+    {
+      "id": "F-4.3.4-01",
+      "objectiveIds": [
+        "4.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/health/latest/ug/aws-health-account-views.html",
+        "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Trusted Advisor or AWS Health: which one tells you about maintenance on the hardware of your instance?",
+      "back": "AWS Health. Trusted Advisor looks at your own configuration."
+    },
+    {
+      "id": "F-4.3.4-02",
+      "objectiveIds": [
+        "4.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awssupport/latest/user/cost-optimization-checks.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which AWS service recommends deleting idle resources to save money?",
+      "back": "AWS Trusted Advisor, with the cost optimization checks. They need a paid support plan."
+    },
+    {
+      "id": "F-4.3.4-03",
+      "objectiveIds": [
+        "4.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/health/latest/ug/health-api.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "Your own tool should read AWS Health events through the API. Which plan do you need?",
+      "back": "AWS Business Support+ or higher."
+    },
+    {
+      "id": "F-4.3.4-04",
+      "objectiveIds": [
+        "4.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/health/latest/ug/aws-health-dashboard-status.html",
+        "https://docs.aws.amazon.com/health/latest/ug/aws-health-account-views.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What are the two views of the AWS Health Dashboard?",
+      "back": "Service health: all AWS services, public. Your account health: events that affect your resources."
+    },
+    {
+      "id": "F-4.3.5-01",
+      "objectiveIds": [
+        "4.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/abuse-signal/latest/userguide/what-is-service.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What does the AWS Trust and Safety team do?",
+      "back": "It handles reports about the abuse of AWS resources, such as spam, phishing or attacks."
+    },
+    {
+      "id": "F-4.3.5-02",
+      "objectiveIds": [
+        "4.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/aup/",
+        "https://docs.aws.amazon.com/abuse-signal/latest/userguide/what-is-service.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "You receive phishing mails from a server on AWS. What do you do?",
+      "back": "Send an abuse report to AWS, with the IP address, the time and the message headers."
+    },
+    {
+      "id": "F-4.3.5-03",
+      "objectiveIds": [
+        "4.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/security/vulnerability-reporting/",
+        "https://docs.aws.amazon.com/abuse-signal/latest/userguide/what-is-service.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Abuse report or vulnerability report: which one is for a weakness in an AWS service?",
+      "back": "Vulnerability report. An abuse report is about the misuse of AWS resources by a customer."
+    },
+    {
+      "id": "F-4.3.5-04",
+      "objectiveIds": [
+        "4.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/aup/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is the AWS Acceptable Use Policy?",
+      "back": "The rules about what nobody may do with AWS, for example spam, attacks or illegal content."
+    },
+    {
+      "id": "F-4.3.6-01",
+      "objectiveIds": [
+        "4.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/partners/",
+        "https://aws.amazon.com/partners/work-with-partners/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is the AWS Partner Network (APN)?",
+      "back": "The global community of companies that build software or offer services with AWS."
+    },
+    {
+      "id": "F-4.3.6-02",
+      "objectiveIds": [
+        "4.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/partners/programs/isv-accelerate/",
+        "https://aws.amazon.com/partners/services-tiers/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "ISV or system integrator: which one sells its own software product?",
+      "back": "The ISV. A system integrator designs, builds and connects systems for customers."
+    },
+    {
+      "id": "F-4.3.6-03",
+      "objectiveIds": [
+        "4.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/partners/services-tiers/",
+        "https://aws.amazon.com/partners/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A company without cloud skills needs someone to plan and carry out its migration. Which partner?",
+      "back": "A system integrator or consulting partner."
+    },
+    {
+      "id": "F-4.3.6-04",
+      "objectiveIds": [
+        "4.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/partners/work-with-partners/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "What shows that AWS has checked the skill of a partner in one area?",
+      "back": "An AWS Competency, for example for migration or healthcare."
+    },
+    {
+      "id": "F-4.3.7-01",
+      "objectiveIds": [
+        "4.3.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "Which three benefits of AWS Partners does the exam guide name?",
+      "back": "Partner training and certification, partner events, and partner volume discounts."
+    },
+    {
+      "id": "F-4.3.7-02",
+      "objectiveIds": [
+        "4.3.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/partners/programs/solution-provider/",
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Partner volume discounts or consolidated billing: which one is for companies that resell AWS services?",
+      "back": "Partner volume discounts. Consolidated billing combines the usage of your own accounts."
+    },
+    {
+      "id": "F-4.3.7-03",
+      "objectiveIds": [
+        "4.3.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/partners/services-tiers/",
+        "https://aws.amazon.com/partners/programs/isv-accelerate/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Where does a partner manage its profile, training and programs?",
+      "back": "In AWS Partner Central."
+    },
+    {
+      "id": "F-4.3.7-04",
+      "objectiveIds": [
+        "4.3.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/partners/training/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A consulting company wants AWS courses that are not open to the public. What can it do?",
+      "back": "Join the AWS Partner Network and use the partner training."
+    },
+    {
+      "id": "F-4.3.8-01",
+      "objectiveIds": [
+        "4.3.8"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/license-manager/latest/userguide/granted-licenses.html",
+        "https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is an entitlement in AWS Marketplace?",
+      "back": "The right to use a product that you bought. AWS License Manager can share it across accounts."
+    },
+    {
+      "id": "F-4.3.8-02",
+      "objectiveIds": [
+        "4.3.8"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/marketplace/latest/buyerguide/private-marketplace-current.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which feature limits employees to approved products in AWS Marketplace?",
+      "back": "Private Marketplace."
+    },
+    {
+      "id": "F-4.3.8-03",
+      "objectiveIds": [
+        "4.3.8"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html",
+        "https://docs.aws.amazon.com/servicecatalog/latest/adminguide/introduction.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "AWS Marketplace or AWS Service Catalog: which one has products of other companies?",
+      "back": "AWS Marketplace. Service Catalog has your own approved AWS templates."
+    },
+    {
+      "id": "F-4.3.8-04",
+      "objectiveIds": [
+        "4.3.8"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/marketplace/features",
+        "https://docs.aws.amazon.com/marketplace/latest/buyerguide/procurement-insights.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "Finance wants to see third-party software costs together with AWS costs. How can the software be bought?",
+      "back": "In AWS Marketplace. The charges appear on the AWS bill and in Cost Explorer."
+    },
+    {
+      "id": "F-4.3.9-01",
+      "objectiveIds": [
+        "4.3.9"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/professional-services/",
+        "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "AWS Professional Services or AWS Support: who helps to carry out a large migration?",
+      "back": "AWS Professional Services, for a fee. AWS Support helps with technical problems."
+    },
+    {
+      "id": "F-4.3.9-02",
+      "objectiveIds": [
+        "4.3.9"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/training-and-certification/engaging-a-solutions-architect/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What does an AWS solutions architect do for customers?",
+      "back": "Advises on design and best practices, for example with a Well-Architected review."
+    },
+    {
+      "id": "F-4.3.9-03",
+      "objectiveIds": [
+        "4.3.9"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/professional-services/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "You want consultants who are employed by AWS for a big project. Whom do you ask?",
+      "back": "AWS Professional Services. AWS Partners are independent companies."
+    },
+    {
+      "id": "F-4.3.9-04",
+      "objectiveIds": [
+        "4.3.9"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which named AWS expert comes with AWS Enterprise Support?",
+      "back": "The Technical Account Manager (TAM)."
+    }
+  ]
 }

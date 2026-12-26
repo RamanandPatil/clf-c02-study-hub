@@ -1,6 +1,2810 @@
 {
   "schemaVersion": 1,
   "taskId": "4.3",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "L-4.3.1",
+      "objectiveIds": [
+        "4.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/",
+        "https://aws.amazon.com/whitepapers/",
+        "https://aws.amazon.com/blogs/",
+        "https://aws.amazon.com/new/",
+        "https://aws.amazon.com/architecture/",
+        "https://aws.amazon.com/solutions/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "AWS documentation, whitepapers and blogs",
+      "minutes": 6,
+      "oneSentence": "Three free sources answer different questions: **documentation** tells you how a service works, **whitepapers** explain a topic in depth, and **blogs** show news and examples.",
+      "whyItMatters": "AWS has thousands of pages of free information. The hard part is not to find something. It is to open the right place first.\n\nThe exam describes a need in one sentence and asks for the source. You already use these pages at work, so learn the **exact purpose** of each one.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Need the facts of a service? Documentation",
+            "text": "User guides, API references and tutorials for every service: settings, limits, steps."
+          },
+          {
+            "title": "Need the big picture? Whitepapers and guides",
+            "text": "Longer texts by AWS about a topic, for example architecture, security or cost. They are in the AWS Architecture Center."
+          },
+          {
+            "title": "Need news or a walkthrough? Blogs",
+            "text": "Articles by AWS experts about new features, solutions and customer stories. There are blogs for many topics, for example the AWS News Blog."
+          },
+          {
+            "title": "Only want to know what is new? What's New",
+            "text": "A list of short announcements, one for each release."
+          },
+          {
+            "title": "Want something ready to use? AWS Solutions Library",
+            "text": "Tested solutions and guidance for common business problems."
+          },
+          {
+            "title": "Pay nothing",
+            "text": "All these pages are public. You do not need a support plan."
+          }
+        ],
+        "diagram": {
+          "alt": "Three questions with three sources. How does it work: documentation. What is best practice for a topic: whitepapers. What is new and how do others use it: blogs.",
+          "lines": [
+            "\"How do I configure it?\"",
+            "        --> DOCUMENTATION",
+            "            user guides, API reference",
+            "\"What is the best approach?\"",
+            "        --> WHITEPAPERS and guides",
+            "            in-depth, about a topic",
+            "\"What is new? Show me an example\"",
+            "        --> BLOGS",
+            "            articles, walkthroughs",
+            "----------------------------------",
+            "free, public, no support plan"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "AWS documentation",
+          "meaning": "The official technical guides for each AWS service, on docs.aws.amazon.com."
+        },
+        {
+          "term": "AWS whitepapers",
+          "meaning": "In-depth technical texts by AWS and the AWS community about topics such as architecture, security and economics."
+        },
+        {
+          "term": "AWS blogs",
+          "meaning": "Official AWS articles about new features, solutions and best practices, sorted by topic."
+        },
+        {
+          "term": "AWS Architecture Center",
+          "meaning": "A collection of whitepapers, reference architectures and guides for good design."
+        },
+        {
+          "term": "AWS What's New",
+          "meaning": "The list of all AWS announcements."
+        }
+      ],
+      "analogy": "Think of a car. The **documentation** is the manual in the glove box: which button does what. A **whitepaper** is a book about safe driving. A **blog** is a car magazine: new models and test drives. One difference: the AWS manual is updated all the time, while an old article can describe a car that is no longer built.",
+      "onAws": [
+        {
+          "service": "AWS documentation",
+          "listStatus": "legacy-or-unlisted",
+          "what": "Technical guides for every service.",
+          "chooseWhen": "You need exact facts or steps."
+        },
+        {
+          "service": "AWS whitepapers",
+          "listStatus": "legacy-or-unlisted",
+          "what": "In-depth texts about a topic.",
+          "chooseWhen": "You prepare a design or a strategy."
+        },
+        {
+          "service": "AWS blogs",
+          "listStatus": "legacy-or-unlisted",
+          "what": "News and practical articles.",
+          "chooseWhen": "You want examples or to follow new features."
+        },
+        {
+          "service": "AWS Well-Architected Tool",
+          "listStatus": "in-scope",
+          "what": "Checks your workload with questions about best practices.",
+          "chooseWhen": "You want to review your own design, not only read."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Everything is free and public."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "Documentation is kept up to date. A blog post or an older whitepaper shows the state of its date, so check the date."
+        },
+        {
+          "aspect": "speed",
+          "text": "For one exact setting, the documentation is fastest. A whitepaper takes an hour, but gives you the reasons."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"user guide\", \"API reference\", \"how to configure\"",
+            "pointsTo": "AWS documentation"
+          },
+          {
+            "clue": "\"in-depth\", \"best practices\", \"written by AWS experts about a topic\"",
+            "pointsTo": "AWS whitepapers"
+          },
+          {
+            "clue": "\"latest features\", \"announcements\", \"walkthrough\"",
+            "pointsTo": "AWS blogs"
+          },
+          {
+            "clue": "\"without a paid support plan\"",
+            "pointsTo": "All three are free"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Opening a support case for a normal \"how does it work\" question.",
+            "truth": "The documentation answers it for free and at once."
+          },
+          {
+            "trap": "Thinking that whitepapers are only for paying customers.",
+            "truth": "They are free for everybody."
+          },
+          {
+            "trap": "Choosing AWS Artifact for technical documents.",
+            "truth": "Artifact has **compliance** reports and agreements."
+          },
+          {
+            "trap": "Good engineering, wrong answer: \"Search the internet and read any forum.\"",
+            "truth": "Many engineers do. The exam wants the official AWS source for the need."
+          }
+        ]
+      },
+      "memoryHook": "**Docs = details. Whitepapers = wisdom. Blogs = breaking news.** The first letters help: **D**ocs for **D**etails, **W**hitepapers for **W**isdom, **B**logs for **B**reaking news.",
+      "rememberThis": [
+        "Documentation: user guides and references for each service.",
+        "Whitepapers: in-depth knowledge about a topic.",
+        "Blogs: news, examples and walkthroughs.",
+        "All three are free and public.",
+        "Compliance reports are not here. They are in AWS Artifact."
+      ],
+      "altExplanation": "You want to learn to cook.\n\nThe **manual of your oven** says how to set 180 degrees: documentation. A **book about baking** explains why bread rises and which mistakes to avoid: a whitepaper. A **cooking magazine** shows this month's new recipes with pictures: a blog.\n\nIf the oven shows an error, you do not read the magazine. If you want new ideas, you do not read the manual. All three are in the public library, and nobody asks you to pay.",
+      "check": [
+        {
+          "id": "C-4.3.1-01",
+          "objectiveIds": [
+            "4.3.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Where does a developer find the official user guide and the API reference of an AWS service?",
+          "options": [
+            {
+              "id": "a",
+              "text": "AWS documentation",
+              "explanation": "It has the user guides, API references and tutorials of each service."
+            },
+            {
+              "id": "b",
+              "text": "AWS Marketplace",
+              "explanation": "It sells software of other companies."
+            },
+            {
+              "id": "c",
+              "text": "AWS Artifact",
+              "explanation": "It has compliance reports and agreements."
+            },
+            {
+              "id": "d",
+              "text": "AWS whitepapers",
+              "explanation": "They explain topics in depth. They are not the reference of one service."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "A guide for one service, with exact details."
+        },
+        {
+          "id": "C-4.3.1-02",
+          "objectiveIds": [
+            "4.3.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/whitepapers/",
+            "https://aws.amazon.com/architecture/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A museum plans its first cloud project. The IT manager wants a long, structured text by AWS experts about good architecture and cost principles, not the manual of one service. Which source fits BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "AWS whitepapers",
+              "explanation": "They explain a topic in depth, for example architecture or cost."
+            },
+            {
+              "id": "b",
+              "text": "The AWS What's New page",
+              "explanation": "It has short announcements of new releases."
+            },
+            {
+              "id": "c",
+              "text": "The API reference of Amazon EC2",
+              "explanation": "It lists commands of one service."
+            },
+            {
+              "id": "d",
+              "text": "The AWS Health Dashboard",
+              "explanation": "It shows events of AWS services."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "In-depth, about a topic."
+        },
+        {
+          "id": "C-4.3.1-03",
+          "objectiveIds": [
+            "4.3.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/",
+            "https://aws.amazon.com/blogs/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "What is the main difference between AWS documentation and AWS blogs?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Documentation is a reference, blogs have news",
+              "explanation": "One is a reference, the other is a collection of articles."
+            },
+            {
+              "id": "b",
+              "text": "Documentation is paid, blogs are free",
+              "explanation": "Both are free."
+            },
+            {
+              "id": "c",
+              "text": "Documentation is written by customers, blogs by AWS",
+              "explanation": "The documentation is written by AWS."
+            },
+            {
+              "id": "d",
+              "text": "Documentation is only for AWS Partners",
+              "explanation": "It is public."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "A manual or a magazine?"
+        }
+      ]
+    },
+    {
+      "id": "L-4.3.2",
+      "objectiveIds": [
+        "4.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/prescriptive-guidance/",
+        "https://aws.amazon.com/about-aws/whats-new/2023/03/aws-re-post-includes-knowledge-center-articles/",
+        "https://aws.amazon.com/blogs/aws/aws-repost-a-reimagined-qa-experience-for-the-aws-community/",
+        "https://aws.amazon.com/about-aws/whats-new/2021/12/aws-repost-community-question-answer-service/",
+        "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Technical resources: guidance, Knowledge Center and re:Post",
+      "minutes": 7,
+      "oneSentence": "For a planned project use **AWS Prescriptive Guidance**, for a common problem the **AWS Knowledge Center**, and for your own question the community on **AWS re:Post**.",
+      "whyItMatters": "The names sound alike and all three are free. That is why the exam likes them.\n\nThe key is **what you have in your hand**. A project to plan? A known error message? Or a question that nobody has written an article about?",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "You plan a migration or modernization",
+            "text": "**AWS Prescriptive Guidance** has strategies, guides and patterns from AWS experts and partners. A pattern gives steps, architecture and code for one task."
+          },
+          {
+            "title": "You have a common problem",
+            "text": "The **AWS Knowledge Center** has articles, written by AWS, for the most frequent questions of customers."
+          },
+          {
+            "title": "You have a special question",
+            "text": "Ask it on **AWS re:Post**. Customers, partners and AWS employees answer."
+          },
+          {
+            "title": "Know where they are",
+            "text": "The Knowledge Center is now a part of AWS re:Post. The exam guide still names both."
+          },
+          {
+            "title": "Know the limits",
+            "text": "AWS re:Post is public. Do not post account data, and do not use it for an urgent failure."
+          },
+          {
+            "title": "Urgent or private? Use AWS Support",
+            "text": "With a paid plan, an engineer looks at your own resources."
+          }
+        ],
+        "diagram": {
+          "alt": "Decision list. Planning a project: Prescriptive Guidance. Common problem: Knowledge Center. Own question to the community: re:Post. Urgent or private: AWS Support.",
+          "lines": [
+            "What do you have?",
+            "a PROJECT to plan",
+            "   --> PRESCRIPTIVE GUIDANCE",
+            "       strategies, guides, patterns",
+            "a COMMON problem",
+            "   --> KNOWLEDGE CENTER",
+            "       articles by AWS (in re:Post)",
+            "an OWN question",
+            "   --> re:POST",
+            "       community answers",
+            "an URGENT or PRIVATE problem",
+            "   --> AWS SUPPORT (paid plan)"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "AWS Prescriptive Guidance",
+          "meaning": "A free library with proven strategies, guides and patterns for migration, modernization and other cloud projects."
+        },
+        {
+          "term": "AWS Knowledge Center",
+          "meaning": "Articles by AWS with answers to the most common customer questions. It is now part of AWS re:Post."
+        },
+        {
+          "term": "AWS re:Post",
+          "meaning": "The public question and answer site of AWS. Customers, partners and AWS employees answer. It replaced the AWS Forums."
+        },
+        {
+          "term": "Pattern",
+          "meaning": "A document in Prescriptive Guidance with steps, architecture, tools and code for one task."
+        },
+        {
+          "term": "AWS IQ",
+          "meaning": "A former marketplace for freelance AWS experts. AWS has closed it. You can still find the name in older study material."
+        }
+      ],
+      "analogy": "You repair a house. **Prescriptive Guidance** is a set of building plans by experienced builders. The **Knowledge Center** is the page \"frequent problems\" of the manufacturer. **re:Post** is asking the neighbours, and some of them are professional builders. One difference: on re:Post, employees of the manufacturer also answer.",
+      "onAws": [
+        {
+          "service": "AWS Prescriptive Guidance",
+          "listStatus": "legacy-or-unlisted",
+          "what": "Strategies, guides and patterns.",
+          "chooseWhen": "You plan a migration or a new architecture."
+        },
+        {
+          "service": "AWS Knowledge Center",
+          "listStatus": "legacy-or-unlisted",
+          "what": "Official answers to common questions, in AWS re:Post.",
+          "chooseWhen": "You see a known error."
+        },
+        {
+          "service": "AWS re:Post",
+          "listStatus": "legacy-or-unlisted",
+          "what": "Community questions and answers.",
+          "chooseWhen": "You did not find an article for your question."
+        },
+        {
+          "service": "AWS Support",
+          "listStatus": "in-scope",
+          "what": "AWS engineers for your own case.",
+          "chooseWhen": "The problem is urgent or needs a look at your account."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "All three sources are free. AWS Support with technical cases needs a paid plan."
+        },
+        {
+          "aspect": "speed",
+          "text": "A Knowledge Center article helps in minutes. An answer from the community has no guaranteed time."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "Knowledge Center articles are written by AWS. On re:Post, look for accepted answers and answers by AWS."
+        },
+        {
+          "aspect": "risk",
+          "text": "re:Post is public. Never post account numbers, keys or customer data."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"proven strategies and patterns for migration\"",
+            "pointsTo": "AWS Prescriptive Guidance"
+          },
+          {
+            "clue": "\"most frequently asked questions\", \"common issue\"",
+            "pointsTo": "AWS Knowledge Center"
+          },
+          {
+            "clue": "\"community-driven\", \"ask other AWS users\"",
+            "pointsTo": "AWS re:Post"
+          },
+          {
+            "clue": "\"replaced the AWS Forums\"",
+            "pointsTo": "AWS re:Post"
+          },
+          {
+            "clue": "\"production is down\"",
+            "pointsTo": "AWS Support, not a community"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Thinking that Prescriptive Guidance looks at your account and gives recommendations.",
+            "truth": "It is a library to read. **AWS Trusted Advisor** checks your account."
+          },
+          {
+            "trap": "Thinking that you need a paid plan for the Knowledge Center.",
+            "truth": "It is free for everyone."
+          },
+          {
+            "trap": "Using re:Post for an urgent failure.",
+            "truth": "Nobody promises a time. AWS Support has response times."
+          },
+          {
+            "trap": "Good engineering, wrong answer: \"Hire a consultant for the migration plan.\"",
+            "truth": "This can be right in real life. If the question asks for a **free library of proven patterns**, it is Prescriptive Guidance."
+          }
+        ]
+      },
+      "memoryHook": "**Plan it, find it, ask it.** **Plan** with Prescriptive Guidance, **find** it in the Knowledge Center, **ask** it on re:Post. You try them in this order, from big project to single question.",
+      "rememberThis": [
+        "Prescriptive Guidance: strategies, guides and patterns for projects.",
+        "Knowledge Center: articles by AWS for common problems.",
+        "re:Post: questions and answers from the community and AWS employees.",
+        "The Knowledge Center is now part of re:Post.",
+        "All three are free. Urgent problems go to AWS Support."
+      ],
+      "altExplanation": "You travel to a country that you do not know.\n\nA **travel guide with ready routes** tells you how to see the country in 10 days: that is Prescriptive Guidance. The page **\"questions that every tourist asks\"** explains how to buy a train ticket: that is the Knowledge Center. In a **travel forum** you ask if the small hotel by the lake accepts dogs, and somebody who was there answers: that is re:Post.\n\nIf you lose your passport, you do not write in the forum. You call the **embassy**. That is AWS Support.",
+      "check": [
+        {
+          "id": "C-4.3.2-01",
+          "objectiveIds": [
+            "4.3.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/blogs/aws/aws-repost-a-reimagined-qa-experience-for-the-aws-community/",
+            "https://aws.amazon.com/about-aws/whats-new/2021/12/aws-repost-community-question-answer-service/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "What is AWS re:Post?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A public question and answer site for AWS",
+              "explanation": "Everybody can read it, and signed-in users can ask."
+            },
+            {
+              "id": "b",
+              "text": "A service that sends messages between two applications",
+              "explanation": "This describes Amazon SQS or Amazon SNS."
+            },
+            {
+              "id": "c",
+              "text": "A paid team that plans migrations",
+              "explanation": "This is closer to AWS Professional Services."
+            },
+            {
+              "id": "d",
+              "text": "A tool that checks an account for problems",
+              "explanation": "This is AWS Trusted Advisor."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Community and questions."
+        },
+        {
+          "id": "C-4.3.2-02",
+          "objectiveIds": [
+            "4.3.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/prescriptive-guidance/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A bank will move 60 applications to AWS. The project leader looks for free documents with proven strategies and step-by-step patterns for such migrations. Which source fits BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "AWS Prescriptive Guidance",
+              "explanation": "It has strategies, guides and patterns made for such projects."
+            },
+            {
+              "id": "b",
+              "text": "AWS Knowledge Center",
+              "explanation": "It answers common single questions, not the plan of a large migration."
+            },
+            {
+              "id": "c",
+              "text": "AWS re:Post",
+              "explanation": "The community answers questions. It is not a library of strategies."
+            },
+            {
+              "id": "d",
+              "text": "AWS Trusted Advisor",
+              "explanation": "It checks an existing account."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Proven strategies and patterns."
+        },
+        {
+          "id": "C-4.3.2-03",
+          "objectiveIds": [
+            "4.3.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/blogs/aws/aws-repost-a-reimagined-qa-experience-for-the-aws-community/",
+            "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "hard",
+          "stem": "A web shop is down, and customers cannot pay. The team has AWS Business Support+. A colleague wants to describe the problem on AWS re:Post. What is the BEST advice?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Open a case with AWS Support instead",
+              "explanation": "It has a response time for such failures and can look at the shop's own resources."
+            },
+            {
+              "id": "b",
+              "text": "Use AWS re:Post, because AWS employees must answer within one hour",
+              "explanation": "There is no such promise on the public site."
+            },
+            {
+              "id": "c",
+              "text": "Use AWS re:Post and include the account details, so that help is faster",
+              "explanation": "The site is public. Account details do not belong there."
+            },
+            {
+              "id": "d",
+              "text": "Read AWS Prescriptive Guidance first",
+              "explanation": "It helps to plan projects. It does not fix a running failure."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "It is urgent, and a paid plan is there."
+        }
+      ]
+    },
+    {
+      "id": "L-4.3.3",
+      "objectiveIds": [
+        "4.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html",
+        "https://aws.amazon.com/premiumsupport/pricing/",
+        "https://aws.amazon.com/premiumsupport/plans/",
+        "https://docs.aws.amazon.com/awssupport/latest/user/support-plans-eos.html",
+        "https://docs.aws.amazon.com/awssupport/latest/user/getting-started.html",
+        "https://docs.aws.amazon.com/awssupport/latest/user/case-management.html",
+        "https://aws.amazon.com/premiumsupport/plans/business-plus/",
+        "https://aws.amazon.com/premiumsupport/plans/enterprise/",
+        "https://aws.amazon.com/premiumsupport/plans/unified-operations/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "AWS Support plans",
+      "minutes": 12,
+      "oneSentence": "AWS has four support plans: **Basic** is free, **Business Support+** adds technical help, **Enterprise Support** adds your own Technical Account Manager, and **Unified Operations** adds round-the-clock care for the most critical systems.",
+      "whyItMatters": "The exam guide lists the support plans by name, so you must know them. This topic is also dangerous for people with older books. The plans **change on 1 January 2027**. Most books and videos still teach the old ones.\n\nLearn the four current plans by three features: **who helps you**, **how fast they answer when a critical system is down**, and **the lowest price**.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Basic Support: free for everyone",
+            "text": "Help with account and billing questions, requests for higher quotas, documentation, and a set of Trusted Advisor checks. No technical cases."
+          },
+          {
+            "title": "AWS Business Support+: the first plan with technical help",
+            "text": "Phone, chat and web, 24 hours a day. All Trusted Advisor checks. An answer in less than **30 minutes** if a business-critical system is down. From USD 29 per month for each account."
+          },
+          {
+            "title": "AWS Enterprise Support: a person who knows you",
+            "text": "A designated **Technical Account Manager (TAM)**, a billing concierge, and an answer within **15 minutes** for critical cases. From USD 5,000 per month."
+          },
+          {
+            "title": "AWS Unified Operations: for mission-critical systems",
+            "text": "AWS watches your critical workloads 24 hours a day. You get a TAM and specialist engineers, and an answer within **5 minutes**. From USD 50,000 per month."
+          },
+          {
+            "title": "The price grows with your usage",
+            "text": "You pay the minimum **or** a percentage of your monthly AWS charges, whichever is greater."
+          },
+          {
+            "title": "Create a case",
+            "text": "Use the **AWS Support Center** in the console. Choose account and billing, a quota increase, or technical."
+          }
+        ],
+        "diagram": {
+          "alt": "A ladder with four steps. Basic is free without technical cases. Business Support plus answers critical cases in under 30 minutes. Enterprise answers in 15 minutes and has a TAM. Unified Operations answers in 5 minutes and watches the workload.",
+          "lines": [
+            "PLAN            FROM/MONTH  CRITICAL",
+            "------------------------------------",
+            "Basic           free        no tech",
+            "                            cases",
+            "Business         $29        < 30 min",
+            "Support+",
+            "Enterprise       $5,000     15 min",
+            "  + TAM",
+            "Unified          $50,000    5 min",
+            "Operations",
+            "  + TAM, specialists, 24/7 watch",
+            "------------------------------------",
+            "minimum price OR % of AWS charges"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Basic Support",
+          "meaning": "The free plan of every AWS account. It covers account and billing questions, but no technical cases."
+        },
+        {
+          "term": "AWS Business Support+",
+          "meaning": "The entry plan for technical support, 24 hours a day. AWS recommends at least this plan for production."
+        },
+        {
+          "term": "AWS Enterprise Support",
+          "meaning": "The plan with a designated Technical Account Manager, for business-critical systems."
+        },
+        {
+          "term": "AWS Unified Operations",
+          "meaning": "The highest plan, for mission-critical systems, with monitoring by AWS and specialist engineers."
+        },
+        {
+          "term": "AWS Support Center",
+          "meaning": "The page in the AWS console where you create and follow support cases."
+        },
+        {
+          "term": "Technical Account Manager (TAM)",
+          "meaning": "A named AWS expert who knows your environment, gives advice before problems happen, and coordinates help."
+        },
+        {
+          "term": "Old plans",
+          "meaning": "Developer Support, Business Support and Enterprise On-Ramp. They end on 1 January 2027 and stay only in the AWS GovCloud (US) Region."
+        }
+      ],
+      "analogy": "Think of a doctor. **Basic** is the health website and the reception desk: no treatment. **Business Support+** is a good hospital that is open day and night. **Enterprise Support** gives you a family doctor who knows your history. **Unified Operations** is a medical team that watches your heart rate all the time. One difference: the price also depends on how much AWS you use, not only on the plan.",
+      "onAws": [
+        {
+          "service": "AWS Support",
+          "listStatus": "in-scope",
+          "what": "The four support plans and the Support Center.",
+          "chooseWhen": "You need help from AWS engineers."
+        },
+        {
+          "service": "AWS Trusted Advisor",
+          "listStatus": "in-scope",
+          "what": "All checks from AWS Business Support+ upwards.",
+          "chooseWhen": "You want recommendations for your account."
+        },
+        {
+          "service": "AWS Health Dashboard",
+          "listStatus": "in-scope",
+          "what": "Free for all plans. The Health API needs a paid plan.",
+          "chooseWhen": "You want to know about events that affect you."
+        },
+        {
+          "service": "AWS Security Incident Response",
+          "listStatus": "legacy-or-unlisted",
+          "what": "Help with security incidents, included from Enterprise Support upwards.",
+          "chooseWhen": "You need experts during an attack."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Example: with Business Support+ and USD 1,000 of AWS charges, 9% is USD 90. This is more than USD 29, so you pay USD 90."
+        },
+        {
+          "aspect": "speed",
+          "text": "A higher plan mainly shortens the answer for **critical** cases. A production system that is down gets an answer within 1 hour in all paid plans."
+        },
+        {
+          "aspect": "risk",
+          "text": "The response time is the time to the first answer, not to the solution."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"designated Technical Account Manager\", \"MOST cost-effective\"",
+            "pointsTo": "AWS Enterprise Support"
+          },
+          {
+            "clue": "\"24/7 technical support by phone\", \"LEAST expensive\"",
+            "pointsTo": "AWS Business Support+"
+          },
+          {
+            "clue": "\"response in 5 minutes\", \"mission-critical\", \"AWS monitors the workload\"",
+            "pointsTo": "AWS Unified Operations"
+          },
+          {
+            "clue": "\"only billing questions\", \"no additional cost\"",
+            "pointsTo": "Basic Support"
+          },
+          {
+            "clue": "\"all Trusted Advisor checks\", lowest price",
+            "pointsTo": "AWS Business Support+"
+          },
+          {
+            "clue": "\"where to open a case\"",
+            "pointsTo": "AWS Support Center"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Choosing Developer, Business or Enterprise On-Ramp because an old book names them.",
+            "truth": "They are history from 1 January 2027. Choose from the four current plans."
+          },
+          {
+            "trap": "Learning USD 15,000 as the minimum for Enterprise Support.",
+            "truth": "This is the old price. Now it starts at **USD 5,000**."
+          },
+          {
+            "trap": "Thinking that Business Support+ includes a TAM.",
+            "truth": "A designated TAM starts with **Enterprise Support**."
+          },
+          {
+            "trap": "Thinking that Basic Support has no help at all.",
+            "truth": "It has free account and billing support."
+          },
+          {
+            "trap": "Good engineering, wrong answer: \"Take the highest plan to be safe.\"",
+            "truth": "The exam asks for the **cheapest plan that has the needed feature**."
+          }
+        ]
+      },
+      "memoryHook": "**30, 15, 5: the faster the answer, the higher the plan.** Business Support+ 30 minutes, Enterprise 15, Unified Operations 5. And the T in Enterprise is for **T**AM.",
+      "rememberThis": [
+        "Four plans: Basic, Business Support+, Enterprise Support, Unified Operations.",
+        "Critical response: under 30 minutes, 15 minutes, 5 minutes.",
+        "Minimum per month: free, USD 29, USD 5,000, USD 50,000.",
+        "A designated TAM starts with Enterprise Support.",
+        "Developer, Business and Enterprise On-Ramp are old names."
+      ],
+      "altExplanation": "Imagine that you own delivery vans and choose a repair service.\n\n**Free**: the workshop answers questions about your invoice, and you can read its handbook. **Small contract**: mechanics are on the phone day and night, and call you back in under half an hour if the business stands still. **Big contract**: you have your own mechanic who knows each van, visits you before problems start, and calls back in a quarter of an hour. **Full contract**: the workshop watches the engines by radio all the time and calls **you** in five minutes.\n\nYou pay a basic price or a share of what you spend on the vans, whichever is more. Nobody buys the full contract for one old van.",
+      "check": [
+        {
+          "id": "C-4.3.3-01",
+          "objectiveIds": [
+            "4.3.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html",
+            "https://aws.amazon.com/premiumsupport/pricing/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which AWS Support plan is free for every AWS customer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Basic Support",
+              "explanation": "It includes account and billing help, but no technical cases."
+            },
+            {
+              "id": "b",
+              "text": "AWS Business Support+",
+              "explanation": "It starts at USD 29 per month for each account."
+            },
+            {
+              "id": "c",
+              "text": "AWS Enterprise Support",
+              "explanation": "It starts at USD 5,000 per month."
+            },
+            {
+              "id": "d",
+              "text": "AWS Unified Operations",
+              "explanation": "It starts at USD 50,000 per month."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The plan that comes with every account."
+        },
+        {
+          "id": "C-4.3.3-02",
+          "objectiveIds": [
+            "4.3.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/premiumsupport/plans/unified-operations/",
+            "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A payment company runs a system that must never stop. It wants AWS to monitor the system day and night and to react within 5 minutes to a critical failure. Which plan fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "AWS Unified Operations",
+              "explanation": "It includes monitoring of critical workloads and the 5-minute response."
+            },
+            {
+              "id": "b",
+              "text": "AWS Enterprise Support",
+              "explanation": "It has a TAM and a 15-minute response for critical cases."
+            },
+            {
+              "id": "c",
+              "text": "AWS Business Support+",
+              "explanation": "The response for critical cases is under 30 minutes."
+            },
+            {
+              "id": "d",
+              "text": "Basic Support",
+              "explanation": "It has no technical cases."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Five minutes, and AWS watches the workload."
+        },
+        {
+          "id": "C-4.3.3-03",
+          "objectiveIds": [
+            "4.3.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/premiumsupport/pricing/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "hard",
+          "stem": "A company has one AWS account with AWS Business Support+. Its AWS charges this month are USD 2,000. The price is USD 29 or 9% of the first USD 10,000 of charges, whichever is greater. What does the support cost this month?",
+          "options": [
+            {
+              "id": "a",
+              "text": "USD 180",
+              "explanation": "9% of USD 2,000 is USD 180, which is greater than USD 29."
+            },
+            {
+              "id": "b",
+              "text": "USD 29",
+              "explanation": "This is the minimum. The percentage gives a higher amount."
+            },
+            {
+              "id": "c",
+              "text": "USD 209",
+              "explanation": "The two amounts are not added. The greater one counts."
+            },
+            {
+              "id": "d",
+              "text": "USD 0",
+              "explanation": "Only Basic Support is free."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Calculate both values and take the greater one."
+        }
+      ]
+    },
+    {
+      "id": "L-4.3.4",
+      "objectiveIds": [
+        "4.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html",
+        "https://docs.aws.amazon.com/awssupport/latest/user/cost-optimization-checks.html",
+        "https://aws.amazon.com/premiumsupport/technology/trusted-advisor/",
+        "https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html",
+        "https://docs.aws.amazon.com/health/latest/ug/aws-health-dashboard-status.html",
+        "https://docs.aws.amazon.com/health/latest/ug/aws-health-account-views.html",
+        "https://docs.aws.amazon.com/health/latest/ug/health-api.html",
+        "https://docs.aws.amazon.com/health/latest/ug/cloudwatch-events-health.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "AWS Trusted Advisor and AWS Health",
+      "minutes": 9,
+      "oneSentence": "**AWS Trusted Advisor** tells you what you can improve in your account. **AWS Health** tells you what happens at AWS and how it affects you.",
+      "whyItMatters": "Both tools show warnings in the console. That makes them easy to mix up. But one looks at **your choices**, and the other looks at **AWS itself**.\n\nThe exam also asks who gets what: the free part, and the part that needs a paid support plan.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Trusted Advisor looks at your account",
+            "text": "It compares your resources with best practices and recommends actions."
+          },
+          {
+            "title": "It has six categories",
+            "text": "Cost optimization, performance, security, fault tolerance, service limits and operational excellence."
+          },
+          {
+            "title": "Know what is free",
+            "text": "Basic Support gets all service limit checks and some checks for security and fault tolerance. All checks, for example those for **cost optimization**, need AWS Business Support+ or higher."
+          },
+          {
+            "title": "AWS Health looks at AWS",
+            "text": "The **AWS Health Dashboard** shows problems of AWS services, planned changes such as maintenance, and other notices."
+          },
+          {
+            "title": "It has two views",
+            "text": "**Service health** is public and shows all services. **Your account health** shows only events that affect your resources."
+          },
+          {
+            "title": "Connect it to your tools",
+            "text": "The **AWS Health API** lets programs read the events. It needs AWS Business Support+ or higher. Events through Amazon EventBridge are available to all."
+          }
+        ],
+        "diagram": {
+          "alt": "Two columns. Trusted Advisor looks at your account and says what you can improve. AWS Health looks at AWS and says what happens and what affects you.",
+          "lines": [
+            "TRUSTED ADVISOR     AWS HEALTH",
+            "-----------------------------------",
+            "looks at YOU        looks at AWS",
+            "\"improve this\"      \"this happens\"",
+            "idle resources      service problems",
+            "open ports          maintenance",
+            "quota almost full   planned changes",
+            "-----------------------------------",
+            "FREE: some checks   FREE: dashboard",
+            "PAID: all checks    PAID: Health API",
+            "(Business Support+ or higher)"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "AWS Trusted Advisor",
+          "meaning": "A service that checks your AWS account against best practices and gives recommendations."
+        },
+        {
+          "term": "AWS Health Dashboard",
+          "meaning": "The page that shows the health of AWS services, and the events that affect your own account. It is free for all."
+        },
+        {
+          "term": "AWS Health API",
+          "meaning": "A way for your own programs to read AWS Health events. It needs AWS Business Support+ or a higher plan."
+        },
+        {
+          "term": "Service limits (quotas)",
+          "meaning": "The maximum number of resources for an account. Trusted Advisor warns you before you reach a limit."
+        },
+        {
+          "term": "Planned change",
+          "meaning": "Work that AWS announces in advance, for example maintenance of the hardware under your instance."
+        }
+      ],
+      "analogy": "Trusted Advisor is a **home inspector** who walks through your house: \"This window is open, and you heat an empty room.\" AWS Health is the **message from the city**: \"The water in your street will be off on Tuesday.\" One difference: the inspector of AWS comes back regularly and automatically.",
+      "onAws": [
+        {
+          "service": "AWS Trusted Advisor",
+          "listStatus": "in-scope",
+          "what": "Recommendations for your account in six categories.",
+          "chooseWhen": "You want to save money, close gaps or avoid limits."
+        },
+        {
+          "service": "AWS Health Dashboard",
+          "listStatus": "in-scope",
+          "what": "Events of AWS services and your resources.",
+          "chooseWhen": "You want to know if AWS has a problem or plans a change."
+        },
+        {
+          "service": "Amazon EventBridge",
+          "listStatus": "in-scope",
+          "what": "Reacts to AWS Health events automatically.",
+          "chooseWhen": "A health event should start a message or a task."
+        },
+        {
+          "service": "AWS Compute Optimizer",
+          "listStatus": "in-scope",
+          "what": "Detailed recommendations for the size of compute resources.",
+          "chooseWhen": "You want the right instance size."
+        },
+        {
+          "service": "Amazon CloudWatch",
+          "listStatus": "in-scope",
+          "what": "Metrics and alarms for your own resources.",
+          "chooseWhen": "You want to watch your application."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "The Health Dashboard is free. To see all Trusted Advisor checks, you pay for a support plan. The recommendations for idle resources can pay for the plan."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "Trusted Advisor gives general advice. It does not know that you keep a public bucket on purpose."
+        },
+        {
+          "aspect": "speed",
+          "text": "The dashboard needs somebody who looks at it. Automatic rules in EventBridge inform your team faster."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"recommendations to reduce cost\", \"idle resources\"",
+            "pointsTo": "AWS Trusted Advisor"
+          },
+          {
+            "clue": "\"approaching a service limit\"",
+            "pointsTo": "AWS Trusted Advisor"
+          },
+          {
+            "clue": "\"scheduled maintenance affects our instances\"",
+            "pointsTo": "AWS Health Dashboard, your account health"
+          },
+          {
+            "clue": "\"is there an AWS outage in this Region?\"",
+            "pointsTo": "AWS Health Dashboard, service health"
+          },
+          {
+            "clue": "\"read health events in our own tool\"",
+            "pointsTo": "AWS Health API, with Business Support+ or higher"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Choosing Trusted Advisor to see an AWS outage.",
+            "truth": "Trusted Advisor looks at your account. Events of AWS are in AWS Health."
+          },
+          {
+            "trap": "Thinking that cost checks are free.",
+            "truth": "Basic Support has service limits and some security and fault tolerance checks. Cost optimization needs a paid plan."
+          },
+          {
+            "trap": "Thinking that the Health Dashboard needs a paid plan.",
+            "truth": "The dashboard is free. The **API** needs a paid plan."
+          },
+          {
+            "trap": "Looking for the \"Personal Health Dashboard\".",
+            "truth": "This is an old name. It is now part of the **AWS Health Dashboard**."
+          },
+          {
+            "trap": "Good engineering, wrong answer: \"Build CloudWatch alarms to notice AWS problems.\"",
+            "truth": "Alarms show that something is wrong. The reason at AWS and the planned maintenance are in AWS Health."
+          }
+        ]
+      },
+      "memoryHook": "**Advisor advises you. Health is about AWS.** An advisor talks about **your** behaviour. A health report talks about the condition of **AWS**.",
+      "rememberThis": [
+        "Trusted Advisor checks your account and gives recommendations.",
+        "AWS Health shows events at AWS and how they affect you.",
+        "All Trusted Advisor checks need Business Support+ or higher.",
+        "The Health Dashboard is free for everyone.",
+        "The Health API needs Business Support+ or higher."
+      ],
+      "altExplanation": "You drive a car to work every day.\n\nA **mechanic** looks at your car and says: \"Your tyres are low, and you carry a heavy box that you do not need. That costs fuel.\" That is **Trusted Advisor**. It talks about **your** car.\n\nThe **traffic radio** says: \"The bridge on your way is closed on Sunday.\" That is **AWS Health**. It talks about the **road**, and the personal view tells you only about the roads that you use.\n\nYou can change your tyres. You cannot repair the bridge, but you can plan another way.",
+      "check": [
+        {
+          "id": "C-4.3.4-01",
+          "objectiveIds": [
+            "4.3.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "What does the AWS Health Dashboard show?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Events of AWS services and how they affect your account",
+              "explanation": "It shows service problems, planned changes and notices."
+            },
+            {
+              "id": "b",
+              "text": "Recommendations to lower the cost of your account",
+              "explanation": "This is a task of AWS Trusted Advisor."
+            },
+            {
+              "id": "c",
+              "text": "The health data of patients in a hospital",
+              "explanation": "The name is about the health of AWS services."
+            },
+            {
+              "id": "d",
+              "text": "Compliance reports of AWS",
+              "explanation": "They are in AWS Artifact."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The health of AWS itself."
+        },
+        {
+          "id": "C-4.3.4-02",
+          "objectiveIds": [
+            "4.3.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/awssupport/latest/user/cost-optimization-checks.html",
+            "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "The owner of a video platform thinks that the company pays for load balancers and databases that nobody uses. The company has AWS Business Support+. Which service gives a list of such idle resources?",
+          "options": [
+            {
+              "id": "a",
+              "text": "AWS Trusted Advisor",
+              "explanation": "Its cost optimization checks find idle and little used resources."
+            },
+            {
+              "id": "b",
+              "text": "AWS Health Dashboard",
+              "explanation": "It shows events of AWS, not unused resources."
+            },
+            {
+              "id": "c",
+              "text": "AWS Budgets",
+              "explanation": "It alerts at a limit, but does not say which resources are idle."
+            },
+            {
+              "id": "d",
+              "text": "AWS Pricing Calculator",
+              "explanation": "It estimates planned resources."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Recommendations about your own resources."
+        },
+        {
+          "id": "C-4.3.4-03",
+          "objectiveIds": [
+            "4.3.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/health/latest/ug/health-api.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "hard",
+          "stem": "A company with Basic Support wants its own monitoring tool to read AWS Health events by calling the AWS Health API. The calls fail. What is the reason?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The AWS Health API needs a paid support plan",
+              "explanation": "AWS Business Support+ or higher is necessary."
+            },
+            {
+              "id": "b",
+              "text": "AWS Health works only in the AWS console",
+              "explanation": "There is an API, but not with every plan."
+            },
+            {
+              "id": "c",
+              "text": "The company must first buy AWS Unified Operations",
+              "explanation": "A lower plan, Business Support+, is enough."
+            },
+            {
+              "id": "d",
+              "text": "AWS Health events are deleted after one hour",
+              "explanation": "Events stay visible much longer."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The dashboard is free. What about the API?"
+        }
+      ]
+    },
+    {
+      "id": "L-4.3.5",
+      "objectiveIds": [
+        "4.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/aup/",
+        "https://docs.aws.amazon.com/abuse-signal/latest/userguide/what-is-service.html",
+        "https://aws.amazon.com/security/vulnerability-reporting/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "AWS Trust and Safety",
+      "minutes": 6,
+      "oneSentence": "If somebody uses AWS resources for spam, attacks or other forbidden things, you send an **abuse report**, and the **AWS Trust and Safety team** handles it.",
+      "whyItMatters": "Anybody can rent a server on AWS, also people with bad plans. If an attack or a phishing mail comes from an AWS address, whom do you tell? Not the normal support, and not the police of AWS, because there is none.\n\nThe exam has a simple pattern here: **abuse that comes from AWS resources** points to Trust and Safety.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Notice the abuse",
+            "text": "For example spam, phishing, port scans, a DDoS attack or malware from an IP address that belongs to AWS."
+          },
+          {
+            "title": "Collect facts",
+            "text": "Write down the IP address or the web address, the date, the time and the time zone, and keep the log lines."
+          },
+          {
+            "title": "Send an abuse report",
+            "text": "Use the abuse form of AWS. For companies with many reports there is also an API. You do not need a support plan."
+          },
+          {
+            "title": "The Trust and Safety team checks it",
+            "text": "AWS decides what happens. It can contact the customer who owns the resource, and it can remove or suspend the content."
+          },
+          {
+            "title": "Do not expect names",
+            "text": "AWS does not tell you who the customer is."
+          },
+          {
+            "title": "If the report is about YOU",
+            "text": "Take it seriously. Perhaps your server was hacked. Find the reason, stop it, and answer AWS."
+          }
+        ],
+        "diagram": {
+          "alt": "An attack comes from an AWS address. The victim sends an abuse report. The Trust and Safety team checks it and contacts the customer who owns the resource, or suspends it.",
+          "lines": [
+            "bad traffic from an AWS address",
+            "        |",
+            "        v",
+            "YOU: collect IP, time, logs",
+            "        |",
+            "        v",
+            "ABUSE REPORT (form or API)",
+            "        |",
+            "        v",
+            "AWS TRUST AND SAFETY TEAM",
+            "        |",
+            "        +--> asks the owner to fix it",
+            "        |",
+            "        +--> can suspend the resource"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "AWS Trust and Safety team",
+          "meaning": "The AWS team that handles reports about the abuse of AWS resources."
+        },
+        {
+          "term": "Abuse report",
+          "meaning": "A message to AWS that says: this AWS resource is used for something forbidden. It contains facts such as the IP address and the time."
+        },
+        {
+          "term": "AWS Acceptable Use Policy",
+          "meaning": "The rules that say what nobody may do with AWS, for example spam, attacks or illegal content."
+        },
+        {
+          "term": "Phishing",
+          "meaning": "A fake message or website that tries to steal passwords or payment data."
+        }
+      ],
+      "analogy": "A car from a rental company blocks your garage. You do not call the mechanic of the company, and you do not repair the car. You tell the **rental company** the number plate and the time. The company knows who rented the car and speaks to this person, but it does not give you the name. One difference: AWS can also take the \"car\" away from a distance.",
+      "onAws": [
+        {
+          "service": "Amazon GuardDuty",
+          "listStatus": "in-scope",
+          "what": "Finds signs of threats in your own account.",
+          "chooseWhen": "You want to see if your own resources are misused."
+        },
+        {
+          "service": "AWS Shield",
+          "listStatus": "in-scope",
+          "what": "Protects your application against DDoS attacks.",
+          "chooseWhen": "You are the target of an attack."
+        },
+        {
+          "service": "AWS Health Dashboard",
+          "listStatus": "in-scope",
+          "what": "Can show abuse notices for your own account.",
+          "chooseWhen": "You want to see messages from AWS about your resources."
+        },
+        {
+          "service": "AWS Support",
+          "listStatus": "in-scope",
+          "what": "Helps with your own account and technical problems.",
+          "chooseWhen": "The problem is not abuse by somebody else."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "speed",
+          "text": "A report with IP address, time and logs can be checked quickly. \"Somebody attacks me\" cannot."
+        },
+        {
+          "aspect": "risk",
+          "text": "A report does not stop the attack at once. Protect yourself too, for example with AWS WAF or AWS Shield."
+        },
+        {
+          "aspect": "cost",
+          "text": "Reporting abuse is free."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"spam from an AWS IP address\"",
+            "pointsTo": "Report to the AWS Trust and Safety team"
+          },
+          {
+            "clue": "\"phishing website hosted on AWS\"",
+            "pointsTo": "Abuse report"
+          },
+          {
+            "clue": "\"AWS resources used for illegal purposes\"",
+            "pointsTo": "AWS Trust and Safety team"
+          },
+          {
+            "clue": "\"port scans or a DDoS attack from EC2 instances\"",
+            "pointsTo": "Abuse report"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Choosing AWS Support or the TAM for abuse from an unknown AWS account.",
+            "truth": "The team for this is **Trust and Safety**."
+          },
+          {
+            "trap": "Mixing up abuse and a vulnerability.",
+            "truth": "A security weakness **in an AWS service** goes to the AWS security team, through vulnerability reporting."
+          },
+          {
+            "trap": "Choosing Trust and Safety because your own bucket is public.",
+            "truth": "That is your configuration. You fix it yourself, with help from Trusted Advisor."
+          },
+          {
+            "trap": "Good engineering, wrong answer: \"Block the IP address in the firewall.\"",
+            "truth": "A good step, but it does not **report** the abuse. If the question asks whom to tell, it is Trust and Safety."
+          }
+        ]
+      },
+      "memoryHook": "**Bad neighbour? Tell the landlord.** The bad neighbour rents from AWS too. AWS is the landlord, and Trust and Safety is the office for complaints.",
+      "rememberThis": [
+        "The Trust and Safety team handles abuse of AWS resources.",
+        "Typical abuse: spam, phishing, malware, port scans, DDoS attacks.",
+        "Report it with an abuse report: IP address, time and logs.",
+        "Everybody can report. No support plan is needed.",
+        "Weaknesses in AWS services go to vulnerability reporting."
+      ],
+      "altExplanation": "You live in a large apartment building. At night, somebody throws rubbish from a window onto your balcony.\n\nYou do not know the person, but you know that the flat belongs to the **same landlord**. You take a photo, note the time, and send it to the landlord's **office for complaints**. The office finds out who lives there and tells them to stop. If they do not stop, they can lose the flat. The office does not tell you the name.\n\nIf one day the landlord writes to **you**, do not be angry. Perhaps somebody came in through your open window and threw the rubbish from there.",
+      "check": [
+        {
+          "id": "C-4.3.5-01",
+          "objectiveIds": [
+            "4.3.5"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/abuse-signal/latest/userguide/what-is-service.html",
+            "https://aws.amazon.com/aup/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which AWS team handles reports about spam or attacks that come from AWS resources?",
+          "options": [
+            {
+              "id": "a",
+              "text": "AWS Trust and Safety team",
+              "explanation": "It checks reports about the abuse of AWS resources."
+            },
+            {
+              "id": "b",
+              "text": "AWS Professional Services",
+              "explanation": "It helps customers with projects."
+            },
+            {
+              "id": "c",
+              "text": "AWS Partner Network",
+              "explanation": "It is the community of partner companies."
+            },
+            {
+              "id": "d",
+              "text": "AWS account and billing support",
+              "explanation": "It answers questions about bills and accounts."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Abuse of AWS resources has its own team."
+        },
+        {
+          "id": "C-4.3.5-02",
+          "objectiveIds": [
+            "4.3.5"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/aup/",
+            "https://docs.aws.amazon.com/abuse-signal/latest/userguide/what-is-service.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A newspaper gets thousands of login attempts from an IP address that belongs to an unknown AWS customer. The newspaper has no AWS account. What can it do to inform AWS?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Send an abuse report with the IP address and logs",
+              "explanation": "Everybody can report abuse. The facts help AWS to find the resource."
+            },
+            {
+              "id": "b",
+              "text": "Buy AWS Business Support+ and open a technical case",
+              "explanation": "A support plan is not needed to report abuse."
+            },
+            {
+              "id": "c",
+              "text": "Ask AWS for the name and address of the customer",
+              "explanation": "AWS does not share customer data with the person who reports."
+            },
+            {
+              "id": "d",
+              "text": "Publish the logs on AWS re:Post",
+              "explanation": "A public site is the wrong place, and it reaches the wrong people."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The abuse comes from the resources of somebody else."
+        },
+        {
+          "id": "C-4.3.5-03",
+          "objectiveIds": [
+            "4.3.5"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/abuse-signal/latest/userguide/what-is-service.html",
+            "https://aws.amazon.com/security/vulnerability-reporting/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "hard",
+          "stem": "A researcher finds two things: (1) a phishing website that runs on an EC2 instance of a stranger, and (2) a possible security weakness in an AWS service itself. Where should the reports go?",
+          "options": [
+            {
+              "id": "a",
+              "text": "(1) abuse report, (2) AWS vulnerability reporting",
+              "explanation": "The first is abuse by a customer. The second is a problem in AWS and has its own contact."
+            },
+            {
+              "id": "b",
+              "text": "(1) AWS vulnerability reporting, (2) abuse report",
+              "explanation": "This is the wrong way round."
+            },
+            {
+              "id": "c",
+              "text": "Both to AWS account and billing support",
+              "explanation": "This team handles bills and accounts."
+            },
+            {
+              "id": "d",
+              "text": "Both to the owner of the EC2 instance",
+              "explanation": "The owner is unknown, and cannot fix an AWS service."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "One is a bad customer, one is a bug of AWS."
+        }
+      ]
+    },
+    {
+      "id": "L-4.3.6",
+      "objectiveIds": [
+        "4.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/partners/",
+        "https://aws.amazon.com/partners/work-with-partners/",
+        "https://aws.amazon.com/partners/services-tiers/",
+        "https://aws.amazon.com/partners/programs/",
+        "https://aws.amazon.com/partners/programs/isv-accelerate/",
+        "https://aws.amazon.com/professional-services/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "The role of AWS Partners",
+      "minutes": 7,
+      "oneSentence": "AWS Partners are companies that build **software** for AWS or offer **services** around AWS. Together they form the **AWS Partner Network (APN)**.",
+      "whyItMatters": "Not every company has people who can move 200 servers to the cloud. And AWS itself does not write software for dentists or hotels. Partners fill both gaps.\n\nIn the exam you see two kinds: the partner that **sells software** and the partner that **does the work**. The words in the question tell you which one is meant.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "The network",
+            "text": "The AWS Partner Network is the global community of companies that work with AWS and use its programs."
+          },
+          {
+            "title": "Independent software vendors (ISVs)",
+            "text": "They make software that runs on AWS or works with it. You often buy it in AWS Marketplace."
+          },
+          {
+            "title": "System integrators and consulting partners",
+            "text": "They plan, build and migrate systems for customers, and connect the parts."
+          },
+          {
+            "title": "Managed service providers",
+            "text": "They run your AWS environment for you after it is built."
+          },
+          {
+            "title": "Quality signs",
+            "text": "AWS checks partners. Service partners have tiers (Select, Advanced, Premier). An **AWS Competency** shows proven skill in one area, for example migration or healthcare."
+          },
+          {
+            "title": "Find one",
+            "text": "Use the AWS Partner Solutions Finder on the AWS website, or AWS Marketplace for products."
+          }
+        ],
+        "diagram": {
+          "alt": "The AWS Partner Network has two branches. Software: ISVs sell products. Services: system integrators build, managed service providers run.",
+          "lines": [
+            "   AWS PARTNER NETWORK (APN)",
+            "        |              |",
+            "        v              v",
+            "    SOFTWARE        SERVICES",
+            "        |              |",
+            "       ISV        system integrator",
+            "  \"buy our         \"we build and",
+            "   product\"         migrate for you\"",
+            "        |              |",
+            "   AWS Market-    managed service",
+            "   place           provider",
+            "                  \"we run it for you\""
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "AWS Partner Network (APN)",
+          "meaning": "The global community of companies that work with AWS to build software or offer services to customers."
+        },
+        {
+          "term": "Independent software vendor (ISV)",
+          "meaning": "A company that makes and sells its own software, for example a CRM system that runs on AWS."
+        },
+        {
+          "term": "System integrator",
+          "meaning": "A company that designs, builds and connects systems for customers, for example a migration to AWS."
+        },
+        {
+          "term": "Managed service provider (MSP)",
+          "meaning": "A company that runs and watches the IT systems of its customers."
+        },
+        {
+          "term": "AWS Competency",
+          "meaning": "A sign that AWS has checked the skill of a partner in an industry or a topic."
+        }
+      ],
+      "analogy": "You build a house. The **ISV** sells you a ready kitchen: a product. The **system integrator** is the building company that puts kitchen, pipes and power together. The **managed service provider** is the caretaker who looks after the house later. One difference: one partner company can have several of these roles.",
+      "onAws": [
+        {
+          "service": "AWS Marketplace",
+          "listStatus": "in-scope",
+          "what": "Catalog with products and services of partners and other sellers.",
+          "chooseWhen": "You want to buy software from an ISV."
+        },
+        {
+          "service": "AWS Partner Solutions Finder",
+          "listStatus": "legacy-or-unlisted",
+          "what": "Search tool for partner companies.",
+          "chooseWhen": "You look for a company with experience in your industry."
+        },
+        {
+          "service": "AWS Professional Services",
+          "listStatus": "legacy-or-unlisted",
+          "what": "The consultants of AWS itself. They often work together with partners.",
+          "chooseWhen": "You want experts from AWS for a large project."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "A partner costs money, but your team does not make expensive beginner mistakes."
+        },
+        {
+          "aspect": "speed",
+          "text": "A partner who has done 50 migrations is faster than a team that does its first one."
+        },
+        {
+          "aspect": "risk",
+          "text": "You depend on another company. Make sure that your own team learns enough to take over."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "A tier or a Competency is checked by AWS. It is a better sign than an advertisement."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"sells software that runs on AWS\"",
+            "pointsTo": "Independent software vendor (ISV)"
+          },
+          {
+            "clue": "\"a company that designs and builds the migration for us\"",
+            "pointsTo": "System integrator or consulting partner"
+          },
+          {
+            "clue": "\"runs our AWS environment for us\"",
+            "pointsTo": "Managed service provider"
+          },
+          {
+            "clue": "\"global community of companies that work with AWS\"",
+            "pointsTo": "AWS Partner Network"
+          },
+          {
+            "clue": "\"find a partner with experience in healthcare\"",
+            "pointsTo": "AWS Partner Solutions Finder, AWS Competency"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Thinking that partners are AWS employees.",
+            "truth": "They are independent companies. The consultants of AWS are **AWS Professional Services**."
+          },
+          {
+            "trap": "Mixing up ISV and system integrator.",
+            "truth": "The ISV sells a **product**. The integrator does a **project**."
+          },
+          {
+            "trap": "Thinking that customers must join the APN to work with a partner.",
+            "truth": "Customers simply hire or buy. The network is for the partner companies."
+          },
+          {
+            "trap": "Good engineering, wrong answer: \"Our engineers can learn it, no partner needed.\"",
+            "truth": "If the question says \"no cloud skills\" and \"soon\", the exam wants a partner."
+          }
+        ]
+      },
+      "memoryHook": "**ISV sells it, SI builds it, MSP runs it.** Three short names, three verbs: sell, build, run.",
+      "rememberThis": [
+        "The APN is the global community of AWS Partners.",
+        "ISV: makes and sells software.",
+        "System integrator: designs, builds and migrates systems.",
+        "Managed service provider: runs the environment for you.",
+        "A Competency shows skill that AWS has checked."
+      ],
+      "altExplanation": "A town wants a new swimming pool.\n\nOne company **sells the water pump**. It makes this one product and sells it to many towns: the independent software vendor. Another company **plans and builds the pool**, and connects the pump, the pipes and the lights: the system integrator. A third company **opens the pool each morning and checks the water**: the managed service provider.\n\nAll three are listed in the **directory of the building association**, and some have a certificate for swimming pools. That is the AWS Partner Network with its Competencies. The association itself is AWS, and it has a few builders of its own.",
+      "check": [
+        {
+          "id": "C-4.3.6-01",
+          "objectiveIds": [
+            "4.3.6"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/partners/programs/isv-accelerate/",
+            "https://aws.amazon.com/partners/programs/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "What is an independent software vendor (ISV) in the AWS Partner Network?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A company that makes and sells software that runs on or works with AWS",
+              "explanation": "The product is the business of an ISV."
+            },
+            {
+              "id": "b",
+              "text": "An AWS employee who writes software for customers",
+              "explanation": "Partners are independent companies, not AWS employees."
+            },
+            {
+              "id": "c",
+              "text": "A customer who buys software in AWS Marketplace",
+              "explanation": "This is the buyer."
+            },
+            {
+              "id": "d",
+              "text": "A team that checks the bills of an account",
+              "explanation": "This has nothing to do with software vendors."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The V means that it sells something."
+        },
+        {
+          "id": "C-4.3.6-02",
+          "objectiveIds": [
+            "4.3.6"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/partners/services-tiers/",
+            "https://aws.amazon.com/partners/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A shipping company has no cloud skills. It wants another company to design the target system, move its applications and connect them with the old warehouse software. Which kind of AWS Partner fits BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "System integrator",
+              "explanation": "It designs, builds and connects systems for customers."
+            },
+            {
+              "id": "b",
+              "text": "Independent software vendor",
+              "explanation": "It sells its own software product."
+            },
+            {
+              "id": "c",
+              "text": "AWS Marketplace",
+              "explanation": "It is a catalog, not a company that does projects."
+            },
+            {
+              "id": "d",
+              "text": "AWS Training Partner",
+              "explanation": "It teaches people. The company wants somebody who does the work."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Design, move and connect."
+        },
+        {
+          "id": "C-4.3.6-03",
+          "objectiveIds": [
+            "4.3.6"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/partners/",
+            "https://aws.amazon.com/professional-services/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "Which statement about AWS Partners and AWS Professional Services is correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Partners are independent, Professional Services belongs to AWS",
+              "explanation": "Both can help with projects, and they often work together."
+            },
+            {
+              "id": "b",
+              "text": "Both are teams of AWS employees",
+              "explanation": "Partners do not belong to AWS."
+            },
+            {
+              "id": "c",
+              "text": "Partners work for free, but Professional Services is a paid offer",
+              "explanation": "Both are paid work."
+            },
+            {
+              "id": "d",
+              "text": "Partners sell hardware, Professional Services sells software",
+              "explanation": "Neither description is right."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Who employs the experts?"
+        }
+      ]
+    },
+    {
+      "id": "L-4.3.7",
+      "objectiveIds": [
+        "4.3.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html",
+        "https://aws.amazon.com/partners/",
+        "https://aws.amazon.com/partners/training/",
+        "https://aws.amazon.com/partners/programs/solution-provider/",
+        "https://aws.amazon.com/partners/funding/",
+        "https://aws.amazon.com/partners/services-tiers/",
+        "https://aws.amazon.com/partners/programs/isv-accelerate/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Benefits of being an AWS Partner",
+      "minutes": 6,
+      "oneSentence": "A company that joins the AWS Partner Network gets **training and certification help, events, and volume discounts**, plus support for selling.",
+      "whyItMatters": "In the last objective you saw partners from the side of the customer. Now change the side: **why does a company become a partner?**\n\nIt is a small topic, and the exam guide names three benefits. You need to know them, and you must not mix them up with the benefits of normal customers.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Register",
+            "text": "A company signs up in AWS Partner Central, the portal for partners. Joining is free. Higher levels have conditions and a yearly fee."
+          },
+          {
+            "title": "Train the team",
+            "text": "Partners get their own courses in AWS Skill Builder and help to prepare for certifications."
+          },
+          {
+            "title": "Meet at events",
+            "text": "There are webinars, workshops and partner events, for example AWS PartnerCast."
+          },
+          {
+            "title": "Buy AWS at a discount",
+            "text": "Partners that resell AWS services in the AWS Solution Provider Program earn discounts. This is what the exam guide calls partner volume discounts."
+          },
+          {
+            "title": "Sell together with AWS",
+            "text": "AWS offers marketing help, funding programs and co-selling."
+          },
+          {
+            "title": "Show a badge",
+            "text": "A partner that meets the conditions can use a badge and is easier to find for customers."
+          }
+        ],
+        "diagram": {
+          "alt": "A company joins the network and gets five things: training, events, discounts, funding and co-selling, and a badge.",
+          "lines": [
+            "COMPANY --> joins the APN",
+            "              |",
+            "   +----------+----------+",
+            "   |          |          |",
+            "   v          v          v",
+            "TRAINING    EVENTS    DISCOUNTS",
+            "and cert.   webinars  for AWS",
+            "help        workshops resale",
+            "   |          |          |",
+            "   +----------+----------+",
+            "              |",
+            "              v",
+            "  also: funding, co-selling, badge"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Partner training and certification",
+          "meaning": "Courses only for partners, and help to prepare employees for AWS Certifications."
+        },
+        {
+          "term": "Partner events",
+          "meaning": "Webinars, workshops and meetings where partners learn and make contacts."
+        },
+        {
+          "term": "Partner volume discounts",
+          "meaning": "Lower prices for partners that buy and resell AWS services in larger amounts."
+        },
+        {
+          "term": "AWS Partner Central",
+          "meaning": "The website where partners manage their profile, training and programs."
+        },
+        {
+          "term": "Co-selling",
+          "meaning": "AWS and the partner work together to win a customer."
+        }
+      ],
+      "analogy": "A sports shop joins the dealer program of a shoe brand. The sellers get product training, an invitation to the yearly fair, better prices for large orders, and a sign \"official dealer\" for the window. One difference: many AWS Partners do not resell anything. They earn money with their own software or with projects.",
+      "onAws": [
+        {
+          "service": "AWS Marketplace",
+          "listStatus": "in-scope",
+          "what": "A place where partners can sell their software.",
+          "chooseWhen": "A partner wants to reach many AWS customers."
+        },
+        {
+          "service": "AWS Skill Builder",
+          "listStatus": "legacy-or-unlisted",
+          "what": "The online training of AWS, with special courses for partners.",
+          "chooseWhen": "Employees need to learn AWS."
+        },
+        {
+          "service": "AWS Partner Central",
+          "listStatus": "legacy-or-unlisted",
+          "what": "The portal for partners.",
+          "chooseWhen": "A company wants to join or manage its status."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Joining is free. The Select, Advanced and Premier tiers have a yearly fee, and people must be trained and certified."
+        },
+        {
+          "aspect": "speed",
+          "text": "The benefits grow with the tier. A new partner does not get everything on the first day."
+        },
+        {
+          "aspect": "risk",
+          "text": "A status must be kept. If certified employees leave, the partner may no longer meet the conditions."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"benefit of being an AWS Partner\"",
+            "pointsTo": "Training, events, volume discounts"
+          },
+          {
+            "clue": "\"a company that resells AWS services wants lower prices\"",
+            "pointsTo": "Partner volume discounts"
+          },
+          {
+            "clue": "\"courses only for partners\"",
+            "pointsTo": "Partner training and certification"
+          },
+          {
+            "clue": "\"AWS and a software company sell together\"",
+            "pointsTo": "Co-selling, for example AWS ISV Accelerate"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Mixing up partner volume discounts and consolidated billing.",
+            "truth": "Consolidated billing combines the usage of **your own** accounts. Every customer can use it. Partner discounts are for partners that **resell**."
+          },
+          {
+            "trap": "Thinking that certifications are given to partners for free without an exam.",
+            "truth": "Employees get help to prepare. They still take the exam."
+          },
+          {
+            "trap": "Thinking that partners get free AWS usage without limit.",
+            "truth": "There are funding programs and credits, with conditions."
+          },
+          {
+            "trap": "Good engineering, wrong answer: \"Become a partner to get technical support.\"",
+            "truth": "Technical support for your own systems comes from an AWS Support plan."
+          }
+        ]
+      },
+      "memoryHook": "**Partners get T.E.D.: Training, Events, Discounts.** Three letters for the three benefits of the exam guide.",
+      "rememberThis": [
+        "Three benefits in the exam guide: training and certification, events, volume discounts.",
+        "The discounts are for partners that resell AWS services.",
+        "More benefits: funding, co-selling, a badge.",
+        "Joining is free. Higher tiers have conditions and a fee.",
+        "Volume discounts for normal customers come from tiered prices and consolidated billing."
+      ],
+      "altExplanation": "You run a small bakery and buy flour from a big mill. The mill offers you to become an **official partner**.\n\nYour bakers may visit the **courses of the mill**. You are invited to the **yearly bakers' meeting**, where you find new ideas and customers. If you sell the flour in your shop under the name of the mill, you get a **better price for large amounts**. And you may put the **sign of the mill** in your window.\n\nA normal customer who only bakes bread at home gets none of this. This customer can still pay less by buying a bigger bag: that is the normal volume price for everyone.",
+      "check": [
+        {
+          "id": "C-4.3.7-01",
+          "objectiveIds": [
+            "4.3.7"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/partners/training/",
+            "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which of these is a benefit of being an AWS Partner?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Training that is only for partners",
+              "explanation": "Partners have their own courses and help for certification."
+            },
+            {
+              "id": "b",
+              "text": "Free use of all AWS services",
+              "explanation": "Partners pay for usage. There are only certain credits and funding programs."
+            },
+            {
+              "id": "c",
+              "text": "Access to the data centers of AWS",
+              "explanation": "Partners do not enter the data centers for this reason."
+            },
+            {
+              "id": "d",
+              "text": "The right to change the prices of AWS services for all customers",
+              "explanation": "AWS sets its prices."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Think of training, events and discounts."
+        },
+        {
+          "id": "C-4.3.7-02",
+          "objectiveIds": [
+            "4.3.7"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/partners/programs/solution-provider/",
+            "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A company sells AWS services to small firms as part of its own packages. It wants to earn money with the difference between its own purchase price and the sale. Which partner benefit helps it directly?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Partner volume discounts",
+              "explanation": "Partners that resell AWS services can earn discounts."
+            },
+            {
+              "id": "b",
+              "text": "Partner training",
+              "explanation": "It improves skills, but does not lower the purchase price."
+            },
+            {
+              "id": "c",
+              "text": "Partner events",
+              "explanation": "They bring contacts and knowledge."
+            },
+            {
+              "id": "d",
+              "text": "The AWS Free Tier",
+              "explanation": "It is an offer to try AWS, not to resell it."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "It buys and sells again."
+        },
+        {
+          "id": "C-4.3.7-03",
+          "objectiveIds": [
+            "4.3.7"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html",
+            "https://aws.amazon.com/partners/programs/solution-provider/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "hard",
+          "stem": "A retail group has 10 AWS accounts for its own shops. A consultant says: \"You get volume discounts only if you become an AWS Partner.\" What is correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It can combine its usage with consolidated billing",
+              "explanation": "Every customer can reach the lower price tiers with an organization."
+            },
+            {
+              "id": "b",
+              "text": "The consultant is right, because only partners get volume prices",
+              "explanation": "Volume tiers are open to all customers."
+            },
+            {
+              "id": "c",
+              "text": "The group must open a shop in AWS Marketplace first",
+              "explanation": "Selling in AWS Marketplace is not a condition."
+            },
+            {
+              "id": "d",
+              "text": "Volume discounts exist only in AWS Enterprise Support",
+              "explanation": "Support plans do not decide the volume tiers."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Does the group resell AWS, or only use it?"
+        }
+      ]
+    },
+    {
+      "id": "L-4.3.8",
+      "objectiveIds": [
+        "4.3.8"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html",
+        "https://docs.aws.amazon.com/marketplace/latest/buyerguide/private-marketplace-current.html",
+        "https://docs.aws.amazon.com/marketplace/latest/buyerguide/procurement-insights.html",
+        "https://aws.amazon.com/marketplace/features",
+        "https://docs.aws.amazon.com/license-manager/latest/userguide/granted-licenses.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "What AWS Marketplace offers",
+      "minutes": 8,
+      "oneSentence": "AWS Marketplace is more than a shop: it also helps a company to **control the cost**, set **rules** for what may be bought, and manage the **right to use** the software.",
+      "whyItMatters": "In Domain 2 you met AWS Marketplace as a place to buy security products. Here the exam looks at the company that buys a lot.\n\nImagine 50 teams that all buy software. Who approved it? What does it cost? Who may use which license? The exam guide has three words for this: **cost management, governance and entitlement**.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Find and buy",
+            "text": "Software, data and services from many sellers. The prices can be hourly, monthly, yearly, for several years, or with your own license."
+          },
+          {
+            "title": "Negotiate if it is big",
+            "text": "A seller can make a **private offer** with its own price and terms for your company."
+          },
+          {
+            "title": "Cost management",
+            "text": "The charges are on your AWS bill. You can see them in Cost Explorer, group them with tags, watch them with AWS Budgets, and use the Procurement insights dashboard."
+          },
+          {
+            "title": "Governance",
+            "text": "With **Private Marketplace** you create a catalog of approved products. People in your company can subscribe only to these."
+          },
+          {
+            "title": "Entitlement",
+            "text": "An entitlement is the right to use a product. With AWS License Manager you can share and track these rights across your accounts."
+          },
+          {
+            "title": "Deploy",
+            "text": "Start the software on AWS or use it as a service of the seller."
+          }
+        ],
+        "diagram": {
+          "alt": "A buyer in the company goes through three controls: governance with the approved catalog, entitlement with the right to use, and cost management on the AWS bill.",
+          "lines": [
+            "     AWS MARKETPLACE",
+            "   software, data, services",
+            "             |",
+            "             v",
+            " GOVERNANCE   What may we buy?",
+            "   Private Marketplace",
+            "             |",
+            "             v",
+            " ENTITLEMENT  Who may use it?",
+            "   AWS License Manager",
+            "             |",
+            "             v",
+            " COST MGMT    What do we pay?",
+            "   AWS bill, Budgets, Cost Explorer"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "AWS Marketplace",
+          "meaning": "A catalog with software, data and services from many sellers, paid with the AWS bill."
+        },
+        {
+          "term": "Cost management",
+          "meaning": "Seeing and controlling the spending. For AWS Marketplace, you use the AWS bill, Cost Explorer, AWS Budgets, tags and the Procurement insights dashboard."
+        },
+        {
+          "term": "Governance",
+          "meaning": "Rules about what people in the company may buy. Private Marketplace is the feature for this."
+        },
+        {
+          "term": "Entitlement",
+          "meaning": "The right to use a product that you bought. AWS License Manager can share and track it across accounts."
+        },
+        {
+          "term": "Private Marketplace",
+          "meaning": "Your own version of the catalog that has only the products that your company has approved."
+        },
+        {
+          "term": "Private offer",
+          "meaning": "A special price and special terms from a seller for one buyer."
+        }
+      ],
+      "analogy": "Think of a company canteen card. The company decides **which shops accept the card**: governance. Each employee has a card or does not have one: entitlement. At the end of the month there is **one list of all payments**: cost management. One difference: with AWS Marketplace, a single purchase can be a contract for three years, not a sandwich.",
+      "onAws": [
+        {
+          "service": "AWS Marketplace",
+          "listStatus": "in-scope",
+          "what": "Catalog for software, data and services of many sellers.",
+          "chooseWhen": "You need software that is not an AWS service."
+        },
+        {
+          "service": "AWS License Manager",
+          "listStatus": "in-scope",
+          "what": "Tracks licenses and shares entitlements across accounts.",
+          "chooseWhen": "Several accounts should use one purchase."
+        },
+        {
+          "service": "AWS Budgets",
+          "listStatus": "in-scope",
+          "what": "Alerts at a spending limit, also for AWS Marketplace.",
+          "chooseWhen": "You want a limit for software costs."
+        },
+        {
+          "service": "AWS Service Catalog",
+          "listStatus": "in-scope",
+          "what": "Catalog of approved **own** templates for AWS resources.",
+          "chooseWhen": "Teams should start only approved AWS setups."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "One bill and private offers can save money and work. The AWS resources that the software uses are charged in addition."
+        },
+        {
+          "aspect": "speed",
+          "text": "Without rules, everybody buys quickly. With Private Marketplace, somebody must approve new products first."
+        },
+        {
+          "aspect": "risk",
+          "text": "Without governance, teams can accept license terms that nobody in the company has read."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"approved third-party software only\"",
+            "pointsTo": "Private Marketplace in AWS Marketplace"
+          },
+          {
+            "clue": "\"distribute licenses to other accounts\"",
+            "pointsTo": "Entitlements with AWS License Manager"
+          },
+          {
+            "clue": "\"software charges on the AWS bill\"",
+            "pointsTo": "AWS Marketplace"
+          },
+          {
+            "clue": "\"negotiated price from a software seller\"",
+            "pointsTo": "Private offer"
+          },
+          {
+            "clue": "\"buy software, data or professional services from others\"",
+            "pointsTo": "AWS Marketplace"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Mixing up AWS Marketplace and AWS Service Catalog.",
+            "truth": "Marketplace has products of **other companies**. Service Catalog has **your own** approved templates."
+          },
+          {
+            "trap": "Thinking that AWS Marketplace sells only software for servers.",
+            "truth": "It also has SaaS, data, machine learning products and professional services."
+          },
+          {
+            "trap": "Thinking that an entitlement is a discount.",
+            "truth": "It is the **right to use** a product."
+          },
+          {
+            "trap": "Good engineering, wrong answer: \"Forbid AWS Marketplace with an IAM policy.\"",
+            "truth": "This blocks everything. If teams should buy **approved** products, use Private Marketplace."
+          }
+        ]
+      },
+      "memoryHook": "**C.G.E.: Cost, Governance, Entitlement. \"Can we pay it? Good to buy? Entitled to use?\"** Three questions, three functions.",
+      "rememberThis": [
+        "AWS Marketplace: software, data and services from many sellers.",
+        "Cost management: one AWS bill, Budgets, Cost Explorer, tags.",
+        "Governance: Private Marketplace with approved products.",
+        "Entitlement: the right to use a product, shared with License Manager.",
+        "Own approved AWS templates are in AWS Service Catalog, not here."
+      ],
+      "altExplanation": "A school has 40 teachers. All of them want to buy learning software.\n\nThe head teacher makes a **list of allowed programs**. Teachers can order only from this list: **governance**. The school buys 200 licenses of a maths program and decides that classes 5 and 6 may use them: **entitlement**. At the end of the month, the office gets **one bill** and sees how much each class spent: **cost management**.\n\nWithout these three things, every teacher would order something else, nobody would know who has a license, and 40 bills would arrive. AWS Marketplace is the shop **and** the tools for the office.",
+      "check": [
+        {
+          "id": "C-4.3.8-01",
+          "objectiveIds": [
+            "4.3.8"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/marketplace/latest/buyerguide/private-marketplace-current.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which feature of AWS Marketplace lets a company offer its teams only approved third-party products?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Private Marketplace",
+              "explanation": "The administrator creates a catalog with approved products."
+            },
+            {
+              "id": "b",
+              "text": "Private offer",
+              "explanation": "It is a special price from a seller for one buyer."
+            },
+            {
+              "id": "c",
+              "text": "Free trial",
+              "explanation": "It lets you test a product for some time."
+            },
+            {
+              "id": "d",
+              "text": "AWS Free Tier",
+              "explanation": "It is an offer for AWS services."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "A private version of the catalog."
+        },
+        {
+          "id": "C-4.3.8-02",
+          "objectiveIds": [
+            "4.3.8"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/license-manager/latest/userguide/granted-licenses.html",
+            "https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "The headquarters of a company buys a software product in AWS Marketplace. Ten member accounts should use it, and the company wants to track this in one place. Which AWS service helps to share the entitlements?",
+          "options": [
+            {
+              "id": "a",
+              "text": "AWS License Manager",
+              "explanation": "It can distribute and track the right to use products across accounts."
+            },
+            {
+              "id": "b",
+              "text": "AWS Cost Explorer",
+              "explanation": "It shows costs, but does not share licenses."
+            },
+            {
+              "id": "c",
+              "text": "Amazon Cognito",
+              "explanation": "It manages the login of application users."
+            },
+            {
+              "id": "d",
+              "text": "AWS Artifact",
+              "explanation": "It has compliance reports and agreements."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Entitlement means the right to use, so think of licenses."
+        },
+        {
+          "id": "C-4.3.8-03",
+          "objectiveIds": [
+            "4.3.8"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/marketplace/latest/buyerguide/private-marketplace-current.html",
+            "https://docs.aws.amazon.com/servicecatalog/latest/adminguide/introduction.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A company wants (1) a catalog of approved software from other vendors and (2) a catalog of its own approved templates for AWS resources. Which services fit?",
+          "options": [
+            {
+              "id": "a",
+              "text": "(1) Private Marketplace, (2) AWS Service Catalog",
+              "explanation": "The first has products of sellers. The second has the company's own templates."
+            },
+            {
+              "id": "b",
+              "text": "(1) AWS Service Catalog, (2) Private Marketplace",
+              "explanation": "This is the wrong way round."
+            },
+            {
+              "id": "c",
+              "text": "(1) AWS Artifact, (2) AWS Config",
+              "explanation": "Artifact has compliance documents, and Config records settings."
+            },
+            {
+              "id": "d",
+              "text": "(1) AWS Partner Central, (2) AWS Budgets",
+              "explanation": "Partner Central is a portal for partners, and Budgets watches costs."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Products of others, or own templates?"
+        }
+      ]
+    },
+    {
+      "id": "L-4.3.9",
+      "objectiveIds": [
+        "4.3.9"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/professional-services/",
+        "https://aws.amazon.com/blogs/training-and-certification/engaging-a-solutions-architect/",
+        "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html",
+        "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Technical help from AWS: people and teams",
+      "minutes": 7,
+      "oneSentence": "**AWS solutions architects** give advice on your design, **AWS Professional Services** does paid projects with you, and **AWS Support** helps when something does not work.",
+      "whyItMatters": "AWS has several groups of technical people, and their names do not explain much. A manager asks: \"Who from AWS can help us?\" The right answer depends on the **type of help**: advice, hands, or repair.\n\nThe exam gives you a short story and expects the right group.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "You need advice for a design",
+            "text": "**AWS solutions architects** explain services, draw an architecture with you and do a Well-Architected review. AWS describes them as a free resource."
+          },
+          {
+            "title": "You need people who do the work",
+            "text": "**AWS Professional Services** is a team of AWS consultants. It helps large projects such as migrations, for a fee."
+          },
+          {
+            "title": "Something is broken",
+            "text": "**AWS Support** answers technical cases. You need a paid support plan."
+          },
+          {
+            "title": "You want one contact who knows you",
+            "text": "The **Technical Account Manager** is part of AWS Enterprise Support and AWS Unified Operations."
+          },
+          {
+            "title": "You want an outside company",
+            "text": "**AWS Partners** also build, migrate and run systems. They often work together with AWS Professional Services."
+          },
+          {
+            "title": "You want to read or ask for free",
+            "text": "Use the documentation, Prescriptive Guidance or AWS re:Post."
+          }
+        ],
+        "diagram": {
+          "alt": "Three needs, three groups. Advice: solutions architects. Project work: Professional Services or a partner. Something is broken: AWS Support.",
+          "lines": [
+            "YOU NEED ...        ASK ...",
+            "----------------------------------",
+            "ADVICE              solutions",
+            "on a design         architect",
+            "                    (free)",
+            "HANDS               Professional",
+            "for a big project   Services (paid)",
+            "                    or a partner",
+            "REPAIR              AWS Support",
+            "of a problem        (support plan)",
+            "----------------------------------"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "AWS Professional Services",
+          "meaning": "The team of AWS consultants that helps customers with large cloud projects, as a paid service."
+        },
+        {
+          "term": "AWS solutions architects",
+          "meaning": "AWS experts who advise customers on design and best practices and show how services fit together."
+        },
+        {
+          "term": "Technical Account Manager (TAM)",
+          "meaning": "A named AWS expert for customers with AWS Enterprise Support or AWS Unified Operations."
+        },
+        {
+          "term": "Well-Architected review",
+          "meaning": "A conversation about your workload, based on the best practices of the AWS Well-Architected Framework."
+        },
+        {
+          "term": "AWS Managed Services",
+          "meaning": "A team of AWS that operates your infrastructure for you, for a fee. It is not in the list of the exam guide."
+        }
+      ],
+      "analogy": "You plan a kitchen. The **planner in the shop** draws it with you and gives ideas, for free: the solutions architect. The **installation team** builds it, and you pay for the work: Professional Services. When the oven stops working, you call the **repair hotline**: AWS Support. One difference: the planner of AWS also tells the factory which new functions customers want.",
+      "onAws": [
+        {
+          "service": "AWS Professional Services",
+          "listStatus": "legacy-or-unlisted",
+          "what": "Paid consultants of AWS.",
+          "chooseWhen": "A large project needs experienced AWS people."
+        },
+        {
+          "service": "AWS Support",
+          "listStatus": "in-scope",
+          "what": "Help with technical problems.",
+          "chooseWhen": "Something does not work as expected."
+        },
+        {
+          "service": "AWS Well-Architected Tool",
+          "listStatus": "in-scope",
+          "what": "Review your workload yourself.",
+          "chooseWhen": "You want to prepare or replace a talk with an architect."
+        },
+        {
+          "service": "AWS Managed Services",
+          "listStatus": "legacy-or-unlisted",
+          "what": "AWS operates your infrastructure.",
+          "chooseWhen": "You do not want to run it yourself."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Advice from a solutions architect is free. Professional Services is a paid project. Support is a monthly plan."
+        },
+        {
+          "aspect": "speed",
+          "text": "For a running failure, only AWS Support has response times. An architect or a consultant is not a hotline."
+        },
+        {
+          "aspect": "risk",
+          "text": "Consultants leave at the end of the project. Plan time for your own team to learn."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"guidance on architecture and best practices from AWS\"",
+            "pointsTo": "AWS solutions architects"
+          },
+          {
+            "clue": "\"AWS team helps to carry out a large migration, for a fee\"",
+            "pointsTo": "AWS Professional Services"
+          },
+          {
+            "clue": "\"designated contact in a support plan\"",
+            "pointsTo": "Technical Account Manager"
+          },
+          {
+            "clue": "\"technical problem with a running service\"",
+            "pointsTo": "AWS Support"
+          },
+          {
+            "clue": "\"independent company\"",
+            "pointsTo": "AWS Partner"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Mixing up Professional Services and AWS Support.",
+            "truth": "Professional Services does **projects**. Support solves **problems**."
+          },
+          {
+            "trap": "Thinking that Professional Services is part of a support plan.",
+            "truth": "It is a separate paid service."
+          },
+          {
+            "trap": "Mixing up a TAM and a solutions architect.",
+            "truth": "The TAM comes with Enterprise Support or higher, and follows your operation. The architect advises on design."
+          },
+          {
+            "trap": "Good engineering, wrong answer: \"We have seniors, they can design it.\"",
+            "truth": "If the question asks **who at AWS** can advise on the design, it is a solutions architect."
+          }
+        ]
+      },
+      "memoryHook": "**Architects advise, Professionals perform, Support solves.** A-A, P-P, S-S: each group starts with the same letter as its verb.",
+      "rememberThis": [
+        "Solutions architects: advice on design, free.",
+        "Professional Services: AWS consultants for projects, paid.",
+        "AWS Support: technical problems, with a paid plan.",
+        "A TAM comes with Enterprise Support or Unified Operations.",
+        "Partners are independent companies, not AWS teams."
+      ],
+      "altExplanation": "You want to run your first marathon.\n\nA friendly **trainer of the running shop** looks at your plan, explains what is good, and draws a better one. It costs nothing: that is the **solutions architect**.\n\nThen you pay a **professional coach** who runs with you for three months until you reach the goal: **Professional Services**. When the project is over, the coach leaves.\n\nDuring the race your knee hurts. You go to the **medical tent**, not to the coach: that is **AWS Support**. And if you have the best medical contract, there is a doctor who has known your knee for years: the **Technical Account Manager**.",
+      "check": [
+        {
+          "id": "C-4.3.9-01",
+          "objectiveIds": [
+            "4.3.9"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/professional-services/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "What is AWS Professional Services?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A paid team of AWS consultants",
+              "explanation": "It helps to design, build and migrate."
+            },
+            {
+              "id": "b",
+              "text": "A free website with questions and answers",
+              "explanation": "This is AWS re:Post."
+            },
+            {
+              "id": "c",
+              "text": "The team that handles abuse reports",
+              "explanation": "This is the AWS Trust and Safety team."
+            },
+            {
+              "id": "d",
+              "text": "A catalog for software of other vendors",
+              "explanation": "This is AWS Marketplace."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Professional consultants, employed by AWS."
+        },
+        {
+          "id": "C-4.3.9-02",
+          "objectiveIds": [
+            "4.3.9"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/blogs/training-and-certification/engaging-a-solutions-architect/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A furniture company has a first design for its new web shop on AWS. Before it builds anything, it wants an AWS expert to look at the design and explain best practices, without a paid project. Who fits BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "An AWS solutions architect",
+              "explanation": "Solutions architects advise on design, for example with a Well-Architected review."
+            },
+            {
+              "id": "b",
+              "text": "AWS Professional Services",
+              "explanation": "It does paid projects. The company wants only advice."
+            },
+            {
+              "id": "c",
+              "text": "The AWS Trust and Safety team",
+              "explanation": "It handles abuse of AWS resources."
+            },
+            {
+              "id": "d",
+              "text": "AWS account and billing support",
+              "explanation": "It answers questions about bills and accounts."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Advice on a design, no paid project."
+        },
+        {
+          "id": "C-4.3.9-03",
+          "objectiveIds": [
+            "4.3.9"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/professional-services/",
+            "https://aws.amazon.com/blogs/training-and-certification/engaging-a-solutions-architect/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A company has two needs: (1) AWS consultants who carry out a data center migration with its team, and (2) fast help when a running database fails. Which AWS teams fit?",
+          "options": [
+            {
+              "id": "a",
+              "text": "(1) AWS Professional Services, (2) AWS Support",
+              "explanation": "One is a project, the other is a technical problem."
+            },
+            {
+              "id": "b",
+              "text": "(1) AWS Support, (2) AWS Professional Services",
+              "explanation": "Support does not carry out migrations, and consultants are not a hotline."
+            },
+            {
+              "id": "c",
+              "text": "(1) AWS Trust and Safety, (2) AWS Partner Network",
+              "explanation": "The first handles abuse, and the second is a community of companies."
+            },
+            {
+              "id": "d",
+              "text": "(1) AWS Marketplace, (2) AWS Artifact",
+              "explanation": "A catalog and a source of compliance documents."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "A project and a repair."
+        }
+      ]
+    }
+  ]
 }

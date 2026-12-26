@@ -1,6 +1,1594 @@
 {
   "schemaVersion": 1,
   "taskId": "4.2",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "L-4.2.1",
+      "objectiveIds": [
+        "4.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-controls.html",
+        "https://aws.amazon.com/aws-cost-management/aws-budgets/pricing/",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-forecast.html",
+        "https://aws.amazon.com/aws-cost-management/aws-cost-explorer/pricing/",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "AWS Budgets and Cost Explorer",
+      "minutes": 10,
+      "oneSentence": "**AWS Budgets** warns you when costs or usage pass a limit. **AWS Cost Explorer** shows you with graphs where the money went and where it is going.",
+      "whyItMatters": "Cloud costs come from many small decisions. One forgotten server or one new feature can change the bill. You need two things: an **alarm** and a **map**.\n\nYou must be able to tell them apart. Both tools work with the same cost data and both can use a forecast, so the difference is easy to miss: Budgets **tells you**, Cost Explorer **lets you look**.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Set a budget",
+            "text": "In AWS Budgets, choose what to watch: cost, usage, or how well your Reserved Instances and Savings Plans are used."
+          },
+          {
+            "title": "Choose the limit and the alert",
+            "text": "For example USD 1,000 per month, with an alert at 80%. The alert can use the **actual** or the **forecasted** amount."
+          },
+          {
+            "title": "Get the message",
+            "text": "AWS Budgets sends an email or a message through Amazon SNS. The data is updated up to three times a day."
+          },
+          {
+            "title": "Add an action if needed",
+            "text": "A budget action can apply an IAM or service control policy, or stop certain EC2 and RDS instances. It runs automatically or after your approval."
+          },
+          {
+            "title": "Find the reason",
+            "text": "Open Cost Explorer. Group the costs by service, account, Region or tag, and compare months."
+          },
+          {
+            "title": "Look forward",
+            "text": "Cost Explorer shows about the last 13 months, makes a forecast for up to 18 months, and recommends Reserved Instances and Savings Plans."
+          }
+        ],
+        "diagram": {
+          "alt": "Cost data goes to two tools. AWS Budgets compares it with a limit and sends an alert or runs an action. Cost Explorer shows graphs, filters and a forecast.",
+          "lines": [
+            "        COST AND USAGE DATA",
+            "          |              |",
+            "          v              v",
+            "    AWS BUDGETS     COST EXPLORER",
+            "    \"Tell me when\"  \"Show me why\"",
+            "          |              |",
+            "     limit passed    graphs, filters,",
+            "          |          past + forecast",
+            "          v              |",
+            "    email, SNS,          v",
+            "    or an action   you find the reason"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "AWS Budgets",
+          "meaning": "A service where you set a limit for cost, usage or the use of commitments, and get an alert when it is passed or expected to be passed."
+        },
+        {
+          "term": "AWS Cost Explorer",
+          "meaning": "A tool to view and analyze your costs and usage with graphs, filters and forecasts."
+        },
+        {
+          "term": "Budget action",
+          "meaning": "Something that AWS Budgets does when a limit is passed, for example applying a policy or stopping EC2 instances."
+        },
+        {
+          "term": "Forecast",
+          "meaning": "An estimate of future cost from your past usage."
+        },
+        {
+          "term": "AWS Cost Anomaly Detection",
+          "meaning": "A feature that uses machine learning to find unusual spending. You do not set a fixed monthly limit."
+        }
+      ],
+      "analogy": "Your car has two instruments. The **fuel warning light** goes on at a level: AWS Budgets. The **trip computer** shows how much you used, on which road, and how far you can still go: Cost Explorer. One difference: the light of AWS Budgets can also go on **before** the limit, because it looks at the forecast.",
+      "onAws": [
+        {
+          "service": "AWS Budgets",
+          "listStatus": "in-scope",
+          "what": "Limits, alerts and actions for cost and usage.",
+          "chooseWhen": "You want to be told when spending is too high."
+        },
+        {
+          "service": "AWS Cost Explorer",
+          "listStatus": "in-scope",
+          "what": "Graphs of past cost, a forecast, and recommendations for commitments.",
+          "chooseWhen": "You want to understand where the money goes."
+        },
+        {
+          "service": "Amazon SNS",
+          "listStatus": "in-scope",
+          "what": "Sends the alert of a budget to people or systems.",
+          "chooseWhen": "An email to one person is not enough."
+        },
+        {
+          "service": "AWS Cost Anomaly Detection",
+          "listStatus": "legacy-or-unlisted",
+          "what": "Finds unusual spending with machine learning.",
+          "chooseWhen": "You do not know a good limit, but want to hear about surprises."
+        },
+        {
+          "service": "AWS Cost and Usage Report",
+          "listStatus": "in-scope",
+          "what": "The most detailed cost data in files.",
+          "chooseWhen": "Graphs are not detailed enough."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Budget alerts and the Cost Explorer screen are free. The Cost Explorer API costs USD 0.01 per request, hourly detail costs extra, and more than two budgets with actions cost USD 0.10 per day each."
+        },
+        {
+          "aspect": "speed",
+          "text": "The data is not live. Budgets updates up to three times a day, Cost Explorer at least once a day. A sudden jump can pass the limit before the alert arrives."
+        },
+        {
+          "aspect": "risk",
+          "text": "A budget **does not stop** spending by itself. Without an action, it only sends a message."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "A forecast comes from the past. It does not know that you will launch a new product next month."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"notify\", \"alert\", \"when costs exceed\"",
+            "pointsTo": "AWS Budgets"
+          },
+          {
+            "clue": "\"forecasted to exceed the monthly limit\"",
+            "pointsTo": "AWS Budgets"
+          },
+          {
+            "clue": "\"visualize\", \"analyze trends\", \"last months\"",
+            "pointsTo": "AWS Cost Explorer"
+          },
+          {
+            "clue": "\"which service caused the increase?\"",
+            "pointsTo": "AWS Cost Explorer"
+          },
+          {
+            "clue": "\"automatically stop instances when the limit is reached\"",
+            "pointsTo": "AWS Budgets action"
+          },
+          {
+            "clue": "\"recommend Savings Plans from past usage\"",
+            "pointsTo": "AWS Cost Explorer"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Thinking that a budget blocks all new costs at the limit.",
+            "truth": "It sends an alert. Only a budget **action** does something, and only what you configured."
+          },
+          {
+            "trap": "Choosing Cost Explorer because the question says \"forecast\".",
+            "truth": "Both use a forecast. If somebody must be **alerted**, it is AWS Budgets."
+          },
+          {
+            "trap": "Choosing the Pricing Calculator to explain last month's bill.",
+            "truth": "The calculator estimates things that you have not built yet."
+          },
+          {
+            "trap": "Learning an old number for the forecast of Cost Explorer.",
+            "truth": "Older material says 12 months. AWS now says up to **18 months**."
+          },
+          {
+            "trap": "Good engineering, wrong answer: \"Create an Amazon CloudWatch billing alarm.\"",
+            "truth": "This exists and works. When AWS Budgets is an option and the question is about a spending limit, choose AWS Budgets."
+          }
+        ]
+      },
+      "memoryHook": "**Budgets beeps. Explorer explores.** One makes a noise when you pass the line. With the other you walk through your costs with a map.",
+      "rememberThis": [
+        "AWS Budgets: limits and alerts, for actual or forecasted amounts.",
+        "Cost Explorer: graphs of the past, a forecast, and recommendations.",
+        "A budget does not stop spending, unless you add an action.",
+        "Budgets can also watch usage, Reserved Instances and Savings Plans.",
+        "Alerts and the Cost Explorer screen are free."
+      ],
+      "altExplanation": "Think of your phone and your data plan.\n\nThe phone can send a message: \"You used 80% of your data.\" It can even switch mobile data off at the limit. That is **AWS Budgets**, with an alert and an action.\n\nThen you open the settings and see a graph: the video app used most of it, mainly on Sundays. That is **Cost Explorer**.\n\nThe message alone does not say why. The graph alone does not wake you up. You use both.",
+      "check": [
+        {
+          "id": "C-4.2.1-01",
+          "objectiveIds": [
+            "4.2.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "What is the main purpose of AWS Budgets?",
+          "options": [
+            {
+              "id": "a",
+              "text": "To send an alert when cost or usage passes a limit that you set",
+              "explanation": "You define the amount, and AWS Budgets warns you."
+            },
+            {
+              "id": "b",
+              "text": "To compare the prices of AWS with other companies",
+              "explanation": "AWS Budgets works only with your own cost and usage."
+            },
+            {
+              "id": "c",
+              "text": "To pay the bills of several accounts together",
+              "explanation": "This is consolidated billing in AWS Organizations."
+            },
+            {
+              "id": "d",
+              "text": "To store cost data in an S3 bucket each hour",
+              "explanation": "Detailed files in S3 come from the AWS Cost and Usage Report."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "A budget is a limit."
+        },
+        {
+          "id": "C-4.2.1-02",
+          "objectiveIds": [
+            "4.2.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "The bill of a ticket shop is 30% higher than three months ago. The manager wants to see graphs that show which AWS service and which Region caused it. Which tool should the manager open?",
+          "options": [
+            {
+              "id": "a",
+              "text": "AWS Cost Explorer",
+              "explanation": "It shows costs over time and groups them by service, Region and more."
+            },
+            {
+              "id": "b",
+              "text": "AWS Budgets",
+              "explanation": "It would tell the manager that a limit was passed. It is not the tool to find the reason."
+            },
+            {
+              "id": "c",
+              "text": "AWS Pricing Calculator",
+              "explanation": "It estimates the cost of planned resources."
+            },
+            {
+              "id": "d",
+              "text": "AWS Health Dashboard",
+              "explanation": "It shows events of AWS services that affect you, not costs."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The manager wants to look at the past and find a reason."
+        },
+        {
+          "id": "C-4.2.1-03",
+          "objectiveIds": [
+            "4.2.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html",
+            "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-controls.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "hard",
+          "stem": "A company sets a monthly budget of USD 2,000 in AWS Budgets with an email alert at 100% of the actual cost, and no other settings. In the middle of the month, the cost reaches USD 2,000. What happens to the running resources?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They continue to run and to create costs",
+              "explanation": "The budget only sends an email. No action was configured."
+            },
+            {
+              "id": "b",
+              "text": "They are stopped until the next month",
+              "explanation": "This could happen only for certain instances, with a budget action."
+            },
+            {
+              "id": "c",
+              "text": "They continue, but AWS stops charging for them",
+              "explanation": "A budget is not a maximum price."
+            },
+            {
+              "id": "d",
+              "text": "They are deleted after 24 hours",
+              "explanation": "AWS Budgets does not delete your resources."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"No other settings\" means that there is no budget action."
+        }
+      ]
+    },
+    {
+      "id": "L-4.2.2",
+      "objectiveIds": [
+        "4.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/pricing-calculator.html",
+        "https://aws.amazon.com/pricing/",
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/price-changes.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Pricing information and the Pricing Calculator",
+      "minutes": 8,
+      "oneSentence": "Find the **unit price** on the pricing page of each service, and estimate the **total of a planned solution** with the free AWS Pricing Calculator.",
+      "whyItMatters": "Before a project starts, somebody asks: \"What will it cost per month?\" AWS has no single price list on paper. Prices depend on the service, the Region and the way you use it.\n\nThe exam checks if you know the right source **before** you build. That is different from the tools that look at costs you **already have**.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Read the pricing page",
+            "text": "Each service has one, for example for Amazon S3. It shows what is counted and the price in each Region."
+          },
+          {
+            "title": "Open the AWS Pricing Calculator",
+            "text": "The public version is on calculator.aws. It is free, and you need no AWS account."
+          },
+          {
+            "title": "Describe the solution",
+            "text": "Add services, choose the Region and enter the expected usage, for example 4 instances and 500 GB."
+          },
+          {
+            "title": "See the estimate",
+            "text": "You get an upfront, a monthly and a yearly cost. Taxes are not included."
+          },
+          {
+            "title": "Compare and share",
+            "text": "Change a value and compare. You can group services, export the estimate, or share it with a link."
+          },
+          {
+            "title": "Have an account already?",
+            "text": "The version in the billing console can use your own discounts and your past usage for a better estimate."
+          }
+        ],
+        "diagram": {
+          "alt": "A timeline. Before you build: pricing pages and Pricing Calculator. While you run: AWS Budgets. After: Cost Explorer and the Cost and Usage Report.",
+          "lines": [
+            " BEFORE          WHILE        LOOKING",
+            " you build       it runs      BACK",
+            "----------------------------------",
+            " pricing         AWS          Cost",
+            " pages           Budgets      Explorer",
+            " PRICING                      Cost and",
+            " CALCULATOR                   Usage",
+            "                              Report",
+            "----------------------------------",
+            " estimate        alert        analyze"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "AWS Pricing Calculator",
+          "meaning": "A free web tool to estimate the cost of AWS services for a solution that you plan."
+        },
+        {
+          "term": "Pricing information",
+          "meaning": "The official prices of AWS: the pricing page of each service, the general AWS pricing page, and the AWS Price List API for programs."
+        },
+        {
+          "term": "Estimate",
+          "meaning": "A calculated cost from the values that you enter. It is not an offer and not a bill."
+        },
+        {
+          "term": "AWS Price List API",
+          "meaning": "A way for software to read current AWS prices."
+        }
+      ],
+      "analogy": "The pricing pages are the price tags on the shelf. The Pricing Calculator is the online shop where you fill a basket and see the total before you buy. One difference: a shop knows the exact number of items. With AWS, you must **guess your usage**, and the total is only as good as your guess.",
+      "onAws": [
+        {
+          "service": "AWS Pricing Calculator",
+          "listStatus": "in-scope",
+          "what": "Estimates the cost of a planned solution.",
+          "chooseWhen": "Nothing is built yet, or you plan a change."
+        },
+        {
+          "service": "AWS Cost Explorer",
+          "listStatus": "in-scope",
+          "what": "Analyzes the costs that you already have.",
+          "chooseWhen": "You want to see real costs."
+        },
+        {
+          "service": "AWS Budgets",
+          "listStatus": "in-scope",
+          "what": "Warns you at a limit.",
+          "chooseWhen": "The solution runs and has a limit."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "The calculator is free. Forgetting data transfer or backups in the estimate is the usual expensive mistake."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "The result depends on your input and does not include taxes. Compare it with the real bill after the first month."
+        },
+        {
+          "aspect": "speed",
+          "text": "The public calculator needs no account and no login. A first estimate takes a few minutes."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"estimate the cost before deploying\"",
+            "pointsTo": "AWS Pricing Calculator"
+          },
+          {
+            "clue": "\"has no AWS account yet\"",
+            "pointsTo": "AWS Pricing Calculator (public version)"
+          },
+          {
+            "clue": "\"current price of one service in one Region\"",
+            "pointsTo": "The pricing page of the service"
+          },
+          {
+            "clue": "\"share a cost estimate with the management\"",
+            "pointsTo": "AWS Pricing Calculator, share link or export"
+          },
+          {
+            "clue": "\"a program must read AWS prices\"",
+            "pointsTo": "AWS Price List API"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Choosing Cost Explorer for a project that does not exist yet.",
+            "truth": "Cost Explorer needs real usage. For a plan, use the Pricing Calculator."
+          },
+          {
+            "trap": "Thinking that the estimate is a guaranteed price.",
+            "truth": "It is a calculation from your input. The bill follows the real usage."
+          },
+          {
+            "trap": "Thinking that prices are the same in every Region.",
+            "truth": "Many services have different prices in different Regions."
+          },
+          {
+            "trap": "Looking for the \"Simple Monthly Calculator\".",
+            "truth": "This is the name of an old tool in older study material. The current tool is the **AWS Pricing Calculator**."
+          },
+          {
+            "trap": "Good engineering, wrong answer: \"Deploy a small test for a week and look at the bill.\"",
+            "truth": "This gives good numbers. The exam asks for an estimate **before** you deploy."
+          }
+        ]
+      },
+      "memoryHook": "**Calculate before, explore after.** The Calculator belongs to things that do not exist yet. The Explorer walks through land that is already there.",
+      "rememberThis": [
+        "The Pricing Calculator estimates planned solutions. It is free and needs no account.",
+        "Estimates can be shared by link or exported, and exclude taxes.",
+        "Unit prices are on the pricing page of each service, by Region.",
+        "Programs read prices with the AWS Price List API.",
+        "Real costs of the past belong to Cost Explorer."
+      ],
+      "altExplanation": "You want to paint a house.\n\nFirst you look at the **price of one bucket of paint** in the shop: that is the pricing page. Then you write down the size of each wall and add everything up: buckets, brushes, a ladder. That is the **Pricing Calculator**. You show the sheet to your partner before you buy anything.\n\nAfter the work you look at the **receipts** and see that you used more paint than planned: that is Cost Explorer.\n\nIf you measured a wall wrong, the sheet was wrong too. The shop did not promise you the total.",
+      "check": [
+        {
+          "id": "C-4.2.2-01",
+          "objectiveIds": [
+            "4.2.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "What does a person need to use the public AWS Pricing Calculator?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Only a web browser",
+              "explanation": "The public version is free and needs no AWS account."
+            },
+            {
+              "id": "b",
+              "text": "An AWS account with administrator rights",
+              "explanation": "The public version works without an account."
+            },
+            {
+              "id": "c",
+              "text": "A paid AWS Support plan",
+              "explanation": "Support plans are for technical help."
+            },
+            {
+              "id": "d",
+              "text": "At least one month of usage on AWS",
+              "explanation": "You enter expected values. No history is needed."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "It is a free public web page."
+        },
+        {
+          "id": "C-4.2.2-02",
+          "objectiveIds": [
+            "4.2.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/price-changes.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A software team must read the current AWS prices of many instance types every day and use them in its own application. Which source should the program use?",
+          "options": [
+            {
+              "id": "a",
+              "text": "AWS Price List API",
+              "explanation": "It gives AWS prices in a form that programs can read."
+            },
+            {
+              "id": "b",
+              "text": "AWS Pricing Calculator",
+              "explanation": "It is made for people who create an estimate."
+            },
+            {
+              "id": "c",
+              "text": "AWS Cost Explorer",
+              "explanation": "It shows your own costs, not the public prices."
+            },
+            {
+              "id": "d",
+              "text": "AWS Trusted Advisor",
+              "explanation": "It gives recommendations for your account."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "A program, not a person, reads the prices."
+        },
+        {
+          "id": "C-4.2.2-03",
+          "objectiveIds": [
+            "4.2.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html",
+            "https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A company runs a shop on AWS and plans a new video service. It wants (1) the real cost of the shop in the last quarter and (2) the expected cost of the video service. Which tools fit?",
+          "options": [
+            {
+              "id": "a",
+              "text": "(1) Cost Explorer, (2) Pricing Calculator",
+              "explanation": "Cost Explorer shows real costs. The calculator estimates what is not built yet."
+            },
+            {
+              "id": "b",
+              "text": "(1) Pricing Calculator, (2) Cost Explorer",
+              "explanation": "This is the wrong way round. There is no usage of the new service to explore."
+            },
+            {
+              "id": "c",
+              "text": "(1) AWS Budgets, (2) AWS Artifact",
+              "explanation": "Budgets sends alerts, and Artifact has compliance documents."
+            },
+            {
+              "id": "d",
+              "text": "(1) AWS Marketplace, (2) AWS Budgets",
+              "explanation": "Marketplace sells software. A budget does not estimate a new design."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "One is the past, one is a plan."
+        }
+      ]
+    },
+    {
+      "id": "L-4.2.3",
+      "objectiveIds": [
+        "4.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html",
+        "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html",
+        "https://aws.amazon.com/organizations/faqs/",
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html",
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/useconsolidatedbilling-effective.html",
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/con-bill-blended-rates.html",
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidatedbilling-support.html",
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-cost-categories.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "AWS Organizations and consolidated billing",
+      "minutes": 9,
+      "oneSentence": "AWS Organizations groups your AWS accounts, and its **consolidated billing** gives you one bill, combined volume discounts and a clear cost for each account.",
+      "whyItMatters": "Companies use many accounts on purpose: one for production, one for tests, one for each team. This is good for security. Without a tool, it is bad for the finance team, which gets 30 invoices.\n\nOther lessons look at Organizations for control. This objective looks at the **money**: who pays, why the total can be lower, and how to split the costs.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Create an organization",
+            "text": "You do this from one account. It becomes the **management account**. The service is free."
+          },
+          {
+            "title": "Add accounts",
+            "text": "Create new accounts or invite existing ones. They become **member accounts**."
+          },
+          {
+            "title": "Get one bill",
+            "text": "The management account pays the charges of all accounts. The bill still shows the cost of each account."
+          },
+          {
+            "title": "Pay less together",
+            "text": "AWS adds up the usage of all accounts. You reach the cheaper price tiers faster, and you share Reserved Instances and Savings Plans."
+          },
+          {
+            "title": "Split the costs",
+            "text": "Look at the cost for each account. For more detail, use cost allocation tags or AWS Cost Categories."
+          },
+          {
+            "title": "Decide how much control you want",
+            "text": "With **all features** you can also set rules with service control policies. With **consolidated billing features** only, you get just the billing part."
+          }
+        ],
+        "diagram": {
+          "alt": "Three member accounts report their usage to one management account. AWS adds the usage, applies volume discounts and sends one bill.",
+          "lines": [
+            " [Account A]  [Account B]  [Account C]",
+            "    4 TB         6 TB         5 TB",
+            "      \\           |           /",
+            "       v          v          v",
+            "      MANAGEMENT ACCOUNT: 15 TB",
+            "                  |",
+            "    cheaper tier for all together",
+            "    shared RIs and Savings Plans",
+            "                  |",
+            "                  v",
+            "     ONE BILL, with a cost for",
+            "           each account"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "AWS Organizations",
+          "meaning": "A free service to manage and pay for many AWS accounts together."
+        },
+        {
+          "term": "Consolidated billing",
+          "meaning": "The feature that combines the bills of all accounts into one bill, paid by the management account."
+        },
+        {
+          "term": "Allocation of costs",
+          "meaning": "Splitting the total bill between teams, projects or departments, for example by account or by tag."
+        },
+        {
+          "term": "Management account",
+          "meaning": "The account that creates the organization and pays for all accounts."
+        },
+        {
+          "term": "Member account",
+          "meaning": "Any other account in the organization. It can see its own charges, not those of the others."
+        },
+        {
+          "term": "Volume discount",
+          "meaning": "A lower price per unit when you use more. With consolidated billing, the usage of all accounts counts together."
+        }
+      ],
+      "analogy": "Think of one household with one electricity contract. There is a single invoice, and because all flats are counted together, you reach the cheaper rate. A small meter in each flat shows who used what. One difference: in AWS the discount is applied for you, but you decide yourself how the family splits the savings.",
+      "onAws": [
+        {
+          "service": "AWS Organizations",
+          "listStatus": "in-scope",
+          "what": "Groups accounts, with one bill and central rules.",
+          "chooseWhen": "You have two or more AWS accounts."
+        },
+        {
+          "service": "AWS Cost Explorer",
+          "listStatus": "in-scope",
+          "what": "Shows costs by account, service or tag.",
+          "chooseWhen": "The management account wants to compare the accounts."
+        },
+        {
+          "service": "AWS Control Tower",
+          "listStatus": "in-scope",
+          "what": "Sets up many accounts with good default rules.",
+          "chooseWhen": "You start with many accounts and want a ready structure."
+        },
+        {
+          "service": "AWS Cost Categories",
+          "listStatus": "legacy-or-unlisted",
+          "what": "Groups costs by your own rules, for example by department.",
+          "chooseWhen": "Your departments do not match accounts one to one."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Consolidated billing is free and can only help the total: volume tiers and unused commitments are shared."
+        },
+        {
+          "aspect": "risk",
+          "text": "If you use only one account for everybody, you save a little setup work, but you lose the clear limits for security and cost."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "The free usage of the AWS Free Tier counts **once** for the whole organization, not once for each account."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"one bill for multiple accounts\"",
+            "pointsTo": "Consolidated billing in AWS Organizations"
+          },
+          {
+            "clue": "\"combine usage for volume discounts\"",
+            "pointsTo": "Consolidated billing"
+          },
+          {
+            "clue": "\"which account pays?\"",
+            "pointsTo": "Management account"
+          },
+          {
+            "clue": "\"see costs for each department, with one account for each\"",
+            "pointsTo": "Consolidated billing, cost by account"
+          },
+          {
+            "clue": "\"restrict what member accounts can do\"",
+            "pointsTo": "Service control policies, which need all features"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Thinking that consolidated billing costs extra.",
+            "truth": "AWS Organizations and consolidated billing are free."
+          },
+          {
+            "trap": "Thinking that all accounts can see all charges.",
+            "truth": "Member accounts see only their own. The management account sees everything."
+          },
+          {
+            "trap": "Thinking that each account gets its own Free Tier limits.",
+            "truth": "The limits are shared by the organization."
+          },
+          {
+            "trap": "Thinking that a support plan of the management account covers all accounts.",
+            "truth": "Support plans are normally per account. AWS Organizations does not share them automatically."
+          },
+          {
+            "trap": "Good engineering, wrong answer: \"Merge all workloads into one account to get one bill.\"",
+            "truth": "Keep the accounts. The exam wants AWS Organizations."
+          }
+        ]
+      },
+      "memoryHook": "**One bill, big basket, small receipts.** One **bill** for the management account. One big **basket**, so the volume discount comes earlier. Small **receipts** show the cost of each account.",
+      "rememberThis": [
+        "Consolidated billing is a free feature of AWS Organizations.",
+        "The management account pays for all member accounts.",
+        "Usage of all accounts is added up for volume discounts.",
+        "Unused Reserved Instances and Savings Plans can be shared.",
+        "The bill still shows the cost of each account."
+      ],
+      "altExplanation": "A football club has a youth team, a women's team and a men's team. Each one bought its own balls and got its own invoice.\n\nNow the club orders **together**. The shop sends **one invoice** to the club office: that is the management account. Because the order is bigger, the price per ball is lower: that is the volume discount. The delivery note still says which team received how many balls, so the office can **split the costs** fairly.\n\nThe club can also add rules, such as \"no team may order trophies\". For that it needs the full contract: **all features**, not only the shared invoice.",
+      "check": [
+        {
+          "id": "C-4.2.3-01",
+          "objectiveIds": [
+            "4.2.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html",
+            "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "In AWS Organizations, which account pays the charges of all accounts?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The management account",
+              "explanation": "With consolidated billing, it receives and pays one bill."
+            },
+            {
+              "id": "b",
+              "text": "The oldest member account",
+              "explanation": "The age of a member account has no meaning."
+            },
+            {
+              "id": "c",
+              "text": "Each member account pays its own charges to AWS",
+              "explanation": "This is the situation without an organization."
+            },
+            {
+              "id": "d",
+              "text": "The account with the highest usage",
+              "explanation": "Usage does not decide who pays."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "It is the account that created the organization."
+        },
+        {
+          "id": "C-4.2.3-02",
+          "objectiveIds": [
+            "4.2.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html",
+            "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/useconsolidatedbilling-effective.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A company joins its 9 AWS accounts in one organization. The total usage stays the same, and there are no Reserved Instances or Savings Plans. Still, the total cost for S3 storage goes down. Why?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The usage of all accounts is added up, so more of it falls into cheaper tiers",
+              "explanation": "S3 storage has volume tiers. Together the accounts reach them earlier."
+            },
+            {
+              "id": "b",
+              "text": "Member accounts get a fixed discount of 10%",
+              "explanation": "There is no fixed discount for joining."
+            },
+            {
+              "id": "c",
+              "text": "AWS removes duplicate files between the accounts",
+              "explanation": "AWS does not compare or delete your files."
+            },
+            {
+              "id": "d",
+              "text": "Only the management account is charged, and the others are free",
+              "explanation": "It pays for all accounts. The usage of the others is not free."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Think about price tiers and combined usage."
+        },
+        {
+          "id": "C-4.2.3-03",
+          "objectiveIds": [
+            "4.2.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html",
+            "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "hard",
+          "stem": "A company uses AWS Organizations only for one bill. Now it wants to forbid all member accounts to use certain Regions. What does it need?",
+          "options": [
+            {
+              "id": "a",
+              "text": "All features, with service control policies",
+              "explanation": "Such rules need the \"all features\" set. Consolidated billing features alone are not enough."
+            },
+            {
+              "id": "b",
+              "text": "Consolidated billing features, with an email to all teams",
+              "explanation": "An email does not stop anybody."
+            },
+            {
+              "id": "c",
+              "text": "A cost budget for each Region",
+              "explanation": "A budget warns about costs. It does not forbid the use of a Region by itself."
+            },
+            {
+              "id": "d",
+              "text": "Cost allocation tags for each Region",
+              "explanation": "Tags help to report costs. They do not block anything."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Billing alone cannot forbid something."
+        }
+      ]
+    },
+    {
+      "id": "L-4.2.4",
+      "objectiveIds": [
+        "4.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html",
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/aws-tags.html",
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/custom-tags.html",
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/activating-tags.html",
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-allocation-backfill.html",
+        "https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html",
+        "https://docs.aws.amazon.com/cur/latest/userguide/what-is-data-exports.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Cost allocation tags and reports",
+      "minutes": 9,
+      "oneSentence": "A **cost allocation tag** is a label on a resource that you switch on for billing, so that reports such as the **AWS Cost and Usage Report** can show who caused which cost.",
+      "whyItMatters": "Three projects share one AWS account. The bill says: \"Amazon EC2: USD 9,000\". Whose servers are they? The bill cannot know, unless you label them.\n\nEngineers use tags every day. The point they often miss, and the exam likes, is the **second step**: a tag does nothing for billing until somebody **activates** it.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Put a tag on the resource",
+            "text": "A tag has a key and a value, for example `project = shop`. This is a **user-defined** tag."
+          },
+          {
+            "title": "Or let AWS do it",
+            "text": "The **AWS-generated** tag `aws:createdBy` records who created the resource, for some services."
+          },
+          {
+            "title": "Activate the tag for billing",
+            "text": "The management account, or a single account, does this in the Billing and Cost Management console."
+          },
+          {
+            "title": "Wait up to 24 hours",
+            "text": "Then the tag appears in the cost tools."
+          },
+          {
+            "title": "Use it",
+            "text": "Filter by the tag in Cost Explorer or AWS Budgets, or read it in the reports."
+          },
+          {
+            "title": "Need every detail?",
+            "text": "The **AWS Cost and Usage Report** writes files to your S3 bucket, with costs by hour, day or month, by resource and by tag. You can analyze them with Amazon Athena."
+          }
+        ],
+        "diagram": {
+          "alt": "A flow in four steps: tag the resource, activate the tag in the billing console, wait up to a day, then see costs by tag in Cost Explorer and in the Cost and Usage Report.",
+          "lines": [
+            "1 TAG the resource",
+            "    project = shop",
+            "        |",
+            "        v",
+            "2 ACTIVATE the tag for billing",
+            "    (often forgotten)",
+            "        |",
+            "        v",
+            "3 WAIT up to 24 hours",
+            "        |",
+            "        v",
+            "4 SEE costs by project",
+            "    Cost Explorer: graphs",
+            "    Cost and Usage Report: files in S3"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Cost allocation tags",
+          "meaning": "Tags that are activated for billing, so that costs can be grouped by them."
+        },
+        {
+          "term": "AWS-generated tags",
+          "meaning": "Tags that AWS creates, for example `aws:createdBy`. They start with `aws:` and must also be activated."
+        },
+        {
+          "term": "User-defined tags",
+          "meaning": "Tags that you create and put on resources, for example `team` or `project`. In reports they start with `user:`."
+        },
+        {
+          "term": "AWS Cost and Usage Report",
+          "meaning": "The most detailed cost and usage data of AWS, delivered as files to your own S3 bucket. It is often called CUR."
+        },
+        {
+          "term": "AWS Data Exports",
+          "meaning": "The newer way to create cost files. It delivers CUR 2.0, which AWS recommends today. The exam guide uses the name AWS Cost and Usage Report."
+        }
+      ],
+      "analogy": "People in a shared kitchen put labels with names on their food. The label itself changes nothing. But the person who writes the shopping bill can only split the costs after being told to **look at the labels**: that is the activation. One difference: labels on food work for what is already in the fridge. A new tag does not change the costs of past months.",
+      "onAws": [
+        {
+          "service": "AWS Cost Explorer",
+          "listStatus": "in-scope",
+          "what": "Shows costs by activated tag in graphs.",
+          "chooseWhen": "You want a quick answer, for example cost by team."
+        },
+        {
+          "service": "AWS Cost and Usage Report",
+          "listStatus": "in-scope",
+          "what": "Files with the most detailed data.",
+          "chooseWhen": "You want to analyze every line, by hour and by resource."
+        },
+        {
+          "service": "Amazon S3",
+          "listStatus": "in-scope",
+          "what": "Stores the report files.",
+          "chooseWhen": "Always needed for the Cost and Usage Report."
+        },
+        {
+          "service": "Amazon Athena",
+          "listStatus": "in-scope",
+          "what": "Runs SQL queries on the report files.",
+          "chooseWhen": "You want your own analysis without a database."
+        },
+        {
+          "service": "AWS Data Exports",
+          "listStatus": "legacy-or-unlisted",
+          "what": "Creates CUR 2.0 and other exports.",
+          "chooseWhen": "You start with cost files today."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "accuracy",
+          "text": "Costs without a tag end up in a group without a name. Agree on a few keys and use them everywhere."
+        },
+        {
+          "aspect": "cost",
+          "text": "The report files are stored in your own S3 bucket, so you pay for that storage, and for the queries that you run on them."
+        },
+        {
+          "aspect": "speed",
+          "text": "Cost Explorer answers in a minute. The Cost and Usage Report needs setup and a tool to read it."
+        },
+        {
+          "aspect": "risk",
+          "text": "Never put personal or secret data in a tag. Many people and services can read tags."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"track costs by project, department or cost center\"",
+            "pointsTo": "Cost allocation tags"
+          },
+          {
+            "clue": "\"tags do not appear in the cost report\"",
+            "pointsTo": "Activate them in the billing console"
+          },
+          {
+            "clue": "\"most detailed\", \"most comprehensive\", \"hourly line items\"",
+            "pointsTo": "AWS Cost and Usage Report"
+          },
+          {
+            "clue": "\"analyze cost data with Amazon Athena\"",
+            "pointsTo": "AWS Cost and Usage Report in S3"
+          },
+          {
+            "clue": "\"who created the resource?\" for billing",
+            "pointsTo": "AWS-generated tag `aws:createdBy`"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Thinking that a new tag appears in billing by itself.",
+            "truth": "You must **activate** it, and then wait up to 24 hours."
+          },
+          {
+            "trap": "Thinking that AWS-generated tags are active from the start.",
+            "truth": "They must be activated too."
+          },
+          {
+            "trap": "Expecting that a new tag explains the costs of last month.",
+            "truth": "Tags do not work for usage from before the tag was added."
+          },
+          {
+            "trap": "Choosing Cost Explorer for \"the most detailed data\".",
+            "truth": "Cost Explorer is for graphs. The most detail is in the Cost and Usage Report."
+          },
+          {
+            "trap": "Good engineering, wrong answer: \"Give each project its own account.\"",
+            "truth": "A strong design. But if the question says that projects **share one account**, the answer is cost allocation tags."
+          }
+        ]
+      },
+      "memoryHook": "**Tag, turn on, track.** Three T's in this order. If a question says that a report is empty, the second T is missing.",
+      "rememberThis": [
+        "Two types: AWS-generated (`aws:`) and user-defined (`user:`).",
+        "Both types must be activated in the billing console.",
+        "It takes up to 24 hours, and the past is not changed.",
+        "Cost and Usage Report: the most detailed data, as files in S3.",
+        "Cost Explorer: the quick view with graphs."
+      ],
+      "altExplanation": "You organize a big family party and pay for everything with one card. Afterwards, three families want to share the costs.\n\nIf you wrote a **name on each receipt**, it is easy. That is tagging. But your cousin, who adds up the numbers, must **know that sorting by name is wanted**. That is the activation. If you say it only on Sunday, the receipts without names from Saturday stay in a pile called \"unknown\".\n\nThe nice chart at dinner is **Cost Explorer**. The box with all receipts, sorted by hour, is the **Cost and Usage Report**.",
+      "check": [
+        {
+          "id": "C-4.2.4-01",
+          "objectiveIds": [
+            "4.2.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "What are the two types of cost allocation tags?",
+          "options": [
+            {
+              "id": "a",
+              "text": "AWS-generated tags and user-defined tags",
+              "explanation": "AWS creates the first type, you create the second."
+            },
+            {
+              "id": "b",
+              "text": "Public tags and private tags",
+              "explanation": "These are not types of cost allocation tags."
+            },
+            {
+              "id": "c",
+              "text": "Hourly tags and monthly tags",
+              "explanation": "Hours and months are time units in reports, not tag types."
+            },
+            {
+              "id": "d",
+              "text": "Root tags and member tags",
+              "explanation": "These words belong to users and accounts, not to tags."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "One comes from AWS, one from you."
+        },
+        {
+          "id": "C-4.2.4-02",
+          "objectiveIds": [
+            "4.2.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/activating-tags.html",
+            "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A team puts the tag `department` on all its resources. One week later, the tag cannot be used to group costs in Cost Explorer. What is the MOST likely reason?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The tag was not activated as a cost allocation tag",
+              "explanation": "Activation in the billing console is a separate step."
+            },
+            {
+              "id": "b",
+              "text": "Cost Explorer cannot group costs by tags",
+              "explanation": "It can, when the tag is activated."
+            },
+            {
+              "id": "c",
+              "text": "Tags work only after 3 months",
+              "explanation": "After activation it takes up to 24 hours."
+            },
+            {
+              "id": "d",
+              "text": "Only AWS can create tags for billing",
+              "explanation": "User-defined tags work as well."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The tag exists, but billing does not use it."
+        },
+        {
+          "id": "C-4.2.4-03",
+          "objectiveIds": [
+            "4.2.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html",
+            "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A data analyst wants every cost line by hour and by resource, and will query the data with SQL. A manager wants a quick graph by month. Which tools fit BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Cost and Usage Report for the analyst, Cost Explorer for the manager",
+              "explanation": "The report has the most detail in files. Cost Explorer has ready graphs."
+            },
+            {
+              "id": "b",
+              "text": "Cost Explorer for the analyst, Cost and Usage Report for the manager",
+              "explanation": "This is the wrong way round. The manager would get large files without a graph."
+            },
+            {
+              "id": "c",
+              "text": "AWS Budgets for both",
+              "explanation": "Budgets sends alerts at a limit."
+            },
+            {
+              "id": "d",
+              "text": "AWS Pricing Calculator for both",
+              "explanation": "It estimates planned resources only."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Files with full detail, or a quick picture?"
+        }
+      ]
+    },
+    {
+      "id": "L-4.2.5",
+      "objectiveIds": [
+        "4.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-what-is.html",
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-get-answers.html",
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier.html",
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html",
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/tracking-free-tier-usage.html",
+        "https://aws.amazon.com/free/free-tier-faqs/",
+        "https://docs.aws.amazon.com/awssupport/latest/user/case-management.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Billing support and information",
+      "minutes": 8,
+      "oneSentence": "Every AWS customer gets **free help with billing questions**, sees bills and payments in the **Billing and Cost Management console**, and can try AWS with the **AWS Free Tier**.",
+      "whyItMatters": "A strange charge on the bill is stressful, above all for a small company without a support contract. Many people think that they must pay for a support plan to ask about it. They do not.\n\nThis objective is short, but it has two typical exam points: billing questions are free for everyone, and the rules of the Free Tier have changed.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Open the Billing and Cost Management console",
+            "text": "Here you find bills, payments, payment methods, credits and invoices, and the links to Budgets and Cost Explorer."
+          },
+          {
+            "title": "Look for the reason first",
+            "text": "Check the bill by service and Region, or use Cost Explorer. A forgotten resource in another Region is a common reason."
+          },
+          {
+            "title": "Read the ready answers",
+            "text": "AWS re:Post has a Knowledge Center with articles about common billing questions."
+          },
+          {
+            "title": "Ask AWS",
+            "text": "Create an **account and billing** case in the AWS Support Center. This is free with every support plan, also with Basic Support."
+          },
+          {
+            "title": "Know the limit",
+            "text": "Questions about technical problems are different. A technical case needs a paid support plan."
+          },
+          {
+            "title": "Test AWS with little risk",
+            "text": "New customers get credits and can choose a free account plan. Many services are always free up to a monthly limit."
+          }
+        ],
+        "diagram": {
+          "alt": "A question splits into two ways. Billing or account question: free case for every customer. Technical question: a paid support plan is needed.",
+          "lines": [
+            "      YOU HAVE A QUESTION",
+            "        |             |",
+            "  bill, payment,   technical",
+            "  account          problem",
+            "        |             |",
+            "        v             v",
+            "  FREE for all     PAID plan needed:",
+            "  customers        Business Support+",
+            "        |          or higher",
+            "        \\            /",
+            "         v          v",
+            "      AWS SUPPORT CENTER",
+            "      (create a case)"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Billing support",
+          "meaning": "Help from AWS with bills, payments and the account. It is free for all customers."
+        },
+        {
+          "term": "Billing and Cost Management console",
+          "meaning": "The place in the AWS console for bills, payments, credits, budgets and cost analysis."
+        },
+        {
+          "term": "AWS Free Tier",
+          "meaning": "Offers to try AWS for free: credits for new customers, services that are always free up to a limit, and short trials."
+        },
+        {
+          "term": "Free account plan",
+          "meaning": "A plan for new customers without any charges. It ends after 6 months or when the credits are used, whichever comes first."
+        },
+        {
+          "term": "Paid account plan",
+          "meaning": "The normal plan with access to all services. Credits are used first, then you pay for what you use."
+        },
+        {
+          "term": "AWS Support Center",
+          "meaning": "The page in the console where you create and follow support cases."
+        }
+      ],
+      "analogy": "In a restaurant, everyone can ask the waiter about a mistake on the bill for free. You do not need a membership. If you want the chef to teach you how to cook, you book a course: that is technical support. One difference: the \"waiter\" of AWS answers a written case or calls you back, and you create the case yourself in the Support Center.",
+      "onAws": [
+        {
+          "service": "AWS Billing and Cost Management",
+          "listStatus": "in-scope",
+          "what": "Bills, payments and cost tools in one place.",
+          "chooseWhen": "You want to see or pay a bill."
+        },
+        {
+          "service": "AWS Support",
+          "listStatus": "in-scope",
+          "what": "Free billing help for all, technical help with a paid plan.",
+          "chooseWhen": "You cannot explain a charge."
+        },
+        {
+          "service": "AWS Budgets",
+          "listStatus": "in-scope",
+          "what": "Sends an alert at a limit.",
+          "chooseWhen": "You test AWS and are afraid of a surprise."
+        },
+        {
+          "service": "AWS re:Post",
+          "listStatus": "legacy-or-unlisted",
+          "what": "Community answers and Knowledge Center articles.",
+          "chooseWhen": "Your question is a common one."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "With the free account plan you cannot get a bill, but not all services are available. With the paid plan everything is available, and usage above the credits is charged."
+        },
+        {
+          "aspect": "risk",
+          "text": "When the free account plan ends, the account closes. You have 90 days to upgrade before AWS deletes the data."
+        },
+        {
+          "aspect": "speed",
+          "text": "A billing case takes some time. Often the bill details or a Knowledge Center article answer the question faster."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"question about a charge\", \"Basic Support\"",
+            "pointsTo": "Free account and billing case in the Support Center"
+          },
+          {
+            "clue": "\"download an invoice\", \"change the payment method\"",
+            "pointsTo": "Billing and Cost Management console"
+          },
+          {
+            "clue": "\"new customer wants to try AWS without charges\"",
+            "pointsTo": "AWS Free Tier, free account plan"
+          },
+          {
+            "clue": "\"technical problem, needs an AWS engineer\"",
+            "pointsTo": "Paid AWS Support plan"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Thinking that you need a paid plan to ask about a bill.",
+            "truth": "Account and billing support is free for every customer."
+          },
+          {
+            "trap": "Learning the old Free Tier: \"12 months free for new accounts\".",
+            "truth": "This was changed for new customers. Today they get **credits** and choose a free or a paid account plan."
+          },
+          {
+            "trap": "Thinking that the Free Tier means that nothing can cost money.",
+            "truth": "With the paid account plan, usage above the limits and credits is charged."
+          },
+          {
+            "trap": "Good engineering, wrong answer: \"Ask in a community forum why my bill is high.\"",
+            "truth": "Other people cannot see your bill, and you should not post account details. Create a billing case."
+          }
+        ]
+      },
+      "memoryHook": "**Bills are free to discuss, bugs are not.** A question about the **bill** costs nothing. A question about a **bug** needs a paid plan.",
+      "rememberThis": [
+        "Account and billing support is free for all customers.",
+        "Technical cases need a paid support plan.",
+        "Bills, invoices and payments are in the Billing and Cost Management console.",
+        "Free Tier for new customers: USD 100 credits, and up to USD 100 more for activities.",
+        "The free account plan ends after 6 months or when the credits are used."
+      ],
+      "altExplanation": "You get a new mobile phone contract.\n\nIf there is a wrong amount on your bill, you call the hotline, and nobody asks for money for this call. That is **billing support**. All your bills are in the customer portal: that is the **Billing and Cost Management console**.\n\nIf you want an expert who helps you to program an app for the phone, that is another service, and you pay for it.\n\nThe company also has an offer for new customers: a card with **some credit** to try everything. When the credit or the time is used up, you decide if you want the normal contract. If you do nothing, the number is closed. That is the **free account plan**.",
+      "check": [
+        {
+          "id": "C-4.2.5-01",
+          "objectiveIds": [
+            "4.2.5"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-get-answers.html",
+            "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which AWS customers can create a support case about a billing question?",
+          "options": [
+            {
+              "id": "a",
+              "text": "All customers, also with Basic Support",
+              "explanation": "Account and billing support is included for everyone."
+            },
+            {
+              "id": "b",
+              "text": "Only customers with AWS Enterprise Support",
+              "explanation": "This plan has extra billing help, but billing cases are open to all."
+            },
+            {
+              "id": "c",
+              "text": "Only customers who spend more than USD 100 per month",
+              "explanation": "There is no minimum amount."
+            },
+            {
+              "id": "d",
+              "text": "Only customers with AWS Business Support+ or higher",
+              "explanation": "This is the rule for technical cases."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "It is a question about the bill, not about technology."
+        },
+        {
+          "id": "C-4.2.5-02",
+          "objectiveIds": [
+            "4.2.5"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html",
+            "https://aws.amazon.com/free/free-tier-faqs/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A new customer uses the AWS free account plan to learn. After four months, all credits are used. What happens?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The plan ends, and the customer must upgrade to keep using the account",
+              "explanation": "The plan ends after 6 months or when the credits are used, whichever comes first."
+            },
+            {
+              "id": "b",
+              "text": "AWS charges the normal prices from now on without asking",
+              "explanation": "The free account plan has no charges. The customer must upgrade first."
+            },
+            {
+              "id": "c",
+              "text": "The customer gets new credits every month",
+              "explanation": "Credits are not renewed each month."
+            },
+            {
+              "id": "d",
+              "text": "Nothing, because the plan always lasts 12 months",
+              "explanation": "The time limit is 6 months, and the credits are a second limit."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "There are two limits: time and credits."
+        },
+        {
+          "id": "C-4.2.5-03",
+          "objectiveIds": [
+            "4.2.5"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html",
+            "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-get-answers.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A company has Basic Support. It has two questions: (1) Why was an invoice charged twice? (2) Why does its database respond slowly? Which question can it send to AWS in a case without a paid plan?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Only question 1",
+              "explanation": "Billing cases are free. A technical case needs a paid support plan."
+            },
+            {
+              "id": "b",
+              "text": "Only question 2",
+              "explanation": "It is the other way round. This one is technical."
+            },
+            {
+              "id": "c",
+              "text": "Both questions",
+              "explanation": "Basic Support has no technical cases."
+            },
+            {
+              "id": "d",
+              "text": "None of them",
+              "explanation": "Billing questions are open to every customer."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "One is about money, one about technology."
+        }
+      ]
+    }
+  ]
 }
