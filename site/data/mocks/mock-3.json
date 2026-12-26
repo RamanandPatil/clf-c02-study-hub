@@ -404,7 +404,7 @@
       "status": "verified",
       "sourceUrls": [
         "https://docs.aws.amazon.com/mgn/latest/ug/what-is-mgn.html",
-        "https://docs.aws.amazon.com/mgn/latest/ug/launching-test-instances.html"
+        "https://docs.aws.amazon.com/mgn/latest/ug/migration-workflow-gs.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -895,7 +895,7 @@
       "guideVersion": "1.3",
       "type": "multiple-choice",
       "style": "scenario",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "stem": "A radio station uses Amazon EC2 all day, every day. It can promise a fixed spend per hour for three years. It plans to move some of the work to AWS Fargate next year and wants the discount to continue there. Which option should it choose?",
       "options": [
         {
@@ -1905,41 +1905,41 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html",
-        "https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-identity-source-idp.html"
+        "https://docs.aws.amazon.com/singlesignon/latest/userguide/using-the-portal.html",
+        "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
       "type": "multiple-choice",
       "style": "scenario",
       "difficulty": "medium",
-      "stem": "A university manages the accounts of its employees in Microsoft Entra ID. The employees should use the same sign-in for several AWS accounts. What should the university do?",
+      "stem": "A university uses AWS IAM Identity Center. A professor signs in to the AWS access portal, the start page of this service. What does the professor see there?",
       "options": [
         {
           "id": "a",
-          "text": "Create an IAM user for each employee in each account",
-          "explanation": "Each person would get more passwords, and somebody must maintain all these users."
+          "text": "All IAM users of the university with their passwords and access keys",
+          "explanation": "The portal never shows the credentials of other people."
         },
         {
           "id": "b",
-          "text": "Copy the employees into an Amazon Cognito user pool",
-          "explanation": "Cognito is for the users of web and mobile apps, not for staff access to AWS accounts."
+          "text": "The compliance reports that AWS has published for the university",
+          "explanation": "Reports about AWS are in AWS Artifact."
         },
         {
           "id": "c",
-          "text": "Connect Entra ID to AWS IAM Identity Center",
-          "explanation": "Identity Center accepts users from an outside identity provider and gives them access to the assigned accounts."
+          "text": "The AWS accounts and applications that are assigned to the professor",
+          "explanation": "The portal is the one place from which users open what they are allowed to use."
         },
         {
           "id": "d",
-          "text": "Give all employees the root user of one account",
-          "explanation": "The root user is never for daily work or for sharing."
+          "text": "The open security findings of all servers of the university",
+          "explanation": "Findings come from services such as Amazon GuardDuty and AWS Security Hub."
         }
       ],
       "correct": [
         "c"
       ],
-      "clue": "Employees, several AWS accounts, and a directory that already exists."
+      "clue": "One sign-in, and then a personal list."
     },
     {
       "id": "M3-Q45",
@@ -2182,8 +2182,8 @@
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
       "type": "multiple-choice",
-      "style": "scenario",
-      "difficulty": "medium",
+      "style": "recall",
+      "difficulty": "easy",
       "stem": "An engineer of a small town posts a technical question on AWS re:Post. By when is an answer guaranteed?",
       "options": [
         {

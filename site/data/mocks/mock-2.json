@@ -147,41 +147,41 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/storagegateway/latest/tgw/WhatIsStorageGateway.html",
-        "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html"
+        "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html",
+        "https://aws.amazon.com/storagegateway/"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
       "type": "multiple-choice",
-      "style": "recall",
+      "style": "comparison",
       "difficulty": "medium",
-      "stem": "A hospital writes its backups to physical tapes. It wants to stop using tapes, but keep the same backup software. Which type of AWS Storage Gateway fits?",
+      "stem": "A hospital wants to copy its old image archive to Amazon S3 once, over the network, and then switch off the old storage system. A colleague suggests AWS Storage Gateway. What is the BEST answer?",
       "options": [
         {
           "id": "a",
-          "text": "Tape Gateway",
-          "explanation": "It looks like a tape library to the software and stores the virtual tapes in AWS."
+          "text": "AWS DataSync fits better, because this is a single transfer and not daily use",
+          "explanation": "DataSync copies data between storage systems. Storage Gateway is for local programs that continue to use the storage."
         },
         {
           "id": "b",
-          "text": "Volume Gateway",
-          "explanation": "It offers disks for local servers, not virtual tapes."
+          "text": "Storage Gateway fits best, because DataSync cannot write to Amazon S3",
+          "explanation": "Amazon S3 is one of the targets of DataSync."
         },
         {
           "id": "c",
-          "text": "S3 File Gateway",
-          "explanation": "It offers a file share. The files become objects in Amazon S3."
+          "text": "AWS Direct Connect fits better, because it copies the files automatically",
+          "explanation": "It is a private network line. It does not copy files by itself."
         },
         {
           "id": "d",
-          "text": "Internet gateway",
-          "explanation": "It connects a VPC with the internet. It is not a storage gateway."
+          "text": "AWS Backup fits better, because it turns on-premises files into S3 objects",
+          "explanation": "AWS Backup makes and manages backups by a plan. It does not move a file archive into a bucket."
         }
       ],
       "correct": [
         "a"
       ],
-      "clue": "The software must still believe that it writes to the same medium."
+      "clue": "Will anybody use the local system after the copy?"
     },
     {
       "id": "M2-Q05",
@@ -935,41 +935,41 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html",
-        "https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html"
+        "https://docs.aws.amazon.com/compute-optimizer/latest/ug/requirements.html",
+        "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
       "type": "multiple-choice",
       "style": "scenario",
       "difficulty": "easy",
-      "stem": "An airline runs 300 Amazon EC2 instances. The finance team asks for recommendations for better instance sizes, based on the real usage of these instances. Which AWS service gives them?",
+      "stem": "An airline started its first Amazon EC2 instances one hour ago and turned on AWS Compute Optimizer. It sees no recommendations for these instances. What is the MOST likely reason?",
       "options": [
         {
           "id": "a",
-          "text": "AWS Compute Optimizer",
-          "explanation": "It analyzes the configuration and the usage metrics of resources, and it recommends better options."
+          "text": "The service first needs enough usage data of the instances",
+          "explanation": "Recommendations are based on measured use. One hour is too short."
         },
         {
           "id": "b",
-          "text": "AWS Pricing Calculator",
-          "explanation": "It estimates the cost of resources that a user enters. It does not measure real usage."
+          "text": "The service works only for customers with a Savings Plan",
+          "explanation": "There is no such condition."
         },
         {
           "id": "c",
-          "text": "AWS Budgets",
-          "explanation": "It compares costs or usage with a limit and sends alerts. It does not recommend instance sizes."
+          "text": "The service shows its results only on the monthly bill",
+          "explanation": "Results are in the console of Compute Optimizer, not on the bill."
         },
         {
           "id": "d",
-          "text": "Migration Evaluator",
-          "explanation": "It analyzes an existing environment before a move to AWS. These instances already run on AWS."
+          "text": "The service must first install larger instances for a test",
+          "explanation": "It only reads data and recommends. It changes nothing."
         }
       ],
       "correct": [
         "a"
       ],
-      "clue": "\"Recommendations\" and \"real usage\" on AWS point to one service."
+      "clue": "Good advice needs a period of observation."
     },
     {
       "id": "M2-Q23",
@@ -1961,40 +1961,41 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html",
         "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
       "type": "multiple-choice",
-      "style": "recall",
+      "style": "scenario",
       "difficulty": "easy",
-      "stem": "Why can Amazon ElastiCache answer repeated requests for the same data very quickly?",
+      "stem": "A travel portal keeps flight prices in Amazon ElastiCache for one hour. After ten minutes, a price changes in the database, and nothing updates the cache. What do visitors see?",
       "options": [
         {
           "id": "a",
-          "text": "It keeps the data in memory.",
-          "explanation": "Reading from memory is much faster than reading from a disk."
+          "text": "The old price, until the copy in the cache expires or is updated",
+          "explanation": "A cache holds a copy. It does not know about the change in the database."
         },
         {
           "id": "b",
-          "text": "It compresses the data on a hard disk.",
-          "explanation": "ElastiCache is an in-memory service. A hard disk would be slower."
+          "text": "The new price, because ElastiCache reads the database all the time",
+          "explanation": "ElastiCache does not do this by itself. The application decides what goes into the cache."
         },
         {
           "id": "c",
-          "text": "It moves the data to an archive class.",
-          "explanation": "Archive classes are for data that is rarely read."
+          "text": "An error, because the cache and the database are different",
+          "explanation": "The cache does not compare its copy with the database."
         },
         {
           "id": "d",
-          "text": "It copies the data to the browser of each user.",
-          "explanation": "ElastiCache runs on the server side. The application reads from it."
+          "text": "No price, because the cache deletes everything after a change",
+          "explanation": "The copy stays until its time is over or the application removes it."
         }
       ],
       "correct": [
         "a"
       ],
-      "clue": "A cache is fast because of the place where it keeps the data."
+      "clue": "A copy is fast, but it can be old."
     },
     {
       "id": "M2-Q46",
@@ -2282,7 +2283,7 @@
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
       "type": "multiple-choice",
-      "style": "comparison",
+      "style": "scenario",
       "difficulty": "medium",
       "stem": "A travel portal runs its first containers on Amazon ECS. New versions of the container images should be stored in a private place in AWS, from which Amazon ECS can load them. Which AWS service fits BEST?",
       "options": [
