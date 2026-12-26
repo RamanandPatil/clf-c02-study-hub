@@ -1,6 +1,321 @@
 {
   "schemaVersion": 1,
   "taskId": "2.1",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "F-2.1.1-01",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What does \"security of the cloud\" cover?",
+      "back": "The hardware, software, networking and facilities that run AWS services. AWS is responsible."
+    },
+    {
+      "id": "F-2.1.1-02",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What does \"security in the cloud\" cover?",
+      "back": "What the customer brings and configures: data, access, applications and settings. The customer is responsible."
+    },
+    {
+      "id": "F-2.1.1-03",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Host operating system or guest operating system on EC2: which one does AWS manage?",
+      "back": "The host. The customer manages the guest operating system, including its updates and security patches."
+    },
+    {
+      "id": "F-2.1.1-04",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A company makes its own storage bucket public by mistake, and data leaks. Whose responsibility was the setting?",
+      "back": "The customer. Access to customer data is security in the cloud."
+    },
+    {
+      "id": "F-2.1.2-01",
+      "objectiveIds": [
+        "2.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "Which three things does the customer own on every AWS service?",
+      "back": "Its data, its access rules and its settings. More tasks are added on less managed services."
+    },
+    {
+      "id": "F-2.1.2-02",
+      "objectiveIds": [
+        "2.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/update-management.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "You must install security updates on 300 EC2 instances without manual work. Which service helps?",
+      "back": "AWS Systems Manager, with Patch Manager. The responsibility for patching stays with you."
+    },
+    {
+      "id": "F-2.1.2-03",
+      "objectiveIds": [
+        "2.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Security group: what does AWS do, and what do you do?",
+      "back": "AWS provides the virtual firewall. You write the rules that allow traffic."
+    },
+    {
+      "id": "F-2.1.2-04",
+      "objectiveIds": [
+        "2.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "An open-source library in your application has a security hole. The application runs on AWS. Who updates it?",
+      "back": "You. Your code and its libraries are always the customer part."
+    },
+    {
+      "id": "F-2.1.3-01",
+      "objectiveIds": [
+        "2.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "Name the four parts of the infrastructure that AWS protects.",
+      "back": "Hardware, software, networking and facilities that run the AWS services."
+    },
+    {
+      "id": "F-2.1.3-02",
+      "objectiveIds": [
+        "2.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/data-center/controls/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A storage device in an AWS data center reaches the end of its life. Who makes the data on it unreadable?",
+      "back": "AWS. It securely decommissions the media before they leave its control."
+    },
+    {
+      "id": "F-2.1.3-03",
+      "objectiveIds": [
+        "2.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "An auditor wants proof that AWS protects its data centers. Which service gives you the reports?",
+      "back": "AWS Artifact. It offers audit reports from independent third parties, free of charge."
+    },
+    {
+      "id": "F-2.1.3-04",
+      "objectiveIds": [
+        "2.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Physical network or security group rules: which one belongs to AWS?",
+      "back": "The physical network. The customer writes the rules of its security groups."
+    },
+    {
+      "id": "F-2.1.4-01",
+      "objectiveIds": [
+        "2.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is a shared control?",
+      "back": "A control for both the AWS layer and the customer layer. Each side does its own part separately."
+    },
+    {
+      "id": "F-2.1.4-02",
+      "objectiveIds": [
+        "2.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "Which three shared controls does AWS name as examples?",
+      "back": "Patch management, configuration management, and awareness and training."
+    },
+    {
+      "id": "F-2.1.4-03",
+      "objectiveIds": [
+        "2.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://aws.amazon.com/compliance/data-center/controls/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Inherited control or shared control: which one is fire protection in a data center?",
+      "back": "Inherited. Physical and environmental controls come completely from AWS."
+    },
+    {
+      "id": "F-2.1.4-04",
+      "objectiveIds": [
+        "2.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "Patch management is shared. Who patches a host, and who patches a guest system on EC2?",
+      "back": "AWS patches the host. The customer patches the guest operating system."
+    },
+    {
+      "id": "F-2.1.5-01",
+      "objectiveIds": [
+        "2.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html",
+        "https://docs.aws.amazon.com/lambda/latest/dg/lambda-security.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "EC2, RDS, Lambda: order them from most to least customer responsibility.",
+      "back": "EC2 has the most, RDS has less, and Lambda has the least. It is never zero."
+    },
+    {
+      "id": "F-2.1.5-02",
+      "objectiveIds": [
+        "2.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.Maintenance.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "You run a database on Amazon RDS. Who patches the operating system below it?",
+      "back": "AWS. You can choose the maintenance window, but AWS installs the patches."
+    },
+    {
+      "id": "F-2.1.5-03",
+      "objectiveIds": [
+        "2.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/lambda/latest/dg/lambda-security.html",
+        "https://docs.aws.amazon.com/lambda/latest/dg/security-dataprotection.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is still your job when you use AWS Lambda?",
+      "back": "Your code and its libraries, the permissions of the function, and your data."
+    },
+    {
+      "id": "F-2.1.5-04",
+      "objectiveIds": [
+        "2.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "A company wants a relational database and no patching of the operating system. Which service fits?",
+      "back": "Amazon RDS. A database that you install on EC2 leaves the patching with you."
+    }
+  ]
 }

@@ -1,6 +1,443 @@
 {
   "schemaVersion": 1,
   "taskId": "2.2",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "F-2.2.1-01",
+      "objectiveIds": [
+        "2.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html",
+        "https://aws.amazon.com/compliance/soc-faqs/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "An auditor asks for the SOC 2 report of AWS. Where do you get it?",
+      "back": "AWS Artifact, the free self-service portal for AWS compliance reports."
+    },
+    {
+      "id": "F-2.2.1-02",
+      "objectiveIds": [
+        "2.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/cloud-governance/",
+        "https://aws.amazon.com/compliance/programs/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Governance or compliance: which one means proving that you meet the rules?",
+      "back": "Compliance. Governance means defining and enforcing the policies for how you use the cloud."
+    },
+    {
+      "id": "F-2.2.1-03",
+      "objectiveIds": [
+        "2.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/artifact/latest/ug/managing-agreements.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A US clinic must accept a BAA with AWS for all accounts of its organization. Where?",
+      "back": "In AWS Artifact, under agreements. One acceptance can cover all accounts in the organization."
+    },
+    {
+      "id": "F-2.2.1-04",
+      "objectiveIds": [
+        "2.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "Does AWS Artifact check your own resources?",
+      "back": "No. It provides documents about AWS and agreements with AWS. It does not scan anything."
+    },
+    {
+      "id": "F-2.2.2-01",
+      "objectiveIds": [
+        "2.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/data-privacy-faq/",
+        "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is data residency?",
+      "back": "The requirement that data stays in a certain country or area. You meet it by selecting the right Region."
+    },
+    {
+      "id": "F-2.2.2-02",
+      "objectiveIds": [
+        "2.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/hipaa-compliance/",
+        "https://aws.amazon.com/compliance/pci-dss-level-1-faqs/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "PCI DSS or HIPAA: which one is about health data?",
+      "back": "HIPAA, a US law for health information. PCI DSS is the standard for payment card data."
+    },
+    {
+      "id": "F-2.2.2-03",
+      "objectiveIds": [
+        "2.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/gdpr-center/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A shop in Brazil sells to people in the EU. Can the GDPR apply to it?",
+      "back": "Yes. The GDPR also covers organizations outside the EU that offer goods or services to people there."
+    },
+    {
+      "id": "F-2.2.2-04",
+      "objectiveIds": [
+        "2.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/fedramp/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is FedRAMP?",
+      "back": "A US government program that standardizes security assessments of cloud services for federal agencies."
+    },
+    {
+      "id": "F-2.2.3-01",
+      "objectiveIds": [
+        "2.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Someone uses stolen AWS credentials from a known malicious IP address. Which service detects this?",
+      "back": "Amazon GuardDuty. It analyzes activity and finds threats."
+    },
+    {
+      "id": "F-2.2.3-02",
+      "objectiveIds": [
+        "2.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html",
+        "https://aws.amazon.com/shield/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Shield Standard or Shield Advanced: which one is automatic and has no extra charge?",
+      "back": "Shield Standard. Shield Advanced is a paid subscription with more protection."
+    },
+    {
+      "id": "F-2.2.3-03",
+      "objectiveIds": [
+        "2.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub-v2.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which service shows findings from GuardDuty, Inspector and other services in one place?",
+      "back": "AWS Security Hub. It aggregates findings across accounts and Regions."
+    },
+    {
+      "id": "F-2.2.3-04",
+      "objectiveIds": [
+        "2.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What does Amazon Inspector do?",
+      "back": "It scans EC2 instances, container images and Lambda functions for software vulnerabilities and unintended network exposure."
+    },
+    {
+      "id": "F-2.2.4-01",
+      "objectiveIds": [
+        "2.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html",
+        "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Encryption at rest or in transit: which one does HTTPS provide?",
+      "back": "In transit. HTTPS uses TLS to protect data while it moves over the network."
+    },
+    {
+      "id": "F-2.2.4-02",
+      "objectiveIds": [
+        "2.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html",
+        "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "A rule says that encryption keys must be in single-tenant hardware that only you control. Which service?",
+      "back": "AWS CloudHSM. AWS KMS is the managed choice when no such rule exists."
+    },
+    {
+      "id": "F-2.2.4-03",
+      "objectiveIds": [
+        "2.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html",
+        "https://docs.aws.amazon.com/acm/latest/userguide/acm-services.html",
+        "https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which service creates and renews TLS certificates for load balancers and CloudFront?",
+      "back": "AWS Certificate Manager (ACM)."
+    },
+    {
+      "id": "F-2.2.4-04",
+      "objectiveIds": [
+        "2.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
+        "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What does AWS KMS do?",
+      "back": "It creates and controls encryption keys as a managed service. Other AWS services use these keys to encrypt data."
+    },
+    {
+      "id": "F-2.2.5-01",
+      "objectiveIds": [
+        "2.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+        "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "CloudTrail or Config: which one tells you WHO changed a security group?",
+      "back": "CloudTrail. Config shows how the security group was set up before and after the change."
+    },
+    {
+      "id": "F-2.2.5-02",
+      "objectiveIds": [
+        "2.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "You want an alarm when an application gets slow. Which service?",
+      "back": "Amazon CloudWatch. It watches metrics and sends alarms."
+    },
+    {
+      "id": "F-2.2.5-03",
+      "objectiveIds": [
+        "2.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is in an IAM credential report?",
+      "back": "All IAM users of the account and the status of their passwords, access keys and MFA devices."
+    },
+    {
+      "id": "F-2.2.5-04",
+      "objectiveIds": [
+        "2.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A company opens 50 AWS accounts and wants the same guardrails in each one. Which service?",
+      "back": "AWS Control Tower. It sets up and governs multi-account environments with ready-made controls."
+    },
+    {
+      "id": "F-2.2.6-01",
+      "objectiveIds": [
+        "2.2.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What do VPC Flow Logs record?",
+      "back": "Information about the IP traffic to and from network interfaces in a VPC, not its content."
+    },
+    {
+      "id": "F-2.2.6-02",
+      "objectiveIds": [
+        "2.2.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "You need account activity from two years ago. A trail existed. Where are the events?",
+      "back": "In the Amazon S3 bucket of the trail. The CloudTrail event history covers only 90 days."
+    },
+    {
+      "id": "F-2.2.6-03",
+      "objectiveIds": [
+        "2.2.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "You want to search application log files from many EC2 instances in one place. Which service?",
+      "back": "Amazon CloudWatch, with its Logs feature."
+    },
+    {
+      "id": "F-2.2.6-04",
+      "objectiveIds": [
+        "2.2.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html",
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-access-logs.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "CloudTrail event history or load balancer access logs: which one is on by default?",
+      "back": "The CloudTrail event history. Load balancer access logs are off until you enable them."
+    },
+    {
+      "id": "F-2.2.7-01",
+      "objectiveIds": [
+        "2.2.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/services-in-scope/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What does \"in scope\" mean for an AWS service and a compliance program?",
+      "back": "Auditors assess the service for that program. The list of services is different for each program."
+    },
+    {
+      "id": "F-2.2.7-02",
+      "objectiveIds": [
+        "2.2.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/hipaa-eligible-services-reference/",
+        "https://aws.amazon.com/compliance/hipaa-compliance/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A US clinic wants to put patient data on AWS. Which two things does it need from AWS?",
+      "back": "An accepted BAA and services from the HIPAA eligible list. The clinic must also configure them correctly."
+    },
+    {
+      "id": "F-2.2.7-03",
+      "objectiveIds": [
+        "2.2.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/services-in-scope/",
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://aws.amazon.com/compliance/hipaa-eligible-services-reference/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "In scope or compliant: does an in-scope service make your workload compliant?",
+      "back": "No. In scope covers the AWS part. You still have to configure and use the service correctly."
+    },
+    {
+      "id": "F-2.2.7-04",
+      "objectiveIds": [
+        "2.2.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/services-in-scope/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "Where does AWS list the services for each compliance program?",
+      "back": "On the web page \"AWS Services in Scope by Compliance Program\"."
+    }
+  ]
 }
