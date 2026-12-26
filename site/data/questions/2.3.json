@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "taskId": "2.3",
-  "complete": false,
+  "complete": true,
   "items": [
     {
       "id": "Q-2.3.1-01",
@@ -405,7 +405,7 @@
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
       "type": "multiple-response",
-      "style": "recall",
+      "style": "scenario",
       "difficulty": "medium",
       "stem": "A startup creates its first AWS account. Which TWO steps protect the root user? (Choose TWO.)",
       "options": [
@@ -622,9 +622,9 @@
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
       "type": "multiple-response",
-      "style": "recall",
+      "style": "scenario",
       "difficulty": "medium",
-      "stem": "Which TWO tasks need the root user of a standalone AWS account? (Choose TWO.)",
+      "stem": "A bakery chain gives its IT partner an IAM user with administrator permissions in a standalone AWS account. The owner keeps the root user. For which TWO tasks does the partner still need the owner? (Choose TWO.)",
       "options": [
         {
           "id": "a",
@@ -1283,9 +1283,9 @@
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
       "type": "multiple-response",
-      "style": "recall",
+      "style": "scenario",
       "difficulty": "medium",
-      "stem": "Which TWO are advantages of federation compared with an IAM user for each employee? (Choose TWO.)",
+      "stem": "A railway company has an IAM user for each of its 3,000 employees. It plans to use federation with its own identity provider instead. Which TWO advantages does this change bring? (Choose TWO.)",
       "options": [
         {
           "id": "a",
