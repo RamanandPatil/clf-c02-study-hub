@@ -524,8 +524,8 @@
             },
             {
               "id": "d",
-              "text": "Run it with a longer database password",
-              "explanation": "A password helps security. It does not keep the application running."
+              "text": "Run it in one zone with a daily backup",
+              "explanation": "A backup saves the data, but the application is down until somebody restores it."
             }
           ],
           "correct": [
@@ -567,8 +567,8 @@
             },
             {
               "id": "d",
-              "text": "A monthly report about the costs of zone A",
-              "explanation": "A report changes nothing about the outage."
+              "text": "A nightly backup of the database in zone A",
+              "explanation": "A backup does not answer visitors, and this one is in the zone that failed."
             }
           ],
           "correct": [
@@ -1131,13 +1131,13 @@
             },
             {
               "id": "b",
-              "text": "Lower prices for the products that a website sells",
-              "explanation": "Edge locations change the speed of delivery, not the prices of a shop."
+              "text": "Higher availability of the database that a website uses",
+              "explanation": "The database runs in a Region. Several Availability Zones make it more available."
             },
             {
               "id": "c",
-              "text": "More memory for the laptops that open the website each day",
-              "explanation": "AWS infrastructure does not change the device of a user."
+              "text": "More control over the country where personal data is stored",
+              "explanation": "You control this with the choice of the Region, not with edge locations."
             },
             {
               "id": "d",

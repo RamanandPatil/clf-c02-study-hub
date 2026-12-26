@@ -167,13 +167,13 @@
         },
         {
           "id": "d",
-          "text": "Reading the AWS documentation online",
-          "explanation": "This is a public website with information. It gives no access to an account."
+          "text": "Checking resources in the mobile app",
+          "explanation": "The AWS Console Mobile Application is for a person with a phone. A build server cannot use it."
         },
         {
           "id": "e",
-          "text": "Phoning AWS Support to create a server",
-          "explanation": "Support helps with questions and problems. It is not a way for a build server to use AWS."
+          "text": "Filling in a form on a service page",
+          "explanation": "A form in the console needs a person who signs in and clicks."
         }
       ],
       "correct": [

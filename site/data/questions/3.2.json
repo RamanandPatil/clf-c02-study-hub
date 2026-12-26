@@ -313,8 +313,8 @@
         },
         {
           "id": "e",
-          "text": "Store the ticket images in a second folder",
-          "explanation": "This does not keep the website running when the zone fails."
+          "text": "Create a backup of the instance every night",
+          "explanation": "A backup helps to rebuild the site later. The site is still offline when the zone fails."
         }
       ],
       "correct": [
@@ -707,18 +707,18 @@
         },
         {
           "id": "c",
-          "text": "The content is translated for each user.",
-          "explanation": "CloudFront delivers content. Amazon Translate is the service for translation."
+          "text": "Users always get the newest file version.",
+          "explanation": "A cached copy can be older than the original until its lifetime ends."
         },
         {
           "id": "d",
-          "text": "The database is moved out of the Region.",
-          "explanation": "The database stays where it is. Edge locations hold copies of content."
+          "text": "The full application runs at each location.",
+          "explanation": "Edge locations hold copies of content. The servers and databases stay in a Region."
         },
         {
           "id": "e",
-          "text": "The source files no longer need a home.",
-          "explanation": "The original must still be stored at the origin."
+          "text": "The original files can be deleted early.",
+          "explanation": "The original must stay at the origin. CloudFront needs it when a copy is missing or old."
         }
       ],
       "correct": [
