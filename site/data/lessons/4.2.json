@@ -23,7 +23,7 @@
       "title": "AWS Budgets and Cost Explorer",
       "minutes": 10,
       "oneSentence": "**AWS Budgets** warns you when costs or usage pass a limit. **AWS Cost Explorer** shows you with graphs where the money went and where it is going.",
-      "whyItMatters": "Cloud costs come from many small decisions. One forgotten server or one new feature can change the bill. You need two things: an **alarm** and a **map**.\n\nThe exam tests this pair very often. Both tools work with the same cost data and both can use a forecast, so the difference is easy to miss: Budgets **tells you**, Cost Explorer **lets you look**.",
+      "whyItMatters": "Cloud costs come from many small decisions. One forgotten server or one new feature can change the bill. You need two things: an **alarm** and a **map**.\n\nYou must be able to tell them apart. Both tools work with the same cost data and both can use a forecast, so the difference is easy to miss: Budgets **tells you**, Cost Explorer **lets you look**.",
       "howItWorks": {
         "steps": [
           {

@@ -643,7 +643,7 @@
       "title": "AWS Support plans",
       "minutes": 12,
       "oneSentence": "AWS has four support plans: **Basic** is free, **Business Support+** adds technical help, **Enterprise Support** adds your own Technical Account Manager, and **Unified Operations** adds round-the-clock care for the most critical systems.",
-      "whyItMatters": "This is one of the surest topics in the exam, and one of the most dangerous. The plans **change on 1 January 2027**. Most books and videos still teach the old ones.\n\nLearn the four current plans by three features: **who helps you**, **how fast they answer when a critical system is down**, and **the lowest price**.",
+      "whyItMatters": "The exam guide lists the support plans by name, so you must know them. This topic is also dangerous for people with older books. The plans **change on 1 January 2027**. Most books and videos still teach the old ones.\n\nLearn the four current plans by three features: **who helps you**, **how fast they answer when a critical system is down**, and **the lowest price**.",
       "howItWorks": {
         "steps": [
           {
