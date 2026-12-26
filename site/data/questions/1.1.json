@@ -380,7 +380,7 @@
         {
           "id": "b",
           "text": "A full copy of the application in 60 Regions",
-          "explanation": "AWS does not have 60 Regions for this, and so many copies would be a very large change."
+          "explanation": "So many copies would be a very large change and a very large cost, only to deliver files faster."
         },
         {
           "id": "c",

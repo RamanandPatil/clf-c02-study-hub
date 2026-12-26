@@ -560,8 +560,8 @@
             },
             {
               "id": "c",
-              "text": "The comparison should count each server two times on both sides.",
-              "explanation": "Counting twice adds no missing cost."
+              "text": "The comparison should use only the price of the largest EC2 instance.",
+              "explanation": "A larger instance than needed makes the comparison even less fair."
             },
             {
               "id": "d",

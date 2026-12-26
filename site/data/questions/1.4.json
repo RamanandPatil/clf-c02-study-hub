@@ -965,8 +965,8 @@
         },
         {
           "id": "e",
-          "text": "Each server gets the same amount of traffic by law.",
-          "explanation": "No such rule exists. A load balancer spreads traffic."
+          "text": "All servers get exactly the same amount of user traffic.",
+          "explanation": "Setup does not decide the traffic. A load balancer can spread it."
         }
       ],
       "correct": [
