@@ -1,6 +1,391 @@
 {
   "schemaVersion": 1,
   "taskId": "3.7",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "F-3.7.1-01",
+      "objectiveIds": [
+        "3.7.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/polly/latest/dg/what-is.html",
+        "https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Amazon Polly or Amazon Transcribe: which one speaks?",
+      "back": "Polly speaks: text to speech. Transcribe listens: speech to text."
+    },
+    {
+      "id": "F-3.7.1-02",
+      "objectiveIds": [
+        "3.7.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which AWS service builds chatbots and voice bots?",
+      "back": "Amazon Lex."
+    },
+    {
+      "id": "F-3.7.1-03",
+      "objectiveIds": [
+        "3.7.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/textract/latest/dg/what-is.html",
+        "https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "What is the difference between Amazon Textract and Amazon Rekognition?",
+      "back": "Textract reads documents, forms and tables. Rekognition analyzes what is in photos and videos."
+    },
+    {
+      "id": "F-3.7.1-04",
+      "objectiveIds": [
+        "3.7.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html",
+        "https://docs.aws.amazon.com/comprehend/latest/dg/how-sentiment.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A company wants to know if 50,000 product reviews are positive or negative. Which AWS service?",
+      "back": "Amazon Comprehend. It detects the sentiment of text."
+    },
+    {
+      "id": "F-3.7.1-05",
+      "objectiveIds": [
+        "3.7.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/translate/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What does Amazon Translate do?",
+      "back": "It translates text from one language to another with machine learning."
+    },
+    {
+      "id": "F-3.7.1-06",
+      "objectiveIds": [
+        "3.7.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A photo website wants to find and hide violent pictures automatically. Which AWS service?",
+      "back": "Amazon Rekognition. It detects unsafe content in images and videos."
+    },
+    {
+      "id": "F-3.7.2-01",
+      "objectiveIds": [
+        "3.7.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which AWS service lets data scientists build, train and deploy their own ML models?",
+      "back": "Amazon SageMaker AI. Its old name is Amazon SageMaker."
+    },
+    {
+      "id": "F-3.7.2-02",
+      "objectiveIds": [
+        "3.7.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/q/",
+        "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is Amazon Q?",
+      "back": "The generative AI assistant of AWS. People ask in plain language and get answers, content or code."
+    },
+    {
+      "id": "F-3.7.2-03",
+      "objectiveIds": [
+        "3.7.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/assistant/latest/userguide/what-is.html",
+        "https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "What is the difference between Amazon Q and Amazon Lex?",
+      "back": "Amazon Q is a finished assistant. Lex is a tool to build your own chatbot."
+    },
+    {
+      "id": "F-3.7.2-04",
+      "objectiveIds": [
+        "3.7.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/ml-guide.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A team without ML skills needs a standard AI task. Ready-made AI service or SageMaker AI?",
+      "back": "The ready-made AI service. SageMaker AI is for custom models."
+    },
+    {
+      "id": "F-3.7.2-05",
+      "objectiveIds": [
+        "3.7.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/canvas.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What does Amazon SageMaker Canvas offer?",
+      "back": "Machine learning predictions without writing code."
+    },
+    {
+      "id": "F-3.7.2-06",
+      "objectiveIds": [
+        "3.7.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/qbusiness-availability-change.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A new customer in 2027 asks for Amazon Q Business. What do you say?",
+      "back": "It is closed to new customers. AWS recommends Amazon Quick instead."
+    },
+    {
+      "id": "F-3.7.3-01",
+      "objectiveIds": [
+        "3.7.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/athena/latest/ug/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which AWS service runs SQL directly on files in Amazon S3, without servers?",
+      "back": "Amazon Athena. You pay for the data that each query scans."
+    },
+    {
+      "id": "F-3.7.3-02",
+      "objectiveIds": [
+        "3.7.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is Amazon Redshift?",
+      "back": "A fully managed data warehouse for complex analysis of very large data."
+    },
+    {
+      "id": "F-3.7.3-03",
+      "objectiveIds": [
+        "3.7.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which AWS service fits full-text search and log analytics?",
+      "back": "Amazon OpenSearch Service."
+    },
+    {
+      "id": "F-3.7.3-04",
+      "objectiveIds": [
+        "3.7.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "Which AWS service shows dashboards, and what was its old name?",
+      "back": "Amazon Quick, also written AWS Quick. It evolved from Amazon QuickSight."
+    },
+    {
+      "id": "F-3.7.3-05",
+      "objectiveIds": [
+        "3.7.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/athena/latest/ug/when-should-i-use-ate.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Athena or Redshift: how do you decide?",
+      "back": "One-time SQL on files in S3: Athena. Complex, frequent reports from many sources: Redshift."
+    },
+    {
+      "id": "F-3.7.3-06",
+      "objectiveIds": [
+        "3.7.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/athena/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "Your Athena bill is too high. What reduces it?",
+      "back": "Scan less data: compress files, split them into partitions and use column formats."
+    },
+    {
+      "id": "F-3.7.4-01",
+      "objectiveIds": [
+        "3.7.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/kinesis/",
+        "https://docs.aws.amazon.com/streams/latest/dev/introduction.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which AWS service family collects streaming data in real time?",
+      "back": "Amazon Kinesis."
+    },
+    {
+      "id": "F-3.7.4-02",
+      "objectiveIds": [
+        "3.7.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is AWS Glue?",
+      "back": "A serverless service that discovers, cleans, combines and moves data. It does ETL."
+    },
+    {
+      "id": "F-3.7.4-03",
+      "objectiveIds": [
+        "3.7.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which AWS service runs Apache Hadoop and Apache Spark on managed clusters?",
+      "back": "Amazon EMR."
+    },
+    {
+      "id": "F-3.7.4-04",
+      "objectiveIds": [
+        "3.7.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/glue/latest/dg/components-overview.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is stored in the AWS Glue Data Catalog?",
+      "back": "Information about your data: which tables exist, where they are, and their columns. Not the data itself."
+    },
+    {
+      "id": "F-3.7.4-05",
+      "objectiveIds": [
+        "3.7.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html",
+        "https://docs.aws.amazon.com/athena/latest/ug/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "What is the difference between AWS Glue and Amazon Athena?",
+      "back": "Glue prepares and moves data. Athena asks questions with SQL."
+    },
+    {
+      "id": "F-3.7.4-06",
+      "objectiveIds": [
+        "3.7.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/about-aws/whats-new/2024/02/amazon-data-firehose-formerly-kinesis-data-firehose/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is the current name of Kinesis Data Firehose, and what does it do?",
+      "back": "Amazon Data Firehose. It delivers streaming data to targets such as Amazon S3."
+    },
+    {
+      "id": "F-3.7.4-07",
+      "objectiveIds": [
+        "3.7.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/streams/latest/dev/introduction.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/sns-or-sqs-or-eventbridge.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Amazon Kinesis or Amazon SQS: which one holds tasks, and which one carries streams?",
+      "back": "SQS holds tasks until a worker takes them. Kinesis carries streams that several consumers can analyze."
+    }
+  ]
 }
