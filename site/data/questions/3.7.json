@@ -1,6 +1,895 @@
 {
   "schemaVersion": 1,
   "taskId": "3.7",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "Q-3.7.1-01",
+      "objectiveIds": [
+        "3.7.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which AWS service is made for building chatbots that understand text and voice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Lex",
+          "explanation": "Lex builds conversational interfaces. It understands the user and manages the dialog."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Polly",
+          "explanation": "Polly gives an application a voice, but it does not understand questions."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Comprehend",
+          "explanation": "Comprehend analyzes text. It does not lead a conversation."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Translate",
+          "explanation": "Translate changes the language of a text and nothing more."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Chatbots\" is the classic clue for one service."
+    },
+    {
+      "id": "Q-3.7.1-02",
+      "objectiveIds": [
+        "3.7.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A nature park has cameras next to a river. Volunteers look at thousands of photos every week to find the ones that show an animal. Which AWS service can do this work with the LEAST effort?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Rekognition",
+          "explanation": "It detects objects, scenes and concepts in images through an API, with no ML skills needed."
+        },
+        {
+          "id": "b",
+          "text": "Amazon SageMaker AI",
+          "explanation": "The park could train its own model there, but that is much more effort for a standard task."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Textract",
+          "explanation": "It reads text and fields from documents. These photos are not documents."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Comprehend",
+          "explanation": "It analyzes text. It is not made to find animals in photos."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Photos\" and \"least effort\" together point to the ready-made image service."
+    },
+    {
+      "id": "Q-3.7.1-03",
+      "objectiveIds": [
+        "3.7.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html",
+        "https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A call center for train tickets has 20,000 recorded calls. The manager wants to know how many callers were unhappy. Which TWO services should be combined? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Transcribe",
+          "explanation": "The recordings are sound. Transcribe turns them into text."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Comprehend",
+          "explanation": "It reads the transcripts and marks them as positive, negative, neutral or mixed."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Polly",
+          "explanation": "Polly creates speech from text. The calls are already speech."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Rekognition",
+          "explanation": "Rekognition works with images and videos, not with phone audio."
+        },
+        {
+          "id": "e",
+          "text": "Amazon Textract",
+          "explanation": "Textract extracts words from documents, not from audio."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Two steps are hidden here: from sound to text, and from text to mood."
+    },
+    {
+      "id": "Q-3.7.1-04",
+      "objectiveIds": [
+        "3.7.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/polly/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A publisher of cooking books wants a website that reads each recipe aloud, because people have dirty hands in the kitchen. New recipes should be available as speech at once. Which AWS service fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Polly",
+          "explanation": "It converts text to lifelike speech, so each new recipe can be spoken without a studio."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Transcribe",
+          "explanation": "It does the opposite: it writes down speech."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Lex",
+          "explanation": "A chatbot could answer questions, but the site only has to read a text aloud."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Translate",
+          "explanation": "The language of the recipes does not change."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Reads each recipe aloud\" means text in, speech out."
+    },
+    {
+      "id": "Q-3.7.1-05",
+      "objectiveIds": [
+        "3.7.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/textract/latest/dg/what-is.html",
+        "https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html",
+        "https://docs.aws.amazon.com/rekognition/latest/dg/text-detection.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A tax adviser wants to take the supplier, the date and the total from photos of paper receipts. A colleague suggests Amazon Rekognition, because it can read text in pictures. Which service is the BETTER choice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Textract, because it has special processing for receipts",
+          "explanation": "Textract returns the fields of invoices and receipts, not only loose words."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Rekognition, because every receipt is stored as a picture",
+          "explanation": "It can find words in a picture, but it does not return receipt fields such as supplier and total."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Comprehend, because it can find dates and names in any text",
+          "explanation": "It can find dates in text, but it has no special processing for receipts and their totals."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Transcribe, because it is the service that returns written text",
+          "explanation": "It returns text from speech. A receipt has no sound."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Supplier, date and total\" are fields of a document, not only text in a picture."
+    },
+    {
+      "id": "Q-3.7.2-01",
+      "objectiveIds": [
+        "3.7.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/q/",
+        "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "How does AWS describe Amazon Q?",
+      "options": [
+        {
+          "id": "a",
+          "text": "As a generative AI-powered assistant",
+          "explanation": "People ask questions in plain language, and it answers, creates content or helps with code."
+        },
+        {
+          "id": "b",
+          "text": "As a fully managed message queuing service",
+          "explanation": "This is Amazon SQS. The letter Q in the name is a trap."
+        },
+        {
+          "id": "c",
+          "text": "As a platform to train custom ML models",
+          "explanation": "This is Amazon SageMaker AI."
+        },
+        {
+          "id": "d",
+          "text": "As a petabyte-scale data warehouse",
+          "explanation": "This is Amazon Redshift."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Do not let the letter Q lead you to a queue."
+    },
+    {
+      "id": "Q-3.7.2-02",
+      "objectiveIds": [
+        "3.7.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/canvas.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A chain of flower shops wants to predict how many roses each shop will sell. It has its own sales data. The analyst cannot write code. Which option fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon SageMaker Canvas",
+          "explanation": "It is the part of SageMaker AI that creates predictions from your own data without code."
+        },
+        {
+          "id": "b",
+          "text": "Amazon SageMaker AI with a self-written training script",
+          "explanation": "A script needs code, and the analyst cannot write it."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Comprehend with the sales data as input",
+          "explanation": "Comprehend finds meaning in text. It does not predict sales numbers."
+        },
+        {
+          "id": "d",
+          "text": "Amazon EC2 with a self-installed machine learning framework",
+          "explanation": "This needs coding and server work, so it is the hardest way."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Own data\" asks for a custom model, and \"cannot write code\" decides how to build it."
+    },
+    {
+      "id": "Q-3.7.2-03",
+      "objectiveIds": [
+        "3.7.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/ml-guide.html",
+        "https://docs.aws.amazon.com/textract/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A shipping museum lists four projects. Which TWO of them need a custom model in Amazon SageMaker AI? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Predict which of its old ships needs repair, from its own inspection data",
+          "explanation": "Only the museum has this data, so a model must be trained on it."
+        },
+        {
+          "id": "b",
+          "text": "Estimate the visitors of each exhibition from its own ticket history",
+          "explanation": "The prediction depends on the museum's own numbers. No ready-made service knows them."
+        },
+        {
+          "id": "c",
+          "text": "Read the text of scanned letters from sailors",
+          "explanation": "Textract reads printed text and handwriting. This is a standard task."
+        },
+        {
+          "id": "d",
+          "text": "Offer the texts on the signs in eight languages",
+          "explanation": "Amazon Translate does this without training."
+        },
+        {
+          "id": "e",
+          "text": "Let the audio guide speak a written text",
+          "explanation": "Amazon Polly does this without training."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "A custom model is needed when the answer is hidden in your own data."
+    },
+    {
+      "id": "Q-3.7.2-04",
+      "objectiveIds": [
+        "3.7.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/what-is.html",
+        "https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A game studio has two wishes. Players should talk to a robot figure that the studio designs itself. And the developers want an assistant that explains AWS and suggests code. Which pair fits, in this order?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Lex and Amazon Q",
+          "explanation": "Lex builds the studio's own conversation. Amazon Q is the finished assistant for developers."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Q and Amazon Lex",
+          "explanation": "The order is wrong. Amazon Q is not a kit for a game figure, and Lex does not explain AWS."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Lex and Amazon Polly",
+          "explanation": "Polly can speak, but it does not explain AWS or suggest code."
+        },
+        {
+          "id": "d",
+          "text": "Amazon SageMaker AI and Amazon Q",
+          "explanation": "The second part is right. But training an own model is not needed for a standard conversation."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "One wish is to build a conversation, the other is to use an assistant."
+    },
+    {
+      "id": "Q-3.7.2-05",
+      "objectiveIds": [
+        "3.7.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/ml-guide.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A research team wants to train its own model and has already found a guide for GPU servers on Amazon EC2. The manager asks for the option with the LEAST operational overhead. What should the team use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon SageMaker AI, because AWS manages the training infrastructure",
+          "explanation": "The team still builds its own model, but it does not have to set up and maintain the servers."
+        },
+        {
+          "id": "b",
+          "text": "Amazon EC2 with GPU instances, because the team has full control of them",
+          "explanation": "This works, and engineers like it. But patches, drivers and scaling stay with the team."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Rekognition, because it needs no servers and no training at all",
+          "explanation": "It is only for images and videos, and the team wants to train its own model."
+        },
+        {
+          "id": "d",
+          "text": "Amazon EKS, because containers make each training job easy to repeat",
+          "explanation": "Containers help, but the team would still build and operate the training platform itself."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Own model\" excludes the ready-made services, and \"least operational overhead\" excludes the servers."
+    },
+    {
+      "id": "Q-3.7.3-01",
+      "objectiveIds": [
+        "3.7.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which AWS service is a fully managed data warehouse?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Redshift",
+          "explanation": "It stores and analyzes very large amounts of data for reports."
+        },
+        {
+          "id": "b",
+          "text": "Amazon RDS",
+          "explanation": "It runs relational databases for applications, not a warehouse for analysis."
+        },
+        {
+          "id": "c",
+          "text": "Amazon S3",
+          "explanation": "It stores files as objects. It is storage, not a warehouse with a SQL engine."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Quick",
+          "explanation": "It shows data in dashboards. The data comes from other sources."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Data warehouse\" is the fixed clue for one service."
+    },
+    {
+      "id": "Q-3.7.3-02",
+      "objectiveIds": [
+        "3.7.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/athena/latest/ug/what-is.html",
+        "https://docs.aws.amazon.com/athena/latest/ug/when-should-i-use-ate.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A weather station saves its measurements as CSV files in Amazon S3. Twice a year, a scientist has a question about them and knows SQL. Which service answers it with the LEAST operational overhead?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Athena",
+          "explanation": "It queries the files where they are, without servers, and costs money only for each query."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Redshift",
+          "explanation": "A warehouse is made for frequent, complex reports. Two questions a year do not need one."
+        },
+        {
+          "id": "c",
+          "text": "Amazon EMR",
+          "explanation": "It is powerful for big data frameworks, but too much work for a simple SQL question."
+        },
+        {
+          "id": "d",
+          "text": "Amazon RDS",
+          "explanation": "The files would have to be loaded into a database that then waits for months."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Files in S3\", \"SQL\" and \"twice a year\" describe an ad hoc query."
+    },
+    {
+      "id": "Q-3.7.3-03",
+      "objectiveIds": [
+        "3.7.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "An online shop for spare parts has 3 million product descriptions. Customers type words such as \"steel pump 12 volt\" and expect the best matches at once. Which AWS service should power the search?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon OpenSearch Service",
+          "explanation": "It is a search engine: it finds and ranks text matches in large amounts of data."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Athena",
+          "explanation": "It runs SQL queries on files. It is not made for a search box with many visitors."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Redshift",
+          "explanation": "It is made for analysis and reports, not for a product search."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Comprehend",
+          "explanation": "It finds meaning in texts, but it is not a search engine for a website."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Customers \"type words\" and expect \"best matches\": this is search, not reporting."
+    },
+    {
+      "id": "Q-3.7.3-04",
+      "objectiveIds": [
+        "3.7.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html",
+        "https://docs.aws.amazon.com/athena/latest/ug/what-is.html",
+        "https://docs.aws.amazon.com/athena/latest/ug/when-should-i-use-ate.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A theater keeps ticket files in Amazon S3. An employee suggests using only Amazon Athena, so that the board can look at interactive charts every Monday. What is the problem with this idea?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Athena returns query results, so Amazon Quick is needed for the charts.",
+          "explanation": "Athena can be the source, and Quick shows the data as a dashboard."
+        },
+        {
+          "id": "b",
+          "text": "Athena cannot read files in Amazon S3, so the data must be moved first.",
+          "explanation": "Reading files in S3 is exactly what Athena does."
+        },
+        {
+          "id": "c",
+          "text": "Athena works only with data from Amazon Redshift, so a warehouse is missing.",
+          "explanation": "Athena does not need Redshift."
+        },
+        {
+          "id": "d",
+          "text": "Athena needs a server that runs all week, so it is too expensive for Mondays.",
+          "explanation": "Athena is serverless. You pay for the queries, not for waiting time."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The board wants \"interactive charts\". Separate the query from the picture."
+    },
+    {
+      "id": "Q-3.7.3-05",
+      "objectiveIds": [
+        "3.7.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/athena/latest/ug/what-is.html",
+        "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html",
+        "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html",
+        "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html",
+        "https://aws.amazon.com/athena/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Which TWO statements about AWS analytics services are correct? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Athena can charge by the amount of data that a query scans.",
+          "explanation": "This is the usual price model, so smaller and better organized files cost less."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Redshift can bring data from many systems together for reports.",
+          "explanation": "This is the purpose of a data warehouse."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Quick is the service that stores log files for search engines.",
+          "explanation": "Quick shows and explores data. Search and logs belong to OpenSearch Service."
+        },
+        {
+          "id": "d",
+          "text": "Amazon OpenSearch Service is the relational database for online orders.",
+          "explanation": "It is a search and analytics engine. Orders belong in a database such as Amazon RDS."
+        },
+        {
+          "id": "e",
+          "text": "Amazon Athena must load the files into its own storage before a query.",
+          "explanation": "Athena reads the files directly in Amazon S3."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Check each service against its main job: query, warehouse, search, show."
+    },
+    {
+      "id": "Q-3.7.4-01",
+      "objectiveIds": [
+        "3.7.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which AWS service is a managed platform for frameworks such as Apache Hadoop and Apache Spark?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon EMR",
+          "explanation": "It sets up and runs clusters for big data frameworks."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Athena",
+          "explanation": "It runs queries without a cluster. It is not the general platform for Hadoop."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Kinesis",
+          "explanation": "It collects streaming data."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Quick",
+          "explanation": "It shows data in dashboards."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The names Hadoop and Spark are the clue."
+    },
+    {
+      "id": "Q-3.7.4-02",
+      "objectiveIds": [
+        "3.7.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html",
+        "https://docs.aws.amazon.com/glue/latest/dg/components-overview.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A group of bookshops has customer lists in five formats. Before the analysis, the data must be cleaned and combined, and the company needs a central list of all its tables. It does not want to manage servers. Which service fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Glue",
+          "explanation": "It does serverless ETL, and its Data Catalog is the central list of tables."
+        },
+        {
+          "id": "b",
+          "text": "Amazon EMR",
+          "explanation": "It can transform data, but it is the platform for big data frameworks and gives you more to manage."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Kinesis",
+          "explanation": "The lists already exist. Nothing arrives as a live stream."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Quick",
+          "explanation": "It shows data that is ready. It is not the main tool to clean five formats."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Cleaned and combined\", \"central list of tables\" and \"no servers\" are three clues for one service."
+    },
+    {
+      "id": "Q-3.7.4-03",
+      "objectiveIds": [
+        "3.7.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/kinesisvideostreams/latest/dg/what-is-kinesis-video.html",
+        "https://aws.amazon.com/kinesis/",
+        "https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A harbor has 60 cameras. It wants to bring the live video to AWS, so that other services can analyze ships as they arrive. Which service should take in the video?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Kinesis Video Streams",
+          "explanation": "It streams live video from devices to AWS for viewing and analysis."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Rekognition",
+          "explanation": "It can analyze pictures and videos, but the first step here is to bring the live video to AWS."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Transcribe",
+          "explanation": "It turns speech into text. The ships do not speak."
+        },
+        {
+          "id": "d",
+          "text": "AWS Glue",
+          "explanation": "It prepares and combines data sets. It does not take in camera video."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Take in the live video\" is about the transport, not about the analysis."
+    },
+    {
+      "id": "Q-3.7.4-04",
+      "objectiveIds": [
+        "3.7.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/streams/latest/dev/introduction.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/sns-or-sqs-or-eventbridge.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A travel portal wants to send every click to three independent teams. Each team analyzes the same clicks in real time, in its own way. Which service is the BEST match?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Kinesis Data Streams",
+          "explanation": "Several consumers can read the same stream of records at the same time."
+        },
+        {
+          "id": "b",
+          "text": "Amazon SQS standard queue",
+          "explanation": "In a queue, a message is taken by one worker and then deleted. The three teams would share the clicks."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Athena",
+          "explanation": "It queries stored data. It does not deliver live clicks to several teams."
+        },
+        {
+          "id": "d",
+          "text": "Amazon SES",
+          "explanation": "It sends emails. Clicks are not emails."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"The same clicks\" for three teams, \"in real time\" and \"analyzes\" point to a stream."
+    },
+    {
+      "id": "Q-3.7.4-05",
+      "objectiveIds": [
+        "3.7.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html",
+        "https://aws.amazon.com/kinesis/",
+        "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html",
+        "https://aws.amazon.com/emr/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A solar park wants to store the live values of its panels in Amazon S3 and clean the stored files every night. It has no servers and wants none, and it does not want to write its own delivery application. Which TWO services should it combine? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Data Firehose, for the delivery",
+          "explanation": "It takes streaming data and delivers it to Amazon S3 without an own application."
+        },
+        {
+          "id": "b",
+          "text": "AWS Glue, for the cleaning at night",
+          "explanation": "Glue runs serverless ETL jobs, also on a schedule."
+        },
+        {
+          "id": "c",
+          "text": "Amazon EMR on Amazon EC2, for the cleaning at night",
+          "explanation": "It can clean data, but the park would have a cluster of servers."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Redshift, for the delivery",
+          "explanation": "It is a data warehouse. It is a place for analysis, not a way to deliver values to S3."
+        },
+        {
+          "id": "e",
+          "text": "Amazon Quick, for the cleaning at night",
+          "explanation": "It is made for dashboards, not for nightly ETL jobs."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Read \"no servers\" and \"no own application\" as two filters."
+    }
+  ]
 }
