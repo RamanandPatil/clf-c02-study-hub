@@ -604,6 +604,285 @@
       ]
     },
     {
+      "id": "S-batch",
+      "objectiveIds": [
+        "3.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Batch",
+      "category": "Compute",
+      "listStatus": "in-scope",
+      "purpose": "Runs large numbers of batch jobs and starts the right amount of compute for them. Batch jobs run without a user who waits for them.",
+      "whenToUse": [
+        "Thousands of jobs, for example simulations or nightly reports, can wait in a queue.",
+        "You do not want to install and run your own job scheduler."
+      ],
+      "whenNotToUse": [
+        "The work is one short reaction to an event. Use AWS Lambda.",
+        "The application answers users all the time. Use Amazon EC2 or Amazon ECS."
+      ],
+      "similar": [
+        "S-lambda",
+        "S-ec2",
+        "S-ecs",
+        "S-step-functions"
+      ],
+      "clues": [
+        "\"batch jobs\"",
+        "\"job queue\"",
+        "\"hundreds of thousands of jobs\""
+      ]
+    },
+    {
+      "id": "S-ec2",
+      "objectiveIds": [
+        "3.3.1",
+        "3.3.6",
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Elastic Compute Cloud (Amazon EC2)",
+      "category": "Compute",
+      "listStatus": "in-scope",
+      "purpose": "Virtual servers in the AWS Cloud. You choose size and operating system, and you patch the operating system yourself.",
+      "whenToUse": [
+        "You need full control of the server and its operating system.",
+        "You move an existing application to AWS without changing it."
+      ],
+      "whenNotToUse": [
+        "You only want to run code and manage no servers. Use AWS Lambda.",
+        "You want a small website at a fixed monthly price. Use Amazon Lightsail."
+      ],
+      "similar": [
+        "S-lambda",
+        "S-lightsail",
+        "S-fargate",
+        "S-elastic-beanstalk"
+      ],
+      "clues": [
+        "\"virtual server\"",
+        "\"control of the operating system\"",
+        "\"instance type\"",
+        "\"lift and shift\""
+      ]
+    },
+    {
+      "id": "S-elastic-beanstalk",
+      "objectiveIds": [
+        "3.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Elastic Beanstalk",
+      "category": "Compute",
+      "listStatus": "in-scope",
+      "purpose": "You upload your web application, and it creates and runs the servers, load balancing and scaling. The service itself has no extra charge: you pay for the resources.",
+      "whenToUse": [
+        "Developers want to deploy a web application without building the infrastructure.",
+        "You still want to see and change the resources behind it."
+      ],
+      "whenNotToUse": [
+        "You want to describe any kind of infrastructure in a template. Use AWS CloudFormation.",
+        "You want one simple server at a fixed monthly price. Use Amazon Lightsail."
+      ],
+      "similar": [
+        "S-cloudformation",
+        "S-lightsail",
+        "S-ec2",
+        "S-amplify"
+      ],
+      "clues": [
+        "\"upload your code\"",
+        "\"deploy web applications\"",
+        "\"without managing the infrastructure\"",
+        "\"platform as a service\""
+      ]
+    },
+    {
+      "id": "S-lightsail",
+      "objectiveIds": [
+        "3.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/lightsail/latest/userguide/what-is-amazon-lightsail.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Lightsail",
+      "category": "Compute",
+      "listStatus": "in-scope",
+      "purpose": "Simple virtual servers, databases and storage in packages with a low, predictable monthly price.",
+      "whenToUse": [
+        "A small business needs a website or blog quickly.",
+        "Somebody with little cloud experience wants a fixed monthly cost."
+      ],
+      "whenNotToUse": [
+        "You need many instance types, scaling rules and full network control. Use Amazon EC2.",
+        "You want to deploy your own code with automatic scaling. Use AWS Elastic Beanstalk."
+      ],
+      "similar": [
+        "S-ec2",
+        "S-elastic-beanstalk"
+      ],
+      "clues": [
+        "\"predictable monthly price\"",
+        "\"simple website\"",
+        "\"virtual private server\"",
+        "\"easiest way to start\""
+      ]
+    },
+    {
+      "id": "S-outposts",
+      "objectiveIds": [
+        "3.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Outposts",
+      "category": "Compute",
+      "listStatus": "in-scope",
+      "purpose": "AWS hardware in your own building, with the same services and APIs as in the cloud. AWS installs, monitors and manages it.",
+      "whenToUse": [
+        "Data must stay on your site, or machines on site need answers with very low delay.",
+        "You want the same tools on-premises and in the cloud: a hybrid deployment."
+      ],
+      "whenNotToUse": [
+        "You only need a network connection to AWS. Use AWS Direct Connect or AWS Site-to-Site VPN.",
+        "On-premises applications only need cloud storage. Use AWS Storage Gateway."
+      ],
+      "similar": [
+        "S-direct-connect",
+        "S-storage-gateway",
+        "S-ec2"
+      ],
+      "clues": [
+        "\"AWS infrastructure on premises\"",
+        "\"hybrid\"",
+        "\"data residency\"",
+        "\"low latency to on-site systems\""
+      ]
+    },
+    {
+      "id": "S-ecr",
+      "objectiveIds": [
+        "3.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Elastic Container Registry (Amazon ECR)",
+      "category": "Containers",
+      "listStatus": "in-scope",
+      "purpose": "Stores container images. A container image is the package from which containers start.",
+      "whenToUse": [
+        "You need a private place for your container images, close to ECS and EKS.",
+        "You want images scanned for known vulnerabilities."
+      ],
+      "whenNotToUse": [
+        "You want to run the containers. Use Amazon ECS or Amazon EKS.",
+        "You store normal files. Use Amazon S3."
+      ],
+      "similar": [
+        "S-ecs",
+        "S-eks",
+        "S-s3"
+      ],
+      "clues": [
+        "\"container registry\"",
+        "\"store Docker images\""
+      ]
+    },
+    {
+      "id": "S-ecs",
+      "objectiveIds": [
+        "3.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Elastic Container Service (Amazon ECS)",
+      "category": "Containers",
+      "listStatus": "in-scope",
+      "purpose": "Runs, scales and manages containers. This job is called container orchestration. It is made by AWS and does not use Kubernetes.",
+      "whenToUse": [
+        "You want containers on AWS with little operational work.",
+        "Your team has no need for Kubernetes."
+      ],
+      "whenNotToUse": [
+        "Your team needs Kubernetes. Use Amazon EKS.",
+        "You only want to store images. Use Amazon ECR."
+      ],
+      "similar": [
+        "S-eks",
+        "S-fargate",
+        "S-ecr",
+        "S-lambda"
+      ],
+      "clues": [
+        "\"container orchestration\"",
+        "\"Docker containers\"",
+        "\"without Kubernetes\""
+      ]
+    },
+    {
+      "id": "S-eks",
+      "objectiveIds": [
+        "3.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Elastic Kubernetes Service (Amazon EKS)",
+      "category": "Containers",
+      "listStatus": "in-scope",
+      "purpose": "Managed Kubernetes. Kubernetes is an open-source system that runs and manages containers.",
+      "whenToUse": [
+        "You already run Kubernetes on-premises and want to keep the same tools on AWS.",
+        "You want an open standard that also works outside AWS."
+      ],
+      "whenNotToUse": [
+        "You want the simplest way to run containers and do not know Kubernetes. Use Amazon ECS.",
+        "You do not want to manage servers under the containers. Add AWS Fargate. It works with EKS."
+      ],
+      "similar": [
+        "S-ecs",
+        "S-fargate",
+        "S-ecr"
+      ],
+      "clues": [
+        "\"Kubernetes\"",
+        "\"open-source container orchestration\""
+      ]
+    },
+    {
       "id": "S-elastic-load-balancing",
       "objectiveIds": [
         "3.3.5"
