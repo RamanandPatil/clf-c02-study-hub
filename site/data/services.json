@@ -2533,6 +2533,388 @@
       ]
     },
     {
+      "id": "S-api-gateway",
+      "objectiveIds": [
+        "3.5.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon API Gateway",
+      "category": "Networking and Content Delivery",
+      "listStatus": "in-scope",
+      "purpose": "A managed front door for APIs. It receives requests from apps, controls access and passes them to your backend, for example AWS Lambda.",
+      "whenToUse": [
+        "A mobile app needs a safe way to call your backend.",
+        "You build an API without servers."
+      ],
+      "whenNotToUse": [
+        "You want to deliver images and pages quickly to the whole world. Use Amazon CloudFront.",
+        "You only spread traffic over servers. Use Elastic Load Balancing."
+      ],
+      "similar": [
+        "S-lambda",
+        "S-cloudfront",
+        "S-elastic-load-balancing"
+      ],
+      "clues": [
+        "\"create, publish, and secure APIs\"",
+        "\"REST API\"",
+        "\"WebSocket API\""
+      ]
+    },
+    {
+      "id": "S-cloudfront",
+      "objectiveIds": [
+        "3.5.5",
+        "3.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon CloudFront",
+      "category": "Networking and Content Delivery",
+      "listStatus": "in-scope",
+      "purpose": "Delivers web content from edge locations near the users and keeps copies there. This is called a content delivery network (CDN).",
+      "whenToUse": [
+        "Users in many countries load images, videos or web pages slowly.",
+        "You want fewer requests to reach your own servers."
+      ],
+      "whenNotToUse": [
+        "You need fixed IP addresses, or traffic that is not web traffic, such as games. Use AWS Global Accelerator.",
+        "You need a domain name. Use Amazon Route 53."
+      ],
+      "similar": [
+        "S-global-accelerator",
+        "S-route-53",
+        "S-s3",
+        "S-elasticache"
+      ],
+      "clues": [
+        "\"content delivery network (CDN)\"",
+        "\"cache\"",
+        "\"edge locations\"",
+        "\"low latency for global users\""
+      ]
+    },
+    {
+      "id": "S-direct-connect",
+      "objectiveIds": [
+        "3.5.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Direct Connect",
+      "category": "Networking and Content Delivery",
+      "listStatus": "in-scope",
+      "purpose": "A private physical line between your network and AWS that does not use the public internet.",
+      "whenToUse": [
+        "You move large amounts of data all the time.",
+        "You need steady speed, or a rule says that traffic must not cross the internet."
+      ],
+      "whenNotToUse": [
+        "You need the connection within hours or at low cost. Use AWS Site-to-Site VPN.",
+        "Single employees connect from home. Use AWS Client VPN."
+      ],
+      "similar": [
+        "S-site-to-site-vpn",
+        "S-transit-gateway",
+        "S-privatelink",
+        "S-client-vpn"
+      ],
+      "clues": [
+        "\"dedicated private connection\"",
+        "\"consistent network performance\"",
+        "\"does not use the public internet\""
+      ]
+    },
+    {
+      "id": "S-global-accelerator",
+      "objectiveIds": [
+        "3.5.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Global Accelerator",
+      "category": "Networking and Content Delivery",
+      "listStatus": "in-scope",
+      "purpose": "Sends user traffic over the AWS network to the best healthy Region, through two fixed IP addresses. It does not keep copies of content.",
+      "whenToUse": [
+        "A game or voice application must be fast for users in all parts of the world.",
+        "Customers need fixed IP addresses for their firewall."
+      ],
+      "whenNotToUse": [
+        "You deliver files, images or video. Use Amazon CloudFront.",
+        "You choose a Region by domain name. Use Amazon Route 53."
+      ],
+      "similar": [
+        "S-cloudfront",
+        "S-route-53",
+        "S-elastic-load-balancing"
+      ],
+      "clues": [
+        "\"static IP addresses\"",
+        "\"AWS global network\"",
+        "\"TCP and UDP\"",
+        "\"fast regional failover\""
+      ]
+    },
+    {
+      "id": "S-privatelink",
+      "objectiveIds": [
+        "3.5.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS PrivateLink",
+      "category": "Networking and Content Delivery",
+      "listStatus": "in-scope",
+      "purpose": "Private access from your VPC to one service, without internet gateway, public IP address or VPN.",
+      "whenToUse": [
+        "Servers in a private subnet must reach an AWS service without the internet.",
+        "You use the service of another company privately from your VPC."
+      ],
+      "whenNotToUse": [
+        "You connect many complete networks. Use AWS Transit Gateway.",
+        "You connect your data center. Use AWS Direct Connect or AWS Site-to-Site VPN."
+      ],
+      "similar": [
+        "S-transit-gateway",
+        "S-direct-connect",
+        "S-vpc"
+      ],
+      "clues": [
+        "\"VPC endpoint\"",
+        "\"private access to a service\"",
+        "\"traffic does not go over the internet\""
+      ]
+    },
+    {
+      "id": "S-route-53",
+      "objectiveIds": [
+        "3.5.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Route 53",
+      "category": "Networking and Content Delivery",
+      "listStatus": "in-scope",
+      "purpose": "The DNS service of AWS. It turns names such as example.com into addresses, registers domains and checks if targets are healthy.",
+      "whenToUse": [
+        "You need a domain name for your website.",
+        "Users should go to another Region when the first one fails."
+      ],
+      "whenNotToUse": [
+        "You want to spread requests over servers inside one Region. Use Elastic Load Balancing.",
+        "You want to keep content near the users. Use Amazon CloudFront."
+      ],
+      "similar": [
+        "S-cloudfront",
+        "S-global-accelerator",
+        "S-elastic-load-balancing"
+      ],
+      "clues": [
+        "\"DNS\"",
+        "\"domain registration\"",
+        "\"health checks\"",
+        "\"route users to an endpoint\""
+      ]
+    },
+    {
+      "id": "S-transit-gateway",
+      "objectiveIds": [
+        "3.5.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Transit Gateway",
+      "category": "Networking and Content Delivery",
+      "listStatus": "in-scope",
+      "purpose": "A central hub that connects many VPCs and on-premises networks.",
+      "whenToUse": [
+        "You have many VPCs, and single connections between all of them are too much work.",
+        "Several offices and VPCs should connect through one point."
+      ],
+      "whenNotToUse": [
+        "You need private access to only one service. Use AWS PrivateLink.",
+        "You need the line from your data center itself. Use AWS Direct Connect or AWS Site-to-Site VPN, and attach it to the hub."
+      ],
+      "similar": [
+        "S-privatelink",
+        "S-direct-connect",
+        "S-site-to-site-vpn",
+        "S-vpc"
+      ],
+      "clues": [
+        "\"hub\"",
+        "\"connect many VPCs\"",
+        "\"simplify the network\""
+      ]
+    },
+    {
+      "id": "S-vpc",
+      "objectiveIds": [
+        "3.5.1",
+        "3.5.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Virtual Private Cloud (Amazon VPC)",
+      "category": "Networking and Content Delivery",
+      "listStatus": "in-scope",
+      "purpose": "Your own isolated network in AWS, with subnets, route tables, gateways and firewalls. The VPC itself has no extra charge, but some parts, such as NAT gateways, do.",
+      "whenToUse": [
+        "You run servers or databases and decide which ones the internet can reach.",
+        "You separate public web servers from private databases."
+      ],
+      "whenNotToUse": [
+        "You want to connect your office to this network. Add AWS Site-to-Site VPN or AWS Direct Connect.",
+        "You want to block harmful web requests such as SQL injection. Use AWS WAF."
+      ],
+      "similar": [
+        "S-privatelink",
+        "S-transit-gateway",
+        "S-site-to-site-vpn",
+        "S-waf"
+      ],
+      "clues": [
+        "\"isolated virtual network\"",
+        "\"subnets\"",
+        "\"internet gateway\"",
+        "\"security groups and network ACLs\""
+      ]
+    },
+    {
+      "id": "S-vpn",
+      "objectiveIds": [
+        "3.5.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpn-connections.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS VPN",
+      "category": "Networking and Content Delivery",
+      "listStatus": "in-scope",
+      "purpose": "The family name for encrypted connections to AWS over the internet. It has two main services: Site-to-Site VPN for networks and Client VPN for single users.",
+      "whenToUse": [
+        "You need an encrypted connection quickly, without a physical line."
+      ],
+      "whenNotToUse": [
+        "You need steady speed on a private line. Use AWS Direct Connect.",
+        "A question has both VPN types as options. Decide by who connects: a network or a person."
+      ],
+      "similar": [
+        "S-site-to-site-vpn",
+        "S-client-vpn",
+        "S-direct-connect"
+      ],
+      "clues": [
+        "\"encrypted tunnel\"",
+        "\"over the internet\""
+      ]
+    },
+    {
+      "id": "S-site-to-site-vpn",
+      "objectiveIds": [
+        "3.5.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Site-to-Site VPN",
+      "category": "Networking and Content Delivery",
+      "listStatus": "in-scope",
+      "purpose": "An encrypted connection over the internet between your office or data center network and your VPC.",
+      "whenToUse": [
+        "You need to connect a data center to AWS soon and at low cost.",
+        "You want a backup for AWS Direct Connect."
+      ],
+      "whenNotToUse": [
+        "Single people connect with their laptops. Use AWS Client VPN.",
+        "You need steady speed for a lot of data. Use AWS Direct Connect."
+      ],
+      "similar": [
+        "S-client-vpn",
+        "S-direct-connect",
+        "S-transit-gateway"
+      ],
+      "clues": [
+        "\"connect the on-premises network\"",
+        "\"IPsec\"",
+        "\"encrypted\"",
+        "\"quick to set up\""
+      ]
+    },
+    {
+      "id": "S-client-vpn",
+      "objectiveIds": [
+        "3.5.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Client VPN",
+      "category": "Networking and Content Delivery",
+      "listStatus": "in-scope",
+      "purpose": "Lets single users connect safely from their computer to AWS and to your on-premises network.",
+      "whenToUse": [
+        "Employees at home need private servers in your VPC."
+      ],
+      "whenNotToUse": [
+        "You connect a complete office network. Use AWS Site-to-Site VPN.",
+        "Users need a full desktop in the cloud. Use Amazon WorkSpaces."
+      ],
+      "similar": [
+        "S-site-to-site-vpn",
+        "S-direct-connect",
+        "S-workspaces"
+      ],
+      "clues": [
+        "\"remote employees\"",
+        "\"from any location\"",
+        "\"OpenVPN client\""
+      ]
+    },
+    {
       "id": "S-elastic-load-balancing",
       "objectiveIds": [
         "3.3.5"
