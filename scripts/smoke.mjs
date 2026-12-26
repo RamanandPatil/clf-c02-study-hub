@@ -119,7 +119,8 @@ await scenario('the progress and the offline copy of the AIF-C01 site stay uncha
   await page.goto(home);
   await page.evaluate(async (text) => { localStorage.setItem('aifc01.progress', text); await (await caches.open('aifc01-test')).put('x', new Response('saved')); }, other);
   await page.goto(`${home}?sw=1#/learn/1.1.1`);
-  await page.waitForFunction(async () => (await navigator.serviceWorker.getRegistration())?.active?.state === 'activated');
+  // Not waitForFunction: it does not wait for an async function.
+  await page.evaluate(async () => { const { active } = await navigator.serviceWorker.ready; if (active.state !== 'activated') await new Promise((done) => active.addEventListener('statechange', done)); });
   await page.getByRole('button', { name: 'Switch to dark theme' }).click();
   const after = await page.evaluate(async () => ({
     other: localStorage.getItem('aifc01.progress'), own: Object.keys(localStorage).sort(),

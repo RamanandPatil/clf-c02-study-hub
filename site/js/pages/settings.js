@@ -2,7 +2,7 @@
 import { indexSyllabus, loadSyllabus } from '../core/data.js';
 import { dayString } from '../core/dates.js';
 import { backupDue } from '../core/review.js';
-import { ProgressError, store } from '../core/store.js';
+import { ProgressError, isMarkedBackup, store } from '../core/store.js';
 import { h, notice, pageHeader, toast } from '../core/ui.js';
 import { download } from './flashcards.js';
 import { goalForm } from './plan.js';
@@ -56,6 +56,7 @@ export async function render(root, { page }) {
           place.replaceChildren(confirmBox('Replace the progress on this device?', h('div', {},
             h('p', {}, h('strong', {}, 'In the file: '), `${summary(backup)}.`),
             h('p', {}, h('strong', {}, 'On this device: '), `${summary(store.get())}.`),
+            !isMarkedBackup(text) && notice('warning', 'This file does not say which exam it is for. Import it only if its name starts with "clf-c02-progress". A backup of another study site would replace your progress here.'),
             h('p', {}, 'The file replaces everything. The two are not combined.')),
           'Replace it', () => {
             const saved = store.importText(text);

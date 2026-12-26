@@ -86,8 +86,12 @@ export const REASONS = [
   ['gap', 'I did not know it'], ['misread', 'I misread the question'], ['confused', 'I confused two services or terms'], ['blank', 'I gave no answer'],
 ];
 
-/** 'Amazon Bedrock' -> 'Bedrock', so that it matches the short names used in options. */
-export const shortNames = (syllabus) => syllabus.inScopeServices.map((service) => service.name.replace(/^(Amazon|AWS) /, '').replace(/ \(.*\)$/, ''));
+/**
+ * The names that options use: 'Amazon Athena' -> 'Athena', and
+ * 'Amazon Simple Queue Service (Amazon SQS)' -> 'Simple Queue Service' and 'SQS'.
+ */
+export const shortNames = (syllabus) => syllabus.inScopeServices.flatMap(({ name }) =>
+  name.replace(/\)$/, '').split(' (').map((part) => part.replace(/^(Amazon|AWS) /, '')));
 
 /** Every wrong answer with its reason: what the learner chose, else the first guess of the site. */
 export function wrongAnswers(attempt, questions, serviceNames = []) {

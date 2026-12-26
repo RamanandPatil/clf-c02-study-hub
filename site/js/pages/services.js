@@ -1,4 +1,4 @@
-// Every service in one line, when to use it and when not. #/services/S-bedrock opens one of them.
+// Every service in one line, when to use it and when not. #/services/S-ec2 opens one of them.
 import { active, loadServices } from '../core/data.js';
 import { clear, emptyState, h, inline, pageHeader } from '../core/ui.js';
 import { crumb, itemFooter, notFound, nothingYet } from './compare.js';

@@ -116,6 +116,9 @@ test('mistake pattern: first guess, and the learner has the last word', () => {
   assert.equal(suggestReason({ ...mock.items[0], style: 'comparison' }, ['b']), 'confused');
   assert.equal(suggestReason({ ...mock.items[0], options: options('Use Amazon Macie.', 'Use Amazon Inspector.') }, ['b'], names), 'confused');
   assert.equal(suggestReason({ ...mock.items[0], options: options('Use Amazon Macie daily.', 'Use Amazon Macie weekly.') }, ['b'], names), 'gap');
+  // Options use the abbreviation, and the service list has it in brackets.
+  assert.equal(suggestReason({ ...mock.items[0], options: options('Use Amazon SQS.', 'Use Amazon SNS.') }, ['b'], names), 'confused');
+  assert.equal(suggestReason({ ...mock.items[0], options: options('An IAM role.', 'An IAM user.') }, ['b'], names), 'gap');
 
   const progress = running(60, 3);
   const attempt = submit(progress);

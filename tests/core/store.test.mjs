@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ProgressError, STORAGE_KEY, VERSION, createStore, emptyProgress, normalize } from '../../site/js/core/store.js';
+import { ProgressError, STORAGE_KEY, VERSION, createStore, emptyProgress, isMarkedBackup, normalize } from '../../site/js/core/store.js';
 import { memoryStorage } from '../helpers.mjs';
 
 test('saves changes and reads them after a reload', () => {
@@ -44,6 +44,29 @@ test('a bad import changes nothing', () => {
     assert.throws(() => store.importText(text), ProgressError, text);
   }
   assert.equal(store.get().notes['1.1'], 'keep me');
+});
+
+test('a backup of another study site is refused, and changes nothing', () => {
+  const store = createStore(memoryStorage());
+  store.update((p) => { p.notes['1.1'] = 'keep me'; });
+  const lesson = { completedAt: '2026-12-25T10:00:00.000Z' };
+  const other = (extra) => JSON.stringify({ ...emptyProgress(), ...extra });
+  for (const text of [
+    other({ exam: 'AIF-C01' }), other({ lessons: { '1.1.1': lesson, '5.1.1': lesson } }),
+    other({ attempts: [{ itemId: 'Q-5.2.1-01', objectiveId: '5.2.1', correct: true, at: lesson.completedAt }] }),
+    other({ mistakes: { 'Q-5.2.1-01': { objectiveId: '5.2.1', addedAt: lesson.completedAt, resolvedAt: null } } }),
+  ]) assert.throws(() => store.importText(text), /another study site/);
+  assert.equal(store.get().notes['1.1'], 'keep me');
+});
+
+test('a backup says which exam it is for, and the saved progress does not', () => {
+  const storage = memoryStorage();
+  const store = createStore(storage);
+  const text = store.exportText();
+  assert.equal(isMarkedBackup(text), true);
+  assert.equal(isMarkedBackup(JSON.stringify(emptyProgress())), false, 'an older backup can still be imported, with a warning');
+  store.importText(text);
+  assert.equal('exam' in JSON.parse(storage.getItem(STORAGE_KEY)), false);
 });
 
 test('missing fields get defaults and unknown fields stay', () => {

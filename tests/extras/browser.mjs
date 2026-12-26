@@ -111,9 +111,10 @@ add('services: search and category', async () => {
   await page.getByLabel('Find a service or a clue word').fill('speech');
   await page.locator('main', { hasText: `of ${files['services.json'].items.length} services.` }).waitFor();
   assert.match(await page.locator('.page-services .service strong').allInnerTexts().then((names) => names.join()), /Polly/);
-  await page.getByLabel('Category').selectOption('Security');
+  const category = 'Security, Identity, and Compliance';
+  await page.getByLabel('Category').selectOption(category);
   await page.getByLabel('Find a service or a clue word').fill('');
-  assert.equal(await page.locator('.service').count(), 6);
+  assert.equal(await page.locator('.service').count(), files['services.json'].items.filter((item) => item.category === category && item.listStatus === 'in-scope').length);
   await page.locator('.service summary').first().click();
   await look(page, 'services-open');
   await page.context().close();
@@ -204,7 +205,7 @@ add('cheat sheets print on one A4 page each, also from the dark theme', async ()
     assert.equal(pages(await print(id)), 1, id);
   }
   await go(page, '#/cheatsheets/all');
-  assert.equal(pages(await print('all')), 6);
+  assert.equal(pages(await print('all')), files['cheatsheets.json'].items.length);
   await page.context().close();
 });
 
@@ -227,7 +228,7 @@ async function ready(id) {
     const done = await page.evaluate(async (name) => {
       const registration = await navigator.serviceWorker.getRegistration();
       return Boolean(navigator.serviceWorker.controller) && registration?.active?.state === 'activated'
-        && !registration.installing && !registration.waiting && (await caches.keys()).join() === name;
+        && !registration.installing && !registration.waiting && (await caches.keys()).filter((key) => key.startsWith('clfc02-')).join() === name;
     }, `clfc02-${id}`);
     if (done) return;
     await page.waitForTimeout(200);
@@ -268,11 +269,12 @@ await step('a server problem or a silent connection shows the saved copy', async
   server.closeAllConnections(); // the browser would wait for its unanswered requests
 });
 
-await step('a new deploy replaces the old version', async () => {
+await step('a new deploy replaces the old version, and leaves the copy of the AIF-C01 site alone', async () => {
+  await page.evaluate(async () => { await (await caches.open('aifc01-test')).put('x', new Response('saved')); });
   version('v2');
   await page.goto(`${home}?sw=1#/today`);
   await ready('v2');
-  assert.deepEqual(await cacheNames(), ['clfc02-v2']);
+  assert.deepEqual((await cacheNames()).sort(), ['aifc01-test', 'clfc02-v2']);
 });
 
 await browser.close();
