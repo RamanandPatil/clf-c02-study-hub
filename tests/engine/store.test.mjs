@@ -1,0 +1,127 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { ProgressError, STORAGE_KEY, VERSION, createStore, emptyProgress, normalize } from '../../site/js/core/store.js';
+import { addDays, dayString, daysBetween } from '../../site/js/core/dates.js';
+import { goalOf } from '../../site/js/core/review.js';
+import { memoryStorage } from '../helpers.mjs';
+
+// Written by version 1 of the site. Never change it.
+const VERSION_1 = {
+  version: 1, updatedAt: '2026-12-20T10:00:00.000Z', lastExportAt: null,
+  settings: { examDate: '2027-02-01', weeklyHours: 6, theme: 'dark' },
+  lessons: { '1.1.1': { completedAt: '2026-12-19T10:00:00.000Z' } },
+  attempts: [{ itemId: 'Q-1.1.1-01', objectiveId: '1.1.1', source: 'practice', correct: false, confidence: 'sure', at: '2026-12-20T10:00:00.000Z' }],
+  reviews: { 'Q-1.1.1-01': { step: 0, due: '2026-12-21', last: '2026-12-20' } },
+  mistakes: { 'Q-1.1.1-01': { objectiveId: '1.1.1', addedAt: '2026-12-20T10:00:00.000Z', resolvedAt: null } },
+  mocks: [], mockInProgress: null, notes: { 1.1: 'my note' }, studyDays: ['2026-12-19', '2026-12-20'], readChanges: [], outsideExamPassedAt: null,
+};
+
+test('version 1 progress is upgraded and nothing is lost', () => {
+  const store = createStore(memoryStorage({ [STORAGE_KEY]: JSON.stringify(VERSION_1) }));
+  assert.equal(store.problem, null);
+  const { version, reviews, diagnostic, sessions, daily, plan, ...rest } = store.get();
+  assert.equal(version, VERSION);
+  assert.deepEqual(reviews, { 'Q-1.1.1-01': { step: 0, due: '2026-12-21', last: '2026-12-20', lapses: 0 } });
+  assert.deepEqual([diagnostic, sessions, daily, plan], [null, {}, null, null]);
+  const { version: _, reviews: __, ...before } = VERSION_1;
+  assert.deepEqual(rest, before);
+});
+
+test('version 2 progress keeps its exam date and hours', () => {
+  const old = { ...VERSION_1, version: 2, diagnostic: null, sessions: {}, daily: null };
+  const store = createStore(memoryStorage({ [STORAGE_KEY]: JSON.stringify(old) }));
+  assert.equal(store.problem, null);
+  assert.deepEqual(goalOf(store.get(), '2026-12-26'), {
+    startDate: '2026-12-19', weeklyHours: 6, examDate: '2027-02-01', autoTarget: false, entered: { hours: 6, date: '2027-02-01', keepHours: true },
+  });
+});
+
+test('version 3: a plan with the old default start moves to the day of the last change', () => {
+  const upgrade = (plan, examDate, updatedAt = '2026-12-26T04:00:00.000Z') => {
+    const { settings, plan: after } = normalize({ ...VERSION_1, version: 3, updatedAt, plan, settings: { examDate, weeklyHours: 5, theme: 'dark' } });
+    return [after.startDate, settings.examDate, settings.weeklyHours];
+  };
+  const day = dayString(new Date('2026-12-26T04:00:00.000Z')); // local time
+  const shift = daysBetween('2027-01-01', day);
+  assert.deepEqual(upgrade({ startDate: '2027-01-01', autoTarget: true }, '2027-04-26'), [day, addDays('2027-04-26', shift), 5]);
+  assert.deepEqual(upgrade({ startDate: '2027-01-01', autoTarget: false }, '2027-04-26'), [day, '2027-04-26', 5], 'a chosen exam date never moves');
+  assert.deepEqual(upgrade({ startDate: '2027-01-15', autoTarget: true }, '2027-05-10'), ['2027-01-15', '2027-05-10', 5], 'another start stays');
+  assert.deepEqual(upgrade({ startDate: '2027-01-01', autoTarget: true }, '2027-07-07', '2027-01-20T10:00:00.000Z'), ['2027-01-01', '2027-07-07', 5], 'a plan that has started stays');
+});
+
+test('a version 1 backup can be imported', () => {
+  const store = createStore(memoryStorage());
+  assert.equal(store.importText(JSON.stringify(VERSION_1)), true);
+  assert.equal(store.get().notes['1.1'], 'my note');
+});
+
+const bad = {
+  'an attempt without a date': (p) => { p.attempts = [{ itemId: 'x', objectiveId: '1.1.1', correct: true }]; },
+  'an attempt that is null': (p) => { p.attempts = [null]; },
+  'a review with a wrong step': (p) => { p.reviews.x = { step: 9, due: '2026-12-21', last: '2026-12-20' }; },
+  'a review with a wrong date': (p) => { p.reviews.x = { step: 0, due: 'soon', last: '2026-12-20' }; },
+  'a mistake without an objective': (p) => { p.mistakes.x = { addedAt: '2026-12-20T10:00:00.000Z' }; },
+  'a note that is a number': (p) => { p.notes.x = 5; },
+  'a wrong exam date': (p) => { p.settings.examDate = '2027-02-31'; },
+  'a wrong start date': (p) => { p.plan = { startDate: 'soon', autoTarget: true }; },
+  'a plan with wrong entered values': (p) => { p.plan = { startDate: '2027-01-01', autoTarget: true, entered: { hours: 3, date: 'soon', keepHours: false } }; },
+  'a plan without a target choice': (p) => { p.plan = { startDate: '2027-01-01' }; },
+  'wrong weekly hours': (p) => { p.settings.weeklyHours = 'many'; },
+  'a wrong study day': (p) => { p.studyDays = [7]; },
+  'a mock without a date': (p) => { p.mocks = [{ mockId: 'mock-1' }]; },
+};
+for (const [name, change] of Object.entries(bad)) {
+  test(`import refuses ${name} and changes nothing`, () => {
+    const store = createStore(memoryStorage());
+    store.update((p) => { p.notes['1.1'] = 'keep me'; });
+    const file = emptyProgress();
+    change(file);
+    assert.throws(() => store.importText(JSON.stringify(file)), ProgressError);
+    assert.equal(store.get().notes['1.1'], 'keep me');
+  });
+}
+
+test('reading a backup does not change anything', () => {
+  const store = createStore(memoryStorage());
+  assert.equal(store.readBackup(JSON.stringify(VERSION_1)).notes['1.1'], 'my note');
+  assert.deepEqual(store.get(), emptyProgress());
+});
+
+test('two tabs do not overwrite each other', () => {
+  const storage = memoryStorage();
+  const [one, two] = [createStore(storage), createStore(storage)];
+  one.update((p) => { p.notes['1.1'] = 'one'; });
+  two.update((p) => { p.notes['1.2'] = 'two'; });
+  assert.deepEqual(createStore(storage).get().notes, { 1.1: 'one', 1.2: 'two' });
+  let calls = 0;
+  one.subscribe(() => { calls += 1; });
+  one.refresh();
+  one.refresh();
+  assert.equal(calls, 1);
+  assert.equal(one.get().notes['1.2'], 'two');
+});
+
+test('an old tab does not write over progress from a newer version', () => {
+  const storage = memoryStorage();
+  const store = createStore(storage);
+  const newer = JSON.stringify({ version: VERSION + 1 });
+  storage.setItem(STORAGE_KEY, newer);
+  assert.equal(store.update((p) => { p.notes.x = 'y'; }), false);
+  assert.equal(storage.getItem(STORAGE_KEY), newer);
+  assert.match(store.problem, /newer version/);
+});
+
+test('a full storage is reported, and the problem goes away when saving works again', (t) => {
+  t.mock.method(console, 'error', () => {});
+  const storage = memoryStorage();
+  const { setItem } = storage;
+  const store = createStore(storage);
+  storage.setItem = () => { throw new Error('quota'); };
+  assert.equal(store.update(() => {}), false);
+  assert.match(store.problem, /not saved/);
+  storage.setItem = setItem;
+  assert.equal(store.update(() => {}), true);
+  assert.equal(store.problem, null);
+});
+
+test('normalize keeps empty progress as it is', () => assert.deepEqual(normalize(emptyProgress()), emptyProgress()));

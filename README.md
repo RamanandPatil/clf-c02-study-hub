@@ -1,1 +1,98 @@
-# clf-c02-study-hub
+# CLF-C02 Study Hub
+
+A free study website for the **AWS Certified Cloud Practitioner (CLF-C02)** exam.
+
+**Live site:** https://ramanandpatil.github.io/clf-c02-study-hub/
+
+It follows AWS exam guide version 1.3. A script checks the official AWS exam pages three times a week.
+
+## What is inside
+
+The site code is complete. The content is being written, one package at a time: see the [work plan](docs/WORK_PLAN.md).
+
+| Part | Ready now | Planned minimum |
+|---|---|---|
+| Lessons, one for each objective, with a 3-question check | 1 | 97 |
+| Flashcards with spaced review | 4 | 388 |
+| Practice questions | 5 | 485 |
+| Mock exams of 65 questions, 90 minutes | 0 | 4 |
+| Diagnostic test | 0 | 20 questions |
+| Service pages | 0 | 111 |
+| Comparisons, glossary, cheat sheets, mnemonics, labs | 0 | See the work plan |
+
+`npm run status` prints the exact counts. A yellow **Verify** badge marks a fact that could not be checked on an AWS page.
+
+## How to study with it
+
+1. Open **Plan**. Set your start date, hours per week and exam date. The plan rebuilds each time.
+2. Open **Today** each study day and press **Start today's session**. The first session offers the diagnostic.
+3. Take the first mock exam when all lessons are done. Only the first try of each mock counts.
+4. Open **Progress** to see what is missing before you book. In the last two days, use **Final 48 hours**.
+5. Open **Settings** every week and press **Export progress**. That file is your only backup.
+
+On a phone, use **Add to Home Screen** (iPhone, in the Share menu) or **Install app** (Android). After the first visit the site also works offline, and a message tells you when you see the saved copy.
+
+## First-time setup
+
+1. **Create the repo and make it public.** GitHub Pages needs a public repo on the free plan.
+2. **Turn on GitHub Pages.** Open **Settings > Pages**. Under **Build and deployment > Source**, choose **GitHub Actions**.
+3. **Publish the site.** Open **Actions > Deploy > Run workflow**, and wait until the run is green. Then open the live site. After this, every merge to `main` publishes the site.
+4. **Save the starting snapshots.** Open **Actions > Exam monitor > Run workflow**.
+5. **Turn on alerts.** Choose **Watch > All activity** on the repo page, or check **Settings > Notifications** in your GitHub account. This way you hear about exam change issues.
+
+If the Deploy run fails at the "deploy" step, check step 2 first. Then open the failed run and choose **Re-run jobs**.
+
+### If you protect the main branch
+
+The exam monitor saves its results with a commit to `main`. A branch rule that requires pull requests can block that commit. Leave `main` without that rule, or let GitHub Actions bypass it.
+
+## Use it on your computer
+
+You need [Node.js](https://nodejs.org/) 22 or newer. There is nothing to install.
+
+```
+npm run serve       open the site at http://localhost:8080/clf-c02-study-hub/
+npm test            run the tests
+npm run validate    check all content files
+npm run status      count content against the minimum amounts
+npm run smoke       open every page in a browser (needs Playwright)
+npm run monitor -- --dry-run    check the AWS exam pages, and save nothing
+```
+
+These tests use the site like a learner. They also need Playwright:
+
+```
+node tests/site/browser.mjs      every address: phone, desktop, light, dark, keyboard
+node tests/site/flows.mjs        content updates, running mock, exam changes, offline message
+node tests/engine/browser.mjs    the first days of a learner
+node tests/exam/browser.mjs      a full mock exam
+node tests/extras/browser.mjs    reference pages, printing, offline use
+```
+
+## How it is built
+
+| Folder | What is inside |
+|---|---|
+| `site/` | The website. Only this folder is published |
+| `site/data/` | All content, as JSON files |
+| `scripts/` | Checks and tools |
+| `tests/` | Tests |
+| `docs/` | [Specification](docs/SPEC.md), [work plan](docs/WORK_PLAN.md), [content format](docs/CONTENT_SCHEMA.md), status of each package |
+
+To change content, edit the JSON file, run `npm run validate`, and open a pull request. Every pull request is checked. A merge to `main` publishes the site. If a check fails, the old site stays live. If you add a file to `site/`, add it to the list in `site/sw.js` too, or it is missing offline.
+
+## When AWS changes the exam
+
+The exam monitor opens a GitHub issue with the label `exam-update`, and the **Updates** page shows the change. Lessons on changed objectives get a **Verify** badge. The script never edits lessons or questions: read the issue, update the content, and open a pull request. If the last good check is more than 7 days old, the site shows a warning. Then open **Actions > Exam monitor** and look at the failed run.
+
+## Your progress
+
+The [AIF-C01 Study Hub](https://ramanandpatil.github.io/aif-c01-study-hub/) is on the same address, so both sites share one browser storage. This site uses its own names there (`clfc02...`), so the two never mix.
+
+Progress stays in one browser on one device. It is lost if you clear the browser data. Content updates do not touch it, because it is saved by content ID. To move to another device, use **Export** and **Import** in Settings.
+
+## Disclaimer
+
+This is an independent study project. It is not affiliated with or endorsed by
+AWS. All questions are original and are not taken from the real exam. Always
+check the official AWS exam guide.

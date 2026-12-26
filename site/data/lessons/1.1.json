@@ -1,0 +1,338 @@
+{
+  "schemaVersion": 1,
+  "taskId": "1.1",
+  "complete": false,
+  "items": [
+    {
+      "id": "L-1.1.1",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is-cloud-computing/",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/what-is-cloud-computing.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
+        "https://aws.amazon.com/pricing/",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+        "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
+        "https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Value of the AWS Cloud",
+      "minutes": 12,
+      "oneSentence": "Cloud computing means you get IT resources **on demand over the internet and pay only for what you use**, instead of buying and running your own data center.",
+      "whyItMatters": "With your own data center, you must buy servers before you know how much traffic you will have. Buy too many, and expensive machines sit idle. Buy too few, and your site is slow or down. New servers can also take weeks to arrive.\n\nThe cloud removes that guess. The exam describes a business problem and asks which **advantage** of the cloud solves it, so you need to know the six advantages well enough to tell them apart.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "AWS owns the hardware",
+            "text": "AWS buys, powers and maintains the servers and the network in its data centers."
+          },
+          {
+            "title": "You ask for a resource",
+            "text": "You use a web console, a command or code. Example: \"one server and 100 GB of storage\"."
+          },
+          {
+            "title": "It is ready in minutes",
+            "text": "There is no purchase order and no delivery. AWS calls this **provisioning**."
+          },
+          {
+            "title": "You change the amount",
+            "text": "Traffic grows, so you add capacity. Traffic drops, so you remove it."
+          },
+          {
+            "title": "You pay for what you used",
+            "text": "This is **pay-as-you-go**. When you stop using a service, you stop paying for it."
+          },
+          {
+            "title": "You work on your product",
+            "text": "Your team spends its time on customers, not on racks, cables and power."
+          }
+        ],
+        "diagram": {
+          "alt": "With your own data center you guess, buy and wait before you can build. With AWS you ask, build and then pay for what you used.",
+          "lines": [
+            "OWN DATA CENTER",
+            "guess -> buy -> wait weeks -> build",
+            "          pay first",
+            "--------------------------------",
+            "AWS CLOUD",
+            "ask -> build in minutes -> adjust",
+            "          pay for what you used"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Cloud computing",
+          "meaning": "IT resources, such as servers, storage and databases, delivered on demand over the internet with pay-as-you-go pricing."
+        },
+        {
+          "term": "Pay-as-you-go",
+          "meaning": "You pay only for the services you use, for as long as you use them. Most AWS services need no long-term contract."
+        },
+        {
+          "term": "Value proposition",
+          "meaning": "The reason a customer should choose something. For AWS: lower and more flexible cost, speed, global reach, and less hardware work."
+        },
+        {
+          "term": "Advantages of cloud computing",
+          "meaning": "The six reasons that AWS gives for moving to the cloud. The next six terms are that list."
+        },
+        {
+          "term": "Trade fixed expense for variable expense",
+          "meaning": "Do not invest in data centers first. Pay when you use resources, and only for the amount you use."
+        },
+        {
+          "term": "Benefit from massive economies of scale",
+          "meaning": "AWS adds up the usage of hundreds of thousands of customers, so its prices can be lower than your own cost."
+        },
+        {
+          "term": "Stop guessing capacity",
+          "meaning": "Use as much or as little as you need, and scale with a few minutes of notice."
+        },
+        {
+          "term": "Increase speed and agility",
+          "meaning": "New resources take minutes instead of weeks, so teams can try ideas at low cost."
+        },
+        {
+          "term": "Stop spending money running and maintaining data centers",
+          "meaning": "Leave the racks, the servers and the power to AWS, and work on what makes your business different."
+        },
+        {
+          "term": "Go global in minutes",
+          "meaning": "Deploy in several Regions around the world with a few clicks, close to your users."
+        }
+      ],
+      "analogy": "Think of electricity. You do not build a power station to turn on a lamp. You plug in, use what you need, and pay for what the meter shows. The power company runs the station, and it is cheaper because it serves many homes. The analogy stops in one place: electricity is one product, while in the cloud you still choose, configure and secure what you use.",
+      "onAws": [
+        {
+          "service": "Amazon EC2",
+          "listStatus": "in-scope",
+          "what": "Virtual servers that you can start, resize and stop when you need to.",
+          "chooseWhen": "You want a server without buying one."
+        },
+        {
+          "service": "Amazon S3",
+          "listStatus": "in-scope",
+          "what": "Object storage for any amount of data.",
+          "chooseWhen": "You want to store files without planning disk space."
+        },
+        {
+          "service": "AWS Lambda",
+          "listStatus": "in-scope",
+          "what": "Runs your code. AWS manages the servers, the scaling and the patches.",
+          "chooseWhen": "You want no server work at all."
+        },
+        {
+          "service": "AWS Pricing Calculator",
+          "listStatus": "in-scope",
+          "what": "A free web tool that estimates the cost of AWS services.",
+          "chooseWhen": "You want to know the likely cost before you build."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "There is no large first payment, but the bill now changes with usage. A resource that you forget to stop keeps costing money."
+        },
+        {
+          "aspect": "speed",
+          "text": "Resources are ready in minutes. The slow part is now your own approvals and skills, not the delivery of hardware."
+        },
+        {
+          "aspect": "risk",
+          "text": "You no longer risk buying the wrong amount of hardware. You still have to watch your costs and secure what you build."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"no upfront investment\" or \"pay only for what is used\"",
+            "pointsTo": "Trade fixed expense for variable expense"
+          },
+          {
+            "clue": "\"many customers together\" or \"AWS buys in large volume\"",
+            "pointsTo": "Benefit from massive economies of scale"
+          },
+          {
+            "clue": "\"cannot predict demand\" or \"idle servers\"",
+            "pointsTo": "Stop guessing capacity"
+          },
+          {
+            "clue": "\"weeks to minutes\" or \"experiment quickly\"",
+            "pointsTo": "Increase speed and agility"
+          },
+          {
+            "clue": "\"focus on customers, not on hardware\"",
+            "pointsTo": "Stop spending money running and maintaining data centers"
+          },
+          {
+            "clue": "\"users in other countries\"",
+            "pointsTo": "Go global in minutes"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Mixing up variable expense and economies of scale.",
+            "truth": "Variable expense is about **when and how** you pay. Economies of scale are about **why the price is low**."
+          },
+          {
+            "trap": "Reading \"agility\" as \"the application runs faster\".",
+            "truth": "Agility is about how fast your **team** gets resources and tries ideas, not about the response time of the application."
+          },
+          {
+            "trap": "Thinking that the cloud is always cheaper.",
+            "truth": "You pay for what you leave running, also when nobody uses it. The saving comes from using only what you need."
+          },
+          {
+            "trap": "Thinking that AWS now does all the work.",
+            "truth": "AWS runs the data centers. You still choose, configure and secure what you build on them."
+          }
+        ]
+      },
+      "memoryHook": "Remember **\"Very Smart Cats Always Dodge Garbage\"**: **V**ariable expense, economies of **S**cale, stop guessing **C**apacity, **A**gility, no **D**ata centers, go **G**lobal.",
+      "rememberThis": [
+        "Cloud computing = IT resources on demand, over the internet, with pay-as-you-go pricing.",
+        "Variable expense is how you pay. Economies of scale are why the price is low.",
+        "Cannot predict demand? Stop guessing capacity.",
+        "Agility = your team gets resources in minutes, not weeks.",
+        "AWS runs the data centers, so you can work on your customers."
+      ],
+      "altExplanation": "Think of a small food business. It could **build its own restaurant kitchen**: a large payment, months of work, and an empty kitchen on quiet days. Or it could **rent space in a shared kitchen by the hour**.\n\nRenting by the hour is **variable expense**. The shared kitchen buys ovens for a hundred cooks, so each hour is cheap: **economies of scale**. On a busy day the business books three stoves, and on a quiet day one: it **stops guessing capacity**. It can test a new menu tomorrow: **agility**. Somebody else repairs the ovens, so it does **not run the kitchen**. And if the company has kitchens in many cities, the business can open in a new one quickly: it **goes global**.",
+      "check": [
+        {
+          "id": "C-1.1.1-01",
+          "objectiveIds": [
+            "1.1.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/what-is-cloud-computing/",
+            "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/what-is-cloud-computing.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which description matches cloud computing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "IT resources on demand over the internet, with pay-as-you-go pricing",
+              "explanation": "These are the three parts of the AWS definition: on demand, over the internet, and pay for what you use."
+            },
+            {
+              "id": "b",
+              "text": "Servers that a company buys once and keeps in its own building for years",
+              "explanation": "This is a traditional data center. The company pays first and maintains the hardware itself."
+            },
+            {
+              "id": "c",
+              "text": "A yearly software contract with one fixed price for every customer",
+              "explanation": "A fixed contract is the opposite of paying for the amount you use."
+            },
+            {
+              "id": "d",
+              "text": "A private network cable between two offices of the same company",
+              "explanation": "A cable connects places. It does not deliver servers, storage or databases on demand."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Look for all three parts: on demand, over the internet, and pay for what you use."
+        },
+        {
+          "id": "C-1.1.1-02",
+          "objectiveIds": [
+            "1.1.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A ticket shop bought 40 servers for one big concert sale. For the rest of the year, most of them do nothing. Which advantage of cloud computing solves this problem?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Stop guessing capacity",
+              "explanation": "The shop guessed its peak and paid for idle servers. In the cloud, it adds capacity for the sale and removes it afterwards."
+            },
+            {
+              "id": "b",
+              "text": "Go global in minutes",
+              "explanation": "This helps a business that wants to be close to users in other places. The problem here is unused servers."
+            },
+            {
+              "id": "c",
+              "text": "Increase speed and agility",
+              "explanation": "This is about getting resources quickly to try ideas. The shop has its servers, but far too many of them."
+            },
+            {
+              "id": "d",
+              "text": "Benefit from massive economies of scale",
+              "explanation": "This explains why the AWS price per unit is low. It does not remove servers that nobody uses."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Most of them do nothing\" shows that the capacity was guessed before the real demand was known."
+        },
+        {
+          "id": "C-1.1.1-03",
+          "objectiveIds": [
+            "1.1.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
+            "https://aws.amazon.com/what-is-cloud-computing/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A manager asks why AWS can offer lower prices than the company pays for its own servers. Which answer is correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "AWS adds up the usage of many customers and has economies of scale.",
+              "explanation": "A very large total volume lowers the cost of each unit, and AWS passes this on as lower prices."
+            },
+            {
+              "id": "b",
+              "text": "AWS lets the company pay each month instead of paying at the start.",
+              "explanation": "This is variable expense. It changes when the company pays, but does not explain why the price is low."
+            },
+            {
+              "id": "c",
+              "text": "AWS lets the company deploy in several Regions with a few clicks.",
+              "explanation": "This is the advantage \"go global in minutes\". It is about location, not price."
+            },
+            {
+              "id": "d",
+              "text": "AWS gives developers new resources in minutes instead of weeks.",
+              "explanation": "This is speed and agility. It saves time, but it is not the reason for a low unit price."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Why\" the price is lower asks for the cause, not for the way of paying."
+        }
+      ]
+    }
+  ]
+}

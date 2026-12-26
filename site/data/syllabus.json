@@ -1,0 +1,1811 @@
+{
+  "schemaVersion": 1,
+  "examCode": "CLF-C02",
+  "guideVersion": "1.3",
+  "guidePublished": "2026-10-29",
+  "lastVerified": "2026-12-26",
+  "sourceUrls": [
+    "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-revisions.html",
+    "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html",
+    "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain1.html",
+    "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain2.html",
+    "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.html",
+    "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html",
+    "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-in-scope-services.html"
+  ],
+  "exam": {
+    "questions": 65,
+    "scoredQuestions": 50,
+    "minutes": 90,
+    "scaledPassMark": 700,
+    "scaledMin": 100,
+    "scaledMax": 1000
+  },
+  "domains": [
+    {
+      "id": "D1",
+      "title": "Cloud Concepts",
+      "weight": 24,
+      "mockQuestions": 16,
+      "diagnosticQuestions": 5,
+      "tasks": [
+        {
+          "id": "1.1",
+          "title": "Define the benefits of the AWS Cloud",
+          "package": "CONTENT-D1",
+          "objectives": [
+            {
+              "id": "1.1.1",
+              "title": "Value of the AWS Cloud",
+              "terms": [
+                "cloud computing",
+                "pay-as-you-go",
+                "value proposition",
+                "advantages of cloud computing"
+              ]
+            },
+            {
+              "id": "1.1.2",
+              "title": "Benefits of the global infrastructure",
+              "terms": [
+                "speed of deployment",
+                "global reach"
+              ]
+            },
+            {
+              "id": "1.1.3",
+              "title": "High availability, elasticity and agility",
+              "terms": [
+                "high availability",
+                "elasticity",
+                "agility",
+                "scalability",
+                "fault tolerance"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1.2",
+          "title": "Identify design principles of the AWS Cloud",
+          "package": "CONTENT-D1",
+          "objectives": [
+            {
+              "id": "1.2.1",
+              "title": "The AWS Well-Architected Framework",
+              "terms": [
+                "Well-Architected Framework",
+                "general design principles",
+                "AWS Well-Architected Tool"
+              ]
+            },
+            {
+              "id": "1.2.2",
+              "title": "The six pillars",
+              "terms": [
+                "operational excellence",
+                "security",
+                "reliability",
+                "performance efficiency",
+                "cost optimization",
+                "sustainability"
+              ]
+            },
+            {
+              "id": "1.2.3",
+              "title": "Telling the pillars apart",
+              "terms": [
+                "differences between the pillars",
+                "tradeoffs between pillars"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1.3",
+          "title": "Understand the benefits of and strategies for migration to the AWS Cloud",
+          "package": "CONTENT-D1",
+          "objectives": [
+            {
+              "id": "1.3.1",
+              "title": "The AWS Cloud Adoption Framework",
+              "terms": [
+                "AWS CAF",
+                "perspectives",
+                "reduced business risk",
+                "improved ESG performance",
+                "increased revenue",
+                "increased operational efficiency"
+              ]
+            },
+            {
+              "id": "1.3.2",
+              "title": "Migration strategies",
+              "terms": [
+                "cloud adoption strategies",
+                "rehost",
+                "relocate",
+                "replatform",
+                "refactor",
+                "repurchase",
+                "retire",
+                "retain",
+                "database replication"
+              ]
+            },
+            {
+              "id": "1.3.3",
+              "title": "Resources for the migration journey",
+              "terms": [
+                "Migration Evaluator",
+                "AWS Application Discovery Service",
+                "AWS Migration Hub",
+                "AWS Application Migration Service"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1.4",
+          "title": "Understand concepts of cloud economics",
+          "package": "CONTENT-D1",
+          "objectives": [
+            {
+              "id": "1.4.1",
+              "title": "Fixed costs and variable costs",
+              "terms": [
+                "cloud economics",
+                "fixed costs",
+                "variable costs",
+                "capital expense",
+                "operating expense"
+              ]
+            },
+            {
+              "id": "1.4.2",
+              "title": "Costs of on-premises environments",
+              "terms": [
+                "on-premises costs",
+                "total cost of ownership (TCO)",
+                "cost savings of moving to the cloud"
+              ]
+            },
+            {
+              "id": "1.4.3",
+              "title": "Licensing strategies",
+              "terms": [
+                "Bring Your Own License (BYOL)",
+                "included licenses",
+                "AWS License Manager"
+              ]
+            },
+            {
+              "id": "1.4.4",
+              "title": "Rightsizing",
+              "terms": [
+                "rightsizing",
+                "AWS Compute Optimizer"
+              ]
+            },
+            {
+              "id": "1.4.5",
+              "title": "Benefits of automation",
+              "terms": [
+                "automation"
+              ]
+            },
+            {
+              "id": "1.4.6",
+              "title": "Economies of scale",
+              "terms": [
+                "economies of scale",
+                "cost savings"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "title": "Security and Compliance",
+      "weight": 30,
+      "mockQuestions": 19,
+      "diagnosticQuestions": 6,
+      "tasks": [
+        {
+          "id": "2.1",
+          "title": "Understand the AWS shared responsibility model",
+          "package": "CONTENT-D2A",
+          "objectives": [
+            {
+              "id": "2.1.1",
+              "title": "The shared responsibility model",
+              "terms": [
+                "shared responsibility model",
+                "security of the cloud",
+                "security in the cloud"
+              ]
+            },
+            {
+              "id": "2.1.2",
+              "title": "Customer responsibilities",
+              "terms": [
+                "customer responsibilities",
+                "customer data",
+                "guest operating system",
+                "access management"
+              ]
+            },
+            {
+              "id": "2.1.3",
+              "title": "AWS responsibilities",
+              "terms": [
+                "AWS responsibilities",
+                "physical security",
+                "hardware",
+                "global infrastructure"
+              ]
+            },
+            {
+              "id": "2.1.4",
+              "title": "Shared controls",
+              "terms": [
+                "shared controls",
+                "inherited controls",
+                "patch management",
+                "configuration management",
+                "awareness and training"
+              ]
+            },
+            {
+              "id": "2.1.5",
+              "title": "How responsibility shifts by service",
+              "terms": [
+                "Amazon EC2",
+                "Amazon RDS",
+                "AWS Lambda",
+                "managed service"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2.2",
+          "title": "Understand AWS Cloud security, governance, and compliance concepts",
+          "package": "CONTENT-D2A",
+          "objectives": [
+            {
+              "id": "2.2.1",
+              "title": "Compliance information and AWS Artifact",
+              "terms": [
+                "compliance",
+                "governance",
+                "AWS Artifact"
+              ]
+            },
+            {
+              "id": "2.2.2",
+              "title": "Compliance by location and industry",
+              "terms": [
+                "geographic compliance needs",
+                "industry compliance needs",
+                "AWS compliance programs",
+                "data residency"
+              ]
+            },
+            {
+              "id": "2.2.3",
+              "title": "Securing resources on AWS",
+              "terms": [
+                "benefits of cloud security",
+                "Amazon Inspector",
+                "AWS Security Hub",
+                "Amazon GuardDuty",
+                "AWS Shield"
+              ]
+            },
+            {
+              "id": "2.2.4",
+              "title": "Encryption options",
+              "terms": [
+                "encryption in transit",
+                "encryption at rest",
+                "AWS KMS",
+                "AWS CloudHSM",
+                "AWS Certificate Manager (ACM)"
+              ]
+            },
+            {
+              "id": "2.2.5",
+              "title": "Governance and audit services",
+              "terms": [
+                "Amazon CloudWatch",
+                "AWS CloudTrail",
+                "AWS Config",
+                "access reports",
+                "AWS Control Tower",
+                "AWS Resource Access Manager"
+              ]
+            },
+            {
+              "id": "2.2.6",
+              "title": "Where to find security logs",
+              "terms": [
+                "security logs",
+                "log capture",
+                "log location"
+              ]
+            },
+            {
+              "id": "2.2.7",
+              "title": "Compliance differs between services",
+              "terms": [
+                "services in scope of a compliance program"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2.3",
+          "title": "Identify AWS access management capabilities",
+          "package": "CONTENT-D2B",
+          "objectives": [
+            {
+              "id": "2.3.1",
+              "title": "IAM and least privilege",
+              "terms": [
+                "IAM",
+                "user",
+                "group",
+                "role",
+                "custom policy",
+                "managed policy",
+                "principle of least privilege"
+              ]
+            },
+            {
+              "id": "2.3.2",
+              "title": "Protecting the root user",
+              "terms": [
+                "root user",
+                "root user protection"
+              ]
+            },
+            {
+              "id": "2.3.3",
+              "title": "Tasks only the root user can do",
+              "terms": [
+                "root user tasks"
+              ]
+            },
+            {
+              "id": "2.3.4",
+              "title": "Access keys, passwords and credential storage",
+              "terms": [
+                "access key",
+                "password policy",
+                "credential storage",
+                "AWS Secrets Manager",
+                "AWS Systems Manager"
+              ]
+            },
+            {
+              "id": "2.3.5",
+              "title": "Authentication methods",
+              "terms": [
+                "multi-factor authentication (MFA)",
+                "IAM Identity Center",
+                "cross-account IAM role"
+              ]
+            },
+            {
+              "id": "2.3.6",
+              "title": "IAM Identity Center and federation",
+              "terms": [
+                "AWS IAM Identity Center",
+                "federated identity",
+                "Amazon Cognito",
+                "AWS Directory Service"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2.4",
+          "title": "Identify components and resources for security",
+          "package": "CONTENT-D2B",
+          "objectives": [
+            {
+              "id": "2.4.1",
+              "title": "Security features and services",
+              "terms": [
+                "AWS WAF",
+                "AWS Firewall Manager",
+                "AWS Shield",
+                "Amazon GuardDuty",
+                "Amazon Macie",
+                "Amazon Detective"
+              ]
+            },
+            {
+              "id": "2.4.2",
+              "title": "Third-party security products",
+              "terms": [
+                "AWS Marketplace",
+                "third-party security products"
+              ]
+            },
+            {
+              "id": "2.4.3",
+              "title": "Where to find security information",
+              "terms": [
+                "AWS Knowledge Center",
+                "AWS Security Center",
+                "AWS Security Blog"
+              ]
+            },
+            {
+              "id": "2.4.4",
+              "title": "Services that find security issues",
+              "terms": [
+                "AWS Trusted Advisor",
+                "security issues"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "title": "Cloud Technology and Services",
+      "weight": 34,
+      "mockQuestions": 22,
+      "diagnosticQuestions": 7,
+      "tasks": [
+        {
+          "id": "3.1",
+          "title": "Define methods of deploying and operating in the AWS Cloud",
+          "package": "CONTENT-D3A",
+          "objectives": [
+            {
+              "id": "3.1.1",
+              "title": "Ways to access AWS",
+              "terms": [
+                "programmatic access",
+                "API",
+                "SDK",
+                "AWS CLI",
+                "AWS Management Console",
+                "infrastructure as code (IaC)"
+              ]
+            },
+            {
+              "id": "3.1.2",
+              "title": "One-time operations and repeatable processes",
+              "terms": [
+                "provisioning",
+                "one-time operation",
+                "repeatable process",
+                "AWS CloudFormation",
+                "AWS Service Catalog",
+                "Service Quotas"
+              ]
+            },
+            {
+              "id": "3.1.3",
+              "title": "Cloud deployment models",
+              "terms": [
+                "cloud",
+                "hybrid",
+                "on-premises",
+                "AWS Outposts"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3.2",
+          "title": "Define the AWS global infrastructure",
+          "package": "CONTENT-D3A",
+          "objectives": [
+            {
+              "id": "3.2.1",
+              "title": "Regions, Availability Zones and edge locations",
+              "terms": [
+                "AWS Region",
+                "Availability Zone",
+                "edge location"
+              ]
+            },
+            {
+              "id": "3.2.2",
+              "title": "High availability with several Availability Zones",
+              "terms": [
+                "high availability",
+                "multiple Availability Zones",
+                "single point of failure"
+              ]
+            },
+            {
+              "id": "3.2.3",
+              "title": "When to use several Regions",
+              "terms": [
+                "disaster recovery",
+                "business continuity",
+                "low latency for end users",
+                "data sovereignty"
+              ]
+            },
+            {
+              "id": "3.2.4",
+              "title": "Benefits of edge locations",
+              "terms": [
+                "edge location benefits",
+                "content caching"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3.3",
+          "title": "Identify AWS compute services",
+          "package": "CONTENT-D3A",
+          "objectives": [
+            {
+              "id": "3.3.1",
+              "title": "EC2 instance types",
+              "terms": [
+                "Amazon EC2",
+                "general purpose",
+                "compute optimized",
+                "memory optimized",
+                "storage optimized",
+                "accelerated computing"
+              ]
+            },
+            {
+              "id": "3.3.2",
+              "title": "Container options",
+              "terms": [
+                "container",
+                "Amazon ECS",
+                "Amazon EKS",
+                "Amazon ECR"
+              ]
+            },
+            {
+              "id": "3.3.3",
+              "title": "Serverless compute",
+              "terms": [
+                "serverless",
+                "AWS Lambda",
+                "AWS Fargate"
+              ]
+            },
+            {
+              "id": "3.3.4",
+              "title": "Auto scaling",
+              "terms": [
+                "auto scaling",
+                "elasticity",
+                "AWS Auto Scaling"
+              ]
+            },
+            {
+              "id": "3.3.5",
+              "title": "Load balancers",
+              "terms": [
+                "load balancer",
+                "Elastic Load Balancing"
+              ]
+            },
+            {
+              "id": "3.3.6",
+              "title": "Choosing a compute service",
+              "terms": [
+                "Amazon Lightsail",
+                "AWS Elastic Beanstalk",
+                "AWS Batch",
+                "AWS Outposts"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3.4",
+          "title": "Identify AWS database services",
+          "package": "CONTENT-D3B",
+          "objectives": [
+            {
+              "id": "3.4.1",
+              "title": "EC2 hosted or managed databases",
+              "terms": [
+                "EC2 hosted database",
+                "AWS managed database"
+              ]
+            },
+            {
+              "id": "3.4.2",
+              "title": "Relational databases",
+              "terms": [
+                "relational database",
+                "Amazon RDS",
+                "Amazon Aurora"
+              ]
+            },
+            {
+              "id": "3.4.3",
+              "title": "NoSQL databases",
+              "terms": [
+                "NoSQL",
+                "Amazon DynamoDB",
+                "Amazon DocumentDB",
+                "Amazon Neptune"
+              ]
+            },
+            {
+              "id": "3.4.4",
+              "title": "Memory-based databases",
+              "terms": [
+                "in-memory database",
+                "Amazon ElastiCache"
+              ]
+            },
+            {
+              "id": "3.4.5",
+              "title": "Database migration tools",
+              "terms": [
+                "database migration",
+                "AWS DMS",
+                "AWS SCT"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3.5",
+          "title": "Identify AWS network services",
+          "package": "CONTENT-D3B",
+          "objectives": [
+            {
+              "id": "3.5.1",
+              "title": "Components of a VPC",
+              "terms": [
+                "Amazon VPC",
+                "subnet",
+                "internet gateway",
+                "NAT gateway",
+                "route table"
+              ]
+            },
+            {
+              "id": "3.5.2",
+              "title": "Security in a VPC",
+              "terms": [
+                "network ACL",
+                "security group",
+                "Amazon Inspector"
+              ]
+            },
+            {
+              "id": "3.5.3",
+              "title": "Amazon Route 53",
+              "terms": [
+                "Amazon Route 53",
+                "DNS",
+                "routing policy"
+              ]
+            },
+            {
+              "id": "3.5.4",
+              "title": "Connecting networks to AWS",
+              "terms": [
+                "AWS VPN",
+                "AWS Site-to-Site VPN",
+                "AWS Client VPN",
+                "AWS Direct Connect",
+                "AWS Transit Gateway",
+                "AWS PrivateLink"
+              ]
+            },
+            {
+              "id": "3.5.5",
+              "title": "Content delivery and API services",
+              "terms": [
+                "Amazon CloudFront",
+                "AWS Global Accelerator",
+                "Amazon API Gateway"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3.6",
+          "title": "Identify AWS storage services",
+          "package": "CONTENT-D3B",
+          "objectives": [
+            {
+              "id": "3.6.1",
+              "title": "Object storage",
+              "terms": [
+                "object storage",
+                "Amazon S3",
+                "bucket"
+              ]
+            },
+            {
+              "id": "3.6.2",
+              "title": "S3 storage classes",
+              "terms": [
+                "S3 storage classes",
+                "S3 Standard",
+                "S3 Intelligent-Tiering",
+                "S3 Standard-IA",
+                "S3 One Zone-IA",
+                "S3 Glacier"
+              ]
+            },
+            {
+              "id": "3.6.3",
+              "title": "Block storage",
+              "terms": [
+                "block storage",
+                "Amazon EBS",
+                "instance store"
+              ]
+            },
+            {
+              "id": "3.6.4",
+              "title": "File storage",
+              "terms": [
+                "file storage",
+                "Amazon EFS",
+                "Amazon FSx"
+              ]
+            },
+            {
+              "id": "3.6.5",
+              "title": "Cached file systems",
+              "terms": [
+                "cached file system",
+                "AWS Storage Gateway"
+              ]
+            },
+            {
+              "id": "3.6.6",
+              "title": "Lifecycle policies",
+              "terms": [
+                "lifecycle policy",
+                "transition",
+                "expiration"
+              ]
+            },
+            {
+              "id": "3.6.7",
+              "title": "Backup and recovery",
+              "terms": [
+                "AWS Backup",
+                "AWS Elastic Disaster Recovery"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3.7",
+          "title": "Identify AWS artificial intelligence and machine learning (AI/ML) services and analytics services",
+          "package": "CONTENT-D3C",
+          "objectives": [
+            {
+              "id": "3.7.1",
+              "title": "Ready-made AI services",
+              "terms": [
+                "Amazon Lex",
+                "Amazon Comprehend",
+                "Amazon Polly",
+                "Amazon Rekognition",
+                "Amazon Textract",
+                "Amazon Transcribe",
+                "Amazon Translate"
+              ]
+            },
+            {
+              "id": "3.7.2",
+              "title": "Choosing an AI/ML service",
+              "terms": [
+                "Amazon SageMaker AI",
+                "Amazon Q"
+              ]
+            },
+            {
+              "id": "3.7.3",
+              "title": "Query, search and show data",
+              "terms": [
+                "Amazon Athena",
+                "Amazon Redshift",
+                "Amazon OpenSearch Service",
+                "Amazon Quick"
+              ]
+            },
+            {
+              "id": "3.7.4",
+              "title": "Collect and process data",
+              "terms": [
+                "Amazon Kinesis",
+                "AWS Glue",
+                "Amazon EMR"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3.8",
+          "title": "Identify services from other in-scope AWS service categories",
+          "package": "CONTENT-D3C",
+          "objectives": [
+            {
+              "id": "3.8.1",
+              "title": "Messages, alerts and notifications",
+              "terms": [
+                "Amazon EventBridge",
+                "Amazon SNS",
+                "Amazon SQS",
+                "AWS Step Functions"
+              ]
+            },
+            {
+              "id": "3.8.2",
+              "title": "Business applications",
+              "terms": [
+                "Amazon Connect",
+                "Amazon SES"
+              ]
+            },
+            {
+              "id": "3.8.3",
+              "title": "Business support assistance",
+              "terms": [
+                "customer enablement",
+                "AWS Support"
+              ]
+            },
+            {
+              "id": "3.8.4",
+              "title": "Developer tools",
+              "terms": [
+                "AWS CodeBuild",
+                "AWS CodePipeline",
+                "AWS X-Ray"
+              ]
+            },
+            {
+              "id": "3.8.5",
+              "title": "End-user computing",
+              "terms": [
+                "Amazon AppStream 2.0",
+                "Amazon WorkSpaces",
+                "Amazon WorkSpaces Secure Browser"
+              ]
+            },
+            {
+              "id": "3.8.6",
+              "title": "Frontend web and mobile",
+              "terms": [
+                "AWS Amplify"
+              ]
+            },
+            {
+              "id": "3.8.7",
+              "title": "IoT services",
+              "terms": [
+                "AWS IoT Core",
+                "Internet of Things (IoT)"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "title": "Billing, Pricing, and Support",
+      "weight": 12,
+      "mockQuestions": 8,
+      "diagnosticQuestions": 2,
+      "tasks": [
+        {
+          "id": "4.1",
+          "title": "Compare AWS pricing models",
+          "package": "CONTENT-D4",
+          "objectives": [
+            {
+              "id": "4.1.1",
+              "title": "Compute purchasing options",
+              "terms": [
+                "On-Demand Instances",
+                "Reserved Instances",
+                "Spot Instances",
+                "Savings Plans",
+                "Dedicated Hosts",
+                "Dedicated Instances",
+                "Capacity Reservations"
+              ]
+            },
+            {
+              "id": "4.1.2",
+              "title": "Reserved Instance flexibility",
+              "terms": [
+                "Standard Reserved Instance",
+                "Convertible Reserved Instance",
+                "instance size flexibility"
+              ]
+            },
+            {
+              "id": "4.1.3",
+              "title": "Reserved Instances in Organizations",
+              "terms": [
+                "Reserved Instance sharing",
+                "consolidated billing"
+              ]
+            },
+            {
+              "id": "4.1.4",
+              "title": "Data transfer costs",
+              "terms": [
+                "incoming data transfer",
+                "outgoing data transfer",
+                "transfer between Regions",
+                "transfer within a Region"
+              ]
+            },
+            {
+              "id": "4.1.5",
+              "title": "Storage pricing",
+              "terms": [
+                "storage options",
+                "storage tiers",
+                "storage pricing"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "4.2",
+          "title": "Understand resources for billing, budget, and cost management",
+          "package": "CONTENT-D4",
+          "objectives": [
+            {
+              "id": "4.2.1",
+              "title": "AWS Budgets and Cost Explorer",
+              "terms": [
+                "AWS Budgets",
+                "AWS Cost Explorer"
+              ]
+            },
+            {
+              "id": "4.2.2",
+              "title": "Pricing information and the Pricing Calculator",
+              "terms": [
+                "AWS Pricing Calculator",
+                "pricing information"
+              ]
+            },
+            {
+              "id": "4.2.3",
+              "title": "Organizations and consolidated billing",
+              "terms": [
+                "AWS Organizations",
+                "consolidated billing",
+                "allocation of costs"
+              ]
+            },
+            {
+              "id": "4.2.4",
+              "title": "Cost allocation tags and reports",
+              "terms": [
+                "cost allocation tags",
+                "AWS-generated tags",
+                "user-defined tags",
+                "AWS Cost and Usage Report"
+              ]
+            },
+            {
+              "id": "4.2.5",
+              "title": "Billing support and information",
+              "terms": [
+                "billing support",
+                "Billing and Cost Management console",
+                "AWS Free Tier"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "4.3",
+          "title": "Identify AWS technical resources and AWS Support options",
+          "package": "CONTENT-D4",
+          "objectives": [
+            {
+              "id": "4.3.1",
+              "title": "Documentation, whitepapers and blogs",
+              "terms": [
+                "AWS documentation",
+                "AWS whitepapers",
+                "AWS blogs"
+              ]
+            },
+            {
+              "id": "4.3.2",
+              "title": "Technical resources",
+              "terms": [
+                "AWS Prescriptive Guidance",
+                "AWS Knowledge Center",
+                "AWS re:Post"
+              ]
+            },
+            {
+              "id": "4.3.3",
+              "title": "AWS Support plans",
+              "terms": [
+                "Basic Support",
+                "AWS Business Support+",
+                "AWS Enterprise Support",
+                "AWS Unified Operations",
+                "AWS Support Center"
+              ]
+            },
+            {
+              "id": "4.3.4",
+              "title": "Trusted Advisor and AWS Health",
+              "terms": [
+                "AWS Trusted Advisor",
+                "AWS Health Dashboard",
+                "AWS Health API"
+              ]
+            },
+            {
+              "id": "4.3.5",
+              "title": "AWS Trust and Safety",
+              "terms": [
+                "AWS Trust and Safety team",
+                "abuse report"
+              ]
+            },
+            {
+              "id": "4.3.6",
+              "title": "The role of AWS Partners",
+              "terms": [
+                "AWS Partner Network",
+                "independent software vendor (ISV)",
+                "system integrator"
+              ]
+            },
+            {
+              "id": "4.3.7",
+              "title": "Benefits of being an AWS Partner",
+              "terms": [
+                "partner training and certification",
+                "partner events",
+                "partner volume discounts"
+              ]
+            },
+            {
+              "id": "4.3.8",
+              "title": "What AWS Marketplace offers",
+              "terms": [
+                "AWS Marketplace",
+                "cost management",
+                "governance",
+                "entitlement"
+              ]
+            },
+            {
+              "id": "4.3.9",
+              "title": "Technical help from AWS",
+              "terms": [
+                "AWS Professional Services",
+                "AWS solutions architects"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "inScopeServices": [
+    {
+      "id": "S-athena",
+      "name": "Amazon Athena",
+      "category": "Analytics"
+    },
+    {
+      "id": "S-emr",
+      "name": "Amazon EMR",
+      "category": "Analytics"
+    },
+    {
+      "id": "S-glue",
+      "name": "AWS Glue",
+      "category": "Analytics"
+    },
+    {
+      "id": "S-kinesis",
+      "name": "Amazon Kinesis",
+      "category": "Analytics"
+    },
+    {
+      "id": "S-opensearch-service",
+      "name": "Amazon OpenSearch Service",
+      "category": "Analytics"
+    },
+    {
+      "id": "S-quick",
+      "name": "Amazon Quick",
+      "category": "Analytics"
+    },
+    {
+      "id": "S-redshift",
+      "name": "Amazon Redshift",
+      "category": "Analytics"
+    },
+    {
+      "id": "S-eventbridge",
+      "name": "Amazon EventBridge",
+      "category": "Application Integration"
+    },
+    {
+      "id": "S-sns",
+      "name": "Amazon Simple Notification Service (Amazon SNS)",
+      "category": "Application Integration"
+    },
+    {
+      "id": "S-sqs",
+      "name": "Amazon Simple Queue Service (Amazon SQS)",
+      "category": "Application Integration"
+    },
+    {
+      "id": "S-step-functions",
+      "name": "AWS Step Functions",
+      "category": "Application Integration"
+    },
+    {
+      "id": "S-connect",
+      "name": "Amazon Connect",
+      "category": "Business Applications"
+    },
+    {
+      "id": "S-ses",
+      "name": "Amazon Simple Email Service (Amazon SES)",
+      "category": "Business Applications"
+    },
+    {
+      "id": "S-budgets",
+      "name": "AWS Budgets",
+      "category": "Cloud Financial Management"
+    },
+    {
+      "id": "S-cost-and-usage-reports",
+      "name": "AWS Cost and Usage Reports",
+      "category": "Cloud Financial Management"
+    },
+    {
+      "id": "S-cost-explorer",
+      "name": "AWS Cost Explorer",
+      "category": "Cloud Financial Management"
+    },
+    {
+      "id": "S-marketplace",
+      "name": "AWS Marketplace",
+      "category": "Cloud Financial Management"
+    },
+    {
+      "id": "S-batch",
+      "name": "AWS Batch",
+      "category": "Compute"
+    },
+    {
+      "id": "S-ec2",
+      "name": "Amazon EC2",
+      "category": "Compute"
+    },
+    {
+      "id": "S-elastic-beanstalk",
+      "name": "AWS Elastic Beanstalk",
+      "category": "Compute"
+    },
+    {
+      "id": "S-lightsail",
+      "name": "Amazon Lightsail",
+      "category": "Compute"
+    },
+    {
+      "id": "S-outposts",
+      "name": "AWS Outposts",
+      "category": "Compute"
+    },
+    {
+      "id": "S-ecr",
+      "name": "Amazon Elastic Container Registry (Amazon ECR)",
+      "category": "Containers"
+    },
+    {
+      "id": "S-ecs",
+      "name": "Amazon Elastic Container Service (Amazon ECS)",
+      "category": "Containers"
+    },
+    {
+      "id": "S-eks",
+      "name": "Amazon Elastic Kubernetes Service (Amazon EKS)",
+      "category": "Containers"
+    },
+    {
+      "id": "S-support",
+      "name": "AWS Support",
+      "category": "Customer Enablement"
+    },
+    {
+      "id": "S-aurora",
+      "name": "Amazon Aurora",
+      "category": "Database"
+    },
+    {
+      "id": "S-documentdb",
+      "name": "Amazon DocumentDB",
+      "category": "Database"
+    },
+    {
+      "id": "S-dynamodb",
+      "name": "Amazon DynamoDB",
+      "category": "Database"
+    },
+    {
+      "id": "S-elasticache",
+      "name": "Amazon ElastiCache",
+      "category": "Database"
+    },
+    {
+      "id": "S-neptune",
+      "name": "Amazon Neptune",
+      "category": "Database"
+    },
+    {
+      "id": "S-rds",
+      "name": "Amazon RDS",
+      "category": "Database"
+    },
+    {
+      "id": "S-cli",
+      "name": "AWS CLI",
+      "category": "Developer Tools"
+    },
+    {
+      "id": "S-codebuild",
+      "name": "AWS CodeBuild",
+      "category": "Developer Tools"
+    },
+    {
+      "id": "S-codepipeline",
+      "name": "AWS CodePipeline",
+      "category": "Developer Tools"
+    },
+    {
+      "id": "S-x-ray",
+      "name": "AWS X-Ray",
+      "category": "Developer Tools"
+    },
+    {
+      "id": "S-appstream-2-0",
+      "name": "Amazon AppStream 2.0",
+      "category": "End User Computing"
+    },
+    {
+      "id": "S-workspaces",
+      "name": "Amazon WorkSpaces",
+      "category": "End User Computing"
+    },
+    {
+      "id": "S-workspaces-secure-browser",
+      "name": "Amazon WorkSpaces Secure Browser",
+      "category": "End User Computing"
+    },
+    {
+      "id": "S-amplify",
+      "name": "AWS Amplify",
+      "category": "Frontend Web and Mobile"
+    },
+    {
+      "id": "S-iot-core",
+      "name": "AWS IoT Core",
+      "category": "Internet of Things (IoT)"
+    },
+    {
+      "id": "S-comprehend",
+      "name": "Amazon Comprehend",
+      "category": "Machine Learning"
+    },
+    {
+      "id": "S-lex",
+      "name": "Amazon Lex",
+      "category": "Machine Learning"
+    },
+    {
+      "id": "S-polly",
+      "name": "Amazon Polly",
+      "category": "Machine Learning"
+    },
+    {
+      "id": "S-q",
+      "name": "Amazon Q",
+      "category": "Machine Learning"
+    },
+    {
+      "id": "S-rekognition",
+      "name": "Amazon Rekognition",
+      "category": "Machine Learning"
+    },
+    {
+      "id": "S-sagemaker-ai",
+      "name": "Amazon SageMaker AI",
+      "category": "Machine Learning"
+    },
+    {
+      "id": "S-textract",
+      "name": "Amazon Textract",
+      "category": "Machine Learning"
+    },
+    {
+      "id": "S-transcribe",
+      "name": "Amazon Transcribe",
+      "category": "Machine Learning"
+    },
+    {
+      "id": "S-translate",
+      "name": "Amazon Translate",
+      "category": "Machine Learning"
+    },
+    {
+      "id": "S-auto-scaling",
+      "name": "AWS Auto Scaling",
+      "category": "Management and Governance"
+    },
+    {
+      "id": "S-cloudformation",
+      "name": "AWS CloudFormation",
+      "category": "Management and Governance"
+    },
+    {
+      "id": "S-cloudtrail",
+      "name": "AWS CloudTrail",
+      "category": "Management and Governance"
+    },
+    {
+      "id": "S-cloudwatch",
+      "name": "Amazon CloudWatch",
+      "category": "Management and Governance"
+    },
+    {
+      "id": "S-compute-optimizer",
+      "name": "AWS Compute Optimizer",
+      "category": "Management and Governance"
+    },
+    {
+      "id": "S-config",
+      "name": "AWS Config",
+      "category": "Management and Governance"
+    },
+    {
+      "id": "S-control-tower",
+      "name": "AWS Control Tower",
+      "category": "Management and Governance"
+    },
+    {
+      "id": "S-health-dashboard",
+      "name": "AWS Health Dashboard",
+      "category": "Management and Governance"
+    },
+    {
+      "id": "S-license-manager",
+      "name": "AWS License Manager",
+      "category": "Management and Governance"
+    },
+    {
+      "id": "S-management-console",
+      "name": "AWS Management Console",
+      "category": "Management and Governance"
+    },
+    {
+      "id": "S-organizations",
+      "name": "AWS Organizations",
+      "category": "Management and Governance"
+    },
+    {
+      "id": "S-service-catalog",
+      "name": "AWS Service Catalog",
+      "category": "Management and Governance"
+    },
+    {
+      "id": "S-service-quotas",
+      "name": "Service Quotas",
+      "category": "Management and Governance"
+    },
+    {
+      "id": "S-systems-manager",
+      "name": "AWS Systems Manager",
+      "category": "Management and Governance"
+    },
+    {
+      "id": "S-trusted-advisor",
+      "name": "AWS Trusted Advisor",
+      "category": "Management and Governance"
+    },
+    {
+      "id": "S-well-architected-tool",
+      "name": "AWS Well-Architected Tool",
+      "category": "Management and Governance"
+    },
+    {
+      "id": "S-application-discovery-service",
+      "name": "AWS Application Discovery Service",
+      "category": "Migration and Transfer"
+    },
+    {
+      "id": "S-application-migration-service",
+      "name": "AWS Application Migration Service",
+      "category": "Migration and Transfer"
+    },
+    {
+      "id": "S-dms",
+      "name": "AWS Database Migration Service (AWS DMS)",
+      "category": "Migration and Transfer"
+    },
+    {
+      "id": "S-migration-evaluator",
+      "name": "Migration Evaluator",
+      "category": "Migration and Transfer"
+    },
+    {
+      "id": "S-migration-hub",
+      "name": "AWS Migration Hub",
+      "category": "Migration and Transfer"
+    },
+    {
+      "id": "S-sct",
+      "name": "AWS Schema Conversion Tool (AWS SCT)",
+      "category": "Migration and Transfer"
+    },
+    {
+      "id": "S-api-gateway",
+      "name": "Amazon API Gateway",
+      "category": "Networking and Content Delivery"
+    },
+    {
+      "id": "S-cloudfront",
+      "name": "Amazon CloudFront",
+      "category": "Networking and Content Delivery"
+    },
+    {
+      "id": "S-direct-connect",
+      "name": "AWS Direct Connect",
+      "category": "Networking and Content Delivery"
+    },
+    {
+      "id": "S-global-accelerator",
+      "name": "AWS Global Accelerator",
+      "category": "Networking and Content Delivery"
+    },
+    {
+      "id": "S-privatelink",
+      "name": "AWS PrivateLink",
+      "category": "Networking and Content Delivery"
+    },
+    {
+      "id": "S-route-53",
+      "name": "Amazon Route 53",
+      "category": "Networking and Content Delivery"
+    },
+    {
+      "id": "S-transit-gateway",
+      "name": "AWS Transit Gateway",
+      "category": "Networking and Content Delivery"
+    },
+    {
+      "id": "S-vpc",
+      "name": "Amazon VPC",
+      "category": "Networking and Content Delivery"
+    },
+    {
+      "id": "S-vpn",
+      "name": "AWS VPN",
+      "category": "Networking and Content Delivery"
+    },
+    {
+      "id": "S-site-to-site-vpn",
+      "name": "AWS Site-to-Site VPN",
+      "category": "Networking and Content Delivery"
+    },
+    {
+      "id": "S-client-vpn",
+      "name": "AWS Client VPN",
+      "category": "Networking and Content Delivery"
+    },
+    {
+      "id": "S-artifact",
+      "name": "AWS Artifact",
+      "category": "Security, Identity, and Compliance"
+    },
+    {
+      "id": "S-acm",
+      "name": "AWS Certificate Manager (ACM)",
+      "category": "Security, Identity, and Compliance"
+    },
+    {
+      "id": "S-cloudhsm",
+      "name": "AWS CloudHSM",
+      "category": "Security, Identity, and Compliance"
+    },
+    {
+      "id": "S-cognito",
+      "name": "Amazon Cognito",
+      "category": "Security, Identity, and Compliance"
+    },
+    {
+      "id": "S-detective",
+      "name": "Amazon Detective",
+      "category": "Security, Identity, and Compliance"
+    },
+    {
+      "id": "S-directory-service",
+      "name": "AWS Directory Service",
+      "category": "Security, Identity, and Compliance"
+    },
+    {
+      "id": "S-firewall-manager",
+      "name": "AWS Firewall Manager",
+      "category": "Security, Identity, and Compliance"
+    },
+    {
+      "id": "S-guardduty",
+      "name": "Amazon GuardDuty",
+      "category": "Security, Identity, and Compliance"
+    },
+    {
+      "id": "S-iam",
+      "name": "AWS Identity and Access Management (IAM)",
+      "category": "Security, Identity, and Compliance"
+    },
+    {
+      "id": "S-iam-identity-center",
+      "name": "AWS IAM Identity Center",
+      "category": "Security, Identity, and Compliance"
+    },
+    {
+      "id": "S-inspector",
+      "name": "Amazon Inspector",
+      "category": "Security, Identity, and Compliance"
+    },
+    {
+      "id": "S-kms",
+      "name": "AWS Key Management Service (AWS KMS)",
+      "category": "Security, Identity, and Compliance"
+    },
+    {
+      "id": "S-macie",
+      "name": "Amazon Macie",
+      "category": "Security, Identity, and Compliance"
+    },
+    {
+      "id": "S-ram",
+      "name": "AWS Resource Access Manager (AWS RAM)",
+      "category": "Security, Identity, and Compliance"
+    },
+    {
+      "id": "S-secrets-manager",
+      "name": "AWS Secrets Manager",
+      "category": "Security, Identity, and Compliance"
+    },
+    {
+      "id": "S-security-hub",
+      "name": "AWS Security Hub",
+      "category": "Security, Identity, and Compliance"
+    },
+    {
+      "id": "S-shield",
+      "name": "AWS Shield",
+      "category": "Security, Identity, and Compliance"
+    },
+    {
+      "id": "S-waf",
+      "name": "AWS WAF",
+      "category": "Security, Identity, and Compliance"
+    },
+    {
+      "id": "S-fargate",
+      "name": "AWS Fargate",
+      "category": "Serverless"
+    },
+    {
+      "id": "S-lambda",
+      "name": "AWS Lambda",
+      "category": "Serverless"
+    },
+    {
+      "id": "S-backup",
+      "name": "AWS Backup",
+      "category": "Storage"
+    },
+    {
+      "id": "S-ebs",
+      "name": "Amazon Elastic Block Store (Amazon EBS)",
+      "category": "Storage"
+    },
+    {
+      "id": "S-efs",
+      "name": "Amazon Elastic File System (Amazon EFS)",
+      "category": "Storage"
+    },
+    {
+      "id": "S-elastic-disaster-recovery",
+      "name": "AWS Elastic Disaster Recovery",
+      "category": "Storage"
+    },
+    {
+      "id": "S-fsx",
+      "name": "Amazon FSx",
+      "category": "Storage"
+    },
+    {
+      "id": "S-s3",
+      "name": "Amazon S3",
+      "category": "Storage"
+    },
+    {
+      "id": "S-s3-glacier",
+      "name": "Amazon S3 Glacier",
+      "category": "Storage"
+    },
+    {
+      "id": "S-storage-gateway",
+      "name": "AWS Storage Gateway",
+      "category": "Storage"
+    }
+  ],
+  "confusedSets": [
+    {
+      "id": "CMP-region-az-edge",
+      "title": "Region, Availability Zone, edge location"
+    },
+    {
+      "id": "CMP-availability-elasticity-agility",
+      "title": "High availability, fault tolerance, elasticity, scalability, agility"
+    },
+    {
+      "id": "CMP-well-architected-pillars",
+      "title": "The six Well-Architected pillars"
+    },
+    {
+      "id": "CMP-migration-strategies",
+      "title": "The migration strategies (\"R\" strategies)"
+    },
+    {
+      "id": "CMP-fixed-variable-costs",
+      "title": "Fixed cost, variable cost, and capital expense, operating expense"
+    },
+    {
+      "id": "CMP-shared-responsibility",
+      "title": "Customer, AWS, shared responsibility"
+    },
+    {
+      "id": "CMP-deployment-models",
+      "title": "Cloud, hybrid, on-premises deployment"
+    },
+    {
+      "id": "CMP-iam-identities",
+      "title": "IAM user, group, role, policy"
+    },
+    {
+      "id": "CMP-root-iam-identity-center",
+      "title": "Root user, IAM user, IAM Identity Center user"
+    },
+    {
+      "id": "CMP-identity-services",
+      "title": "IAM Identity Center, Cognito, Directory Service"
+    },
+    {
+      "id": "CMP-security-group-nacl",
+      "title": "Security group, network ACL"
+    },
+    {
+      "id": "CMP-security-findings",
+      "title": "GuardDuty, Inspector, Macie, Detective, Security Hub"
+    },
+    {
+      "id": "CMP-waf-shield-firewall-manager",
+      "title": "WAF, Shield, Firewall Manager"
+    },
+    {
+      "id": "CMP-cloudtrail-cloudwatch-config",
+      "title": "CloudTrail, CloudWatch, Config"
+    },
+    {
+      "id": "CMP-artifact-trusted-advisor-health",
+      "title": "Artifact, Trusted Advisor, Health Dashboard, Well-Architected Tool"
+    },
+    {
+      "id": "CMP-keys-certificates-secrets",
+      "title": "KMS, CloudHSM, Certificate Manager, Secrets Manager"
+    },
+    {
+      "id": "CMP-multi-account-services",
+      "title": "Organizations, Control Tower, Resource Access Manager, Service Catalog"
+    },
+    {
+      "id": "CMP-compute-services",
+      "title": "EC2, Lambda, Fargate, ECS, EKS"
+    },
+    {
+      "id": "CMP-beanstalk-cloudformation-lightsail",
+      "title": "Elastic Beanstalk, CloudFormation, Lightsail"
+    },
+    {
+      "id": "CMP-storage-types",
+      "title": "Object, block, file storage: S3, EBS, instance store, EFS, FSx"
+    },
+    {
+      "id": "CMP-s3-storage-classes",
+      "title": "The S3 storage classes"
+    },
+    {
+      "id": "CMP-gateway-backup-recovery",
+      "title": "Storage Gateway, Backup, Elastic Disaster Recovery"
+    },
+    {
+      "id": "CMP-database-services",
+      "title": "RDS, Aurora, DynamoDB, ElastiCache, DocumentDB, Neptune, Redshift"
+    },
+    {
+      "id": "CMP-migration-tools",
+      "title": "DMS, SCT, Application Migration Service"
+    },
+    {
+      "id": "CMP-network-connections",
+      "title": "Site-to-Site VPN, Client VPN, Direct Connect, Transit Gateway, PrivateLink"
+    },
+    {
+      "id": "CMP-cloudfront-accelerator-route53",
+      "title": "CloudFront, Global Accelerator, Route 53"
+    },
+    {
+      "id": "CMP-messaging-services",
+      "title": "SQS, SNS, EventBridge, Step Functions"
+    },
+    {
+      "id": "CMP-analytics-services",
+      "title": "Athena, Glue, EMR, Kinesis, Quick"
+    },
+    {
+      "id": "CMP-ai-services",
+      "title": "Comprehend, Lex, Polly, Rekognition, Textract, Transcribe, Translate"
+    },
+    {
+      "id": "CMP-purchasing-options",
+      "title": "On-Demand, Reserved Instances, Savings Plans, Spot"
+    },
+    {
+      "id": "CMP-dedicated-capacity",
+      "title": "Dedicated Host, Dedicated Instance, Capacity Reservation"
+    },
+    {
+      "id": "CMP-cost-tools",
+      "title": "Budgets, Cost Explorer, Pricing Calculator, Cost and Usage Report"
+    },
+    {
+      "id": "CMP-support-plans",
+      "title": "Basic, Business Support+, Enterprise Support, Unified Operations"
+    },
+    {
+      "id": "CMP-technical-resources",
+      "title": "Knowledge Center, re:Post, Prescriptive Guidance, Professional Services"
+    }
+  ]
+}

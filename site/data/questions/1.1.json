@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "taskId": "1.1",
+  "complete": false,
+  "items": [
+    {
+      "id": "Q-1.1.1-01",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What does \"trade fixed expense for variable expense\" mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pay for computing resources only when you use them, and only for the amount used",
+          "explanation": "This is the idea of the advantage: no large investment before you know what you need."
+        },
+        {
+          "id": "b",
+          "text": "Pay one price at the start of the year, and use as many resources as you want",
+          "explanation": "A single payment at the start is a fixed expense, which is what the cloud replaces."
+        },
+        {
+          "id": "c",
+          "text": "Buy your own servers, and sell them again when the project ends",
+          "explanation": "You would still need the full investment first, and you would still own the hardware."
+        },
+        {
+          "id": "d",
+          "text": "Move the same servers to a cheaper building, and keep the same contract",
+          "explanation": "The cost stays fixed. Only the address of the hardware changes."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Variable\" means that the cost moves with the usage."
+    },
+    {
+      "id": "Q-1.1.1-02",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A medical software company has eight engineers who replace disks, install servers and check the power supply. The director wants them to improve the product instead. Which advantage of cloud computing BEST matches this goal?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stop spending money running and maintaining data centers",
+          "explanation": "AWS takes over the racks, the servers and the power, so the engineers can work on the product."
+        },
+        {
+          "id": "b",
+          "text": "Benefit from massive economies of scale",
+          "explanation": "This lowers the price per unit. The director talks about the work of the engineers, not about unit prices."
+        },
+        {
+          "id": "c",
+          "text": "Go global in minutes",
+          "explanation": "This is about deploying close to users in other places. The scenario names no new location."
+        },
+        {
+          "id": "d",
+          "text": "Stop guessing capacity",
+          "explanation": "This is about too many or too few servers. The scenario says nothing about unknown demand."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The engineers do hardware work today, and the director wants them to do product work."
+    },
+    {
+      "id": "Q-1.1.1-03",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A language school in Brazil has many new students in Japan. They say that the lessons load slowly. The school wants to run its application near them next week, without a local office. Which advantage of cloud computing helps MOST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Go global in minutes",
+          "explanation": "The school can deploy in a Region near its new students with a few clicks, which lowers the delay."
+        },
+        {
+          "id": "b",
+          "text": "Trade fixed expense for variable expense",
+          "explanation": "Paying by usage is useful, but it does not bring the application closer to the students."
+        },
+        {
+          "id": "c",
+          "text": "Benefit from massive economies of scale",
+          "explanation": "Lower prices do not make the lessons load faster in Japan."
+        },
+        {
+          "id": "d",
+          "text": "Stop spending money running and maintaining data centers",
+          "explanation": "This frees the team from hardware work. It is not what brings the application to a new country."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The users are far away, and the school needs to be near them quickly."
+    },
+    {
+      "id": "Q-1.1.1-04",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
+        "https://aws.amazon.com/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "easy",
+      "stem": "A student starts a photo website and has no money for servers. She does not know if anyone will visit it. Which TWO advantages of cloud computing help her MOST at the start? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "She pays only for the resources that the site uses.",
+          "explanation": "This is variable expense. She needs no large payment before the first visitor arrives."
+        },
+        {
+          "id": "b",
+          "text": "She can start small and add capacity when visitors come.",
+          "explanation": "She does not have to guess the demand. Capacity can follow the real number of visitors."
+        },
+        {
+          "id": "c",
+          "text": "AWS promises that the site will earn money in the first year.",
+          "explanation": "No cloud provider promises business results. AWS provides the resources, not the customers."
+        },
+        {
+          "id": "d",
+          "text": "She receives her own physical servers to keep at home.",
+          "explanation": "AWS owns and maintains the hardware. She uses it over the internet."
+        },
+        {
+          "id": "e",
+          "text": "AWS writes and tests the code of the website for her.",
+          "explanation": "The cloud provides the infrastructure and the services. The website is still her work."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "\"No money for servers\" and \"does not know if anyone will visit\" are two separate problems."
+    },
+    {
+      "id": "Q-1.1.1-05",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
+        "https://aws.amazon.com/what-is-cloud-computing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A game studio moves to AWS. Before, a new test environment took a month to get. Now it takes ten minutes, so the studio tests three times as many ideas. The monthly cost is about the same. Which advantage does the studio see?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Increase speed and agility",
+          "explanation": "The time to get resources fell from a month to minutes, and the team now tries more ideas."
+        },
+        {
+          "id": "b",
+          "text": "Benefit from massive economies of scale",
+          "explanation": "This would show up as a lower price. The scenario says that the cost is about the same."
+        },
+        {
+          "id": "c",
+          "text": "Trade fixed expense for variable expense",
+          "explanation": "This changes how the studio pays. The scenario describes time and experiments, not payment."
+        },
+        {
+          "id": "d",
+          "text": "Go global in minutes",
+          "explanation": "The word \"minutes\" is a distractor. Nothing is deployed in another part of the world."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The change is in the waiting time and in the number of ideas. The cost did not change."
+    }
+  ]
+}
