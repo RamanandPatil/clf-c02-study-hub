@@ -883,6 +883,252 @@
       ]
     },
     {
+      "id": "S-support",
+      "objectiveIds": [
+        "4.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Support",
+      "category": "Customer Enablement",
+      "listStatus": "in-scope",
+      "purpose": "Help from AWS in four plans: Basic, Business Support+, Enterprise Support and Unified Operations. Older courses also teach Developer, Business and Enterprise On-Ramp, which end on 1 January 2027.",
+      "whenToUse": [
+        "Basic: every customer has it, for account and billing questions and higher quotas.",
+        "Business Support+: you need technical help from AWS engineers by phone, web and chat at any hour.",
+        "Enterprise Support: you want your own Technical Account Manager (TAM) and an answer within 15 minutes when a critical system is down.",
+        "Unified Operations: you want a TAM and also a named expert for your critical workloads."
+      ],
+      "whenNotToUse": [
+        "You want automatic advice about your account. Use AWS Trusted Advisor.",
+        "You want people who carry out a project. Ask AWS Professional Services or an AWS Partner."
+      ],
+      "similar": [
+        "S-trusted-advisor",
+        "S-health-dashboard"
+      ],
+      "clues": [
+        "\"Technical Account Manager (TAM)\"",
+        "\"response time\"",
+        "\"support plan\"",
+        "\"24/7 access to engineers\""
+      ]
+    },
+    {
+      "id": "S-aurora",
+      "objectiveIds": [
+        "3.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Aurora",
+      "category": "Database",
+      "listStatus": "in-scope",
+      "purpose": "A relational database made by AWS for the cloud. It works with MySQL and PostgreSQL applications, and its storage grows automatically.",
+      "whenToUse": [
+        "You use MySQL or PostgreSQL and want more speed and availability than a standard engine gives.",
+        "You want a managed relational database whose storage grows with the data."
+      ],
+      "whenNotToUse": [
+        "You need Oracle, SQL Server, MariaDB or Db2. Use Amazon RDS.",
+        "Your data fits simple key lookups at any scale. Use Amazon DynamoDB."
+      ],
+      "similar": [
+        "S-rds",
+        "S-dynamodb",
+        "S-redshift"
+      ],
+      "clues": [
+        "\"MySQL and PostgreSQL compatible\"",
+        "\"high-performance relational database\"",
+        "\"storage grows automatically\""
+      ]
+    },
+    {
+      "id": "S-documentdb",
+      "objectiveIds": [
+        "3.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/documentdb/latest/devguide/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon DocumentDB (with MongoDB compatibility)",
+      "category": "Database",
+      "listStatus": "in-scope",
+      "purpose": "A managed document database that works with MongoDB code and tools. It stores data as JSON-like documents.",
+      "whenToUse": [
+        "Your application already uses MongoDB and you want AWS to run the database."
+      ],
+      "whenNotToUse": [
+        "You start new, want no servers and need simple key lookups. Use Amazon DynamoDB.",
+        "You need tables with fixed relations. Use Amazon RDS or Amazon Aurora."
+      ],
+      "similar": [
+        "S-dynamodb",
+        "S-neptune",
+        "S-rds"
+      ],
+      "clues": [
+        "\"MongoDB\"",
+        "\"document database\"",
+        "\"JSON documents\""
+      ]
+    },
+    {
+      "id": "S-dynamodb",
+      "objectiveIds": [
+        "3.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon DynamoDB",
+      "category": "Database",
+      "listStatus": "in-scope",
+      "purpose": "A serverless NoSQL database that answers within single-digit milliseconds at any size. NoSQL means that data is not kept in related tables.",
+      "whenToUse": [
+        "You need very fast lookups by key for very many users, for example a shopping cart.",
+        "You want a database with no servers and no patching."
+      ],
+      "whenNotToUse": [
+        "You need joins and complex SQL between tables. Use Amazon RDS or Amazon Aurora.",
+        "You only want a temporary cache in memory. Use Amazon ElastiCache."
+      ],
+      "similar": [
+        "S-rds",
+        "S-elasticache",
+        "S-documentdb",
+        "S-aurora"
+      ],
+      "clues": [
+        "\"NoSQL\"",
+        "\"key-value\"",
+        "\"single-digit millisecond\"",
+        "\"serverless database\""
+      ]
+    },
+    {
+      "id": "S-elasticache",
+      "objectiveIds": [
+        "3.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon ElastiCache",
+      "category": "Database",
+      "listStatus": "in-scope",
+      "purpose": "A managed store in memory, used as a very fast cache. It works with Valkey, Memcached and Redis OSS.",
+      "whenToUse": [
+        "The same data is read again and again, and the database gets slow.",
+        "You keep sessions or a live ranking list in memory."
+      ],
+      "whenNotToUse": [
+        "You need permanent storage as the main database. Use Amazon DynamoDB or Amazon RDS.",
+        "You want to cache web pages and images near the users. Use Amazon CloudFront."
+      ],
+      "similar": [
+        "S-dynamodb",
+        "S-cloudfront",
+        "S-rds"
+      ],
+      "clues": [
+        "\"in-memory\"",
+        "\"cache\"",
+        "\"microsecond latency\"",
+        "\"Redis\"",
+        "\"reduce the load on the database\""
+      ]
+    },
+    {
+      "id": "S-neptune",
+      "objectiveIds": [
+        "3.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/neptune/latest/userguide/intro.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Neptune",
+      "category": "Database",
+      "listStatus": "in-scope",
+      "purpose": "A managed graph database. It stores things and the connections between them, and finds connected data quickly.",
+      "whenToUse": [
+        "The relationships are the important part, for example friends of friends or a fraud ring."
+      ],
+      "whenNotToUse": [
+        "You only look up single items by key. Use Amazon DynamoDB.",
+        "Your data fits normal tables. Use Amazon RDS."
+      ],
+      "similar": [
+        "S-dynamodb",
+        "S-documentdb",
+        "S-rds"
+      ],
+      "clues": [
+        "\"graph database\"",
+        "\"highly connected data\"",
+        "\"social network\"",
+        "\"fraud detection\"",
+        "\"recommendation engine\""
+      ]
+    },
+    {
+      "id": "S-rds",
+      "objectiveIds": [
+        "3.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Relational Database Service (Amazon RDS)",
+      "category": "Database",
+      "listStatus": "in-scope",
+      "purpose": "Managed relational databases: Db2, MariaDB, SQL Server, MySQL, Oracle and PostgreSQL. AWS does the backups, the patches and the recovery after a failure.",
+      "whenToUse": [
+        "You want a standard relational database without the server work.",
+        "You move an Oracle or SQL Server database to a managed service."
+      ],
+      "whenNotToUse": [
+        "You need control of the operating system under the database. Install it on Amazon EC2.",
+        "You analyze very large amounts of historical data. Use Amazon Redshift."
+      ],
+      "similar": [
+        "S-aurora",
+        "S-dynamodb",
+        "S-redshift",
+        "S-ec2"
+      ],
+      "clues": [
+        "\"relational database\"",
+        "\"managed database\"",
+        "\"automated backups and patching\"",
+        "\"SQL\""
+      ]
+    },
+    {
       "id": "S-elastic-load-balancing",
       "objectiveIds": [
         "3.3.5"
