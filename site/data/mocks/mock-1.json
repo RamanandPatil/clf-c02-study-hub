@@ -63,7 +63,7 @@
       "type": "multiple-choice",
       "style": "scenario",
       "difficulty": "medium",
-      "stem": "A bank wants to know what happens to an old AWS storage device that held its customer data. Which answer is correct?",
+      "stem": "The data protection officer of a bank is worried: a worn-out disk from an AWS data center could be sold with customer data still on it. Which answer is correct?",
       "options": [
         {
           "id": "a",
@@ -893,7 +893,7 @@
         {
           "id": "a",
           "text": "Spot Instances",
-          "explanation": "They use free EC2 capacity at a large discount. An interruption is no problem for this job."
+          "explanation": "They use spare EC2 capacity at a large discount. An interruption is no problem for this job."
         },
         {
           "id": "b",
@@ -1061,7 +1061,7 @@
       "type": "multiple-choice",
       "style": "scenario",
       "difficulty": "easy",
-      "stem": "A hotel chain stores guest profiles in MongoDB on its own servers. It wants a managed AWS database that works with the same MongoDB drivers and tools. Which service fits BEST?",
+      "stem": "The developers of a hotel chain have many years of experience with MongoDB. For a new guest app, they look for a managed AWS service that they can use with the MongoDB drivers they know. Which one fits BEST?",
       "options": [
         {
           "id": "a",
@@ -1563,7 +1563,7 @@
       "type": "multiple-choice",
       "style": "scenario",
       "difficulty": "easy",
-      "stem": "A retail chain launches a shopping app. Customers should create an account with an email address, or sign in with their existing Google or Apple account. Which AWS service should the chain use?",
+      "stem": "Criminals stole the password list of a shopping app. In the next version, the app should not store passwords itself. Shoppers will register by email or use their Google or Apple account. Which AWS service should manage this sign-in?",
       "options": [
         {
           "id": "a",
@@ -2386,7 +2386,7 @@
         {
           "id": "d",
           "text": "Turn off the root user of the management account",
-          "explanation": "The management account always keeps its root user."
+          "explanation": "Consolidated billing and policies in AWS Organizations do not switch off this user. SCPs do not even restrict the management account."
         },
         {
           "id": "e",
@@ -2678,7 +2678,7 @@
       "type": "multiple-choice",
       "style": "comparison",
       "difficulty": "medium",
-      "stem": "A travel website runs on four Amazon EC2 instances behind an Elastic Load Balancing load balancer. One instance no longer answers the health checks. What does the load balancer do?",
+      "stem": "On the first day of the summer sale, one of the four web servers of a travel website fails its health checks. Elastic Load Balancing is in front of the servers, and the customers notice almost nothing. What does the load balancer do in this situation?",
       "options": [
         {
           "id": "a",
@@ -2814,7 +2814,7 @@
       "type": "multiple-response",
       "style": "recall",
       "difficulty": "medium",
-      "stem": "Which TWO ways of access give a person or an application temporary AWS credentials? (Choose TWO.)",
+      "stem": "Which TWO ways of access to AWS use temporary credentials instead of long-term credentials? (Choose TWO.)",
       "options": [
         {
           "id": "a",
@@ -2833,20 +2833,20 @@
         },
         {
           "id": "d",
-          "text": "Signing in with the password of the root user",
-          "explanation": "This password is a long-term credential with full access."
+          "text": "Using an access key of the root user",
+          "explanation": "This is a long-term credential with full access. AWS recommends not to create it."
         },
         {
           "id": "e",
-          "text": "Signing in with the console password of an IAM user",
-          "explanation": "This password is a long-term credential, also when it has to be changed sometimes."
+          "text": "Storing an access key in the code of an application",
+          "explanation": "The key stays a long-term credential, and other people can find it in the code."
         }
       ],
       "correct": [
         "a",
         "b"
       ],
-      "clue": "Passwords and access keys stay valid until somebody changes them."
+      "clue": "An access key stays valid until somebody deactivates or deletes it."
     },
     {
       "id": "M1-Q65",

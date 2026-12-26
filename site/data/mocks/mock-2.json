@@ -147,7 +147,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/storagegateway/latest/userguide/WhatIsStorageGateway.html",
+        "https://docs.aws.amazon.com/storagegateway/latest/tgw/WhatIsStorageGateway.html",
         "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html"
       ],
       "lastVerified": "2026-12-26",
@@ -164,7 +164,7 @@
         },
         {
           "id": "b",
-          "text": "It is the only copy of all files.",
+          "text": "It holds the only complete copy of all the files.",
           "explanation": "The files are stored in AWS. The cache holds only a part of them on site."
         },
         {
@@ -254,7 +254,7 @@
         },
         {
           "id": "c",
-          "text": "Only when the user closes the account",
+          "text": "Only at the time when the user closes the account",
           "explanation": "The free plan has a limit in time and in credits."
         },
         {
@@ -587,7 +587,7 @@
       "sourceUrls": [
         "https://aws.amazon.com/prescriptive-guidance/",
         "https://aws.amazon.com/professional-services/",
-        "https://aws.amazon.com/repost/"
+        "https://aws.amazon.com/about-aws/whats-new/2021/12/aws-repost-community-question-answer-service/"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -727,17 +727,17 @@
       "type": "multiple-choice",
       "style": "scenario",
       "difficulty": "medium",
-      "stem": "A small retailer has a finished Java web application. It wants to upload the code and let AWS set up the servers, the load balancing and the scaling. It still wants to be able to see and change these resources. Which service fits BEST?",
+      "stem": "A ticket agency has a Java web application for its events. Nobody there wants to configure servers, a load balancer or scaling, but the agency must be able to change the EC2 instance type itself later. Which AWS service can create this environment from the uploaded code?",
       "options": [
         {
           "id": "a",
           "text": "AWS Elastic Beanstalk",
-          "explanation": "It deploys web applications from uploaded code and creates the resources, which the retailer can still control."
+          "explanation": "It deploys web applications from uploaded code and creates the resources, which the agency can still control."
         },
         {
           "id": "b",
           "text": "Amazon EC2",
-          "explanation": "The retailer would have to set up the servers, the load balancer and the scaling itself."
+          "explanation": "The agency would have to set up the servers, the load balancer and the scaling itself."
         },
         {
           "id": "c",
@@ -856,7 +856,7 @@
       "type": "multiple-choice",
       "style": "comparison",
       "difficulty": "hard",
-      "stem": "A bank runs an important application on servers in its own data center. If the data center fails, the servers must start in AWS within minutes. Until then, the bank wants to pay only for small resources in AWS. Which service fits BEST?",
+      "stem": "A bank prepares for a disaster in its own data center. It looks for a service that keeps copying complete servers to AWS and can start them there within minutes. A second set of running servers is too expensive. Which service fits BEST?",
       "options": [
         {
           "id": "a",
@@ -1129,7 +1129,7 @@
         },
         {
           "id": "c",
-          "text": "AWS creates an IAM user for each employee automatically every night.",
+          "text": "AWS creates an IAM user for each employee automatically once every night.",
           "explanation": "Federation avoids separate IAM users. It does not copy them."
         },
         {
@@ -1279,7 +1279,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://aws.amazon.com/premiumsupport/knowledge-center/report-aws-abuse/"
+        "https://docs.aws.amazon.com/abuse-signal/latest/userguide/what-is-service.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -1868,6 +1868,7 @@
       "status": "verified",
       "sourceUrls": [
         "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/control-access-billing.html",
         "https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-closing.html"
       ],
       "lastVerified": "2026-12-26",
@@ -1875,12 +1876,12 @@
       "type": "multiple-choice",
       "style": "comparison",
       "difficulty": "hard",
-      "stem": "An administrator has full IAM permissions in a standalone AWS account of a retailer. Which task can the administrator do WITHOUT the root user?",
+      "stem": "A retailer has one standalone AWS account. The root user has already activated IAM access to billing once. Which of these tasks can an IAM user with the right permissions do now?",
       "options": [
         {
           "id": "a",
-          "text": "Create a new IAM user with administrator permissions",
-          "explanation": "Managing IAM users needs IAM permissions, not the root user."
+          "text": "View the AWS bill of the last month",
+          "explanation": "After the activation, IAM permissions are enough to open the billing pages."
         },
         {
           "id": "b",
@@ -1894,14 +1895,14 @@
         },
         {
           "id": "d",
-          "text": "Restore administrator permissions that the last administrator removed from itself",
+          "text": "Restore permissions after all administrators have lost them",
           "explanation": "When nobody else can change IAM any more, the root user must restore the permissions."
         }
       ],
       "correct": [
         "a"
       ],
-      "clue": "Three tasks change the account itself or rescue it. One is normal IAM work."
+      "clue": "Three tasks change the account itself or rescue it. One only reads information."
     },
     {
       "id": "M2-Q44",
@@ -2058,7 +2059,7 @@
       "type": "multiple-choice",
       "style": "scenario",
       "difficulty": "medium",
-      "stem": "A supermarket chain has added the tag \"Store\" to all its resources. One week later, the tag still cannot be used in AWS Cost Explorer. What is the MOST likely reason?",
+      "stem": "A supermarket chain wants to see its AWS costs for each store. The engineers have put a \"Store\" tag on every resource, but the finance team does not find this tag in AWS Cost Explorer. Which reason is MOST likely?",
       "options": [
         {
           "id": "a",
@@ -2067,7 +2068,7 @@
         },
         {
           "id": "b",
-          "text": "Tags are only for Enterprise Support customers.",
+          "text": "Tags are only for customers with AWS Enterprise Support.",
           "explanation": "Tags and cost allocation tags do not depend on a support plan."
         },
         {
@@ -2115,7 +2116,7 @@
         },
         {
           "id": "c",
-          "text": "The replacement of broken disks and power supplies",
+          "text": "The regular replacement of broken disks and power supplies",
           "explanation": "AWS owns the hardware and replaces broken parts."
         },
         {
@@ -2139,7 +2140,7 @@
         "https://docs.aws.amazon.com/streams/latest/dev/introduction.html",
         "https://docs.aws.amazon.com/athena/latest/ug/what-is.html",
         "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html",
-        "https://docs.aws.amazon.com/quicksuite/latest/userguide/what-is.html"
+        "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -2361,7 +2362,7 @@
       "status": "verified",
       "sourceUrls": [
         "https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html",
-        "https://docs.aws.amazon.com/marketplace/latest/buyerguide/private-catalog-administration.html"
+        "https://docs.aws.amazon.com/marketplace/latest/buyerguide/private-marketplace-current.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -2479,7 +2480,7 @@
         },
         {
           "id": "d",
-          "text": "The security group blocked the files.",
+          "text": "A rule of the security group blocked these files.",
           "explanation": "A security group filters network traffic. It does not delete files."
         }
       ],
@@ -2516,7 +2517,7 @@
         },
         {
           "id": "c",
-          "text": "Awareness and training: only for the customer",
+          "text": "Awareness and training of employees: only for the customer",
           "explanation": "It is a shared control. AWS trains its employees, and the bank trains its own."
         },
         {
@@ -2597,7 +2598,7 @@
         },
         {
           "id": "b",
-          "text": "Buying new servers from a cheaper supplier than before",
+          "text": "Buying the new servers from a cheaper supplier than before",
           "explanation": "The store still buys hardware, so it stays a capital expense with a lower amount."
         },
         {
@@ -2644,7 +2645,7 @@
         },
         {
           "id": "c",
-          "text": "In the list of limits in Service Quotas",
+          "text": "In the list of limits for each service in Service Quotas",
           "explanation": "It shows how many resources an account can use, not which program covers a service."
         },
         {
@@ -2678,7 +2679,7 @@
       "options": [
         {
           "id": "a",
-          "text": "A network access control list (network ACL)",
+          "text": "A network access control list (ACL)",
           "explanation": "It works at the subnet and supports allow rules and deny rules."
         },
         {
@@ -2688,12 +2689,12 @@
         },
         {
           "id": "c",
-          "text": "An internet gateway",
+          "text": "An internet gateway for the VPC",
           "explanation": "It connects a VPC to the internet. It has no rules to filter addresses."
         },
         {
           "id": "d",
-          "text": "A NAT gateway",
+          "text": "A NAT gateway with an Elastic IP address",
           "explanation": "It lets resources in private subnets start connections to the outside. It is not a filter with deny rules."
         }
       ],
