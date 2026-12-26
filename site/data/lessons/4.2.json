@@ -650,7 +650,7 @@
       "title": "AWS Organizations and consolidated billing",
       "minutes": 9,
       "oneSentence": "AWS Organizations groups your AWS accounts, and its **consolidated billing** gives you one bill, combined volume discounts and a clear cost for each account.",
-      "whyItMatters": "Companies use many accounts on purpose: one for production, one for tests, one for each team. This is good for security. Without a tool, it is bad for the finance team, which gets 30 invoices.\n\nDomain 3 looks at Organizations for control. This objective looks at the **money**: who pays, why the total can be lower, and how to split the costs.",
+      "whyItMatters": "Companies use many accounts on purpose: one for production, one for tests, one for each team. This is good for security. Without a tool, it is bad for the finance team, which gets 30 invoices.\n\nOther lessons look at Organizations for control. This objective looks at the **money**: who pays, why the total can be lower, and how to split the costs.",
       "howItWorks": {
         "steps": [
           {
@@ -1080,7 +1080,7 @@
         },
         {
           "aspect": "cost",
-          "text": "Tags are free. The report itself has no charge, but you pay for the storage in S3 and for the queries."
+          "text": "The report files are stored in your own S3 bucket, so you pay for that storage, and for the queries that you run on them."
         },
         {
           "aspect": "speed",

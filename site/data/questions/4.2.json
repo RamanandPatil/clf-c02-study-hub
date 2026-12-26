@@ -499,7 +499,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Consolidated billing in AWS Organizations",
+          "text": "Consolidated billing",
           "explanation": "One bill for the management account, with the charges of each account listed."
         },
         {
@@ -904,7 +904,7 @@
         {
           "id": "d",
           "text": "AWS-generated tags cost money for each resource",
-          "explanation": "Tags have no charge."
+          "explanation": "There is no such fee. The step that you must do is the activation."
         },
         {
           "id": "e",
@@ -1021,7 +1021,7 @@
       "options": [
         {
           "id": "a",
-          "text": "The free account plan of the AWS Free Tier",
+          "text": "The free account plan",
           "explanation": "It has no charges, and it ends when the time or the credits are used up."
         },
         {
