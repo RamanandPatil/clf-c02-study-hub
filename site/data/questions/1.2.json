@@ -1,6 +1,669 @@
 {
   "schemaVersion": 1,
   "taskId": "1.2",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "Q-1.2.1-01",
+      "objectiveIds": [
+        "1.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/design-principles.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which TWO are general design principles of the AWS Well-Architected Framework? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Drive architectures using data",
+          "explanation": "Teams collect facts about their workload and use them for decisions."
+        },
+        {
+          "id": "b",
+          "text": "Improve through game days",
+          "explanation": "Teams simulate events regularly and learn from them."
+        },
+        {
+          "id": "c",
+          "text": "Buy hardware for the highest peak",
+          "explanation": "This is guessing capacity, which the framework tells you to stop."
+        },
+        {
+          "id": "d",
+          "text": "Keep the first design unchanged",
+          "explanation": "The framework recommends architectures that can evolve."
+        },
+        {
+          "id": "e",
+          "text": "Make each change by hand",
+          "explanation": "The framework recommends automation, which is easier to repeat and to track."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Three of the options describe habits from traditional data centers."
+    },
+    {
+      "id": "Q-1.2.1-02",
+      "objectiveIds": [
+        "1.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Who or what does the AWS Well-Architected Framework evaluate?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The design and operation of a workload in the cloud",
+          "explanation": "A workload is a set of components that together deliver business value."
+        },
+        {
+          "id": "b",
+          "text": "The cloud skills of each engineer in the company",
+          "explanation": "Training and certification deal with skills. The framework looks at systems."
+        },
+        {
+          "id": "c",
+          "text": "The physical security of the AWS data centers",
+          "explanation": "AWS is responsible for its data centers. Customers do not review them with this framework."
+        },
+        {
+          "id": "d",
+          "text": "The financial results of the company in a year",
+          "explanation": "The framework includes cost, but it does not evaluate company results."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Think of the unit that a team reviews."
+    },
+    {
+      "id": "Q-1.2.1-03",
+      "objectiveIds": [
+        "1.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/design-principles.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A payroll company tested its software on two small servers. In production, with 80 servers, it became very slow. The company moves to AWS. Which design principle helps it to avoid this problem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Test systems at production scale",
+          "explanation": "In the cloud it can create 80 servers for the test and delete them afterwards."
+        },
+        {
+          "id": "b",
+          "text": "Improve through game days",
+          "explanation": "Game days practice the reaction to events. The missing step here is a realistic load test."
+        },
+        {
+          "id": "c",
+          "text": "Consider evolutionary architectures",
+          "explanation": "This allows later changes of the design. It does not show the problem before the launch."
+        },
+        {
+          "id": "d",
+          "text": "Stop guessing your capacity needs",
+          "explanation": "The company had enough servers. It did not know how the software behaves at full size."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The test was much smaller than the real system."
+    },
+    {
+      "id": "Q-1.2.1-04",
+      "objectiveIds": [
+        "1.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/userguide/tool.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A startup must show an investor how its application compares with AWS best practices. It wants a documented self-review and wants to repeat it in six months to show progress. What fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The AWS Well-Architected Tool, with a milestone for each review",
+          "explanation": "The tool documents the answers and the risks, and milestones record the state at a point in time."
+        },
+        {
+          "id": "b",
+          "text": "The AWS Pricing Calculator, with a new estimate for each half year",
+          "explanation": "This would show the expected cost, not the quality of the design."
+        },
+        {
+          "id": "c",
+          "text": "The AWS Cloud Adoption Framework, with one workshop per year",
+          "explanation": "This framework prepares an organization for the cloud. It does not review one application."
+        },
+        {
+          "id": "d",
+          "text": "The AWS Management Console, with a screenshot of all the resources",
+          "explanation": "A list of resources does not compare the design with best practices."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Self-review\" and \"best practices\" for one application, repeated over time."
+    },
+    {
+      "id": "Q-1.2.1-05",
+      "objectiveIds": [
+        "1.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/design-principles.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "An online store makes all changes through code. It creates a copy of the shop, tries a new design, keeps the version history and can return to the old settings. Which general design principle does this show MOST directly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Automate with architectural experimentation in mind",
+          "explanation": "Automation makes copies cheap, tracks each change and allows the team to go back."
+        },
+        {
+          "id": "b",
+          "text": "Drive architectures using data",
+          "explanation": "This would mean that measurements decide. The scenario describes how changes are made."
+        },
+        {
+          "id": "c",
+          "text": "Test systems at production scale",
+          "explanation": "A copy is used, but the scenario does not talk about size or load."
+        },
+        {
+          "id": "d",
+          "text": "Improve through game days",
+          "explanation": "No failure or event is simulated. The store tries a new design."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "All details are about code: create a copy, track changes, go back."
+    },
+    {
+      "id": "Q-1.2.2-01",
+      "objectiveIds": [
+        "1.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/security.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which pillar includes managing permissions, detecting threats and encrypting data?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Security",
+          "explanation": "All three activities protect data, systems and assets."
+        },
+        {
+          "id": "b",
+          "text": "Reliability",
+          "explanation": "This pillar covers recovery from failures and correct operation over time."
+        },
+        {
+          "id": "c",
+          "text": "Operational excellence",
+          "explanation": "This pillar covers how teams run and improve a workload."
+        },
+        {
+          "id": "d",
+          "text": "Performance efficiency",
+          "explanation": "This pillar covers the choice and efficient use of computing resources."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "All three activities protect something."
+    },
+    {
+      "id": "Q-1.2.2-02",
+      "objectiveIds": [
+        "1.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/operational-excellence.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Which TWO activities belong to the reliability pillar? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Backing up data and testing the restore",
+          "explanation": "A tested backup allows the workload to recover."
+        },
+        {
+          "id": "b",
+          "text": "Running a workload in several Availability Zones",
+          "explanation": "This isolates failures, so one zone cannot stop the whole workload."
+        },
+        {
+          "id": "c",
+          "text": "Comparing Savings Plans with On-Demand prices",
+          "explanation": "Choosing a pricing model belongs to cost optimization."
+        },
+        {
+          "id": "d",
+          "text": "Giving each user only the permissions they need",
+          "explanation": "This is least privilege, which belongs to security."
+        },
+        {
+          "id": "e",
+          "text": "Moving work to hardware that uses less energy",
+          "explanation": "This reduces the environmental impact, so it belongs to sustainability."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Ask which activities help when something breaks."
+    },
+    {
+      "id": "Q-1.2.2-03",
+      "objectiveIds": [
+        "1.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/sustainability.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A media company runs its video conversion on servers that work at 10% of their power. It moves the job to fewer, more efficient servers to report lower carbon emissions. Which pillar is the main reason for this change?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sustainability",
+          "explanation": "The stated goal is lower emissions, and fewer resources for the same work help to reach it."
+        },
+        {
+          "id": "b",
+          "text": "Reliability",
+          "explanation": "The change does not make the job recover better from failures."
+        },
+        {
+          "id": "c",
+          "text": "Security",
+          "explanation": "The change does not protect data or control access."
+        },
+        {
+          "id": "d",
+          "text": "Operational excellence",
+          "explanation": "The change is about the servers and their energy, not about how the team works."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The company says why it does this: carbon emissions."
+    },
+    {
+      "id": "Q-1.2.2-04",
+      "objectiveIds": [
+        "1.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-optimization.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A finance team finds test servers that run all weekend, although nobody uses them. It wants them to stop on Friday evening. Which pillar covers this goal BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cost optimization",
+          "explanation": "The team removes spending that brings no business value."
+        },
+        {
+          "id": "b",
+          "text": "Performance efficiency",
+          "explanation": "The servers do not need to become faster or to change their type."
+        },
+        {
+          "id": "c",
+          "text": "Reliability",
+          "explanation": "Stopping test servers does not help production to recover."
+        },
+        {
+          "id": "d",
+          "text": "Security",
+          "explanation": "The finance team talks about money, not about access or threats."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "A finance team, and resources that nobody uses."
+    },
+    {
+      "id": "Q-1.2.2-05",
+      "objectiveIds": [
+        "1.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/performance-efficiency.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-optimization.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A map service must answer in under 100 milliseconds. The team moves its data to a memory-based database that fits this need, and accepts a higher bill. Which pillar did the team put first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Performance efficiency",
+          "explanation": "It selected a type of resource that meets a performance requirement."
+        },
+        {
+          "id": "b",
+          "text": "Cost optimization",
+          "explanation": "The bill goes up, so cost was not the first goal."
+        },
+        {
+          "id": "c",
+          "text": "Reliability",
+          "explanation": "Nothing in the scenario is about failure or recovery."
+        },
+        {
+          "id": "d",
+          "text": "Operational excellence",
+          "explanation": "The team changes a resource. It does not change how it runs the system."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The requirement is a time in milliseconds, and the higher bill is accepted."
+    },
+    {
+      "id": "Q-1.2.3-01",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What should decide a tradeoff between the pillars?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The business context of the workload",
+          "explanation": "A payment system and a test system have different needs, so the right balance differs."
+        },
+        {
+          "id": "b",
+          "text": "The order of the pillars on the AWS page",
+          "explanation": "The order is only a list. It does not rank the pillars."
+        },
+        {
+          "id": "c",
+          "text": "The number of AWS services in the design",
+          "explanation": "The number of services says nothing about what the business needs."
+        },
+        {
+          "id": "d",
+          "text": "The pillar with the most best practices",
+          "explanation": "AWS does not weigh the pillars by the number of best practices."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Tradeoffs are choices, so ask who needs what."
+    },
+    {
+      "id": "Q-1.2.3-02",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-understanding-tradeoffs.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "For its test environment, a company uses one Availability Zone instead of three. Production stays in three. Which tradeoff does the company make in the test environment?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lower reliability for lower cost",
+          "explanation": "A failure of the zone stops the tests, and the company accepts this to save money."
+        },
+        {
+          "id": "b",
+          "text": "Lower security for better performance",
+          "explanation": "The scenario does not mention access, data protection or speed."
+        },
+        {
+          "id": "c",
+          "text": "Higher cost for higher reliability",
+          "explanation": "This describes production. The test environment goes in the opposite direction."
+        },
+        {
+          "id": "d",
+          "text": "Lower cost for higher reliability",
+          "explanation": "The cost goes down, but one zone gives less protection, not more."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "One zone is cheaper, and it can fail as a whole."
+    },
+    {
+      "id": "Q-1.2.3-03",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/operational-excellence.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/ops-operations-as-code.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A travel agency had three outages this year. Each time, an engineer made a typing error during a manual change. The agency wants changes that are reviewed, automated and the same every time. Which pillar describes this improvement BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Operational excellence",
+          "explanation": "The agency changes its way of working: operations as code, with review and automation."
+        },
+        {
+          "id": "b",
+          "text": "Performance efficiency",
+          "explanation": "The changes do not aim at faster answers or other resource types."
+        },
+        {
+          "id": "c",
+          "text": "Cost optimization",
+          "explanation": "The agency does not name the bill as the problem."
+        },
+        {
+          "id": "d",
+          "text": "Sustainability",
+          "explanation": "The agency does not name energy or emissions."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The improvement is about how people make changes."
+    },
+    {
+      "id": "Q-1.2.3-04",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/sustainability.html",
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A city library lists the reasons for a new design with automatic scaling. Which TWO reasons are matched with the correct pillar? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "\"Failed servers are replaced.\" This is reliability.",
+          "explanation": "The system recovers from a failure of a component."
+        },
+        {
+          "id": "b",
+          "text": "\"We use less electricity.\" This is sustainability.",
+          "explanation": "Lower energy use is the main goal of this pillar."
+        },
+        {
+          "id": "c",
+          "text": "\"The bill goes down.\" This is operational excellence.",
+          "explanation": "A lower bill belongs to cost optimization."
+        },
+        {
+          "id": "d",
+          "text": "\"Pages load faster.\" This is security.",
+          "explanation": "Speed belongs to performance efficiency."
+        },
+        {
+          "id": "e",
+          "text": "\"Readers can log in safely.\" This is sustainability.",
+          "explanation": "Safe login belongs to security."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Test each pair alone: does the reason match the name of the pillar?"
+    },
+    {
+      "id": "Q-1.2.3-05",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-understanding-tradeoffs.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/performance-efficiency.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-optimization.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A betting site expects huge traffic during a final. It buys far more capacity than usual, so that the site does not fail even if one Availability Zone is lost during the match. The normal response time is already good. Which pillar comes first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reliability",
+          "explanation": "The stated reason is to keep working after the loss of a zone."
+        },
+        {
+          "id": "b",
+          "text": "Performance efficiency",
+          "explanation": "More capacity can help speed, but the site says that the response time is already good."
+        },
+        {
+          "id": "c",
+          "text": "Cost optimization",
+          "explanation": "The site pays more than usual, so cost is what it gives up."
+        },
+        {
+          "id": "d",
+          "text": "Operational excellence",
+          "explanation": "The site adds resources. It does not change how the team works."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Read the words after \"so that\", and remove the goals that the scenario rules out."
+    }
+  ]
 }

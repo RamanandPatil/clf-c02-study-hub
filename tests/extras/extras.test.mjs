@@ -34,7 +34,7 @@ test('search: the best match comes first', () => {
   const other = { ...ec2, id: 'S-lambda', name: 'AWS Lambda', purpose: 'Runs code. For full control, use Amazon EC2.', clues: ['"no servers"'] };
   assert.equal(find([other, ec2], 'ec2', serviceText)[0].id, 'S-ec2');
   assert.equal(find([ec2, other], 'lambda', serviceText)[0].id, 'S-lambda');
-  assert.ok(find(lessons, 'economies of scale', lessonText)[0].objectiveIds.includes('1.1.1'));
+  assert.ok(find(lessons, 'economies of scale', lessonText)[0].objectiveIds.includes('1.4.6'));
 });
 
 test('services outside the exam guide are in their own group', () => {

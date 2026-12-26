@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "taskId": "1.1",
-  "complete": false,
+  "complete": true,
   "items": [
     {
       "id": "L-1.1.1",
@@ -331,6 +331,612 @@
             "a"
           ],
           "clue": "\"Why\" the price is lower asks for the cause, not for the way of paying."
+        }
+      ]
+    },
+    {
+      "id": "L-1.1.2",
+      "objectiveIds": [
+        "1.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
+        "https://aws.amazon.com/about-aws/global-infrastructure/",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html",
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+        "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Benefits of the global infrastructure",
+      "minutes": 9,
+      "oneSentence": "AWS already runs data centers around the world, so you can **deploy near your users in minutes** instead of building in a new country.",
+      "whyItMatters": "A company with one data center has two problems. Users far away wait longer, because data needs time to travel. And opening a site in a new country means land, permits, contracts and hardware.\n\nAWS has already done that work. You choose a location from a list and deploy. The exam asks which **benefit** this gives: speed of deployment, global reach, lower latency, or better availability.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "AWS builds Regions",
+            "text": "A **Region** is a separate geographic area, such as Mumbai or Frankfurt."
+          },
+          {
+            "title": "Each Region has Availability Zones",
+            "text": "An **Availability Zone** is one or more data centers with their own power, network and connectivity. AWS says that each Region has at least three."
+          },
+          {
+            "title": "Edge locations bring content closer",
+            "text": "An **edge location** is a smaller site that AWS uses to deliver content near users. Amazon CloudFront works from there."
+          },
+          {
+            "title": "You pick a Region",
+            "text": "You choose it for your users, for legal rules, or for both. AWS does not copy your resources to other Regions by itself."
+          },
+          {
+            "title": "You deploy the same design again",
+            "text": "A template can create the same resources in a second Region. No building work is needed."
+          }
+        ],
+        "diagram": {
+          "alt": "A user in Japan reaches a server in Brazil slowly. After you deploy a copy in the Tokyo Region, the same user gets a fast answer.",
+          "lines": [
+            "BEFORE",
+            "user in Japan ---- far ----> Brazil",
+            "               slow",
+            "--------------------------------",
+            "AFTER (new Region, same day)",
+            "user in Japan -> Tokyo Region",
+            "               fast"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Speed of deployment",
+          "meaning": "How quickly you can have resources running. On AWS this is minutes, because the data centers already exist."
+        },
+        {
+          "term": "Global reach",
+          "meaning": "The ability to serve users in many parts of the world from places near them."
+        },
+        {
+          "term": "Region",
+          "meaning": "A separate geographic area with several Availability Zones. Regions are isolated from each other."
+        },
+        {
+          "term": "Availability Zone",
+          "meaning": "One or more separate data centers in a Region, with redundant power, networking and connectivity."
+        },
+        {
+          "term": "Edge location",
+          "meaning": "A site in the CloudFront network that delivers content to users with low delay."
+        },
+        {
+          "term": "Latency",
+          "meaning": "The delay before data arrives. More distance usually means more latency."
+        }
+      ],
+      "analogy": "You know this from replicas. One database in one place gives distant clients slow round trips. You add a replica near them, and reads become fast. AWS gives you the ready-made places for those replicas. The analogy stops here: a new Region is empty until you deploy something there. AWS does not replicate your application for you.",
+      "onAws": [
+        {
+          "service": "Amazon CloudFront",
+          "listStatus": "in-scope",
+          "what": "Delivers web content to users from edge locations around the world.",
+          "chooseWhen": "Your users are spread out and you want to deliver content faster."
+        },
+        {
+          "service": "AWS CloudFormation",
+          "listStatus": "in-scope",
+          "what": "Creates the resources that you describe in a template, the same way each time.",
+          "chooseWhen": "You want to repeat the same setup in another Region."
+        },
+        {
+          "service": "Amazon EC2",
+          "listStatus": "in-scope",
+          "what": "Virtual servers that you can start in the Region you select.",
+          "chooseWhen": "You want to run your application in a new country."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "A second Region means a second set of resources to pay for. Use it when users, laws or recovery needs ask for it."
+        },
+        {
+          "aspect": "speed",
+          "text": "Users near the Region get faster answers. Users far from every Region that you use still wait."
+        },
+        {
+          "aspect": "risk",
+          "text": "More places give you more protection and more to manage. You decide where your data is stored, so check the local laws first."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"enter a new country quickly\"",
+            "pointsTo": "Speed of deployment and global reach"
+          },
+          {
+            "clue": "\"users on another continent report slow pages\"",
+            "pointsTo": "Low latency: deploy in a closer Region or use edge locations"
+          },
+          {
+            "clue": "\"continue when one data center fails\"",
+            "pointsTo": "Several Availability Zones"
+          },
+          {
+            "clue": "\"without building a data center\"",
+            "pointsTo": "The AWS global infrastructure"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Thinking that AWS copies your application to all Regions.",
+            "truth": "Regions are isolated. **You** choose where to deploy and where to copy data."
+          },
+          {
+            "trap": "Choosing several Availability Zones to serve distant users.",
+            "truth": "The zones of one Region are close together. They help **availability**. A closer Region or an edge location helps **latency**."
+          },
+          {
+            "trap": "Treating an Availability Zone as one building.",
+            "truth": "It can be **one or more** data centers."
+          },
+          {
+            "trap": "As an engineer, thinking about failover first.",
+            "truth": "Read the goal. \"Reach new customers\" asks about global reach, not about disaster recovery."
+          }
+        ]
+      },
+      "memoryHook": "**Zones save you, Regions reach them.** More Availability Zones protect you from a failure. More Regions bring you close to more users.",
+      "rememberThis": [
+        "Region = geographic area. Availability Zone = one or more data centers inside it. Edge location = delivery point near users.",
+        "Speed of deployment: resources in minutes, because AWS has already built the data centers.",
+        "Global reach: deploy near your users, for lower latency.",
+        "AWS does not copy your resources between Regions by itself."
+      ],
+      "altExplanation": "Think of a coffee chain that wants to open in ten cities. Normally it must find a shop, sign a contract and build a kitchen in each one.\n\nNow imagine a landlord with **furnished kitchens in every city**. The chain picks a city today and serves coffee today. That is **speed of deployment**. It can be in many cities: **global reach**. Customers walk two minutes instead of an hour: **low latency**. In each city the landlord has several kitchens with their own power, so one broken kitchen does not stop the sales: **Availability Zones**. And small kiosks hand out ready-made drinks on many corners: **edge locations**.",
+      "check": [
+        {
+          "id": "C-1.1.2-01",
+          "objectiveIds": [
+            "1.1.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html",
+            "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "What is an AWS Region?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A physical location in the world with several Availability Zones",
+              "explanation": "This is the AWS definition. Regions are separate from each other."
+            },
+            {
+              "id": "b",
+              "text": "A single data center with its own power supply and its own network",
+              "explanation": "A data center is a part of an Availability Zone. A Region is much larger."
+            },
+            {
+              "id": "c",
+              "text": "A small site that only delivers copies of web content to nearby users",
+              "explanation": "This describes an edge location, which CloudFront uses."
+            },
+            {
+              "id": "d",
+              "text": "A private group of servers that belongs to one customer of AWS only",
+              "explanation": "Regions are shared infrastructure. Many customers use the same Region."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Region\" is the largest of the three units: Region, Availability Zone, data center."
+        },
+        {
+          "id": "C-1.1.2-02",
+          "objectiveIds": [
+            "1.1.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
+            "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A video game from Canada becomes popular in South Korea. Players there complain about delay. What should the company do to use the AWS global infrastructure BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Deploy the game servers in a Region close to the players",
+              "explanation": "Less distance means less delay. AWS already has the data centers, so this takes little time."
+            },
+            {
+              "id": "b",
+              "text": "Add more Availability Zones in the Canadian Region to the game",
+              "explanation": "The zones are all in the same area. The distance to South Korea stays the same."
+            },
+            {
+              "id": "c",
+              "text": "Buy servers and send them to an office that it opens in South Korea",
+              "explanation": "This is the slow and expensive way that the global infrastructure replaces."
+            },
+            {
+              "id": "d",
+              "text": "Wait until AWS copies the game to all Regions automatically",
+              "explanation": "AWS does not do this. The customer decides where to deploy."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The problem is the distance between the players and the servers."
+        },
+        {
+          "id": "C-1.1.2-03",
+          "objectiveIds": [
+            "1.1.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html",
+            "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html",
+            "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "Which statement about Availability Zones and Regions is correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "More zones protect against a data center failure. More Regions bring you closer to distant users.",
+              "explanation": "The zones in a Region are separate but near each other. Regions are far apart."
+            },
+            {
+              "id": "b",
+              "text": "More zones bring you closer to distant users. More Regions only lower the price per server.",
+              "explanation": "Zones of one Region are in the same area, so they do not help distant users."
+            },
+            {
+              "id": "c",
+              "text": "Zones and Regions are two names for the same thing, and AWS uses both in its documents.",
+              "explanation": "A Region contains several Availability Zones. They are different units."
+            },
+            {
+              "id": "d",
+              "text": "A Region is a part of an Availability Zone, and each zone covers several countries.",
+              "explanation": "It is the other way round: Availability Zones are parts of a Region."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Ask what each unit gives you: protection from a failure, or a location near users."
+        }
+      ]
+    },
+    {
+      "id": "L-1.1.3",
+      "objectiveIds": [
+        "1.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/concepts.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/availability-and-beyond-improving-resilience/fault-tolerance-and-fault-isolation.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html",
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "High availability, elasticity and agility",
+      "minutes": 12,
+      "oneSentence": "**High availability** keeps you running, **elasticity** matches resources to demand, and **agility** lets your team move fast.",
+      "whyItMatters": "These words sound alike, and all of them are good. The exam uses that. It describes a benefit and offers four of these words as answers.\n\nEach word answers a different question. Can users reach the system? Does it still work when a part breaks? Can it grow? Does it also shrink? How fast can the team change something?",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "High availability: is it up?",
+            "text": "The system is available for a very high share of the time. AWS measures availability as a percentage. A short interruption during recovery can still happen."
+          },
+          {
+            "title": "Fault tolerance: does a failure hurt?",
+            "text": "A part fails, and a spare part takes over its work almost without a visible effect. It needs more spare capacity."
+          },
+          {
+            "title": "Scalability: can it grow?",
+            "text": "The system can handle more demand. You add servers (**horizontal** scaling) or use a larger server (**vertical** scaling)."
+          },
+          {
+            "title": "Elasticity: does it follow demand?",
+            "text": "You get resources when you need them and **release** them when you do not. In the cloud this can be automatic."
+          },
+          {
+            "title": "Agility: how fast is the team?",
+            "text": "New resources take minutes, not weeks. So the team can experiment at low cost and stop quickly."
+          }
+        ],
+        "diagram": {
+          "alt": "Scalability means that capacity can go up with demand. Elasticity means that it goes up and also comes down. High availability means that a second zone works when the first one fails.",
+          "lines": [
+            "SCALABLE    capacity can go up",
+            "            1 -> 2 -> 4",
+            "ELASTIC     up AND down",
+            "            1 -> 4 -> 1",
+            "AVAILABLE   zone A fails,",
+            "            zone B still answers",
+            "AGILE       idea today, test today"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "High availability",
+          "meaning": "The system is usable for a very high share of the time, because it does not depend on one single part."
+        },
+        {
+          "term": "Elasticity",
+          "meaning": "Getting resources as you need them and releasing them when you no longer need them."
+        },
+        {
+          "term": "Agility",
+          "meaning": "The speed at which an organization can get resources, experiment and change direction."
+        },
+        {
+          "term": "Scalability",
+          "meaning": "The ability of a system to grow when demand grows."
+        },
+        {
+          "term": "Fault tolerance",
+          "meaning": "The ability to withstand the failure of a part and stay available, by using redundant parts."
+        },
+        {
+          "term": "Horizontal scaling",
+          "meaning": "Adding more computers to a system."
+        },
+        {
+          "term": "Vertical scaling",
+          "meaning": "Adding more resources to one computer."
+        },
+        {
+          "term": "Redundancy",
+          "meaning": "Having a second part that can do the job when the first one fails."
+        }
+      ],
+      "analogy": "Think of a Kubernetes service. Replicas on nodes in different zones give **high availability**. The option to raise the replica count is **scalability**. An autoscaler that raises it at noon and lowers it at night is **elasticity**. A deployment that goes live in ten minutes is **agility**. If the spare replicas can carry all traffic when some of them die, and no user notices, that is **fault tolerance**.",
+      "onAws": [
+        {
+          "service": "Amazon EC2",
+          "listStatus": "in-scope",
+          "what": "Virtual servers. Run them in more than one Availability Zone for high availability.",
+          "chooseWhen": "You control the servers and decide where they run."
+        },
+        {
+          "service": "AWS Auto Scaling",
+          "listStatus": "in-scope",
+          "what": "Scales resources automatically. For servers, Amazon EC2 Auto Scaling adds, removes and replaces instances.",
+          "chooseWhen": "Demand goes up and down, or unhealthy servers must be replaced."
+        },
+        {
+          "service": "Elastic Load Balancing",
+          "listStatus": "legacy-or-unlisted",
+          "what": "Spreads traffic over healthy targets in one or more Availability Zones.",
+          "chooseWhen": "Several servers must share the traffic."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Availability and fault tolerance cost money, because spare parts must exist. Elasticity saves money, because you release what you do not need."
+        },
+        {
+          "aspect": "speed",
+          "text": "New servers need some time to start. A sudden spike can arrive before the added capacity is ready."
+        },
+        {
+          "aspect": "risk",
+          "text": "Scaling does not remove a single point of failure. Ten servers in one Availability Zone can still fail together."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"add at noon, remove at night\"",
+            "pointsTo": "Elasticity"
+          },
+          {
+            "clue": "\"handle ten times more users next year\"",
+            "pointsTo": "Scalability"
+          },
+          {
+            "clue": "\"remains reachable when one Availability Zone fails\"",
+            "pointsTo": "High availability"
+          },
+          {
+            "clue": "\"no visible interruption when a component fails\"",
+            "pointsTo": "Fault tolerance"
+          },
+          {
+            "clue": "\"new ideas in days instead of months\"",
+            "pointsTo": "Agility"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Using scalability and elasticity as the same word.",
+            "truth": "Scalable means it **can grow**. Elastic means it grows **and shrinks** with demand."
+          },
+          {
+            "trap": "Choosing agility because the application got faster.",
+            "truth": "Agility is about the **organization**. A faster response is performance."
+          },
+          {
+            "trap": "Thinking that high availability means no interruption at all.",
+            "truth": "A short interruption is possible. Working on without a visible effect is fault tolerance."
+          },
+          {
+            "trap": "Correct as an engineer, wrong here: \"Auto Scaling is only for load\".",
+            "truth": "It also replaces unhealthy instances and can use several zones, so it helps availability too."
+          }
+        ]
+      },
+      "memoryHook": "**A rubber band is elastic**: it stretches **and comes back**. A **ladder is scalable**: you can add steps, but it does not shrink by itself.",
+      "rememberThis": [
+        "Elastic = up and down with demand. Scalable = able to grow.",
+        "High availability = usable almost all the time, with several Availability Zones.",
+        "Fault tolerant = a part fails, and users see almost nothing.",
+        "Agility = the speed of the team, not of the application.",
+        "Elasticity saves money. Fault tolerance costs money."
+      ],
+      "altExplanation": "Think of a taxi company.\n\nCustomers can get a taxi on almost any day of the year: **high availability**. A taxi breaks down, and a second one that was driving behind it takes the passenger at once: **fault tolerance**. The company is able to grow from 10 to 100 cars: **scalability**. It rents 40 extra cars on Saturday night and returns them on Sunday morning: **elasticity**. The boss has an idea for airport trips on Monday and tests it on Tuesday: **agility**.\n\nNotice the word \"returns\". When the extra resources go back, the answer is elasticity.",
+      "check": [
+        {
+          "id": "C-1.1.3-01",
+          "objectiveIds": [
+            "1.1.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "What does elasticity mean in cloud computing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Get resources when you need them, and release them when you do not",
+              "explanation": "Both directions matter. This is how AWS defines elasticity."
+            },
+            {
+              "id": "b",
+              "text": "Keep a second copy of each server running, in case the first one fails",
+              "explanation": "This is redundancy, which supports availability and fault tolerance."
+            },
+            {
+              "id": "c",
+              "text": "Give developers new servers in minutes, so they can test more ideas",
+              "explanation": "This is agility. It describes the speed of the team."
+            },
+            {
+              "id": "d",
+              "text": "Store data so that it is not lost, even when unexpected events happen",
+              "explanation": "This is durability, which is about keeping data."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Elastic things stretch and come back, so look for both directions."
+        },
+        {
+          "id": "C-1.1.3-02",
+          "objectiveIds": [
+            "1.1.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/wellarchitected/latest/framework/concepts.html",
+            "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "An insurance portal runs on servers in two Availability Zones. One zone has a power problem, and customers can still log in through the other. Which advantage does this show BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "High availability",
+              "explanation": "The portal does not depend on one zone, so it stays usable when that zone has a problem."
+            },
+            {
+              "id": "b",
+              "text": "Agility",
+              "explanation": "This is about how quickly the team gets resources and tests ideas."
+            },
+            {
+              "id": "c",
+              "text": "Elasticity",
+              "explanation": "The amount of resources did not follow a change in demand here."
+            },
+            {
+              "id": "d",
+              "text": "Cost optimization",
+              "explanation": "Running in two zones usually costs more. The gain is that the portal stays up."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Something failed, and the customers can still use the portal."
+        },
+        {
+          "id": "C-1.1.3-03",
+          "objectiveIds": [
+            "1.1.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html",
+            "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A team says: \"We used to wait six weeks for a server. Now we start one in minutes and drop bad ideas the same day.\" Which term fits BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Agility",
+              "explanation": "The team gets resources fast and can experiment at low cost. That is the AWS idea of agility."
+            },
+            {
+              "id": "b",
+              "text": "Elasticity",
+              "explanation": "This would describe resources that follow the demand of users. The team talks about its own speed."
+            },
+            {
+              "id": "c",
+              "text": "Fault tolerance",
+              "explanation": "Nothing failed. This term is about working on when a part breaks."
+            },
+            {
+              "id": "d",
+              "text": "Scalability",
+              "explanation": "This would describe a system that can handle more demand."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The speed of the people changed, not the load on the system."
         }
       ]
     }

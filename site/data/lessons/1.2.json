@@ -1,6 +1,930 @@
 {
   "schemaVersion": 1,
   "taskId": "1.2",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "L-1.2.1",
+      "objectiveIds": [
+        "1.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/design-principles.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/userguide/tool.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/userguide/well-architected.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/concepts.html",
+        "https://docs.aws.amazon.com/awssupport/latest/user/cost-optimization-checks.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "The AWS Well-Architected Framework",
+      "minutes": 10,
+      "oneSentence": "The Well-Architected Framework is **a set of AWS best practices and questions** that helps you check if a system is built well.",
+      "whyItMatters": "Every design has weak points. One team forgets backups, another pays for idle servers. If each team has its own idea of \"good\", nobody can compare designs or see the risks.\n\nThe framework gives everyone the same questions. You answer them for one system, find the risks, and improve step by step. For the exam you must know what the framework is **for**, its general design principles, and the tool that belongs to it.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Pick a workload",
+            "text": "A **workload** is a set of components that together deliver business value, such as a web shop."
+          },
+          {
+            "title": "Answer the questions",
+            "text": "The questions are grouped in six **pillars**, such as security and reliability. The next lesson covers them."
+          },
+          {
+            "title": "Find the risks",
+            "text": "Missing best practices show up as high or medium risks."
+          },
+          {
+            "title": "Improve",
+            "text": "You fix the most important risks first. You decide what is worth the cost."
+          },
+          {
+            "title": "Repeat",
+            "text": "The system changes, so you review it again. A saved **milestone** shows the progress."
+          }
+        ],
+        "diagram": {
+          "alt": "You choose a workload, answer questions, find risks and improve. Then you start again.",
+          "lines": [
+            "workload -> questions -> risks",
+            "   ^                       |",
+            "   |                       v",
+            "   +---- review again <- improve"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Well-Architected Framework",
+          "meaning": "AWS best practices and questions for designing and running systems in the cloud, in six pillars."
+        },
+        {
+          "term": "General design principles",
+          "meaning": "Six ideas for good cloud design that apply to every pillar. The next six terms are that list."
+        },
+        {
+          "term": "Stop guessing your capacity needs",
+          "meaning": "Use as much or as little as you need, and scale automatically."
+        },
+        {
+          "term": "Test systems at production scale",
+          "meaning": "Create a full-size test environment, use it, and delete it. You pay only while it runs."
+        },
+        {
+          "term": "Automate with architectural experimentation in mind",
+          "meaning": "Automation lets you create and copy systems at low cost, track changes and go back."
+        },
+        {
+          "term": "Consider evolutionary architectures",
+          "meaning": "Design for change, so the system can develop with the business."
+        },
+        {
+          "term": "Drive architectures using data",
+          "meaning": "Decide with measured facts about your workload, not with opinions."
+        },
+        {
+          "term": "Improve through game days",
+          "meaning": "Practice failures and events on purpose, on a regular schedule, and learn from them."
+        },
+        {
+          "term": "AWS Well-Architected Tool",
+          "meaning": "A service in the AWS console that guides you through the review and records risks and improvements. AWS offers it at no charge."
+        },
+        {
+          "term": "Workload",
+          "meaning": "A set of components that together deliver business value."
+        }
+      ],
+      "analogy": "Think of a design review with a fixed checklist. A senior engineer asks the same good questions about every service: What happens when this dies? Who can read this data? What does it cost at night? The framework is that checklist, written by AWS. It stops there: it does not approve or reject your system, and it is not an audit.",
+      "onAws": [
+        {
+          "service": "AWS Well-Architected Tool",
+          "listStatus": "in-scope",
+          "what": "Guides you through the framework questions for your workload, and gives a list of risks and an improvement plan.",
+          "chooseWhen": "You want to review a workload against AWS best practices."
+        },
+        {
+          "service": "AWS Trusted Advisor",
+          "listStatus": "in-scope",
+          "what": "Checks your AWS account automatically and recommends improvements.",
+          "chooseWhen": "You want automatic checks of real resources, not a guided review."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "speed",
+          "text": "A review takes time from the team. It is cheaper to find a risk on paper than in production."
+        },
+        {
+          "aspect": "cost",
+          "text": "Some improvements cost money. The framework helps you decide, but the business makes the choice."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "The result of the tool depends on honest answers. It is a self-review."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"review a workload against AWS best practices\"",
+            "pointsTo": "AWS Well-Architected Tool"
+          },
+          {
+            "clue": "\"a consistent way to evaluate architectures\"",
+            "pointsTo": "AWS Well-Architected Framework"
+          },
+          {
+            "clue": "\"simulate a failure to practice the response\"",
+            "pointsTo": "Improve through game days"
+          },
+          {
+            "clue": "\"full-size test environment for two days\"",
+            "pointsTo": "Test systems at production scale"
+          },
+          {
+            "clue": "\"allow the design to change over time\"",
+            "pointsTo": "Consider evolutionary architectures"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Mixing up the Well-Architected Tool and Trusted Advisor.",
+            "truth": "The tool **asks you questions** about a workload. Trusted Advisor **checks your account** automatically."
+          },
+          {
+            "trap": "Thinking that the framework is an audit or a certificate.",
+            "truth": "AWS calls the review a constructive conversation, **not an audit**."
+          },
+          {
+            "trap": "Mixing up the framework and the AWS CAF.",
+            "truth": "Well-Architected is about **one workload**. The Cloud Adoption Framework is about moving the **whole organization** to the cloud."
+          },
+          {
+            "trap": "Choosing \"stop guessing capacity\" for every scaling question.",
+            "truth": "It is a design principle here and an advantage of the cloud in task 1.1. AWS uses the idea in both lists."
+          }
+        ]
+      },
+      "memoryHook": "The six principles: **\"Clever Teams Automate, Evolve, Decide, Game\"**. **C**apacity, **T**est at scale, **A**utomate, **E**volve, **D**ata, **G**ame days.",
+      "rememberThis": [
+        "The framework = best practices and questions for a workload, in six pillars.",
+        "It finds risks and improvements. It is not an audit.",
+        "AWS Well-Architected Tool = the guided review, at no charge.",
+        "Tool asks questions. Trusted Advisor checks the account.",
+        "Six general principles: capacity, test at scale, automate, evolve, data, game days."
+      ],
+      "altExplanation": "Think of buying an old house. A friend who builds houses gives you a **list of questions**: Is the roof dry? Are the doors safe? What does heating cost? You walk through the house and answer them.\n\nThe list is the **framework**. The form on which you write the answers, and which shows \"fix the roof first\", is the **Well-Architected Tool**. Nobody gives you a certificate at the end. You get a list of what to improve, and you decide what to do.\n\nA sensor that beeps when a window is open is something else. It checks by itself, like **Trusted Advisor**.",
+      "check": [
+        {
+          "id": "C-1.2.1-01",
+          "objectiveIds": [
+            "1.2.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "What is the main purpose of the AWS Well-Architected Framework?",
+          "options": [
+            {
+              "id": "a",
+              "text": "To help teams review their systems against cloud best practices",
+              "explanation": "It gives questions and best practices, so teams find risks and improve."
+            },
+            {
+              "id": "b",
+              "text": "To give customers a legal certificate that their system is secure",
+              "explanation": "The review is not an audit, and it gives no certificate."
+            },
+            {
+              "id": "c",
+              "text": "To move servers from a data center to AWS without any changes",
+              "explanation": "This is a migration task. A migration service does it, not a framework."
+            },
+            {
+              "id": "d",
+              "text": "To calculate the monthly AWS bill for a planned system in advance",
+              "explanation": "AWS Pricing Calculator creates cost estimates."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Framework\" points to guidance and questions, not to a machine that does the work."
+        },
+        {
+          "id": "C-1.2.1-02",
+          "objectiveIds": [
+            "1.2.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/wellarchitected/latest/userguide/tool.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A team wants to answer guided questions about its booking system and receive a list of risks with an improvement plan. Which AWS service should it use?",
+          "options": [
+            {
+              "id": "a",
+              "text": "AWS Well-Architected Tool",
+              "explanation": "It guides the team through the framework questions and records risks and improvements."
+            },
+            {
+              "id": "b",
+              "text": "AWS Trusted Advisor",
+              "explanation": "It checks an account automatically. It does not lead a team through questions about a workload."
+            },
+            {
+              "id": "c",
+              "text": "AWS Pricing Calculator",
+              "explanation": "It estimates cost. It does not review a design."
+            },
+            {
+              "id": "d",
+              "text": "AWS CloudFormation",
+              "explanation": "It creates resources from a template. It does not judge the design."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Guided questions\" about one system."
+        },
+        {
+          "id": "C-1.2.1-03",
+          "objectiveIds": [
+            "1.2.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/wellarchitected/latest/framework/design-principles.html",
+            "https://docs.aws.amazon.com/wellarchitected/latest/framework/concepts.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "Every three months, a bank switches off a server on purpose to see how its people and systems react. Which general design principle is this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Improve through game days",
+              "explanation": "A game day simulates an event, so that the team can practice and learn."
+            },
+            {
+              "id": "b",
+              "text": "Test systems at production scale",
+              "explanation": "This is about a full-size test environment. The bank practices its reaction to a failure."
+            },
+            {
+              "id": "c",
+              "text": "Consider evolutionary architectures",
+              "explanation": "This is about allowing the design to change over time."
+            },
+            {
+              "id": "d",
+              "text": "Stop guessing your capacity needs",
+              "explanation": "This is about scaling with demand. The bank does not change its capacity."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"On purpose\" and \"how its people react\" describe an exercise."
+        }
+      ]
+    },
+    {
+      "id": "L-1.2.2",
+      "objectiveIds": [
+        "1.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/operational-excellence.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/security.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/performance-efficiency.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-optimization.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/sustainability.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "The six pillars",
+      "minutes": 12,
+      "oneSentence": "The framework has six pillars: **operational excellence, security, reliability, performance efficiency, cost optimization and sustainability**.",
+      "whyItMatters": "A system can be fast but unsafe, or safe but far too expensive. If you look at only one side, you miss the others.\n\nThe pillars are six views of the same system. In the exam you see a goal, such as \"recover from a failure\", and choose the pillar that covers it. So you need one clear sentence for each pillar.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Operational excellence",
+            "text": "Run and improve the system. Automate changes, watch the system, and learn from incidents."
+          },
+          {
+            "title": "Security",
+            "text": "Protect data, systems and assets. Control who can do what, detect threats, and encrypt data."
+          },
+          {
+            "title": "Reliability",
+            "text": "The system does its job when it should. It recovers from failures and adapts to changes in demand."
+          },
+          {
+            "title": "Performance efficiency",
+            "text": "Use computing resources efficiently, and choose the right type as needs and technology change."
+          },
+          {
+            "title": "Cost optimization",
+            "text": "Deliver the business value at the lowest price that still meets the needs."
+          },
+          {
+            "title": "Sustainability",
+            "text": "Reduce the effect on the environment: use less energy and fewer resources for the same result."
+          }
+        ],
+        "diagram": {
+          "alt": "Each pillar answers one question: do we run it well, is it protected, does it recover, does it use the right resources, is the money well spent, and is the energy use low.",
+          "lines": [
+            "Operations   Do we run it well?",
+            "Security     Is it protected?",
+            "Reliability  Does it recover?",
+            "Performance  Right resources?",
+            "Cost         Money well spent?",
+            "Sustainable  Less energy used?"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Operational excellence",
+          "meaning": "Supporting development, running workloads effectively, understanding them, and always improving the way of working."
+        },
+        {
+          "term": "Security",
+          "meaning": "Protecting data, systems and assets with the help of cloud technology."
+        },
+        {
+          "term": "Reliability",
+          "meaning": "A workload performs its function correctly and consistently when it is expected to."
+        },
+        {
+          "term": "Performance efficiency",
+          "meaning": "Using computing resources efficiently to meet the requirements, also when demand and technology change."
+        },
+        {
+          "term": "Cost optimization",
+          "meaning": "Running systems that deliver business value at the lowest price point."
+        },
+        {
+          "term": "Sustainability",
+          "meaning": "Reducing energy use and the total resources that a workload needs."
+        },
+        {
+          "term": "Operations as code",
+          "meaning": "Describing infrastructure and procedures as code, so that they are tested and repeatable."
+        },
+        {
+          "term": "Resilience",
+          "meaning": "The ability to recover from disruptions. It is the main topic of the reliability pillar."
+        }
+      ],
+      "analogy": "Think of the reviews that a production service gets. The on-call team asks about runbooks and dashboards. The security team asks about access. The SRE asks about failover. The performance engineer asks about instance types. Finance asks about the bill. The newest question is about energy. Six reviewers, one system.",
+      "onAws": [
+        {
+          "service": "AWS CloudFormation",
+          "listStatus": "in-scope",
+          "what": "Creates infrastructure from templates.",
+          "chooseWhen": "Operational excellence: you want changes that are repeatable and tracked."
+        },
+        {
+          "service": "AWS Identity and Access Management (IAM)",
+          "listStatus": "in-scope",
+          "what": "Controls who can use which AWS resources.",
+          "chooseWhen": "Security: you want to give only the needed permissions."
+        },
+        {
+          "service": "AWS Backup",
+          "listStatus": "in-scope",
+          "what": "Manages backups of AWS resources in one place.",
+          "chooseWhen": "Reliability: you want to recover data."
+        },
+        {
+          "service": "AWS Compute Optimizer",
+          "listStatus": "in-scope",
+          "what": "Recommends better sizes for resources, from their real use.",
+          "chooseWhen": "Performance and cost: you want resources that fit the work."
+        },
+        {
+          "service": "AWS Cost Explorer",
+          "listStatus": "in-scope",
+          "what": "Shows and analyzes your costs and usage.",
+          "chooseWhen": "Cost optimization: you want to see where the money goes."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Stronger reliability or performance often costs more. The business decides how much is worth it."
+        },
+        {
+          "aspect": "risk",
+          "text": "If you save money by removing a backup, you accept more risk."
+        },
+        {
+          "aspect": "speed",
+          "text": "Checks and approvals can slow a release. Automation gives back a large part of that time."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"automate changes\", \"runbook\", \"learn from incidents\"",
+            "pointsTo": "Operational excellence"
+          },
+          {
+            "clue": "\"permissions\", \"encrypt\", \"detect threats\"",
+            "pointsTo": "Security"
+          },
+          {
+            "clue": "\"recover\", \"backup\", \"several Availability Zones\"",
+            "pointsTo": "Reliability"
+          },
+          {
+            "clue": "\"right instance type\", \"meet latency goals\"",
+            "pointsTo": "Performance efficiency"
+          },
+          {
+            "clue": "\"avoid waste\", \"right pricing model\", \"budget\"",
+            "pointsTo": "Cost optimization"
+          },
+          {
+            "clue": "\"energy\", \"carbon\", \"environment\"",
+            "pointsTo": "Sustainability"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Naming only five pillars.",
+            "truth": "There are **six**. Older courses do not have **sustainability**."
+          },
+          {
+            "trap": "Choosing security for backups.",
+            "truth": "Backups are for recovery, so they belong to **reliability**."
+          },
+          {
+            "trap": "Choosing \"scalability\" or \"agility\" as a pillar.",
+            "truth": "They are benefits of the cloud, not pillars."
+          },
+          {
+            "trap": "Reading cost optimization as \"choose the cheapest option\".",
+            "truth": "It means the lowest price that still **meets the needs** of the business."
+          }
+        ]
+      },
+      "memoryHook": "**\"Our Sister Really Prefers Cheap Shoes\"**: **O**perational excellence, **S**ecurity, **R**eliability, **P**erformance efficiency, **C**ost optimization, **S**ustainability.",
+      "rememberThis": [
+        "Six pillars: operations, security, reliability, performance, cost, sustainability.",
+        "Reliability = recover from failure and keep working.",
+        "Performance efficiency = the right resources, used well.",
+        "Operational excellence = run, watch, automate, improve.",
+        "Sustainability = less energy and fewer resources."
+      ],
+      "altExplanation": "Think of a restaurant.\n\n**Operational excellence:** the kitchen has clear recipes, and the team talks after each evening about what to improve. **Security:** only staff can enter the office, and the safe is locked. **Reliability:** when one oven breaks, a second one is ready, and dinner continues. **Performance efficiency:** a pizza oven bakes pizza, and a soup pot cooks soup, so the food is ready on time. **Cost optimization:** the owner buys only what the guests eat. **Sustainability:** the kitchen uses less gas and throws away less food.\n\nOne restaurant, six questions.",
+      "check": [
+        {
+          "id": "C-1.2.2-01",
+          "objectiveIds": [
+            "1.2.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html",
+            "https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which pillar covers the ability of a system to recover from a failure?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Reliability",
+              "explanation": "Its main topic is resilience: the system recovers from disruptions and keeps doing its job."
+            },
+            {
+              "id": "b",
+              "text": "Operational excellence",
+              "explanation": "This is about running the system and improving the way of working."
+            },
+            {
+              "id": "c",
+              "text": "Performance efficiency",
+              "explanation": "This is about using the right computing resources well."
+            },
+            {
+              "id": "d",
+              "text": "Sustainability",
+              "explanation": "This is about energy and the environment."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Recover\" is the typical word for this pillar."
+        },
+        {
+          "id": "C-1.2.2-02",
+          "objectiveIds": [
+            "1.2.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/wellarchitected/latest/framework/operational-excellence.html",
+            "https://docs.aws.amazon.com/wellarchitected/latest/framework/ops-operations-as-code.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A company replaces manual server setup with tested scripts. After every incident, the team writes down what it learned and changes its procedures. Which pillar does this support MOST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Operational excellence",
+              "explanation": "It covers operations as code and continuous improvement after events."
+            },
+            {
+              "id": "b",
+              "text": "Cost optimization",
+              "explanation": "The work may save money later, but the scenario describes the way of working."
+            },
+            {
+              "id": "c",
+              "text": "Security",
+              "explanation": "No access rules, encryption or threats are mentioned."
+            },
+            {
+              "id": "d",
+              "text": "Sustainability",
+              "explanation": "The scenario does not mention energy or the use of resources."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Automated setup and learning from incidents are about how the team runs the system."
+        },
+        {
+          "id": "C-1.2.2-03",
+          "objectiveIds": [
+            "1.2.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html",
+            "https://docs.aws.amazon.com/wellarchitected/latest/framework/sustainability.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "medium",
+          "stem": "Which of these is one of the six pillars?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Sustainability",
+              "explanation": "It is the newest of the six pillars and covers the environmental impact of a workload."
+            },
+            {
+              "id": "b",
+              "text": "Scalability",
+              "explanation": "This is a property of a system. It helps several pillars, but it is not one."
+            },
+            {
+              "id": "c",
+              "text": "Agility",
+              "explanation": "This is a benefit of the cloud for the organization, not a pillar."
+            },
+            {
+              "id": "d",
+              "text": "Portability",
+              "explanation": "This word is not part of the pillars of the framework."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Three of the words describe properties or benefits."
+        }
+      ]
+    },
+    {
+      "id": "L-1.2.3",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-understanding-tradeoffs.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/sustainability.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/operational-excellence.html",
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Telling the pillars apart",
+      "minutes": 10,
+      "oneSentence": "To choose the right pillar, look at **the goal in the question**, not at the service or the action.",
+      "whyItMatters": "One action can help several pillars. Auto Scaling adds servers when one fails (reliability), removes idle ones (cost), and saves energy (sustainability). If you only look at the action, three answers seem right.\n\nThe exam tests exactly this. It gives you a scenario with **one stated goal**. The goal decides the pillar.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Find the goal",
+            "text": "Look for the reason: \"to reduce the bill\", \"to recover\", \"to meet the response time\"."
+          },
+          {
+            "title": "Translate it into one question",
+            "text": "Money? Failure? Speed? Protection? Way of working? Environment?"
+          },
+          {
+            "title": "Match the pillar",
+            "text": "Each question belongs to one pillar."
+          },
+          {
+            "title": "Check the close pair",
+            "text": "Reliability and performance are often confused. So are operations and reliability, and cost and sustainability."
+          },
+          {
+            "title": "Think about the tradeoff",
+            "text": "If the scenario gives something up, that is **not** the first pillar. \"It costs more, but...\" is not cost optimization."
+          }
+        ],
+        "diagram": {
+          "alt": "The same action, automatic scaling, belongs to a different pillar for each goal: replace a failed server is reliability, stop idle servers to save money is cost optimization, and use less energy is sustainability.",
+          "lines": [
+            "SAME ACTION: automatic scaling",
+            "------------------------------",
+            "goal: replace failed server",
+            "   -> Reliability",
+            "goal: lower the bill",
+            "   -> Cost optimization",
+            "goal: use less energy",
+            "   -> Sustainability"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Differences between the pillars",
+          "meaning": "Each pillar has its own goal: run well, protect, recover, use the right resources, save money, save energy."
+        },
+        {
+          "term": "Tradeoffs between pillars",
+          "meaning": "You accept less of one goal to get more of another, for a business reason."
+        },
+        {
+          "term": "Business context",
+          "meaning": "The situation that decides the tradeoff. A test system and a payment system need different choices."
+        }
+      ],
+      "analogy": "You know tradeoffs from distributed systems. More replicas give better availability, and you pay for them. Synchronous replication protects data, and writes become slower. The pillars give names to these choices. The exam only asks which goal was put first.",
+      "onAws": [
+        {
+          "service": "AWS Auto Scaling",
+          "listStatus": "in-scope",
+          "what": "Scales resources with demand.",
+          "chooseWhen": "The same service helps reliability, cost and sustainability. Read the goal."
+        },
+        {
+          "service": "Amazon CloudWatch",
+          "listStatus": "in-scope",
+          "what": "Collects metrics, logs and alarms.",
+          "chooseWhen": "It helps operations to understand a system, and it can show performance or reliability problems."
+        },
+        {
+          "service": "AWS Well-Architected Tool",
+          "listStatus": "in-scope",
+          "what": "Shows risks for each pillar.",
+          "chooseWhen": "You want to compare the pillars for your own workload."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "For a critical system, you may pay more for reliability. For a test system, you may accept less reliability and save money."
+        },
+        {
+          "aspect": "risk",
+          "text": "AWS says that security and operational excellence are generally **not** traded against the other pillars."
+        },
+        {
+          "aspect": "speed",
+          "text": "A cache makes answers faster, but the data can be slightly old."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"to continue after a failure\"",
+            "pointsTo": "Reliability, not performance"
+          },
+          {
+            "clue": "\"to answer faster\"",
+            "pointsTo": "Performance efficiency, not reliability"
+          },
+          {
+            "clue": "\"to make changes safe and repeatable\"",
+            "pointsTo": "Operational excellence"
+          },
+          {
+            "clue": "\"to stop paying for idle resources\"",
+            "pointsTo": "Cost optimization"
+          },
+          {
+            "clue": "\"to reduce energy use\"",
+            "pointsTo": "Sustainability, also if it saves money too"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Deciding from the service name.",
+            "truth": "One service can support many pillars. **The goal decides.**"
+          },
+          {
+            "trap": "Choosing reliability for \"slow\".",
+            "truth": "Slow is performance. **Down or wrong** is reliability."
+          },
+          {
+            "trap": "Choosing operational excellence for every monitoring question.",
+            "truth": "Look at why it is monitored. To detect attackers is security. To see the health and improve operations is operational excellence."
+          },
+          {
+            "trap": "As an engineer, looking for the best design.",
+            "truth": "The question asks which pillar the **stated goal** belongs to, not how you would build it."
+          }
+        ]
+      },
+      "memoryHook": "**Follow the \"to\".** \"They add servers **to** recover\", \"**to** save\", \"**to** answer faster\". The words after \"to\" name the pillar.",
+      "rememberThis": [
+        "The goal decides the pillar, not the service.",
+        "Slow = performance. Down = reliability.",
+        "Money = cost. Energy = sustainability.",
+        "What the scenario gives up is not the first pillar.",
+        "Security and operational excellence are generally not traded off."
+      ],
+      "altExplanation": "Imagine a person who buys a bicycle. Why?\n\nTo **save** the money for fuel: that is like cost optimization. To pollute **less**: sustainability. To have a **second** way to work when the car breaks: reliability. To get through heavy traffic **faster**: performance efficiency.\n\nThe bicycle is the same each time. Only the reason changes. A pillar question works like this. Do not ask \"what did they buy?\". Ask \"why did they buy it?\".",
+      "check": [
+        {
+          "id": "C-1.2.3-01",
+          "objectiveIds": [
+            "1.2.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html",
+            "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-optimization.html",
+            "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A team uses automatic scaling to remove servers at night. The manager says: \"The only goal is a smaller bill.\" Which pillar is this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Cost optimization",
+              "explanation": "The stated goal is less money for the same business value."
+            },
+            {
+              "id": "b",
+              "text": "Reliability",
+              "explanation": "Automatic scaling can help here too, but the manager names a different goal."
+            },
+            {
+              "id": "c",
+              "text": "Performance efficiency",
+              "explanation": "The team does not want faster answers. It wants a lower bill."
+            },
+            {
+              "id": "d",
+              "text": "Operational excellence",
+              "explanation": "The scenario is about spending, not about the way of working."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The manager states the goal in one sentence."
+        },
+        {
+          "id": "C-1.2.3-02",
+          "objectiveIds": [
+            "1.2.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html",
+            "https://docs.aws.amazon.com/wellarchitected/latest/framework/performance-efficiency.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "Users say: \"The site always works, but each page takes nine seconds.\" Which pillar should the team look at first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Performance efficiency",
+              "explanation": "The site works, but it does not meet the needs for speed."
+            },
+            {
+              "id": "b",
+              "text": "Reliability",
+              "explanation": "The site is always up and does its job. Failure is not the problem."
+            },
+            {
+              "id": "c",
+              "text": "Security",
+              "explanation": "The users do not report a problem with access or data."
+            },
+            {
+              "id": "d",
+              "text": "Sustainability",
+              "explanation": "The users talk about waiting time, not about energy."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Slow is not the same as down."
+        },
+        {
+          "id": "C-1.2.3-03",
+          "objectiveIds": [
+            "1.2.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "medium",
+          "stem": "According to AWS, which two pillars are generally NOT traded off against the others?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Security and operational excellence",
+              "explanation": "AWS says this in the definitions of the framework."
+            },
+            {
+              "id": "b",
+              "text": "Cost optimization and sustainability",
+              "explanation": "Both can be balanced against other goals, such as reliability."
+            },
+            {
+              "id": "c",
+              "text": "Reliability and cost optimization",
+              "explanation": "This is a very common tradeoff: more redundancy usually costs more."
+            },
+            {
+              "id": "d",
+              "text": "Performance efficiency and reliability",
+              "explanation": "Both can be adjusted to the business need, for example in a test system."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Think of what a company should not give up to save money."
+        }
+      ]
+    }
+  ]
 }
