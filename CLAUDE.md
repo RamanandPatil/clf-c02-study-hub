@@ -26,6 +26,7 @@ Read first: `docs/SPEC.md` (requirement), your section of `docs/WORK_PLAN.md`, `
 - Official AWS pages beat memory. Could not check a fact? Set `status` to `needs-review`. Never invent a service, limit, price or link.
 - Questions are original. Never name an option by its letter. Solve each one again with the answer hidden.
 - Objective 1.1.1 is the quality standard.
+- `monitor/objective-map.json` does not repair itself when AWS adds a point. During `check-updates`, replace each `null` with the right objective ID.
 - `docs/status/FOUNDATION.md` lists AWS service changes that break older study material.
 
 ## Site code
