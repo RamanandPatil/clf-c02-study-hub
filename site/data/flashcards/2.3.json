@@ -1,6 +1,465 @@
 {
   "schemaVersion": 1,
   "taskId": "2.3",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "F-2.3.1-01",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is an IAM role?",
+      "back": "An identity with permissions but no stored credentials. Whoever assumes it gets temporary credentials."
+    },
+    {
+      "id": "F-2.3.1-02",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "AWS managed policy or customer managed policy: which one can you edit?",
+      "back": "The customer managed policy. AWS writes and updates AWS managed policies, and you cannot change them."
+    },
+    {
+      "id": "F-2.3.1-03",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "One policy allows a user to delete files. Another policy denies it. What happens?",
+      "back": "The delete is refused. An explicit deny always wins over an allow."
+    },
+    {
+      "id": "F-2.3.1-04",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "Forty analysts need the same read access. Which part of IAM saves the most work?",
+      "back": "An IAM group. Attach one policy to the group and add the analysts as users."
+    },
+    {
+      "id": "F-2.3.1-05",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What does the principle of least privilege say?",
+      "back": "Grant only the permissions that are required to do a task, and nothing more."
+    },
+    {
+      "id": "F-2.3.2-01",
+      "objectiveIds": [
+        "2.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is the root user of an AWS account?",
+      "back": "The identity created with the account. It signs in with the account email address and has complete access."
+    },
+    {
+      "id": "F-2.3.2-02",
+      "objectiveIds": [
+        "2.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "You find active access keys that belong to the root user. What should you do?",
+      "back": "Delete them. Use IAM roles or other temporary credentials for programmatic access."
+    },
+    {
+      "id": "F-2.3.2-03",
+      "objectiveIds": [
+        "2.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Root user or administrative user: which one is for daily work?",
+      "back": "The administrative user. Use the root user only for tasks that need it."
+    },
+    {
+      "id": "F-2.3.2-04",
+      "objectiveIds": [
+        "2.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "Why should the root user have a group email address of the company?",
+      "back": "Messages from AWS still arrive when one person is on holiday or has left the company."
+    },
+    {
+      "id": "F-2.3.2-05",
+      "objectiveIds": [
+        "2.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html",
+        "https://docs.aws.amazon.com/awssupport/latest/user/security-checks.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which service has a check that warns when MFA is missing on the root user?",
+      "back": "AWS Trusted Advisor, with the check \"MFA on root account\"."
+    },
+    {
+      "id": "F-2.3.3-01",
+      "objectiveIds": [
+        "2.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
+        "https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-closing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A company wants to close its standalone AWS account. Who must sign in?",
+      "back": "The root user. An IAM user or role cannot close a standalone account."
+    },
+    {
+      "id": "F-2.3.3-02",
+      "objectiveIds": [
+        "2.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "The only IAM administrator removed their own permissions by mistake. Who can repair this?",
+      "back": "The root user. It can edit the policies and restore the permissions."
+    },
+    {
+      "id": "F-2.3.3-03",
+      "objectiveIds": [
+        "2.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Creating an IAM user or changing the root email address of a standalone account: which one needs the root user?",
+      "back": "Changing the root email address. An administrator can create IAM users."
+    },
+    {
+      "id": "F-2.3.3-04",
+      "objectiveIds": [
+        "2.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/control-access-billing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What does \"activate IAM access\" to billing do, and who does it?",
+      "back": "The root user does it once. Then IAM identities with a fitting policy can open the Billing console."
+    },
+    {
+      "id": "F-2.3.3-05",
+      "objectiveIds": [
+        "2.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "An S3 bucket policy denies access to everybody, also to administrators. Which identity of a standalone account can fix it?",
+      "back": "The root user. It can edit or delete a bucket policy that denies all principals."
+    },
+    {
+      "id": "F-2.3.4-01",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html",
+        "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Secrets Manager or Parameter Store: which one rotates a database password automatically?",
+      "back": "AWS Secrets Manager. Parameter Store has no rotation."
+    },
+    {
+      "id": "F-2.3.4-02",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "Which two parts does an access key have?",
+      "back": "An access key ID and a secret access key. AWS shows the secret part only at creation."
+    },
+    {
+      "id": "F-2.3.4-03",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A developer lost the secret access key. How can the developer see it again?",
+      "back": "Not possible. Delete the access key and create a new one, or better, use a role."
+    },
+    {
+      "id": "F-2.3.4-04",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_passwords_account-policy.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What does an IAM password policy control?",
+      "back": "Rules for passwords of IAM users, such as length, character types and expiry. Not the root user, not access keys."
+    },
+    {
+      "id": "F-2.3.4-05",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "An auditor wants a list of all users with the status of passwords, access keys and MFA. What do you use?",
+      "back": "The IAM credential report. You can download it as a CSV file."
+    },
+    {
+      "id": "F-2.3.5-01",
+      "objectiveIds": [
+        "2.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What does multi-factor authentication add to a password?",
+      "back": "A second proof of a different type, for example a passkey, a security key or a code from a device."
+    },
+    {
+      "id": "F-2.3.5-02",
+      "objectiveIds": [
+        "2.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_aws-accounts.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A user in account A needs a bucket in account B for one hour. Which method fits?",
+      "back": "A cross-account IAM role in account B. The user assumes it and gets temporary credentials."
+    },
+    {
+      "id": "F-2.3.5-03",
+      "objectiveIds": [
+        "2.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Authentication or authorization: which one does MFA improve?",
+      "back": "Authentication: who you are. Policies handle authorization: what you may do."
+    },
+    {
+      "id": "F-2.3.5-04",
+      "objectiveIds": [
+        "2.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "Why does AWS recommend passkeys and security keys for MFA?",
+      "back": "They resist phishing. They do not depend on a code that you could type into a fake page."
+    },
+    {
+      "id": "F-2.3.5-05",
+      "objectiveIds": [
+        "2.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which AWS service gives employees one sign-in for several AWS accounts?",
+      "back": "AWS IAM Identity Center. Its old name was AWS Single Sign-On."
+    },
+    {
+      "id": "F-2.3.6-01",
+      "objectiveIds": [
+        "2.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html",
+        "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "IAM Identity Center or Amazon Cognito: which one is for the customers of a mobile app?",
+      "back": "Amazon Cognito. IAM Identity Center is for employees."
+    },
+    {
+      "id": "F-2.3.6-02",
+      "objectiveIds": [
+        "2.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/what_is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "A Windows application needs a real Microsoft Active Directory that AWS runs. Which service fits?",
+      "back": "AWS Directory Service, with AWS Managed Microsoft AD."
+    },
+    {
+      "id": "F-2.3.6-03",
+      "objectiveIds": [
+        "2.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What does identity federation mean?",
+      "back": "AWS trusts identities that are managed outside AWS. Users keep their existing sign-in and need no IAM user."
+    },
+    {
+      "id": "F-2.3.6-04",
+      "objectiveIds": [
+        "2.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A company question mentions \"AWS SSO\". Which current service is meant?",
+      "back": "AWS IAM Identity Center. AWS renamed it in July 2022."
+    },
+    {
+      "id": "F-2.3.6-05",
+      "objectiveIds": [
+        "2.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/singlesignon/latest/userguide/permissionsetsconcept.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is a permission set in IAM Identity Center?",
+      "back": "A collection of IAM policies that you assign to users or groups for one or more AWS accounts."
+    }
+  ]
 }
