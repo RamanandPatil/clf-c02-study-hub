@@ -224,13 +224,13 @@
             },
             {
               "id": "c",
-              "text": "It has the word \"public\" in its name",
-              "explanation": "A name is only a label. The routing decides."
+              "text": "Its network ACL allows all incoming traffic",
+              "explanation": "A network ACL filters traffic. Without a route to an internet gateway, the subnet stays private."
             },
             {
               "id": "d",
-              "text": "It contains at least one Amazon S3 bucket",
-              "explanation": "S3 buckets do not live in your subnets."
+              "text": "It is connected to another VPC with peering",
+              "explanation": "Peering connects two VPCs with each other. It is not a way to the internet."
             }
           ],
           "correct": [
@@ -262,8 +262,8 @@
             },
             {
               "id": "b",
-              "text": "A second route table without any new route",
-              "explanation": "A table with no new route changes nothing."
+              "text": "A network ACL that allows all outgoing traffic",
+              "explanation": "A network ACL is a firewall. It allows traffic, but it gives a private subnet no way to the internet."
             },
             {
               "id": "c",
@@ -620,8 +620,8 @@
             },
             {
               "id": "b",
-              "text": "No, because a security group ignores all traffic",
-              "explanation": "A security group controls traffic in both directions."
+              "text": "No, because only a network ACL has outbound rules",
+              "explanation": "A security group has outbound rules too. They are not needed for the answer to an allowed request."
             },
             {
               "id": "c",
@@ -630,8 +630,8 @@
             },
             {
               "id": "d",
-              "text": "Yes, because every AWS service needs two rules",
-              "explanation": "There is no such general rule. It depends on whether the firewall remembers connections."
+              "text": "Yes, because a route table blocks all answers",
+              "explanation": "A route table decides where traffic goes. It does not decide which answers are allowed."
             }
           ],
           "correct": [

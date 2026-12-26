@@ -635,8 +635,8 @@
             },
             {
               "id": "d",
-              "text": "The size: only one of them can store more than one object",
-              "explanation": "Both can store any number of objects."
+              "text": "The number of Regions that hold a copy of the data",
+              "explanation": "Both classes keep the data in one Region, in at least three Availability Zones."
             }
           ],
           "correct": [
@@ -810,7 +810,7 @@
           }
         ]
       },
-      "memoryHook": "**EBS** = **E**verything **B**ut lost when **S**topped. **Instance store** = the whiteboard in a meeting room: quick to use, and wiped when you leave.",
+      "memoryHook": "**EBS** = your own rolling cabinet: it stays when you leave the desk, and you pay rent until you give it back. **Instance store** = the whiteboard on the desk: quick to use, and wiped when you leave.",
       "rememberThis": [
         "Block storage = a disk for a server.",
         "EBS = persistent. The data stays when the instance stops.",
@@ -898,8 +898,8 @@
             },
             {
               "id": "d",
-              "text": "Amazon CloudFront",
-              "explanation": "It delivers content to users. It is not a disk."
+              "text": "Amazon ElastiCache",
+              "explanation": "It keeps copies of data in memory. It is not a disk for database software on an instance."
             }
           ],
           "correct": [
@@ -942,8 +942,8 @@
             },
             {
               "id": "d",
-              "text": "Security groups are billed by the hour",
-              "explanation": "Security groups have no additional charge."
+              "text": "Its VPC has a monthly storage fee",
+              "explanation": "A VPC is a network. It has no additional charge of its own and stores no data."
             }
           ],
           "correct": [
@@ -1558,8 +1558,8 @@
             },
             {
               "id": "d",
-              "text": "It deletes all files that are older than one day",
-              "explanation": "A cache removes data only from the fast local space. The data stays in AWS."
+              "text": "It copies all data to a second AWS Region",
+              "explanation": "The cache is on-premises. Copies in another Region are a different task, for example for S3 replication."
             }
           ],
           "correct": [
@@ -1805,8 +1805,8 @@
             },
             {
               "id": "c",
-              "text": "Keep all files in S3 Standard and buy a support plan",
-              "explanation": "The storage cost stays high, and a support plan does not lower it."
+              "text": "Keep all files in S3 Standard and turn on S3 Versioning",
+              "explanation": "The storage cost stays high. Versioning keeps even more data and deletes nothing."
             },
             {
               "id": "d",
@@ -1843,13 +1843,13 @@
             },
             {
               "id": "b",
-              "text": "Lifecycle works only for databases, Intelligent-Tiering only for images",
-              "explanation": "Both work with objects of any content in S3."
+              "text": "Lifecycle works across Regions, Intelligent-Tiering in one zone",
+              "explanation": "Both work in the Region of the bucket. Copies in other Regions are the job of replication."
             },
             {
               "id": "c",
-              "text": "Lifecycle needs an EC2 instance, Intelligent-Tiering needs Lambda",
-              "explanation": "Both are built into S3 and need no servers or functions."
+              "text": "Lifecycle has an hourly fee, Intelligent-Tiering has no extra fee",
+              "explanation": "A lifecycle rule has no hourly fee. It is Intelligent-Tiering that has a small monthly fee for monitoring."
             },
             {
               "id": "d",
@@ -2122,13 +2122,13 @@
             },
             {
               "id": "c",
-              "text": "AWS Client VPN",
-              "explanation": "It connects single users with a private network. It does not copy servers."
+              "text": "AWS Database Migration Service",
+              "explanation": "It copies databases. The company must bring back whole servers with their applications."
             },
             {
               "id": "d",
-              "text": "Amazon CloudFront",
-              "explanation": "It delivers content near the users. It does not replace a data center."
+              "text": "AWS Backup with one backup per day",
+              "explanation": "A restore from last night loses up to a day of data. The company wants to lose almost nothing."
             }
           ],
           "correct": [

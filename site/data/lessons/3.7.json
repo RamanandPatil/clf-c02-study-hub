@@ -104,7 +104,7 @@
           "meaning": "The mood of a text: positive, negative, neutral or mixed."
         }
       ],
-      "analogy": "Think of these services as external APIs with a fixed contract. A payment API takes a card and returns a result, and you do not build a bank. Polly takes text and returns audio, and you do not build a speech model. The analogy stops in one place: a payment API gives an exact answer. An AI service gives a **probable** answer, so plan for mistakes.",
+      "analogy": "Think of small command-line tools. Each one has one input and one output, and you can connect them: the output of Transcribe can be the input of Comprehend. The analogy stops in one place: a command-line tool gives an exact answer. An AI service gives a **probable** answer, so plan for mistakes.",
       "onAws": [
         {
           "service": "Amazon Lex",
@@ -116,7 +116,7 @@
           "service": "Amazon Comprehend",
           "listStatus": "in-scope",
           "what": "Meaning in text.",
-          "chooseWhen": "You want the mood, the topics or the names in many texts."
+          "chooseWhen": "You want the mood, the key phrases or the names in many texts."
         },
         {
           "service": "Amazon Polly",
@@ -229,7 +229,7 @@
         "Lex = chatbots and voice bots.",
         "Standard task and no ML skills? Choose the ready-made service."
       ],
-      "altExplanation": "Follow one customer of a hotel. The guest leaves a **voice message** in Spanish. **Transcribe** turns the sound into Spanish text. **Translate** turns it into English. **Comprehend** reads it and says: negative, and the topic is the shower.\n\nThe guest also sent a **photo** of the bathroom: **Rekognition** says what is in it. And there is a **scanned form** with a room number: **Textract** reads the fields. The hotel answers with a spoken message that **Polly** creates. Next time, the guest asks the chatbot on the website, which was built with **Lex**.\n\nSeven tasks, seven services. Each time, ask only two things: what goes in, and what comes out?",
+      "altExplanation": "A small town opens a box from its old archive. It is full of different things.\n\nThere is a **tape** with a speech of the first mayor. **Transcribe** writes down the words. There are **printed lists** of citizens: **Textract** reads the tables. There are **photos** of the market place: **Rekognition** says what is in them. A **newspaper article** is in French: **Translate** turns it into English.\n\nThen the town collects 2,000 comments from visitors. **Comprehend** says how many are positive and how many are negative. For visitors who cannot see well, **Polly** reads the texts aloud. And on the website, a chatbot built with **Lex** answers questions about opening hours.\n\nSeven tasks, seven services. Each time, ask only two things: what goes in, and what comes out?",
       "check": [
         {
           "id": "C-3.7.1-01",
@@ -245,33 +245,33 @@
           "type": "multiple-choice",
           "style": "recall",
           "difficulty": "easy",
-          "stem": "What does Amazon Comprehend do?",
+          "stem": "Which input and output belong to Amazon Comprehend?",
           "options": [
             {
               "id": "a",
-              "text": "It finds insights such as sentiment and key phrases in text.",
+              "text": "Written text goes in, and the sentiment comes out",
               "explanation": "Comprehend uses natural language processing to find the meaning in a text."
             },
             {
               "id": "b",
-              "text": "It turns written text into natural speech in many voices.",
+              "text": "Written text goes in, and spoken audio comes out",
               "explanation": "This is Amazon Polly."
             },
             {
               "id": "c",
-              "text": "It finds objects, scenes and faces in images and videos.",
+              "text": "A photo goes in, and names of objects come out",
               "explanation": "This is Amazon Rekognition."
             },
             {
               "id": "d",
-              "text": "It writes down the words that people say in a recording.",
+              "text": "Recorded speech goes in, and written text comes out",
               "explanation": "This is Amazon Transcribe."
             }
           ],
           "correct": [
             "a"
           ],
-          "clue": "\"Comprehend\" means \"understand\": it is about the meaning of text."
+          "clue": "\"Comprehend\" means \"understand\": it reads a text and tells you its mood."
         },
         {
           "id": "C-3.7.1-02",
@@ -565,7 +565,7 @@
           }
         ]
       },
-      "memoryHook": "Think of food. **Ready-made AI** is a meal from the freezer: heat it and eat. **SageMaker AI** is a rented professional kitchen: you cook your own recipe, and somebody else owns the ovens. **Amazon Q** is the person you ask: \"**Q**uestion: how do I cook this?\"",
+      "memoryHook": "Three verbs: **call** it, **make** it, **ask** it. You **call** a ready-made AI service. With Sage**Maker** AI, you are the **maker** of the model. And **Q** stands for **q**uestion: you ask, it answers.",
       "rememberThis": [
         "Standard task, no ML skills: ready-made AI service.",
         "Build, train and deploy your own model: Amazon SageMaker AI.",
@@ -944,8 +944,8 @@
             },
             {
               "id": "c",
-              "text": "On the local disk of the user",
-              "explanation": "Athena runs in AWS and works with data that is stored there."
+              "text": "On the EBS volumes of EC2 instances",
+              "explanation": "EBS volumes are disks for servers. Athena is serverless and does not read them."
             },
             {
               "id": "d",
@@ -1304,8 +1304,8 @@
             },
             {
               "id": "d",
-              "text": "Export, translate and listen to texts",
-              "explanation": "Translation and speech belong to the AI services."
+              "text": "Evaluate, train and launch models",
+              "explanation": "Training and deploying models is the job of Amazon SageMaker AI."
             }
           ],
           "correct": [

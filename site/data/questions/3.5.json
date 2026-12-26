@@ -214,13 +214,13 @@
         },
         {
           "id": "c",
-          "text": "Two web servers can never be in the same VPC, so one of them does not work",
-          "explanation": "A VPC can hold many servers."
+          "text": "A subnet must cover two Availability Zones before it can hold a web server",
+          "explanation": "A subnet is always in exactly one Availability Zone, and it can hold web servers."
         },
         {
           "id": "d",
-          "text": "A subnet protects only databases, so web servers need a VPC peering connection",
-          "explanation": "Peering connects VPCs. It does not protect against the failure of a zone."
+          "text": "The two subnets are not joined, so they need a VPC peering connection",
+          "explanation": "Subnets in the same VPC can already reach each other. Peering connects different VPCs."
         }
       ],
       "correct": [
@@ -300,13 +300,13 @@
         },
         {
           "id": "c",
-          "text": "The rules are deleted every night",
-          "explanation": "The rules stay. Stateless is about connections, not about the rules."
+          "text": "The rules protect one server only",
+          "explanation": "This describes the level of a security group. A network ACL protects a whole subnet."
         },
         {
           "id": "d",
-          "text": "It works without any rules at all",
-          "explanation": "A network ACL decides with its rules. Without a match, it cannot allow anything."
+          "text": "All rules are checked each time",
+          "explanation": "This is how a security group decides. A network ACL stops at the first rule that matches."
         }
       ],
       "correct": [
@@ -469,33 +469,33 @@
       "type": "multiple-choice",
       "style": "recall",
       "difficulty": "easy",
-      "stem": "Which AWS service can a company use to register a new domain name?",
+      "stem": "Which task can a company do with Amazon Route 53?",
       "options": [
         {
           "id": "a",
-          "text": "Amazon Route 53",
-          "explanation": "Domain registration is one of its three main functions."
+          "text": "Register a new domain name",
+          "explanation": "Domain registration is one of its three main functions, next to DNS and health checks."
         },
         {
           "id": "b",
-          "text": "Amazon VPC",
-          "explanation": "It provides an isolated network, not domain names."
+          "text": "Create an isolated network",
+          "explanation": "This is the task of Amazon VPC."
         },
         {
           "id": "c",
-          "text": "AWS Certificate Manager",
-          "explanation": "It provides TLS certificates for a domain that you already have."
+          "text": "Request a TLS certificate",
+          "explanation": "AWS Certificate Manager provides certificates for a domain that you already have."
         },
         {
           "id": "d",
-          "text": "AWS Transit Gateway",
-          "explanation": "It connects networks with each other."
+          "text": "Join many VPCs with a hub",
+          "explanation": "This is the task of AWS Transit Gateway."
         }
       ],
       "correct": [
         "a"
       ],
-      "clue": "\"Domain name\" belongs to DNS."
+      "clue": "Route 53 is about names on the internet, not about networks."
     },
     {
       "id": "Q-3.5.3-02",
@@ -845,13 +845,13 @@
         },
         {
           "id": "d",
-          "text": "A larger EC2 instance encrypts the private line",
-          "explanation": "The size of a server has no effect on the line."
+          "text": "A second Direct Connect line encrypts the first one",
+          "explanation": "A second line can be the backup path, but it does not encrypt anything by default."
         },
         {
           "id": "e",
-          "text": "Amazon CloudFront replaces the private line for the bank",
-          "explanation": "CloudFront delivers content to users. It does not connect a data center."
+          "text": "AWS Client VPN is made to connect the whole bank network",
+          "explanation": "Client VPN connects single users. AWS Site-to-Site VPN connects a whole network."
         }
       ],
       "correct": [
