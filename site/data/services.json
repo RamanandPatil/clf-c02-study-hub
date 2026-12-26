@@ -1,5 +1,4206 @@
 {
   "schemaVersion": 1,
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "S-athena",
+      "objectiveIds": [
+        "3.7.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/athena/latest/ug/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Athena",
+      "category": "Analytics",
+      "listStatus": "in-scope",
+      "purpose": "Runs SQL queries directly on data in Amazon S3, with no servers to manage. You pay for the queries that you run.",
+      "whenToUse": [
+        "The data is already in Amazon S3 and you want answers now and then, without loading it anywhere.",
+        "You want to search log files in S3 with SQL."
+      ],
+      "whenNotToUse": [
+        "You run heavy reports all day on a central store of structured data. Use Amazon Redshift.",
+        "You must clean or convert the data first. Use AWS Glue."
+      ],
+      "similar": [
+        "S-redshift",
+        "S-glue",
+        "S-quick",
+        "S-emr",
+        "S-opensearch-service"
+      ],
+      "clues": [
+        "\"SQL queries on data in Amazon S3\"",
+        "\"serverless query\"",
+        "\"ad hoc analysis\""
+      ]
+    },
+    {
+      "id": "S-emr",
+      "objectiveIds": [
+        "3.7.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon EMR",
+      "category": "Analytics",
+      "listStatus": "in-scope",
+      "purpose": "Managed clusters for big data frameworks such as Apache Spark and Apache Hadoop. The old name is Amazon Elastic MapReduce.",
+      "whenToUse": [
+        "Your team already uses Spark or Hadoop and wants to run it on AWS.",
+        "You process very large amounts of data and want to choose the framework."
+      ],
+      "whenNotToUse": [
+        "You only need to prepare data and want no cluster. Use AWS Glue.",
+        "You only need SQL queries on files in S3. Use Amazon Athena."
+      ],
+      "similar": [
+        "S-glue",
+        "S-athena",
+        "S-redshift"
+      ],
+      "clues": [
+        "\"Apache Spark\"",
+        "\"Hadoop\"",
+        "\"big data framework\""
+      ]
+    },
+    {
+      "id": "S-glue",
+      "objectiveIds": [
+        "3.7.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Glue",
+      "category": "Analytics",
+      "listStatus": "in-scope",
+      "purpose": "Finds, cleans, combines and moves data between sources, with no servers to manage. This work is called ETL: extract, transform, load.",
+      "whenToUse": [
+        "You prepare data from several sources for analysis.",
+        "You need a central catalog that says which data you have and where it is."
+      ],
+      "whenNotToUse": [
+        "You want to ask questions of data that is ready. Use Amazon Athena or Amazon Redshift.",
+        "You collect live data in real time. Use Amazon Kinesis."
+      ],
+      "similar": [
+        "S-emr",
+        "S-athena",
+        "S-kinesis",
+        "S-dms"
+      ],
+      "clues": [
+        "\"ETL\"",
+        "\"extract, transform, and load\"",
+        "\"data catalog\"",
+        "\"prepare data\""
+      ]
+    },
+    {
+      "id": "S-kinesis",
+      "objectiveIds": [
+        "3.7.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/streams/latest/dev/introduction.html",
+        "https://docs.aws.amazon.com/kinesisvideostreams/latest/dg/what-is-kinesis-video.html",
+        "https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Kinesis",
+      "category": "Analytics",
+      "listStatus": "in-scope",
+      "purpose": "Collects and processes streaming data in real time, such as clicks, logs, sensor values and video. The delivery service that courses call Kinesis Data Firehose is now Amazon Data Firehose.",
+      "whenToUse": [
+        "Data arrives all the time and you must react within seconds.",
+        "Several applications must read the same stream of records."
+      ],
+      "whenNotToUse": [
+        "One part of an application hands over single jobs to another part. Use Amazon SQS.",
+        "The data is already stored and nobody needs it in real time. Use AWS Glue or Amazon Athena."
+      ],
+      "similar": [
+        "S-sqs",
+        "S-glue",
+        "S-eventbridge",
+        "S-iot-core"
+      ],
+      "clues": [
+        "\"streaming data\"",
+        "\"real time\"",
+        "\"clickstream\"",
+        "\"live video stream\""
+      ]
+    },
+    {
+      "id": "S-opensearch-service",
+      "objectiveIds": [
+        "3.7.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html",
+        "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/rename.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon OpenSearch Service",
+      "category": "Analytics",
+      "listStatus": "in-scope",
+      "purpose": "Managed search and log analysis with the open-source engine OpenSearch. Until 2021 its name was Amazon Elasticsearch Service.",
+      "whenToUse": [
+        "Users need fast text search in an application or a product catalog.",
+        "You search and view large amounts of logs in near real time."
+      ],
+      "whenNotToUse": [
+        "You want business reports with SQL. Use Amazon Redshift or Amazon Athena.",
+        "You only need basic logs and alarms of AWS resources. Use Amazon CloudWatch."
+      ],
+      "similar": [
+        "S-athena",
+        "S-redshift",
+        "S-cloudwatch"
+      ],
+      "clues": [
+        "\"full-text search\"",
+        "\"log analytics\"",
+        "\"search engine\"",
+        "\"Elasticsearch\""
+      ]
+    },
+    {
+      "id": "S-quick",
+      "objectiveIds": [
+        "3.7.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Quick",
+      "category": "Analytics",
+      "listStatus": "in-scope",
+      "purpose": "Dashboards and business intelligence, plus AI agents for research and routine work. It grew out of Amazon QuickSight, whose dashboards continue inside it as Quick Sight. AWS now writes AWS Quick.",
+      "whenToUse": [
+        "Managers want charts and dashboards of business data.",
+        "Business users want to ask questions about company data in plain language."
+      ],
+      "whenNotToUse": [
+        "You need to store or query the data itself. Use Amazon Redshift or Amazon Athena.",
+        "You want a graph of the CPU use of a server. Use Amazon CloudWatch."
+      ],
+      "similar": [
+        "S-athena",
+        "S-redshift",
+        "S-q",
+        "S-cloudwatch"
+      ],
+      "clues": [
+        "\"dashboards\"",
+        "\"business intelligence (BI)\"",
+        "\"visualize data\"",
+        "\"QuickSight\""
+      ]
+    },
+    {
+      "id": "S-redshift",
+      "objectiveIds": [
+        "3.7.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Redshift",
+      "category": "Analytics",
+      "listStatus": "in-scope",
+      "purpose": "A data warehouse: a central database for reports and analysis of very large amounts of structured data with SQL.",
+      "whenToUse": [
+        "You analyze years of business data from several systems.",
+        "Many complex reports run on the same large data set."
+      ],
+      "whenNotToUse": [
+        "An application writes and reads single orders all day. Use Amazon RDS or Amazon Aurora.",
+        "You want a few queries on files in S3 without loading them. Use Amazon Athena."
+      ],
+      "similar": [
+        "S-athena",
+        "S-rds",
+        "S-quick",
+        "S-emr"
+      ],
+      "clues": [
+        "\"data warehouse\"",
+        "\"petabyte-scale\"",
+        "\"complex analytical queries\"",
+        "\"historical data\""
+      ]
+    },
+    {
+      "id": "S-eventbridge",
+      "objectiveIds": [
+        "3.8.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon EventBridge",
+      "category": "Application Integration",
+      "listStatus": "in-scope",
+      "purpose": "Sends events from AWS services, your applications and other companies' software to the right targets. It can also start work on a schedule.",
+      "whenToUse": [
+        "Something happens in one system and another system must react, with no direct link between them.",
+        "A task must start at a fixed time."
+      ],
+      "whenNotToUse": [
+        "Messages must wait until a worker has time. Use Amazon SQS.",
+        "People must get an email or a text message. Use Amazon SNS."
+      ],
+      "similar": [
+        "S-sns",
+        "S-sqs",
+        "S-step-functions"
+      ],
+      "clues": [
+        "\"event-driven\"",
+        "\"event bus\"",
+        "\"events from SaaS applications\"",
+        "\"schedule\""
+      ]
+    },
+    {
+      "id": "S-sns",
+      "objectiveIds": [
+        "3.8.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sns/latest/dg/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Simple Notification Service (Amazon SNS)",
+      "category": "Application Integration",
+      "listStatus": "in-scope",
+      "purpose": "Sends one message to many receivers at once, such as email, text message, mobile push, Lambda or SQS. This is called publish and subscribe.",
+      "whenToUse": [
+        "An alarm must reach people by email or text message.",
+        "One message must reach several systems at the same time."
+      ],
+      "whenNotToUse": [
+        "A message must wait until one worker takes it. Use Amazon SQS.",
+        "You send newsletters or order confirmations to customers by email. Use Amazon SES."
+      ],
+      "similar": [
+        "S-sqs",
+        "S-eventbridge",
+        "S-ses"
+      ],
+      "clues": [
+        "\"publish/subscribe\"",
+        "\"topic\"",
+        "\"notifications\"",
+        "\"fan out\"",
+        "\"push\""
+      ]
+    },
+    {
+      "id": "S-sqs",
+      "objectiveIds": [
+        "3.8.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Simple Queue Service (Amazon SQS)",
+      "category": "Application Integration",
+      "listStatus": "in-scope",
+      "purpose": "A message queue. It keeps messages until the receiver has time to process them, so that parts of a system do not depend on each other.",
+      "whenToUse": [
+        "One part of an application is faster than the next, and no request may get lost.",
+        "You want to decouple the parts, so that a failure in one does not stop the other."
+      ],
+      "whenNotToUse": [
+        "One message must go to many receivers at once. Use Amazon SNS.",
+        "You must control the order of many steps. Use AWS Step Functions."
+      ],
+      "similar": [
+        "S-sns",
+        "S-eventbridge",
+        "S-step-functions",
+        "S-kinesis"
+      ],
+      "clues": [
+        "\"decouple\"",
+        "\"queue\"",
+        "\"messages wait to be processed\"",
+        "\"buffer\""
+      ]
+    },
+    {
+      "id": "S-step-functions",
+      "objectiveIds": [
+        "3.8.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Step Functions",
+      "category": "Application Integration",
+      "listStatus": "in-scope",
+      "purpose": "Connects several steps to one visual workflow and controls their order, branches, retries and errors.",
+      "whenToUse": [
+        "A process has many steps, for example check, pay, ship, and each step depends on the one before.",
+        "You want to see in which step a process stopped."
+      ],
+      "whenNotToUse": [
+        "You only need to hand over messages. Use Amazon SQS.",
+        "You release software through stages. Use AWS CodePipeline."
+      ],
+      "similar": [
+        "S-sqs",
+        "S-eventbridge",
+        "S-lambda",
+        "S-codepipeline"
+      ],
+      "clues": [
+        "\"workflow\"",
+        "\"orchestrate\"",
+        "\"state machine\"",
+        "\"coordinate multiple steps\""
+      ]
+    },
+    {
+      "id": "S-connect",
+      "objectiveIds": [
+        "3.8.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/connect/latest/adminguide/what-is-amazon-connect.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Connect",
+      "category": "Business Applications",
+      "listStatus": "in-scope",
+      "purpose": "A contact center in the cloud, with phone calls, chat and routing to agents. AWS now calls this product Amazon Connect Customer, and the exam guide says Amazon Connect.",
+      "whenToUse": [
+        "A company needs a customer service hotline without buying telephone equipment.",
+        "The number of agents changes a lot, and you want to pay only for use."
+      ],
+      "whenNotToUse": [
+        "You only need a chatbot. Use Amazon Lex. It can also work inside Connect.",
+        "You only send email to customers. Use Amazon SES."
+      ],
+      "similar": [
+        "S-lex",
+        "S-ses",
+        "S-sns"
+      ],
+      "clues": [
+        "\"contact center\"",
+        "\"call center\"",
+        "\"customer service agents\""
+      ]
+    },
+    {
+      "id": "S-ses",
+      "objectiveIds": [
+        "3.8.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/ses/latest/dg/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Simple Email Service (Amazon SES)",
+      "category": "Business Applications",
+      "listStatus": "in-scope",
+      "purpose": "Sends and receives email in large amounts from your own addresses and domains.",
+      "whenToUse": [
+        "A shop sends order confirmations and password emails.",
+        "Marketing sends newsletters and special offers to many customers."
+      ],
+      "whenNotToUse": [
+        "The operations team needs alerts from AWS. Use Amazon SNS.",
+        "Employees need mailboxes. Amazon SES is a sending platform, not an office mail product."
+      ],
+      "similar": [
+        "S-sns",
+        "S-connect"
+      ],
+      "clues": [
+        "\"marketing emails\"",
+        "\"transactional emails\"",
+        "\"bulk email\""
+      ]
+    },
+    {
+      "id": "S-budgets",
+      "objectiveIds": [
+        "4.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Budgets",
+      "category": "Cloud Financial Management",
+      "listStatus": "in-scope",
+      "purpose": "Compares your cost or usage with a limit that you set and sends an alert. It can alert on the real and on the forecast amount, and can start an action.",
+      "whenToUse": [
+        "You want an email before the monthly cost goes above a limit.",
+        "You want to stop new resources automatically when a budget is used up."
+      ],
+      "whenNotToUse": [
+        "You want to look at past costs and find the reason for a rise. Use AWS Cost Explorer.",
+        "You want the price of something that you have not built yet. Use AWS Pricing Calculator."
+      ],
+      "similar": [
+        "S-cost-explorer",
+        "S-cost-and-usage-reports",
+        "S-organizations"
+      ],
+      "clues": [
+        "\"alert when costs exceed\"",
+        "\"forecasted to exceed\"",
+        "\"set a threshold\""
+      ]
+    },
+    {
+      "id": "S-cost-and-usage-reports",
+      "objectiveIds": [
+        "4.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html",
+        "https://docs.aws.amazon.com/cur/latest/userguide/what-is-data-exports.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Cost and Usage Reports",
+      "category": "Cloud Financial Management",
+      "listStatus": "in-scope",
+      "purpose": "The most detailed cost and usage data of your account, delivered as files to an S3 bucket. AWS now recommends the new version, CUR 2.0, which is part of AWS Data Exports.",
+      "whenToUse": [
+        "You need every cost line, by hour, resource or tag.",
+        "You want to analyze billing data with your own tools, for example Athena or Quick."
+      ],
+      "whenNotToUse": [
+        "You want a quick chart in the console. Use AWS Cost Explorer.",
+        "You want a warning about high cost. Use AWS Budgets."
+      ],
+      "similar": [
+        "S-cost-explorer",
+        "S-budgets",
+        "S-athena"
+      ],
+      "clues": [
+        "\"most detailed\"",
+        "\"most comprehensive cost data\"",
+        "\"line items\"",
+        "\"delivered to Amazon S3\""
+      ]
+    },
+    {
+      "id": "S-cost-explorer",
+      "objectiveIds": [
+        "4.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Cost Explorer",
+      "category": "Cloud Financial Management",
+      "listStatus": "in-scope",
+      "purpose": "Charts and filters for your past costs and usage, with a forecast. The console is free of charge.",
+      "whenToUse": [
+        "You want to know which service or account caused last month's cost.",
+        "You want to see trends, or a forecast of future cost."
+      ],
+      "whenNotToUse": [
+        "You want an alert at a limit. Use AWS Budgets.",
+        "You want an estimate before you use AWS. Use AWS Pricing Calculator."
+      ],
+      "similar": [
+        "S-budgets",
+        "S-cost-and-usage-reports",
+        "S-compute-optimizer"
+      ],
+      "clues": [
+        "\"visualize costs over time\"",
+        "\"analyze spending\"",
+        "\"cost trends\"",
+        "\"forecast\""
+      ]
+    },
+    {
+      "id": "S-marketplace",
+      "objectiveIds": [
+        "4.3.8",
+        "2.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Marketplace",
+      "category": "Cloud Financial Management",
+      "listStatus": "in-scope",
+      "purpose": "A catalog of software, data and services from other companies. You buy there, and the charges appear on your AWS bill.",
+      "whenToUse": [
+        "You want a third-party product, for example a firewall, that is ready to start on AWS.",
+        "You want flexible terms, for example hourly, yearly or with your own license."
+      ],
+      "whenNotToUse": [
+        "You want a catalog of approved products for your own teams. Use AWS Service Catalog.",
+        "You need people to plan and carry out a project. Look for an AWS Partner or AWS Professional Services."
+      ],
+      "similar": [
+        "S-service-catalog",
+        "S-license-manager",
+        "S-artifact"
+      ],
+      "clues": [
+        "\"third-party software\"",
+        "\"independent software vendor (ISV)\"",
+        "\"one AWS bill\""
+      ]
+    },
+    {
+      "id": "S-batch",
+      "objectiveIds": [
+        "3.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Batch",
+      "category": "Compute",
+      "listStatus": "in-scope",
+      "purpose": "Runs large numbers of batch jobs and starts the right amount of compute for them. Batch jobs run without a user who waits for them.",
+      "whenToUse": [
+        "Thousands of jobs, for example simulations or nightly reports, can wait in a queue.",
+        "You do not want to install and run your own job scheduler."
+      ],
+      "whenNotToUse": [
+        "The work is one short reaction to an event. Use AWS Lambda.",
+        "The application answers users all the time. Use Amazon EC2 or Amazon ECS."
+      ],
+      "similar": [
+        "S-lambda",
+        "S-ec2",
+        "S-ecs",
+        "S-step-functions"
+      ],
+      "clues": [
+        "\"batch jobs\"",
+        "\"job queue\"",
+        "\"hundreds of thousands of jobs\""
+      ]
+    },
+    {
+      "id": "S-ec2",
+      "objectiveIds": [
+        "3.3.1",
+        "3.3.6",
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Elastic Compute Cloud (Amazon EC2)",
+      "category": "Compute",
+      "listStatus": "in-scope",
+      "purpose": "Virtual servers in the AWS Cloud. You choose size and operating system, and you patch the operating system yourself.",
+      "whenToUse": [
+        "You need full control of the server and its operating system.",
+        "You move an existing application to AWS without changing it."
+      ],
+      "whenNotToUse": [
+        "You only want to run code and manage no servers. Use AWS Lambda.",
+        "You want a small website at a fixed monthly price. Use Amazon Lightsail."
+      ],
+      "similar": [
+        "S-lambda",
+        "S-lightsail",
+        "S-fargate",
+        "S-elastic-beanstalk"
+      ],
+      "clues": [
+        "\"virtual server\"",
+        "\"control of the operating system\"",
+        "\"instance type\""
+      ]
+    },
+    {
+      "id": "S-elastic-beanstalk",
+      "objectiveIds": [
+        "3.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Elastic Beanstalk",
+      "category": "Compute",
+      "listStatus": "in-scope",
+      "purpose": "You upload your web application, and it creates and runs the servers, load balancing and scaling. The service itself has no extra charge: you pay for the resources.",
+      "whenToUse": [
+        "Developers want to deploy a web application without building the infrastructure.",
+        "You still want to see and change the resources behind it."
+      ],
+      "whenNotToUse": [
+        "You want to describe any kind of infrastructure in a template. Use AWS CloudFormation.",
+        "You want one simple server at a fixed monthly price. Use Amazon Lightsail."
+      ],
+      "similar": [
+        "S-cloudformation",
+        "S-lightsail",
+        "S-ec2",
+        "S-amplify"
+      ],
+      "clues": [
+        "\"upload your code\"",
+        "\"deploy web applications\"",
+        "\"without managing the infrastructure\"",
+        "\"platform as a service\""
+      ]
+    },
+    {
+      "id": "S-lightsail",
+      "objectiveIds": [
+        "3.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/lightsail/latest/userguide/what-is-amazon-lightsail.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Lightsail",
+      "category": "Compute",
+      "listStatus": "in-scope",
+      "purpose": "Simple virtual servers, databases and storage in packages with a low, predictable monthly price.",
+      "whenToUse": [
+        "A small business needs a website or blog quickly.",
+        "Somebody with little cloud experience wants a fixed monthly cost."
+      ],
+      "whenNotToUse": [
+        "You need many instance types, scaling rules and full network control. Use Amazon EC2.",
+        "You want to deploy your own code with automatic scaling. Use AWS Elastic Beanstalk."
+      ],
+      "similar": [
+        "S-ec2",
+        "S-elastic-beanstalk"
+      ],
+      "clues": [
+        "\"predictable monthly price\"",
+        "\"simple website\"",
+        "\"virtual private server\"",
+        "\"easiest way to start\""
+      ]
+    },
+    {
+      "id": "S-outposts",
+      "objectiveIds": [
+        "3.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Outposts",
+      "category": "Compute",
+      "listStatus": "in-scope",
+      "purpose": "AWS hardware in your own building, with the same services and APIs as in the cloud. AWS installs, monitors and manages it.",
+      "whenToUse": [
+        "Data must stay on your site, or machines on site need answers with very low delay.",
+        "You want the same tools on-premises and in the cloud: a hybrid deployment."
+      ],
+      "whenNotToUse": [
+        "You only need a network connection to AWS. Use AWS Direct Connect or AWS Site-to-Site VPN.",
+        "On-premises applications only need cloud storage. Use AWS Storage Gateway."
+      ],
+      "similar": [
+        "S-direct-connect",
+        "S-storage-gateway",
+        "S-ec2"
+      ],
+      "clues": [
+        "\"AWS infrastructure on premises\"",
+        "\"hybrid\"",
+        "\"data residency\"",
+        "\"low latency to on-site systems\""
+      ]
+    },
+    {
+      "id": "S-ecr",
+      "objectiveIds": [
+        "3.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Elastic Container Registry (Amazon ECR)",
+      "category": "Containers",
+      "listStatus": "in-scope",
+      "purpose": "Stores container images. A container image is the package from which containers start.",
+      "whenToUse": [
+        "You need a private place for your container images, close to ECS and EKS.",
+        "You want images scanned for known vulnerabilities."
+      ],
+      "whenNotToUse": [
+        "You want to run the containers. Use Amazon ECS or Amazon EKS.",
+        "You store normal files. Use Amazon S3."
+      ],
+      "similar": [
+        "S-ecs",
+        "S-eks",
+        "S-s3"
+      ],
+      "clues": [
+        "\"container registry\"",
+        "\"store Docker images\""
+      ]
+    },
+    {
+      "id": "S-ecs",
+      "objectiveIds": [
+        "3.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Elastic Container Service (Amazon ECS)",
+      "category": "Containers",
+      "listStatus": "in-scope",
+      "purpose": "Runs, scales and manages containers. This job is called container orchestration. It is made by AWS and does not use Kubernetes.",
+      "whenToUse": [
+        "You want containers on AWS with little operational work.",
+        "Your team has no need for Kubernetes."
+      ],
+      "whenNotToUse": [
+        "Your team needs Kubernetes. Use Amazon EKS.",
+        "You only want to store images. Use Amazon ECR."
+      ],
+      "similar": [
+        "S-eks",
+        "S-fargate",
+        "S-ecr",
+        "S-lambda"
+      ],
+      "clues": [
+        "\"container orchestration\"",
+        "\"Docker containers\"",
+        "\"without Kubernetes\""
+      ]
+    },
+    {
+      "id": "S-eks",
+      "objectiveIds": [
+        "3.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Elastic Kubernetes Service (Amazon EKS)",
+      "category": "Containers",
+      "listStatus": "in-scope",
+      "purpose": "Managed Kubernetes. Kubernetes is an open-source system that runs and manages containers.",
+      "whenToUse": [
+        "You already run Kubernetes on-premises and want to keep the same tools on AWS.",
+        "You want an open standard that also works outside AWS."
+      ],
+      "whenNotToUse": [
+        "You want the simplest way to run containers and do not know Kubernetes. Use Amazon ECS.",
+        "You do not want to manage servers under the containers. Add AWS Fargate. It works with EKS."
+      ],
+      "similar": [
+        "S-ecs",
+        "S-fargate",
+        "S-ecr"
+      ],
+      "clues": [
+        "\"Kubernetes\"",
+        "\"open-source container orchestration\""
+      ]
+    },
+    {
+      "id": "S-support",
+      "objectiveIds": [
+        "4.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Support",
+      "category": "Customer Enablement",
+      "listStatus": "in-scope",
+      "purpose": "Help from AWS in four plans: Basic, Business Support+, Enterprise Support and Unified Operations. Older courses also teach Developer, Business and Enterprise On-Ramp, which end on 1 January 2027.",
+      "whenToUse": [
+        "Basic: every customer has it, for account and billing questions and higher quotas.",
+        "Business Support+: you need technical help from AWS engineers by phone, web and chat at any hour.",
+        "Enterprise Support: you want your own Technical Account Manager (TAM) and an answer within 15 minutes when a critical system is down.",
+        "Unified Operations: you want a TAM and also a named expert for your critical workloads."
+      ],
+      "whenNotToUse": [
+        "You want automatic advice about your account. Use AWS Trusted Advisor.",
+        "You want people who carry out a project. Ask AWS Professional Services or an AWS Partner."
+      ],
+      "similar": [
+        "S-trusted-advisor",
+        "S-health-dashboard"
+      ],
+      "clues": [
+        "\"Technical Account Manager (TAM)\"",
+        "\"response time\"",
+        "\"support plan\"",
+        "\"24/7 access to engineers\""
+      ]
+    },
+    {
+      "id": "S-aurora",
+      "objectiveIds": [
+        "3.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Aurora",
+      "category": "Database",
+      "listStatus": "in-scope",
+      "purpose": "A relational database made by AWS for the cloud. It works with MySQL and PostgreSQL applications, and its storage grows automatically.",
+      "whenToUse": [
+        "You use MySQL or PostgreSQL and want more speed and availability than a standard engine gives.",
+        "You want a managed relational database whose storage grows with the data."
+      ],
+      "whenNotToUse": [
+        "You need Oracle, SQL Server, MariaDB or Db2. Use Amazon RDS.",
+        "Your data fits simple key lookups at any scale. Use Amazon DynamoDB."
+      ],
+      "similar": [
+        "S-rds",
+        "S-dynamodb",
+        "S-redshift"
+      ],
+      "clues": [
+        "\"MySQL and PostgreSQL compatible\"",
+        "\"high-performance relational database\"",
+        "\"storage grows automatically\""
+      ]
+    },
+    {
+      "id": "S-documentdb",
+      "objectiveIds": [
+        "3.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/documentdb/latest/devguide/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon DocumentDB (with MongoDB compatibility)",
+      "category": "Database",
+      "listStatus": "in-scope",
+      "purpose": "A managed document database that works with MongoDB code and tools. It stores data as JSON-like documents.",
+      "whenToUse": [
+        "Your application already uses MongoDB and you want AWS to run the database."
+      ],
+      "whenNotToUse": [
+        "You start new, want no servers and need simple key lookups. Use Amazon DynamoDB.",
+        "You need tables with fixed relations. Use Amazon RDS or Amazon Aurora."
+      ],
+      "similar": [
+        "S-dynamodb",
+        "S-neptune",
+        "S-rds"
+      ],
+      "clues": [
+        "\"MongoDB\"",
+        "\"document database\"",
+        "\"JSON documents\""
+      ]
+    },
+    {
+      "id": "S-dynamodb",
+      "objectiveIds": [
+        "3.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon DynamoDB",
+      "category": "Database",
+      "listStatus": "in-scope",
+      "purpose": "A serverless NoSQL database that answers within single-digit milliseconds at any size. NoSQL means that data is not kept in related tables.",
+      "whenToUse": [
+        "You need very fast lookups by key for very many users, for example a shopping cart.",
+        "You want a database with no servers and no patching."
+      ],
+      "whenNotToUse": [
+        "You need joins and complex SQL between tables. Use Amazon RDS or Amazon Aurora.",
+        "You only want a temporary cache in memory. Use Amazon ElastiCache."
+      ],
+      "similar": [
+        "S-rds",
+        "S-elasticache",
+        "S-documentdb",
+        "S-aurora"
+      ],
+      "clues": [
+        "\"NoSQL\"",
+        "\"key-value\"",
+        "\"single-digit millisecond\"",
+        "\"serverless database\""
+      ]
+    },
+    {
+      "id": "S-elasticache",
+      "objectiveIds": [
+        "3.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon ElastiCache",
+      "category": "Database",
+      "listStatus": "in-scope",
+      "purpose": "A managed store in memory, used as a very fast cache. It works with Valkey, Memcached and Redis OSS.",
+      "whenToUse": [
+        "The same data is read again and again, and the database gets slow.",
+        "You keep sessions or a live ranking list in memory."
+      ],
+      "whenNotToUse": [
+        "You need permanent storage as the main database. Use Amazon DynamoDB or Amazon RDS.",
+        "You want to cache web pages and images near the users. Use Amazon CloudFront."
+      ],
+      "similar": [
+        "S-dynamodb",
+        "S-cloudfront",
+        "S-rds"
+      ],
+      "clues": [
+        "\"in-memory cache\"",
+        "\"microsecond latency\"",
+        "\"Redis\"",
+        "\"reduce the load on the database\""
+      ]
+    },
+    {
+      "id": "S-neptune",
+      "objectiveIds": [
+        "3.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/neptune/latest/userguide/intro.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Neptune",
+      "category": "Database",
+      "listStatus": "in-scope",
+      "purpose": "A managed graph database. It stores things and the connections between them, and finds connected data quickly.",
+      "whenToUse": [
+        "The relationships are the important part, for example friends of friends or a fraud ring."
+      ],
+      "whenNotToUse": [
+        "You only look up single items by key. Use Amazon DynamoDB.",
+        "Your data fits normal tables. Use Amazon RDS."
+      ],
+      "similar": [
+        "S-dynamodb",
+        "S-documentdb",
+        "S-rds"
+      ],
+      "clues": [
+        "\"graph database\"",
+        "\"highly connected data\"",
+        "\"social network\"",
+        "\"fraud detection\"",
+        "\"recommendation engine\""
+      ]
+    },
+    {
+      "id": "S-rds",
+      "objectiveIds": [
+        "3.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Relational Database Service (Amazon RDS)",
+      "category": "Database",
+      "listStatus": "in-scope",
+      "purpose": "Managed relational databases: Db2, MariaDB, SQL Server, MySQL, Oracle and PostgreSQL. AWS does the backups, the patches and the recovery after a failure.",
+      "whenToUse": [
+        "You want a standard relational database without the server work.",
+        "You move an Oracle or SQL Server database to a managed service."
+      ],
+      "whenNotToUse": [
+        "You need control of the operating system under the database. Install it on Amazon EC2.",
+        "You analyze very large amounts of historical data. Use Amazon Redshift."
+      ],
+      "similar": [
+        "S-aurora",
+        "S-dynamodb",
+        "S-redshift",
+        "S-ec2"
+      ],
+      "clues": [
+        "\"relational database\"",
+        "\"managed database\"",
+        "\"automated backups and patching\"",
+        "\"SQL\""
+      ]
+    },
+    {
+      "id": "S-cli",
+      "objectiveIds": [
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Command Line Interface (AWS CLI)",
+      "category": "Developer Tools",
+      "listStatus": "in-scope",
+      "purpose": "A free tool that controls AWS services with typed commands or scripts.",
+      "whenToUse": [
+        "You repeat a task and want to put it in a script.",
+        "You prefer commands to clicking in a website."
+      ],
+      "whenNotToUse": [
+        "You explore or do something once. Use the AWS Management Console.",
+        "You call AWS from inside your application code. Use an AWS SDK."
+      ],
+      "similar": [
+        "S-management-console",
+        "S-cloudformation",
+        "S-cloudshell"
+      ],
+      "clues": [
+        "\"command line\"",
+        "\"scripts\"",
+        "\"terminal\"",
+        "\"programmatic access\""
+      ]
+    },
+    {
+      "id": "S-codebuild",
+      "objectiveIds": [
+        "3.8.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/codebuild/latest/userguide/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS CodeBuild",
+      "category": "Developer Tools",
+      "listStatus": "in-scope",
+      "purpose": "Compiles source code, runs tests and creates packages that are ready to deploy. There are no build servers to manage.",
+      "whenToUse": [
+        "You need a build and test step that scales with the number of builds.",
+        "You want to pay only for the build minutes that you use."
+      ],
+      "whenNotToUse": [
+        "You want to connect build, test and deployment to one release process. Use AWS CodePipeline.",
+        "You want to find a slow part in a running application. Use AWS X-Ray."
+      ],
+      "similar": [
+        "S-codepipeline",
+        "S-codedeploy",
+        "S-codecommit",
+        "S-x-ray"
+      ],
+      "clues": [
+        "\"compile source code\"",
+        "\"run unit tests\"",
+        "\"build server\""
+      ]
+    },
+    {
+      "id": "S-codepipeline",
+      "objectiveIds": [
+        "3.8.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS CodePipeline",
+      "category": "Developer Tools",
+      "listStatus": "in-scope",
+      "purpose": "Automates all steps of a software release, from the code change to the deployment. This is called continuous delivery.",
+      "whenToUse": [
+        "Every code change must pass through the same stages: source, build, test, deploy.",
+        "You want releases without manual steps."
+      ],
+      "whenNotToUse": [
+        "You only need to compile and test. Use AWS CodeBuild. The pipeline can start it.",
+        "You coordinate steps of a business process. Use AWS Step Functions."
+      ],
+      "similar": [
+        "S-codebuild",
+        "S-codedeploy",
+        "S-step-functions"
+      ],
+      "clues": [
+        "\"continuous delivery\"",
+        "\"CI/CD\"",
+        "\"release pipeline\"",
+        "\"automate the release process\""
+      ]
+    },
+    {
+      "id": "S-x-ray",
+      "objectiveIds": [
+        "3.8.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS X-Ray",
+      "category": "Developer Tools",
+      "listStatus": "in-scope",
+      "purpose": "Follows a request through all parts of an application and shows where it is slow or fails.",
+      "whenToUse": [
+        "An application has many small services, and you must find the slow one.",
+        "You need to see the calls behind one user request."
+      ],
+      "whenNotToUse": [
+        "You want CPU graphs, logs and alarms. Use Amazon CloudWatch.",
+        "You want to know who changed something in the account. Use AWS CloudTrail."
+      ],
+      "similar": [
+        "S-cloudwatch",
+        "S-cloudtrail",
+        "S-codebuild"
+      ],
+      "clues": [
+        "\"trace requests\"",
+        "\"debug distributed applications\"",
+        "\"microservices\"",
+        "\"find bottlenecks\""
+      ]
+    },
+    {
+      "id": "S-appstream-2-0",
+      "objectiveIds": [
+        "3.8.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/appstream2/latest/developerguide/what-is-appstream.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon AppStream 2.0",
+      "category": "End User Computing",
+      "listStatus": "in-scope",
+      "purpose": "Streams single desktop applications to a browser or client. The current name is Amazon WorkSpaces Applications, and the exam guide uses the old name.",
+      "whenToUse": [
+        "Users need one Windows application on any device, without installing it.",
+        "A school or company wants to give many people the same program for a short time."
+      ],
+      "whenNotToUse": [
+        "Users need a complete desktop of their own. Use Amazon WorkSpaces.",
+        "Users only need a safe browser for websites. That is Amazon WorkSpaces Secure Browser."
+      ],
+      "similar": [
+        "S-workspaces",
+        "S-workspaces-secure-browser"
+      ],
+      "clues": [
+        "\"application streaming\"",
+        "\"stream desktop applications to a browser\"",
+        "\"without installing software\""
+      ]
+    },
+    {
+      "id": "S-workspaces",
+      "objectiveIds": [
+        "3.8.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/workspaces/latest/adminguide/amazon-workspaces.html",
+        "https://docs.aws.amazon.com/general/latest/gr/sunset_services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon WorkSpaces",
+      "category": "End User Computing",
+      "listStatus": "in-scope",
+      "purpose": "Complete virtual desktops in the cloud, with Windows or Linux. The variant with temporary desktops, WorkSpaces Pools, ends on 31 December 2027. Personal desktops stay.",
+      "whenToUse": [
+        "Remote employees need a full desktop that keeps their settings.",
+        "You want to add and remove desktops quickly, without buying computers."
+      ],
+      "whenNotToUse": [
+        "Users need only one application. Use Amazon AppStream 2.0.",
+        "You need a server for an application. Use Amazon EC2."
+      ],
+      "similar": [
+        "S-appstream-2-0",
+        "S-workspaces-secure-browser",
+        "S-ec2"
+      ],
+      "clues": [
+        "\"virtual desktop\"",
+        "\"desktop as a service\"",
+        "\"VDI\"",
+        "\"remote workers\""
+      ]
+    },
+    {
+      "id": "S-workspaces-secure-browser",
+      "objectiveIds": [
+        "3.8.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/workspaces-web/latest/adminguide/what-is-workspaces-secure-browser.html",
+        "https://docs.aws.amazon.com/workspaces-web/latest/adminguide/workspaces-secure-browser-maintenance-mode.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon WorkSpaces Secure Browser",
+      "category": "End User Computing",
+      "listStatus": "in-scope",
+      "purpose": "A browser that runs in AWS and only sends the picture to the user, so company data stays off the device. It is in the exam guide, but closed to new customers since 29 October 2026.",
+      "whenToUse": [
+        "In a question: employees open internal websites from their own devices, and no data may be stored there."
+      ],
+      "whenNotToUse": [
+        "Users need a full desktop. Use Amazon WorkSpaces.",
+        "You start a real project today. AWS suggests WorkSpaces Applications with a Chrome image instead."
+      ],
+      "similar": [
+        "S-workspaces",
+        "S-appstream-2-0",
+        "S-client-vpn"
+      ],
+      "clues": [
+        "\"secure access to internal websites\"",
+        "\"SaaS applications in a browser\"",
+        "\"no VPN\"",
+        "\"WorkSpaces Web\""
+      ]
+    },
+    {
+      "id": "S-amplify",
+      "objectiveIds": [
+        "3.8.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Amplify",
+      "category": "Frontend Web and Mobile",
+      "listStatus": "in-scope",
+      "purpose": "Builds and hosts web and mobile applications, and can add a backend with sign-in and a database.",
+      "whenToUse": [
+        "Frontend developers want to publish a web app from Git without managing infrastructure.",
+        "A small team wants hosting, sign-in and data in one place."
+      ],
+      "whenNotToUse": [
+        "You only need user sign-in for an app. Use Amazon Cognito.",
+        "You deploy a classic server application, for example Java or .NET. Use AWS Elastic Beanstalk."
+      ],
+      "similar": [
+        "S-elastic-beanstalk",
+        "S-cognito",
+        "S-api-gateway"
+      ],
+      "clues": [
+        "\"frontend developers\"",
+        "\"full-stack web and mobile apps\"",
+        "\"host a web app\""
+      ]
+    },
+    {
+      "id": "S-iot-core",
+      "objectiveIds": [
+        "3.8.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS IoT Core",
+      "category": "Internet of Things (IoT)",
+      "listStatus": "in-scope",
+      "purpose": "Connects devices, such as sensors and machines, to AWS and to each other. IoT means Internet of Things.",
+      "whenToUse": [
+        "Thousands of sensors must send their values to AWS safely.",
+        "Devices use the light protocol MQTT."
+      ],
+      "whenNotToUse": [
+        "You process a stream of data that does not come from devices. Use Amazon Kinesis.",
+        "Applications, not devices, exchange messages. Use Amazon SQS or Amazon SNS."
+      ],
+      "similar": [
+        "S-kinesis",
+        "S-sqs",
+        "S-sns"
+      ],
+      "clues": [
+        "\"IoT devices\"",
+        "\"sensors\"",
+        "\"connected devices\"",
+        "\"MQTT\""
+      ]
+    },
+    {
+      "id": "S-comprehend",
+      "objectiveIds": [
+        "3.7.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html",
+        "https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Comprehend",
+      "category": "Machine Learning",
+      "listStatus": "in-scope",
+      "purpose": "Reads text and finds its meaning: mood, names, key phrases and language. Its topic modeling, event detection and prompt safety features are closed to new customers.",
+      "whenToUse": [
+        "You want to know if customer reviews are positive or negative.",
+        "You want to find names, places or personal data in text."
+      ],
+      "whenNotToUse": [
+        "The text is inside a scanned page. First use Amazon Textract.",
+        "The input is audio. First use Amazon Transcribe."
+      ],
+      "similar": [
+        "S-textract",
+        "S-translate",
+        "S-lex",
+        "S-transcribe"
+      ],
+      "clues": [
+        "\"sentiment\"",
+        "\"natural language processing (NLP)\"",
+        "\"key phrases\"",
+        "\"meaning of text\""
+      ]
+    },
+    {
+      "id": "S-lex",
+      "objectiveIds": [
+        "3.7.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Lex",
+      "category": "Machine Learning",
+      "listStatus": "in-scope",
+      "purpose": "Builds chatbots that understand text and voice.",
+      "whenToUse": [
+        "Customers should book or ask something in a chat window or by voice.",
+        "A phone line in Amazon Connect needs an automatic assistant."
+      ],
+      "whenNotToUse": [
+        "You only turn text into speech. Use Amazon Polly.",
+        "Developers or employees want a ready AI assistant. Look at Amazon Q."
+      ],
+      "similar": [
+        "S-polly",
+        "S-q",
+        "S-connect",
+        "S-comprehend"
+      ],
+      "clues": [
+        "\"chatbot\"",
+        "\"conversational interface\"",
+        "\"voice bot\""
+      ]
+    },
+    {
+      "id": "S-polly",
+      "objectiveIds": [
+        "3.7.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/polly/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Polly",
+      "category": "Machine Learning",
+      "listStatus": "in-scope",
+      "purpose": "Turns text into natural speech.",
+      "whenToUse": [
+        "An app should read articles aloud.",
+        "You need spoken announcements in several languages."
+      ],
+      "whenNotToUse": [
+        "You need text from a recording. That is the other direction: use Amazon Transcribe.",
+        "The system must also understand the user. Use Amazon Lex."
+      ],
+      "similar": [
+        "S-transcribe",
+        "S-lex",
+        "S-translate"
+      ],
+      "clues": [
+        "\"text to speech\"",
+        "\"lifelike speech\"",
+        "\"read aloud\""
+      ]
+    },
+    {
+      "id": "S-q",
+      "objectiveIds": [
+        "3.7.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/what-is.html",
+        "https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/what-is.html",
+        "https://docs.aws.amazon.com/general/latest/gr/sunset_services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Q",
+      "category": "Machine Learning",
+      "listStatus": "in-scope",
+      "purpose": "A generative AI assistant for work and for AWS. It is still in the exam guide, but parts of it are ending: Q Business takes no new customers, the Q Developer plugins for code editors end on 30 April 2027, and the chat in the console is now called AWS assistant.",
+      "whenToUse": [
+        "In a question: a developer wants an AI assistant for code and AWS questions (Amazon Q Developer).",
+        "In a question: employees ask questions about company documents and get answers with sources (Amazon Q Business)."
+      ],
+      "whenNotToUse": [
+        "You want to train your own model. Use Amazon SageMaker AI.",
+        "You want a chatbot with fixed dialogues for customers. Use Amazon Lex.",
+        "You start a real project today. AWS points to Amazon Quick instead of Q Business, and to Kiro instead of the editor plugins."
+      ],
+      "similar": [
+        "S-sagemaker-ai",
+        "S-lex",
+        "S-quick"
+      ],
+      "clues": [
+        "\"generative AI assistant\"",
+        "\"ask questions about company data\"",
+        "\"AI help for developers\""
+      ]
+    },
+    {
+      "id": "S-rekognition",
+      "objectiveIds": [
+        "3.7.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Rekognition",
+      "category": "Machine Learning",
+      "listStatus": "in-scope",
+      "purpose": "Analyzes images and videos: objects, faces, text and unsafe content.",
+      "whenToUse": [
+        "You want to find objects or faces in many photos.",
+        "You want to filter unsafe images that users upload."
+      ],
+      "whenNotToUse": [
+        "You need the content of forms and tables from a document. Use Amazon Textract.",
+        "You want to train your own special model from the ground up. Use Amazon SageMaker AI."
+      ],
+      "similar": [
+        "S-textract",
+        "S-sagemaker-ai",
+        "S-comprehend"
+      ],
+      "clues": [
+        "\"image and video analysis\"",
+        "\"facial recognition\"",
+        "\"detect objects\"",
+        "\"content moderation\""
+      ]
+    },
+    {
+      "id": "S-sagemaker-ai",
+      "objectiveIds": [
+        "3.7.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html",
+        "https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon SageMaker AI",
+      "category": "Machine Learning",
+      "listStatus": "in-scope",
+      "purpose": "A managed platform to build, train and deploy your own machine learning models. Until December 2024 its name was Amazon SageMaker. AWS closed several smaller features to new customers in 2026, for example Ground Truth and Clarify, but not the service.",
+      "whenToUse": [
+        "Data scientists need a model for a special problem, with your own data.",
+        "You want to train and run models without managing the servers."
+      ],
+      "whenNotToUse": [
+        "A ready AI service already does the task, for example Rekognition or Translate. That is less work.",
+        "You only want an AI assistant. Look at Amazon Q."
+      ],
+      "similar": [
+        "S-q",
+        "S-rekognition",
+        "S-comprehend"
+      ],
+      "clues": [
+        "\"build, train, and deploy ML models\"",
+        "\"data scientists\"",
+        "\"custom model\""
+      ]
+    },
+    {
+      "id": "S-textract",
+      "objectiveIds": [
+        "3.7.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/textract/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Textract",
+      "category": "Machine Learning",
+      "listStatus": "in-scope",
+      "purpose": "Takes text, handwriting, forms and tables out of scanned documents.",
+      "whenToUse": [
+        "You want data from invoices, receipts or paper forms without typing it."
+      ],
+      "whenNotToUse": [
+        "You want to know what is on a photo. Use Amazon Rekognition.",
+        "You already have the text and want its mood or key phrases. Use Amazon Comprehend."
+      ],
+      "similar": [
+        "S-rekognition",
+        "S-comprehend",
+        "S-transcribe"
+      ],
+      "clues": [
+        "\"extract text from scanned documents\"",
+        "\"forms and tables\"",
+        "\"invoices\"",
+        "\"handwriting\""
+      ]
+    },
+    {
+      "id": "S-transcribe",
+      "objectiveIds": [
+        "3.7.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Transcribe",
+      "category": "Machine Learning",
+      "listStatus": "in-scope",
+      "purpose": "Turns speech into text, live or from a recording.",
+      "whenToUse": [
+        "You want written records of customer calls or meetings.",
+        "Videos need subtitles."
+      ],
+      "whenNotToUse": [
+        "You need speech from text. Use Amazon Polly.",
+        "You need another language. Send the text to Amazon Translate afterwards."
+      ],
+      "similar": [
+        "S-polly",
+        "S-translate",
+        "S-comprehend",
+        "S-lex"
+      ],
+      "clues": [
+        "\"speech to text\"",
+        "\"subtitles\"",
+        "\"transcripts of calls\""
+      ]
+    },
+    {
+      "id": "S-translate",
+      "objectiveIds": [
+        "3.7.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/translate/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Translate",
+      "category": "Machine Learning",
+      "listStatus": "in-scope",
+      "purpose": "Translates text from one language to another.",
+      "whenToUse": [
+        "A website or chat must work in many languages.",
+        "You translate large amounts of text quickly."
+      ],
+      "whenNotToUse": [
+        "You only want to know which language a text has. Amazon Comprehend can tell you.",
+        "The input is audio. First use Amazon Transcribe."
+      ],
+      "similar": [
+        "S-comprehend",
+        "S-transcribe",
+        "S-polly"
+      ],
+      "clues": [
+        "\"translate text\"",
+        "\"multiple languages\"",
+        "\"localize content\""
+      ]
+    },
+    {
+      "id": "S-auto-scaling",
+      "objectiveIds": [
+        "3.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/autoscaling/plans/userguide/what-is-a-scaling-plan.html",
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Auto Scaling",
+      "category": "Management and Governance",
+      "listStatus": "in-scope",
+      "purpose": "Adds and removes capacity automatically when demand changes. It covers EC2, ECS, DynamoDB and Aurora, and has no extra charge.",
+      "whenToUse": [
+        "Traffic goes up and down, and you want to pay only for what you need.",
+        "Failed EC2 instances must be replaced without manual work."
+      ],
+      "whenNotToUse": [
+        "Traffic must be spread over the servers. That is Elastic Load Balancing, and both work together.",
+        "Your servers have the wrong size all the time. Use AWS Compute Optimizer."
+      ],
+      "similar": [
+        "S-elastic-load-balancing",
+        "S-compute-optimizer",
+        "S-ec2",
+        "S-cloudwatch"
+      ],
+      "clues": [
+        "\"elasticity\"",
+        "\"adjust capacity automatically\"",
+        "\"match demand\""
+      ]
+    },
+    {
+      "id": "S-cloudformation",
+      "objectiveIds": [
+        "3.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS CloudFormation",
+      "category": "Management and Governance",
+      "listStatus": "in-scope",
+      "purpose": "Creates AWS resources from a template file. This is called infrastructure as code.",
+      "whenToUse": [
+        "You need the same environment again and again, for example for test and production.",
+        "Changes to infrastructure must be written down and repeatable."
+      ],
+      "whenNotToUse": [
+        "Developers only want to deploy their application code. Use AWS Elastic Beanstalk.",
+        "End users should pick approved products from a list. Use AWS Service Catalog. It uses such templates."
+      ],
+      "similar": [
+        "S-elastic-beanstalk",
+        "S-service-catalog",
+        "S-cli"
+      ],
+      "clues": [
+        "\"infrastructure as code\"",
+        "\"template\"",
+        "\"repeatable deployments\"",
+        "\"stack\""
+      ]
+    },
+    {
+      "id": "S-cloudtrail",
+      "objectiveIds": [
+        "2.2.5",
+        "2.2.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+        "https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS CloudTrail",
+      "category": "Management and Governance",
+      "listStatus": "in-scope",
+      "purpose": "Records the actions in your account: who did what, when and from where. One feature, CloudTrail Lake, is closed to new customers.",
+      "whenToUse": [
+        "Somebody deleted a resource, and you must find out who.",
+        "An auditor wants a record of API calls."
+      ],
+      "whenNotToUse": [
+        "You want performance numbers and alarms. Use Amazon CloudWatch.",
+        "You want to know how a resource was configured last month. Use AWS Config."
+      ],
+      "similar": [
+        "S-cloudwatch",
+        "S-config",
+        "S-guardduty"
+      ],
+      "clues": [
+        "\"who did what\"",
+        "\"API calls\"",
+        "\"audit log\"",
+        "\"user activity\""
+      ]
+    },
+    {
+      "id": "S-cloudwatch",
+      "objectiveIds": [
+        "2.2.5",
+        "2.2.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon CloudWatch",
+      "category": "Management and Governance",
+      "listStatus": "in-scope",
+      "purpose": "Monitors resources and applications with metrics, logs, dashboards and alarms.",
+      "whenToUse": [
+        "You want an alarm when the CPU use of a server is too high.",
+        "You want to collect and search log files in one place."
+      ],
+      "whenNotToUse": [
+        "You want to know who made a change. Use AWS CloudTrail.",
+        "You want to know if a setting follows your rules. Use AWS Config."
+      ],
+      "similar": [
+        "S-cloudtrail",
+        "S-config",
+        "S-x-ray",
+        "S-health-dashboard"
+      ],
+      "clues": [
+        "\"metrics\"",
+        "\"alarms\"",
+        "\"monitor performance\"",
+        "\"CPU utilization\"",
+        "\"logs\""
+      ]
+    },
+    {
+      "id": "S-compute-optimizer",
+      "objectiveIds": [
+        "1.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Compute Optimizer",
+      "category": "Management and Governance",
+      "listStatus": "in-scope",
+      "purpose": "Looks at the real use of your resources and recommends a better type or size. It also finds idle resources.",
+      "whenToUse": [
+        "You think that your EC2 instances are too large and cost too much.",
+        "You want rightsizing advice based on real use, not guesses."
+      ],
+      "whenNotToUse": [
+        "Capacity must follow the demand during the day. Use AWS Auto Scaling.",
+        "You want advice on security and service limits too. Use AWS Trusted Advisor."
+      ],
+      "similar": [
+        "S-trusted-advisor",
+        "S-auto-scaling",
+        "S-cost-explorer"
+      ],
+      "clues": [
+        "\"rightsizing\"",
+        "\"over-provisioned\"",
+        "\"optimal instance type\"",
+        "\"idle resources\""
+      ]
+    },
+    {
+      "id": "S-config",
+      "objectiveIds": [
+        "2.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Config",
+      "category": "Management and Governance",
+      "listStatus": "in-scope",
+      "purpose": "Records how your resources are configured, keeps the history and checks it against rules.",
+      "whenToUse": [
+        "You must prove that all disks are encrypted, now and in the past.",
+        "You want to know when a security group was changed, and what it was before."
+      ],
+      "whenNotToUse": [
+        "You want to know which person made the change. Use AWS CloudTrail.",
+        "You want performance data. Use Amazon CloudWatch."
+      ],
+      "similar": [
+        "S-cloudtrail",
+        "S-cloudwatch",
+        "S-security-hub",
+        "S-control-tower"
+      ],
+      "clues": [
+        "\"configuration history\"",
+        "\"compliance rules\"",
+        "\"resource changes over time\"",
+        "\"noncompliant\""
+      ]
+    },
+    {
+      "id": "S-control-tower",
+      "objectiveIds": [
+        "2.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Control Tower",
+      "category": "Management and Governance",
+      "listStatus": "in-scope",
+      "purpose": "Sets up and governs many AWS accounts with best-practice rules. The ready environment is called a landing zone, and its rules are called controls or guardrails.",
+      "whenToUse": [
+        "A company starts with many accounts and wants a safe setup quickly.",
+        "Teams should get new accounts that already follow the company rules."
+      ],
+      "whenNotToUse": [
+        "You only want one bill and basic rules for your accounts. Use AWS Organizations. Control Tower works on top of it.",
+        "You only want to share one resource with other accounts. Use AWS Resource Access Manager."
+      ],
+      "similar": [
+        "S-organizations",
+        "S-service-catalog",
+        "S-ram",
+        "S-config"
+      ],
+      "clues": [
+        "\"landing zone\"",
+        "\"guardrails\"",
+        "\"multi-account environment\"",
+        "\"account factory\""
+      ]
+    },
+    {
+      "id": "S-health-dashboard",
+      "objectiveIds": [
+        "4.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Health Dashboard",
+      "category": "Management and Governance",
+      "listStatus": "in-scope",
+      "purpose": "Shows AWS events and planned changes that affect your own resources, and the health of AWS services. All customers can use it at no extra cost.",
+      "whenToUse": [
+        "You want to know if AWS has a problem that affects you.",
+        "You want to see planned maintenance for your resources."
+      ],
+      "whenNotToUse": [
+        "You want alarms about your own application. Use Amazon CloudWatch.",
+        "You want advice on cost and security. Use AWS Trusted Advisor.",
+        "Your tools should read the events by API. The AWS Health API needs Business Support+ or a higher plan."
+      ],
+      "similar": [
+        "S-trusted-advisor",
+        "S-cloudwatch",
+        "S-support"
+      ],
+      "clues": [
+        "\"AWS service events\"",
+        "\"planned maintenance\"",
+        "\"personalized view of service health\""
+      ]
+    },
+    {
+      "id": "S-license-manager",
+      "objectiveIds": [
+        "1.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/license-manager/latest/userguide/license-manager.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS License Manager",
+      "category": "Management and Governance",
+      "listStatus": "in-scope",
+      "purpose": "Counts and controls software licenses from vendors such as Microsoft, Oracle and SAP, on AWS and on-premises.",
+      "whenToUse": [
+        "You bring your own licenses and must not use more than you bought.",
+        "A software vendor announces a license audit."
+      ],
+      "whenNotToUse": [
+        "You want to buy software. Use AWS Marketplace.",
+        "Your license needs a physical server only for you. Use an EC2 Dedicated Host."
+      ],
+      "similar": [
+        "S-marketplace",
+        "S-ec2",
+        "S-compute-optimizer"
+      ],
+      "clues": [
+        "\"software licenses\"",
+        "\"Bring Your Own License (BYOL)\"",
+        "\"avoid license overage\""
+      ]
+    },
+    {
+      "id": "S-management-console",
+      "objectiveIds": [
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awsconsolehelpdocs/latest/gsg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Management Console",
+      "category": "Management and Governance",
+      "listStatus": "in-scope",
+      "purpose": "The website where you view and manage AWS services by hand.",
+      "whenToUse": [
+        "You learn a service or do a task once.",
+        "You want to see your resources and your bill in a browser."
+      ],
+      "whenNotToUse": [
+        "You repeat the same task often. Use the AWS CLI or AWS CloudFormation.",
+        "An application calls AWS. Use an AWS SDK."
+      ],
+      "similar": [
+        "S-cli",
+        "S-cloudformation",
+        "S-cloudshell"
+      ],
+      "clues": [
+        "\"web-based interface\"",
+        "\"graphical\"",
+        "\"one-time task\""
+      ]
+    },
+    {
+      "id": "S-organizations",
+      "objectiveIds": [
+        "4.2.3",
+        "4.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Organizations",
+      "category": "Management and Governance",
+      "listStatus": "in-scope",
+      "purpose": "Manages many AWS accounts together: one bill for all, groups of accounts, and policies that limit what accounts can do.",
+      "whenToUse": [
+        "A company has several accounts and wants one bill (consolidated billing).",
+        "A whole account must never use certain services. Service control policies (SCPs) do this."
+      ],
+      "whenNotToUse": [
+        "You want a ready, best-practice setup of accounts. Use AWS Control Tower.",
+        "You give permissions to single people. Use IAM or IAM Identity Center. An SCP only sets the limit."
+      ],
+      "similar": [
+        "S-control-tower",
+        "S-ram",
+        "S-iam",
+        "S-budgets"
+      ],
+      "clues": [
+        "\"consolidated billing\"",
+        "\"multiple accounts\"",
+        "\"service control policies (SCPs)\"",
+        "\"organizational units\""
+      ]
+    },
+    {
+      "id": "S-service-catalog",
+      "objectiveIds": [
+        "3.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/servicecatalog/latest/adminguide/introduction.html",
+        "https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Service Catalog",
+      "category": "Management and Governance",
+      "listStatus": "in-scope",
+      "purpose": "A catalog of approved products that your teams can start themselves. Its feature AppRegistry is closed to new customers, but the catalog is not.",
+      "whenToUse": [
+        "Teams should create resources alone, but only in versions that the company approved."
+      ],
+      "whenNotToUse": [
+        "You want software from other companies. Use AWS Marketplace.",
+        "You write the template yourself and run it directly. Use AWS CloudFormation."
+      ],
+      "similar": [
+        "S-cloudformation",
+        "S-marketplace",
+        "S-control-tower"
+      ],
+      "clues": [
+        "\"approved products\"",
+        "\"self-service\"",
+        "\"standardized\"",
+        "\"portfolio\""
+      ]
+    },
+    {
+      "id": "S-service-quotas",
+      "objectiveIds": [
+        "3.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/servicequotas/latest/userguide/intro.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Service Quotas",
+      "category": "Management and Governance",
+      "listStatus": "in-scope",
+      "purpose": "Shows the limits of AWS services in your account and takes requests to raise them. AWS calls these limits quotas.",
+      "whenToUse": [
+        "You plan a large launch and must know how many instances you may start.",
+        "You want to ask for a higher limit."
+      ],
+      "whenNotToUse": [
+        "You want a warning together with other best-practice checks. AWS Trusted Advisor also checks limits.",
+        "You want a limit on cost. Use AWS Budgets."
+      ],
+      "similar": [
+        "S-trusted-advisor",
+        "S-budgets",
+        "S-support"
+      ],
+      "clues": [
+        "\"increase a service limit\"",
+        "\"request a quota increase\""
+      ]
+    },
+    {
+      "id": "S-systems-manager",
+      "objectiveIds": [
+        "2.3.4",
+        "3.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html",
+        "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html",
+        "https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Systems Manager",
+      "category": "Management and Governance",
+      "listStatus": "in-scope",
+      "purpose": "Operates many servers from one place, on AWS and on-premises: patches, commands and inventory. Its Parameter Store keeps configuration values. Three features, Change Manager, Incident Manager and Application Manager, are closed to new customers.",
+      "whenToUse": [
+        "You must patch hundreds of servers or run a command on all of them.",
+        "An application needs settings that are not in the code (Parameter Store)."
+      ],
+      "whenNotToUse": [
+        "A database password must change automatically. Use AWS Secrets Manager.",
+        "You want to create the servers from a template. Use AWS CloudFormation."
+      ],
+      "similar": [
+        "S-secrets-manager",
+        "S-cloudformation",
+        "S-config",
+        "S-inspector"
+      ],
+      "clues": [
+        "\"patch many servers\"",
+        "\"run commands at scale\"",
+        "\"Parameter Store\"",
+        "\"hybrid servers\""
+      ]
+    },
+    {
+      "id": "S-trusted-advisor",
+      "objectiveIds": [
+        "4.3.4",
+        "2.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html",
+        "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Trusted Advisor",
+      "category": "Management and Governance",
+      "listStatus": "in-scope",
+      "purpose": "Checks your account against best practices and gives advice on cost, performance, security, fault tolerance, service limits and operations. Basic Support has only some of the checks. Business Support+ and higher plans have all.",
+      "whenToUse": [
+        "You want a list of unused resources that cost money.",
+        "You want quick hints on open ports, missing root MFA or limits that are nearly reached."
+      ],
+      "whenNotToUse": [
+        "You want to review the design of one workload with questions. Use the AWS Well-Architected Tool.",
+        "You want to know about AWS outages. Use the AWS Health Dashboard."
+      ],
+      "similar": [
+        "S-compute-optimizer",
+        "S-well-architected-tool",
+        "S-health-dashboard",
+        "S-service-quotas",
+        "S-inspector"
+      ],
+      "clues": [
+        "\"best-practice recommendations\"",
+        "\"close to a service limit\"",
+        "\"cost, security, and performance checks\""
+      ]
+    },
+    {
+      "id": "S-well-architected-tool",
+      "objectiveIds": [
+        "1.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/userguide/tool.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Well-Architected Tool",
+      "category": "Management and Governance",
+      "listStatus": "in-scope",
+      "purpose": "Reviews a workload with questions from the AWS Well-Architected Framework and lists the risks.",
+      "whenToUse": [
+        "An architect wants to compare a design with the six pillars.",
+        "You want to record decisions and follow improvements over time."
+      ],
+      "whenNotToUse": [
+        "You want automatic checks of the whole account. Use AWS Trusted Advisor.",
+        "You need compliance reports about AWS. Use AWS Artifact."
+      ],
+      "similar": [
+        "S-trusted-advisor",
+        "S-artifact"
+      ],
+      "clues": [
+        "\"review the architecture\"",
+        "\"workload review\"",
+        "\"six pillars\""
+      ]
+    },
+    {
+      "id": "S-application-discovery-service",
+      "objectiveIds": [
+        "1.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/application-discovery/latest/userguide/what-is-appdiscovery.html",
+        "https://docs.aws.amazon.com/migrationhub/latest/ug/migrationhub-availability-change.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Application Discovery Service",
+      "category": "Migration and Transfer",
+      "listStatus": "in-scope",
+      "purpose": "Collects data about your on-premises servers before a migration: configuration, use and connections. It is in the exam guide, but closed to new customers, and it retires on 31 March 2027.",
+      "whenToUse": [
+        "In a question: a company does not know which servers it has or how they depend on each other."
+      ],
+      "whenNotToUse": [
+        "You want to follow the progress of a migration. The exam answer is AWS Migration Hub.",
+        "You start a real project today. AWS recommends AWS Transform."
+      ],
+      "similar": [
+        "S-migration-hub",
+        "S-migration-evaluator",
+        "S-transform"
+      ],
+      "clues": [
+        "\"discover on-premises servers\"",
+        "\"dependencies\"",
+        "\"plan the migration\""
+      ]
+    },
+    {
+      "id": "S-application-migration-service",
+      "objectiveIds": [
+        "1.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/mgn/latest/ug/what-is-mgn.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Application Migration Service",
+      "category": "Migration and Transfer",
+      "listStatus": "in-scope",
+      "purpose": "Moves whole servers to AWS with little downtime and without changing the application. The current name is AWS Transform MGN, and the exam guide uses the old name.",
+      "whenToUse": [
+        "You want to rehost many physical or virtual servers. This is also called lift and shift."
+      ],
+      "whenNotToUse": [
+        "You move only a database. Use AWS DMS.",
+        "You want protection against a disaster, not a move. Use AWS Elastic Disaster Recovery."
+      ],
+      "similar": [
+        "S-dms",
+        "S-elastic-disaster-recovery",
+        "S-migration-hub"
+      ],
+      "clues": [
+        "\"rehost\"",
+        "\"lift and shift\"",
+        "\"migrate servers with minimal downtime\""
+      ]
+    },
+    {
+      "id": "S-dms",
+      "objectiveIds": [
+        "3.4.5",
+        "1.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html",
+        "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Database Migration Service (AWS DMS)",
+      "category": "Migration and Transfer",
+      "listStatus": "in-scope",
+      "purpose": "Moves databases to AWS, and can keep source and target in sync during the move. Its Fleet Advisor feature was shut down in May 2026.",
+      "whenToUse": [
+        "A database must move while users keep working.",
+        "You want to copy changes from one database to another all the time."
+      ],
+      "whenNotToUse": [
+        "The new database has a different engine. You also need schema conversion, for example with AWS SCT.",
+        "You move complete servers. Use AWS Application Migration Service."
+      ],
+      "similar": [
+        "S-sct",
+        "S-application-migration-service",
+        "S-glue"
+      ],
+      "clues": [
+        "\"migrate databases\"",
+        "\"minimal downtime\"",
+        "\"continuous replication\""
+      ]
+    },
+    {
+      "id": "S-migration-evaluator",
+      "objectiveIds": [
+        "1.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/migration-evaluator/",
+        "https://aws.amazon.com/migration-evaluator/faqs/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Migration Evaluator",
+      "category": "Migration and Transfer",
+      "listStatus": "in-scope",
+      "purpose": "Creates a business case for a move to AWS: it compares your present servers with the expected cost on AWS.",
+      "whenToUse": [
+        "Management wants numbers before it decides to migrate.",
+        "You want to compare your own licenses with included ones."
+      ],
+      "whenNotToUse": [
+        "You already decided and want to track the work. The exam answer is AWS Migration Hub.",
+        "You want the price of a new design. Use AWS Pricing Calculator."
+      ],
+      "similar": [
+        "S-application-discovery-service",
+        "S-migration-hub",
+        "S-cost-explorer"
+      ],
+      "clues": [
+        "\"business case for migration\"",
+        "\"projected cost on AWS\"",
+        "\"data-driven\""
+      ]
+    },
+    {
+      "id": "S-migration-hub",
+      "objectiveIds": [
+        "1.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/migrationhub/latest/ug/whatishub.html",
+        "https://docs.aws.amazon.com/migrationhub/latest/ug/migrationhub-availability-change.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Migration Hub",
+      "category": "Migration and Transfer",
+      "listStatus": "in-scope",
+      "purpose": "One place to plan migrations and follow their status across several tools. It is in the exam guide, but closed to new customers, and it retires on 31 March 2027.",
+      "whenToUse": [
+        "In a question: a company uses several migration tools and wants one view of the progress."
+      ],
+      "whenNotToUse": [
+        "You want to move the servers themselves. Use AWS Application Migration Service.",
+        "You start a real project today. AWS recommends AWS Transform."
+      ],
+      "similar": [
+        "S-application-discovery-service",
+        "S-application-migration-service",
+        "S-transform"
+      ],
+      "clues": [
+        "\"track migration progress\"",
+        "\"single place\"",
+        "\"central view of migrations\""
+      ]
+    },
+    {
+      "id": "S-sct",
+      "objectiveIds": [
+        "3.4.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html",
+        "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Schema Conversion Tool (AWS SCT)",
+      "category": "Migration and Transfer",
+      "listStatus": "in-scope",
+      "purpose": "Converts the structure and code of a database to a different engine, for example from Oracle to PostgreSQL. AWS DMS now also has this function built in, named DMS Schema Conversion.",
+      "whenToUse": [
+        "Source and target database use different engines."
+      ],
+      "whenNotToUse": [
+        "Source and target use the same engine. AWS DMS alone is enough.",
+        "You need to move the data itself. AWS SCT prepares the structure, and AWS DMS moves the data."
+      ],
+      "similar": [
+        "S-dms",
+        "S-aurora",
+        "S-rds"
+      ],
+      "clues": [
+        "\"convert the schema\"",
+        "\"different database engine\"",
+        "\"heterogeneous migration\""
+      ]
+    },
+    {
+      "id": "S-api-gateway",
+      "objectiveIds": [
+        "3.5.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon API Gateway",
+      "category": "Networking and Content Delivery",
+      "listStatus": "in-scope",
+      "purpose": "A managed front door for APIs. It receives requests from apps, controls access and passes them to your backend, for example AWS Lambda.",
+      "whenToUse": [
+        "A mobile app needs a safe way to call your backend.",
+        "You build an API without servers."
+      ],
+      "whenNotToUse": [
+        "You want to deliver images and pages quickly to the whole world. Use Amazon CloudFront.",
+        "You only spread traffic over servers. Use Elastic Load Balancing."
+      ],
+      "similar": [
+        "S-lambda",
+        "S-cloudfront",
+        "S-elastic-load-balancing"
+      ],
+      "clues": [
+        "\"create, publish, and secure APIs\"",
+        "\"REST API\"",
+        "\"WebSocket API\""
+      ]
+    },
+    {
+      "id": "S-cloudfront",
+      "objectiveIds": [
+        "3.5.5",
+        "3.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon CloudFront",
+      "category": "Networking and Content Delivery",
+      "listStatus": "in-scope",
+      "purpose": "Delivers web content from edge locations near the users and keeps copies there. This is called a content delivery network (CDN).",
+      "whenToUse": [
+        "Users in many countries load images, videos or web pages slowly.",
+        "You want fewer requests to reach your own servers."
+      ],
+      "whenNotToUse": [
+        "You need fixed IP addresses, or traffic that is not web traffic, such as games. Use AWS Global Accelerator.",
+        "You need a domain name. Use Amazon Route 53."
+      ],
+      "similar": [
+        "S-global-accelerator",
+        "S-route-53",
+        "S-s3",
+        "S-elasticache"
+      ],
+      "clues": [
+        "\"content delivery network (CDN)\"",
+        "\"cache content\"",
+        "\"edge locations\"",
+        "\"low latency for global users\""
+      ]
+    },
+    {
+      "id": "S-direct-connect",
+      "objectiveIds": [
+        "3.5.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Direct Connect",
+      "category": "Networking and Content Delivery",
+      "listStatus": "in-scope",
+      "purpose": "A private physical line between your network and AWS that does not use the public internet.",
+      "whenToUse": [
+        "You move large amounts of data all the time.",
+        "You need steady speed, or a rule says that traffic must not cross the internet."
+      ],
+      "whenNotToUse": [
+        "You need the connection within hours or at low cost. Use AWS Site-to-Site VPN.",
+        "Single employees connect from home. Use AWS Client VPN."
+      ],
+      "similar": [
+        "S-vpn",
+        "S-site-to-site-vpn",
+        "S-transit-gateway",
+        "S-privatelink",
+        "S-client-vpn"
+      ],
+      "clues": [
+        "\"dedicated private connection\"",
+        "\"consistent network performance\"",
+        "\"does not use the public internet\""
+      ]
+    },
+    {
+      "id": "S-global-accelerator",
+      "objectiveIds": [
+        "3.5.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Global Accelerator",
+      "category": "Networking and Content Delivery",
+      "listStatus": "in-scope",
+      "purpose": "Sends user traffic over the AWS network to the best healthy Region, through two fixed IP addresses. It does not keep copies of content.",
+      "whenToUse": [
+        "A game or voice application must be fast for users in all parts of the world.",
+        "Customers need fixed IP addresses for their firewall."
+      ],
+      "whenNotToUse": [
+        "You deliver files, images or video. Use Amazon CloudFront.",
+        "You choose a Region by domain name. Use Amazon Route 53."
+      ],
+      "similar": [
+        "S-cloudfront",
+        "S-route-53",
+        "S-elastic-load-balancing"
+      ],
+      "clues": [
+        "\"static IP addresses\"",
+        "\"AWS global network\"",
+        "\"TCP and UDP\"",
+        "\"fast regional failover\""
+      ]
+    },
+    {
+      "id": "S-privatelink",
+      "objectiveIds": [
+        "3.5.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS PrivateLink",
+      "category": "Networking and Content Delivery",
+      "listStatus": "in-scope",
+      "purpose": "Private access from your VPC to one service, without internet gateway, public IP address or VPN.",
+      "whenToUse": [
+        "Servers in a private subnet must reach an AWS service without the internet.",
+        "You use the service of another company privately from your VPC."
+      ],
+      "whenNotToUse": [
+        "You connect many complete networks. Use AWS Transit Gateway.",
+        "You connect your data center. Use AWS Direct Connect or AWS Site-to-Site VPN."
+      ],
+      "similar": [
+        "S-transit-gateway",
+        "S-direct-connect",
+        "S-vpc"
+      ],
+      "clues": [
+        "\"VPC endpoint\"",
+        "\"private access to a service\"",
+        "\"traffic does not go over the internet\""
+      ]
+    },
+    {
+      "id": "S-route-53",
+      "objectiveIds": [
+        "3.5.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Route 53",
+      "category": "Networking and Content Delivery",
+      "listStatus": "in-scope",
+      "purpose": "The DNS service of AWS. It turns names such as example.com into addresses, registers domains and checks if targets are healthy.",
+      "whenToUse": [
+        "You need a domain name for your website.",
+        "Users should go to another Region when the first one fails."
+      ],
+      "whenNotToUse": [
+        "You want to spread requests over servers inside one Region. Use Elastic Load Balancing.",
+        "You want to keep content near the users. Use Amazon CloudFront."
+      ],
+      "similar": [
+        "S-cloudfront",
+        "S-global-accelerator",
+        "S-elastic-load-balancing"
+      ],
+      "clues": [
+        "\"DNS\"",
+        "\"domain registration\"",
+        "\"health checks\"",
+        "\"route users to an endpoint\""
+      ]
+    },
+    {
+      "id": "S-transit-gateway",
+      "objectiveIds": [
+        "3.5.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Transit Gateway",
+      "category": "Networking and Content Delivery",
+      "listStatus": "in-scope",
+      "purpose": "A central hub that connects many VPCs and on-premises networks.",
+      "whenToUse": [
+        "You have many VPCs, and single connections between all of them are too much work.",
+        "Several offices and VPCs should connect through one point."
+      ],
+      "whenNotToUse": [
+        "You need private access to only one service. Use AWS PrivateLink.",
+        "You need the line from your data center itself. Use AWS Direct Connect or AWS Site-to-Site VPN, and attach it to the hub."
+      ],
+      "similar": [
+        "S-privatelink",
+        "S-direct-connect",
+        "S-site-to-site-vpn",
+        "S-vpc"
+      ],
+      "clues": [
+        "\"hub\"",
+        "\"connect many VPCs\"",
+        "\"simplify the network\""
+      ]
+    },
+    {
+      "id": "S-vpc",
+      "objectiveIds": [
+        "3.5.1",
+        "3.5.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Virtual Private Cloud (Amazon VPC)",
+      "category": "Networking and Content Delivery",
+      "listStatus": "in-scope",
+      "purpose": "Your own isolated network in AWS, with subnets, route tables, gateways and firewalls. The VPC itself has no extra charge, but some parts, such as NAT gateways, do.",
+      "whenToUse": [
+        "You run servers or databases and decide which ones the internet can reach.",
+        "You separate public web servers from private databases."
+      ],
+      "whenNotToUse": [
+        "You want to connect your office to this network. Add AWS Site-to-Site VPN or AWS Direct Connect.",
+        "You want to block harmful web requests such as SQL injection. Use AWS WAF."
+      ],
+      "similar": [
+        "S-privatelink",
+        "S-transit-gateway",
+        "S-site-to-site-vpn",
+        "S-waf"
+      ],
+      "clues": [
+        "\"isolated virtual network\"",
+        "\"subnets\"",
+        "\"internet gateway\"",
+        "\"security groups and network ACLs\""
+      ]
+    },
+    {
+      "id": "S-vpn",
+      "objectiveIds": [
+        "3.5.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpn-connections.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS VPN",
+      "category": "Networking and Content Delivery",
+      "listStatus": "in-scope",
+      "purpose": "The family name for encrypted connections to AWS over the internet. It has two main services: Site-to-Site VPN for networks and Client VPN for single users.",
+      "whenToUse": [
+        "You need an encrypted connection quickly, without a physical line."
+      ],
+      "whenNotToUse": [
+        "You need steady speed on a private line. Use AWS Direct Connect.",
+        "A question has both VPN types as options. Decide by who connects: a network or a person."
+      ],
+      "similar": [
+        "S-site-to-site-vpn",
+        "S-client-vpn",
+        "S-direct-connect"
+      ],
+      "clues": [
+        "\"encrypted tunnel\"",
+        "\"over the internet\""
+      ]
+    },
+    {
+      "id": "S-site-to-site-vpn",
+      "objectiveIds": [
+        "3.5.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Site-to-Site VPN",
+      "category": "Networking and Content Delivery",
+      "listStatus": "in-scope",
+      "purpose": "An encrypted connection over the internet between your office or data center network and your VPC.",
+      "whenToUse": [
+        "You need to connect a data center to AWS soon and at low cost.",
+        "You want a backup for AWS Direct Connect."
+      ],
+      "whenNotToUse": [
+        "Single people connect with their laptops. Use AWS Client VPN.",
+        "You need steady speed for a lot of data. Use AWS Direct Connect."
+      ],
+      "similar": [
+        "S-client-vpn",
+        "S-direct-connect",
+        "S-transit-gateway"
+      ],
+      "clues": [
+        "\"connect the on-premises network\"",
+        "\"IPsec\"",
+        "\"encrypted\"",
+        "\"quick to set up\""
+      ]
+    },
+    {
+      "id": "S-client-vpn",
+      "objectiveIds": [
+        "3.5.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Client VPN",
+      "category": "Networking and Content Delivery",
+      "listStatus": "in-scope",
+      "purpose": "Lets single users connect safely from their computer to AWS and to your on-premises network.",
+      "whenToUse": [
+        "Employees at home need private servers in your VPC."
+      ],
+      "whenNotToUse": [
+        "You connect a complete office network. Use AWS Site-to-Site VPN.",
+        "Users need a full desktop in the cloud. Use Amazon WorkSpaces."
+      ],
+      "similar": [
+        "S-site-to-site-vpn",
+        "S-direct-connect",
+        "S-workspaces"
+      ],
+      "clues": [
+        "\"remote employees\"",
+        "\"from any location\"",
+        "\"OpenVPN client\""
+      ]
+    },
+    {
+      "id": "S-artifact",
+      "objectiveIds": [
+        "2.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Artifact",
+      "category": "Security, Identity, and Compliance",
+      "listStatus": "in-scope",
+      "purpose": "Free downloads of AWS compliance reports, such as ISO, PCI and SOC. You can also accept agreements with AWS there.",
+      "whenToUse": [
+        "An auditor asks for proof of the security of AWS data centers.",
+        "You need an agreement with AWS, for example for health data."
+      ],
+      "whenNotToUse": [
+        "You must check your own resources. Use AWS Config or AWS Security Hub.",
+        "You want advice for your account. Use AWS Trusted Advisor."
+      ],
+      "similar": [
+        "S-config",
+        "S-trusted-advisor",
+        "S-security-hub"
+      ],
+      "clues": [
+        "\"compliance reports\"",
+        "\"SOC reports\"",
+        "\"PCI\"",
+        "\"on-demand download\"",
+        "\"agreements\""
+      ]
+    },
+    {
+      "id": "S-acm",
+      "objectiveIds": [
+        "2.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Certificate Manager (ACM)",
+      "category": "Security, Identity, and Compliance",
+      "listStatus": "in-scope",
+      "purpose": "Creates, stores and renews the SSL/TLS certificates that websites need for HTTPS. Public certificates have no extra charge.",
+      "whenToUse": [
+        "A website behind CloudFront or a load balancer needs HTTPS.",
+        "You do not want to renew certificates by hand."
+      ],
+      "whenNotToUse": [
+        "You need keys to encrypt stored data. Use AWS KMS.",
+        "You store passwords. Use AWS Secrets Manager."
+      ],
+      "similar": [
+        "S-kms",
+        "S-secrets-manager",
+        "S-cloudhsm"
+      ],
+      "clues": [
+        "\"SSL/TLS certificates\"",
+        "\"HTTPS\"",
+        "\"encryption in transit\"",
+        "\"renew automatically\""
+      ]
+    },
+    {
+      "id": "S-cloudhsm",
+      "objectiveIds": [
+        "2.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS CloudHSM",
+      "category": "Security, Identity, and Compliance",
+      "listStatus": "in-scope",
+      "purpose": "Hardware for encryption keys that only you use and control. HSM means hardware security module.",
+      "whenToUse": [
+        "A rule says that your keys must be on hardware that no other customer shares.",
+        "Only you, and not AWS, may control the keys."
+      ],
+      "whenNotToUse": [
+        "You want simple encryption that works with most AWS services. Use AWS KMS."
+      ],
+      "similar": [
+        "S-kms",
+        "S-acm",
+        "S-secrets-manager"
+      ],
+      "clues": [
+        "\"dedicated hardware\"",
+        "\"single-tenant HSM\"",
+        "\"full control of the keys\""
+      ]
+    },
+    {
+      "id": "S-cognito",
+      "objectiveIds": [
+        "2.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Cognito",
+      "category": "Security, Identity, and Compliance",
+      "listStatus": "in-scope",
+      "purpose": "Sign-up and sign-in for the users of your web and mobile apps, also with Google, Facebook or Apple.",
+      "whenToUse": [
+        "Customers of your app need user accounts.",
+        "Users should sign in with an account that they already have."
+      ],
+      "whenNotToUse": [
+        "Your employees need access to AWS accounts. Use AWS IAM Identity Center.",
+        "You control what an AWS administrator may do. Use IAM."
+      ],
+      "similar": [
+        "S-iam-identity-center",
+        "S-iam",
+        "S-directory-service"
+      ],
+      "clues": [
+        "\"sign-in for a mobile app\"",
+        "\"social login\"",
+        "\"user directory for customers\""
+      ]
+    },
+    {
+      "id": "S-detective",
+      "objectiveIds": [
+        "2.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Detective",
+      "category": "Security, Identity, and Compliance",
+      "listStatus": "in-scope",
+      "purpose": "Helps you to find the cause of a security problem. It connects log data and shows it as charts over time.",
+      "whenToUse": [
+        "GuardDuty reported something, and you want to know how it started and what else is affected."
+      ],
+      "whenNotToUse": [
+        "You want to discover threats in the first place. Use Amazon GuardDuty.",
+        "You want to find weak software. Use Amazon Inspector."
+      ],
+      "similar": [
+        "S-guardduty",
+        "S-security-hub",
+        "S-inspector",
+        "S-macie"
+      ],
+      "clues": [
+        "\"root cause\"",
+        "\"investigate\"",
+        "\"analyze security findings\""
+      ]
+    },
+    {
+      "id": "S-directory-service",
+      "objectiveIds": [
+        "2.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/what_is.html",
+        "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/simple-ad-availability-change.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Directory Service",
+      "category": "Security, Identity, and Compliance",
+      "listStatus": "in-scope",
+      "purpose": "Managed Microsoft Active Directory in AWS, or a connection to your own one. Active Directory is the user directory of many Windows companies. The small type Simple AD is closed to new customers.",
+      "whenToUse": [
+        "Windows servers on AWS must join an Active Directory.",
+        "Employees should use their existing company sign-in for services such as WorkSpaces."
+      ],
+      "whenNotToUse": [
+        "App customers need to sign in. Use Amazon Cognito.",
+        "Employees need one sign-in to several AWS accounts. Use AWS IAM Identity Center. It can use your directory."
+      ],
+      "similar": [
+        "S-iam-identity-center",
+        "S-cognito",
+        "S-iam"
+      ],
+      "clues": [
+        "\"Microsoft Active Directory\"",
+        "\"join a domain\"",
+        "\"LDAP\""
+      ]
+    },
+    {
+      "id": "S-firewall-manager",
+      "objectiveIds": [
+        "2.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/waf/latest/developerguide/fms-chapter.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Firewall Manager",
+      "category": "Security, Identity, and Compliance",
+      "listStatus": "in-scope",
+      "purpose": "Sets firewall and protection rules once for all accounts of an organization, for example WAF, Shield Advanced and security groups.",
+      "whenToUse": [
+        "A company has many accounts, and all must have the same WAF rules.",
+        "New resources must get the protection automatically."
+      ],
+      "whenNotToUse": [
+        "You protect only one website. Use AWS WAF directly.",
+        "You want to see security findings of all accounts. Use AWS Security Hub."
+      ],
+      "similar": [
+        "S-waf",
+        "S-shield",
+        "S-organizations",
+        "S-security-hub"
+      ],
+      "clues": [
+        "\"centrally manage firewall rules\"",
+        "\"across multiple accounts\"",
+        "\"AWS Organizations\""
+      ]
+    },
+    {
+      "id": "S-guardduty",
+      "objectiveIds": [
+        "2.4.1",
+        "2.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon GuardDuty",
+      "category": "Security, Identity, and Compliance",
+      "listStatus": "in-scope",
+      "purpose": "Watches your account all the time and reports threats, such as stolen credentials, crypto mining and malware.",
+      "whenToUse": [
+        "You want to know if somebody attacks or misuses your account.",
+        "You want detection without installing and running your own tools."
+      ],
+      "whenNotToUse": [
+        "You look for known weak points in software. Use Amazon Inspector.",
+        "You look for personal data in S3. Use Amazon Macie.",
+        "You want to block web attacks. Use AWS WAF. GuardDuty detects, it is not a firewall."
+      ],
+      "similar": [
+        "S-inspector",
+        "S-macie",
+        "S-detective",
+        "S-security-hub",
+        "S-waf"
+      ],
+      "clues": [
+        "\"threat detection\"",
+        "\"malicious activity\"",
+        "\"unusual behavior\"",
+        "\"continuously monitors\""
+      ]
+    },
+    {
+      "id": "S-iam",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Identity and Access Management (IAM)",
+      "category": "Security, Identity, and Compliance",
+      "listStatus": "in-scope",
+      "purpose": "Controls who can sign in to an AWS account and what they may do, with users, groups, roles and policies. It has no extra charge.",
+      "whenToUse": [
+        "An application on EC2 needs access to S3. Give it a role.",
+        "Each person should have only the permissions that the job needs (least privilege)."
+      ],
+      "whenNotToUse": [
+        "Many employees need access to several accounts. Use AWS IAM Identity Center.",
+        "Customers sign in to your app. Use Amazon Cognito."
+      ],
+      "similar": [
+        "S-iam-identity-center",
+        "S-cognito",
+        "S-organizations"
+      ],
+      "clues": [
+        "\"users, groups, roles, and policies\"",
+        "\"least privilege\"",
+        "\"permissions\"",
+        "\"MFA\""
+      ]
+    },
+    {
+      "id": "S-iam-identity-center",
+      "objectiveIds": [
+        "2.3.6",
+        "2.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS IAM Identity Center",
+      "category": "Security, Identity, and Compliance",
+      "listStatus": "in-scope",
+      "purpose": "One sign-in for employees to several AWS accounts and applications. The old name is AWS Single Sign-On.",
+      "whenToUse": [
+        "Employees work in many AWS accounts and want one login.",
+        "You already have a company directory and want to use it for AWS."
+      ],
+      "whenNotToUse": [
+        "The users are customers of your app. Use Amazon Cognito.",
+        "An AWS service needs permissions. Use an IAM role."
+      ],
+      "similar": [
+        "S-iam",
+        "S-cognito",
+        "S-directory-service"
+      ],
+      "clues": [
+        "\"single sign-on (SSO)\"",
+        "\"workforce users\"",
+        "\"multiple AWS accounts\"",
+        "\"identity provider\""
+      ]
+    },
+    {
+      "id": "S-inspector",
+      "objectiveIds": [
+        "2.2.3",
+        "3.5.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Inspector",
+      "category": "Security, Identity, and Compliance",
+      "listStatus": "in-scope",
+      "purpose": "Scans EC2 instances, container images and Lambda functions for known software flaws and for unintended network access.",
+      "whenToUse": [
+        "You want to know which servers miss a security patch.",
+        "New container images must be checked for vulnerabilities."
+      ],
+      "whenNotToUse": [
+        "You want to detect an attack that is happening. Use Amazon GuardDuty.",
+        "You want to install the patches. Use AWS Systems Manager."
+      ],
+      "similar": [
+        "S-guardduty",
+        "S-macie",
+        "S-security-hub",
+        "S-systems-manager"
+      ],
+      "clues": [
+        "\"software vulnerabilities\"",
+        "\"unintended network exposure\"",
+        "\"scan EC2 instances\""
+      ]
+    },
+    {
+      "id": "S-kms",
+      "objectiveIds": [
+        "2.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Key Management Service (AWS KMS)",
+      "category": "Security, Identity, and Compliance",
+      "listStatus": "in-scope",
+      "purpose": "Creates and controls encryption keys. Many AWS services use it to encrypt stored data.",
+      "whenToUse": [
+        "You want to encrypt data in S3, EBS or RDS and control who may use the key.",
+        "You want little work with keys."
+      ],
+      "whenNotToUse": [
+        "A rule demands hardware that only you use. Use AWS CloudHSM.",
+        "You need a certificate for HTTPS. Use AWS Certificate Manager.",
+        "You store a password. Use AWS Secrets Manager."
+      ],
+      "similar": [
+        "S-cloudhsm",
+        "S-acm",
+        "S-secrets-manager"
+      ],
+      "clues": [
+        "\"encryption keys\"",
+        "\"encryption at rest\"",
+        "\"managed keys\""
+      ]
+    },
+    {
+      "id": "S-macie",
+      "objectiveIds": [
+        "2.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Macie",
+      "category": "Security, Identity, and Compliance",
+      "listStatus": "in-scope",
+      "purpose": "Finds sensitive data, such as names and card numbers, in Amazon S3 with machine learning. It also warns about buckets that are open to the public.",
+      "whenToUse": [
+        "You must know which S3 buckets contain personal data."
+      ],
+      "whenNotToUse": [
+        "You look for attacks. Use Amazon GuardDuty.",
+        "You look for weak software. Use Amazon Inspector."
+      ],
+      "similar": [
+        "S-guardduty",
+        "S-inspector",
+        "S-detective",
+        "S-s3"
+      ],
+      "clues": [
+        "\"sensitive data in Amazon S3\"",
+        "\"personally identifiable information (PII)\"",
+        "\"discover and protect data\""
+      ]
+    },
+    {
+      "id": "S-ram",
+      "objectiveIds": [
+        "2.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/ram/latest/userguide/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Resource Access Manager (AWS RAM)",
+      "category": "Security, Identity, and Compliance",
+      "listStatus": "in-scope",
+      "purpose": "Shares a resource, for example a subnet or a transit gateway, with other AWS accounts, so that you create it only once. It has no extra charge.",
+      "whenToUse": [
+        "Several accounts must use the same resource, and you do not want copies."
+      ],
+      "whenNotToUse": [
+        "You give people permissions in an account. Use IAM.",
+        "You want to group accounts and pay one bill. Use AWS Organizations."
+      ],
+      "similar": [
+        "S-organizations",
+        "S-iam",
+        "S-control-tower",
+        "S-service-catalog"
+      ],
+      "clues": [
+        "\"share resources across accounts\"",
+        "\"create a resource once\""
+      ]
+    },
+    {
+      "id": "S-secrets-manager",
+      "objectiveIds": [
+        "2.3.4",
+        "2.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Secrets Manager",
+      "category": "Security, Identity, and Compliance",
+      "listStatus": "in-scope",
+      "purpose": "Stores passwords, API keys and other secrets, and can change them automatically. This change is called rotation.",
+      "whenToUse": [
+        "A database password must change regularly without changing the code.",
+        "Passwords must not be written in the source code."
+      ],
+      "whenNotToUse": [
+        "You store simple settings without rotation. Systems Manager Parameter Store has standard parameters at no extra charge.",
+        "You need encryption keys. Use AWS KMS."
+      ],
+      "similar": [
+        "S-systems-manager",
+        "S-kms",
+        "S-acm"
+      ],
+      "clues": [
+        "\"rotate automatically\"",
+        "\"database credentials\"",
+        "\"hard-coded credentials\"",
+        "\"API keys\""
+      ]
+    },
+    {
+      "id": "S-security-hub",
+      "objectiveIds": [
+        "2.2.3",
+        "2.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub-v2.html",
+        "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Security Hub",
+      "category": "Security, Identity, and Compliance",
+      "listStatus": "in-scope",
+      "purpose": "One place for the security findings of many AWS services and accounts. The checks against standards such as CIS and PCI DSS, which older courses teach under this name, are now a separate part: AWS Security Hub CSPM.",
+      "whenToUse": [
+        "You use GuardDuty, Inspector and Macie and want one list of all findings.",
+        "You want to check your accounts against a security standard (Security Hub CSPM)."
+      ],
+      "whenNotToUse": [
+        "You want to detect the threats. Use Amazon GuardDuty. Security Hub collects its findings.",
+        "You want to study one finding in depth. Use Amazon Detective."
+      ],
+      "similar": [
+        "S-guardduty",
+        "S-inspector",
+        "S-detective",
+        "S-config"
+      ],
+      "clues": [
+        "\"aggregate findings\"",
+        "\"single view of security\"",
+        "\"security standards checks\""
+      ]
+    },
+    {
+      "id": "S-shield",
+      "objectiveIds": [
+        "2.4.1",
+        "2.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html",
+        "https://docs.aws.amazon.com/waf/latest/developerguide/shield-chapter.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Shield",
+      "category": "Security, Identity, and Compliance",
+      "listStatus": "in-scope",
+      "purpose": "Protects against DDoS attacks, which flood a site with traffic. Shield Standard is automatic and free. Shield Advanced is a paid plan with more protection.",
+      "whenToUse": [
+        "Every customer: basic protection is already on.",
+        "An important public site needs stronger protection against attacks (Shield Advanced)."
+      ],
+      "whenNotToUse": [
+        "The attack is inside a web request, such as SQL injection. Use AWS WAF.",
+        "You want the same rules in many accounts. Add AWS Firewall Manager."
+      ],
+      "similar": [
+        "S-waf",
+        "S-firewall-manager",
+        "S-guardduty"
+      ],
+      "clues": [
+        "\"DDoS\"",
+        "\"flood of traffic\"",
+        "\"no additional cost (Standard)\""
+      ]
+    },
+    {
+      "id": "S-waf",
+      "objectiveIds": [
+        "2.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS WAF",
+      "category": "Security, Identity, and Compliance",
+      "listStatus": "in-scope",
+      "purpose": "A firewall for web applications. It checks HTTP requests and blocks bad ones, for example SQL injection or requests from certain IP addresses.",
+      "whenToUse": [
+        "A website behind CloudFront, a load balancer or API Gateway must be protected against web attacks.",
+        "You want to block or count requests by your own rules."
+      ],
+      "whenNotToUse": [
+        "The attack is a very large flood of network traffic. Use AWS Shield.",
+        "You control ports and addresses of an EC2 instance. Use a security group."
+      ],
+      "similar": [
+        "S-shield",
+        "S-firewall-manager",
+        "S-vpc",
+        "S-guardduty"
+      ],
+      "clues": [
+        "\"SQL injection\"",
+        "\"cross-site scripting\"",
+        "\"web application firewall\"",
+        "\"filter HTTP requests\""
+      ]
+    },
+    {
+      "id": "S-fargate",
+      "objectiveIds": [
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html",
+        "https://docs.aws.amazon.com/eks/latest/userguide/fargate.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Fargate",
+      "category": "Serverless",
+      "listStatus": "in-scope",
+      "purpose": "Runs containers without servers that you manage. It works together with Amazon ECS and Amazon EKS.",
+      "whenToUse": [
+        "You have containers and do not want to choose, patch or scale EC2 instances."
+      ],
+      "whenNotToUse": [
+        "You have only a short piece of code that reacts to an event. Use AWS Lambda.",
+        "You need control of the server under the containers. Run them on Amazon EC2."
+      ],
+      "similar": [
+        "S-lambda",
+        "S-ecs",
+        "S-eks",
+        "S-ec2"
+      ],
+      "clues": [
+        "\"serverless containers\"",
+        "\"run containers without managing servers\""
+      ]
+    },
+    {
+      "id": "S-lambda",
+      "objectiveIds": [
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
+        "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Lambda",
+      "category": "Serverless",
+      "listStatus": "in-scope",
+      "purpose": "Runs your code when an event happens, with no servers to manage. You pay only for what you use. One run of a normal function can take up to 30 minutes, and older courses say 15.",
+      "whenToUse": [
+        "A file arrives in S3, and a short task must start.",
+        "Requests come irregularly, and you do not want to pay for waiting servers."
+      ],
+      "whenNotToUse": [
+        "The work runs for hours. Use AWS Fargate, AWS Batch or Amazon EC2.",
+        "You need control of the operating system. Use Amazon EC2."
+      ],
+      "similar": [
+        "S-fargate",
+        "S-ec2",
+        "S-step-functions",
+        "S-batch"
+      ],
+      "clues": [
+        "\"serverless\"",
+        "\"run code without managing servers\"",
+        "\"in response to events\"",
+        "\"pay only when code runs\""
+      ]
+    },
+    {
+      "id": "S-backup",
+      "objectiveIds": [
+        "3.6.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Backup",
+      "category": "Storage",
+      "listStatus": "in-scope",
+      "purpose": "Plans and controls backups of many AWS services, and of on-premises systems, in one place.",
+      "whenToUse": [
+        "A company needs the same backup rules for EBS, RDS, DynamoDB and EFS.",
+        "You must prove that backups happen as planned."
+      ],
+      "whenNotToUse": [
+        "Whole servers must run again within minutes after a disaster. Use AWS Elastic Disaster Recovery.",
+        "On-premises applications need cloud storage for daily work. Use AWS Storage Gateway."
+      ],
+      "similar": [
+        "S-elastic-disaster-recovery",
+        "S-storage-gateway",
+        "S-ebs"
+      ],
+      "clues": [
+        "\"centralize backups\"",
+        "\"backup policy\"",
+        "\"across AWS services\""
+      ]
+    },
+    {
+      "id": "S-ebs",
+      "objectiveIds": [
+        "3.6.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Elastic Block Store (Amazon EBS)",
+      "category": "Storage",
+      "listStatus": "in-scope",
+      "purpose": "Disks for EC2 instances. This is block storage. The data stays when the instance stops, and a snapshot is a backup of a disk.",
+      "whenToUse": [
+        "A server needs a disk for its operating system or a database.",
+        "The data must survive a stop of the instance."
+      ],
+      "whenNotToUse": [
+        "Many servers must share the same files. Use Amazon EFS or Amazon FSx.",
+        "You store images, backups or documents for access by web address. Use Amazon S3.",
+        "You need very fast temporary space only. Use the EC2 instance store."
+      ],
+      "similar": [
+        "S-efs",
+        "S-s3",
+        "S-fsx",
+        "S-ec2"
+      ],
+      "clues": [
+        "\"block storage\"",
+        "\"volume attached to an EC2 instance\"",
+        "\"persistent\"",
+        "\"snapshot\""
+      ]
+    },
+    {
+      "id": "S-efs",
+      "objectiveIds": [
+        "3.6.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Elastic File System (Amazon EFS)",
+      "category": "Storage",
+      "listStatus": "in-scope",
+      "purpose": "A shared file system for Linux that grows and shrinks automatically. Many servers can use it at the same time.",
+      "whenToUse": [
+        "Several Linux servers, containers or functions need the same files.",
+        "You do not want to plan the storage size."
+      ],
+      "whenNotToUse": [
+        "Windows servers need a file share. Use Amazon FSx for Windows File Server.",
+        "One server needs its own disk. Use Amazon EBS."
+      ],
+      "similar": [
+        "S-fsx",
+        "S-ebs",
+        "S-s3",
+        "S-storage-gateway"
+      ],
+      "clues": [
+        "\"shared file system\"",
+        "\"NFS\"",
+        "\"Linux\"",
+        "\"multiple EC2 instances\"",
+        "\"grows automatically\""
+      ]
+    },
+    {
+      "id": "S-elastic-disaster-recovery",
+      "objectiveIds": [
+        "3.6.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/drs/latest/userguide/what-is-drs.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Elastic Disaster Recovery",
+      "category": "Storage",
+      "listStatus": "in-scope",
+      "purpose": "Copies servers to AWS all the time and starts them there after a disaster, within minutes.",
+      "whenToUse": [
+        "On-premises or cloud servers must run again quickly, with very little lost data.",
+        "You want to test the recovery without stopping the real system."
+      ],
+      "whenNotToUse": [
+        "You only need scheduled copies of data. Use AWS Backup.",
+        "You want to move servers to AWS for good. Use AWS Application Migration Service."
+      ],
+      "similar": [
+        "S-backup",
+        "S-application-migration-service",
+        "S-storage-gateway"
+      ],
+      "clues": [
+        "\"disaster recovery\"",
+        "\"continuous replication of servers\"",
+        "\"minimize downtime and data loss\""
+      ]
+    },
+    {
+      "id": "S-fsx",
+      "objectiveIds": [
+        "3.6.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html",
+        "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-out-of-scope-services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon FSx",
+      "category": "Storage",
+      "listStatus": "in-scope",
+      "purpose": "Managed file systems of well-known types: Windows File Server, NetApp ONTAP, OpenZFS and Lustre. The exam guide lists FSx for Lustre as out of scope.",
+      "whenToUse": [
+        "Windows applications need a shared drive with the SMB protocol.",
+        "You already use NetApp and want the same system on AWS."
+      ],
+      "whenNotToUse": [
+        "Linux servers need a simple shared file system that grows by itself. Use Amazon EFS.",
+        "One server needs a disk. Use Amazon EBS."
+      ],
+      "similar": [
+        "S-efs",
+        "S-ebs",
+        "S-storage-gateway"
+      ],
+      "clues": [
+        "\"Windows file server\"",
+        "\"SMB\"",
+        "\"Active Directory\"",
+        "\"NetApp ONTAP\""
+      ]
+    },
+    {
+      "id": "S-s3",
+      "objectiveIds": [
+        "3.6.1",
+        "3.6.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Simple Storage Service (Amazon S3)",
+      "category": "Storage",
+      "listStatus": "in-scope",
+      "purpose": "Object storage for any amount of data. An object is a file with its description, stored in a bucket.",
+      "whenToUse": [
+        "You store images, videos, backups, logs or data for analysis.",
+        "You host a static website."
+      ],
+      "whenNotToUse": [
+        "A server needs a disk. Use Amazon EBS.",
+        "Many servers need a normal shared file system. Use Amazon EFS or Amazon FSx."
+      ],
+      "similar": [
+        "S-ebs",
+        "S-efs",
+        "S-s3-glacier",
+        "S-storage-gateway"
+      ],
+      "clues": [
+        "\"object storage\"",
+        "\"bucket\"",
+        "\"unlimited storage\"",
+        "\"static website\"",
+        "\"data lake\""
+      ]
+    },
+    {
+      "id": "S-s3-glacier",
+      "objectiveIds": [
+        "3.6.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html",
+        "https://docs.aws.amazon.com/amazonglacier/latest/dev/introduction.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon S3 Glacier",
+      "category": "Storage",
+      "listStatus": "in-scope",
+      "purpose": "Cheap storage for archives. Today you use it as three S3 storage classes: Glacier Instant Retrieval, Glacier Flexible Retrieval and Glacier Deep Archive. The older separate service with vaults takes no new customers.",
+      "whenToUse": [
+        "You must keep records for years and nearly never read them.",
+        "Choose by speed: milliseconds (Instant Retrieval), minutes to hours (Flexible Retrieval), or 9 to 48 hours at the lowest price (Deep Archive)."
+      ],
+      "whenNotToUse": [
+        "You read the data often. Use S3 Standard.",
+        "You delete the data soon. The Glacier classes have a minimum storage time that you pay for."
+      ],
+      "similar": [
+        "S-s3",
+        "S-backup",
+        "S-storage-gateway"
+      ],
+      "clues": [
+        "\"archive\"",
+        "\"long-term retention\"",
+        "\"rarely accessed\"",
+        "\"lowest storage cost\""
+      ]
+    },
+    {
+      "id": "S-storage-gateway",
+      "objectiveIds": [
+        "3.6.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/storagegateway/latest/tgw/WhatIsStorageGateway.html",
+        "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html",
+        "https://docs.aws.amazon.com/storagegateway/latest/vgw/WhatIsStorageGateway.html",
+        "https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Storage Gateway",
+      "category": "Storage",
+      "listStatus": "in-scope",
+      "purpose": "Connects on-premises applications to storage on AWS and keeps often-used data in a local cache. The types are S3 File, Volume and Tape Gateway. A fourth type, FSx File Gateway, is closed to new customers.",
+      "whenToUse": [
+        "Applications stay on-premises but need more storage.",
+        "You want to replace physical backup tapes with cloud storage."
+      ],
+      "whenNotToUse": [
+        "You move data once. Use AWS DataSync.",
+        "Your servers already run in AWS. Use Amazon EFS, Amazon FSx or Amazon S3 directly."
+      ],
+      "similar": [
+        "S-s3",
+        "S-backup",
+        "S-datasync",
+        "S-outposts"
+      ],
+      "clues": [
+        "\"hybrid cloud storage\"",
+        "\"on-premises access to cloud storage\"",
+        "\"tape backup\"",
+        "\"local cache\""
+      ]
+    },
+    {
+      "id": "S-elastic-load-balancing",
+      "objectiveIds": [
+        "3.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Elastic Load Balancing",
+      "category": "Networking and Content Delivery",
+      "listStatus": "legacy-or-unlisted",
+      "purpose": "Spreads incoming traffic over healthy targets, such as EC2 instances and containers. It is not in the service list, but the exam guide asks for the purpose of load balancers.",
+      "whenToUse": [
+        "More than one server answers the same users, in one or more Availability Zones.",
+        "Users should not notice when one server fails. Health checks stop traffic to it."
+      ],
+      "whenNotToUse": [
+        "The number of servers must change with demand. That is Auto Scaling, and both work together.",
+        "Users must reach the right Region by name. Use Amazon Route 53."
+      ],
+      "similar": [
+        "S-auto-scaling",
+        "S-route-53",
+        "S-global-accelerator"
+      ],
+      "clues": [
+        "\"distribute incoming traffic\"",
+        "\"healthy targets\"",
+        "\"across multiple targets\""
+      ]
+    },
+    {
+      "id": "S-transform",
+      "objectiveIds": [
+        "1.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/transform/latest/userguide/what-is-service.html",
+        "https://docs.aws.amazon.com/migrationhub/latest/ug/migrationhub-availability-change.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Transform",
+      "category": "Migration and Transfer",
+      "listStatus": "legacy-or-unlisted",
+      "purpose": "AI agents that help to discover, plan, migrate and modernize servers and applications. AWS recommends it as the replacement for Migration Hub and Application Discovery Service.",
+      "whenToUse": [
+        "A real migration that starts today, for example from VMware or a mainframe."
+      ],
+      "whenNotToUse": [
+        "An exam question describes one place to track migrations. The exam guide still names AWS Migration Hub.",
+        "You move only a database. Use AWS DMS."
+      ],
+      "similar": [
+        "S-migration-hub",
+        "S-application-discovery-service",
+        "S-application-migration-service"
+      ],
+      "clues": [
+        "\"agentic AI for migration\"",
+        "\"modernize mainframe or .NET\""
+      ]
+    },
+    {
+      "id": "S-datasync",
+      "objectiveIds": [
+        "3.6.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS DataSync",
+      "category": "Migration and Transfer",
+      "listStatus": "legacy-or-unlisted",
+      "purpose": "Copies files and objects quickly over the network to, from and between AWS storage services.",
+      "whenToUse": [
+        "You move or copy file data from your data center to Amazon S3, Amazon EFS or Amazon FSx."
+      ],
+      "whenNotToUse": [
+        "On-premises applications must keep working with cloud storage every day. Use AWS Storage Gateway.",
+        "You move a database. Use AWS DMS."
+      ],
+      "similar": [
+        "S-storage-gateway",
+        "S-transfer-family",
+        "S-snow-family"
+      ],
+      "clues": [
+        "\"online data transfer\"",
+        "\"copy files to AWS storage\""
+      ]
+    },
+    {
+      "id": "S-transfer-family",
+      "objectiveIds": [
+        "3.6.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html",
+        "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-out-of-scope-services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Transfer Family",
+      "category": "Migration and Transfer",
+      "listStatus": "legacy-or-unlisted",
+      "purpose": "Managed file transfer into and out of Amazon S3 and Amazon EFS with protocols such as SFTP and FTPS. AWS lists it as out of scope for this exam.",
+      "whenToUse": [
+        "Business partners send you files by SFTP and cannot change their tools."
+      ],
+      "whenNotToUse": [
+        "You copy large amounts of your own data to AWS. Use AWS DataSync."
+      ],
+      "similar": [
+        "S-datasync",
+        "S-s3"
+      ],
+      "clues": [
+        "\"SFTP\"",
+        "\"FTPS\"",
+        "\"exchange files with partners\""
+      ]
+    },
+    {
+      "id": "S-snow-family",
+      "objectiveIds": [
+        "3.6.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html",
+        "https://docs.aws.amazon.com/snowball/latest/developer-guide/snowball-edge-availability-change.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Snow Family",
+      "category": "Migration and Transfer",
+      "listStatus": "legacy-or-unlisted",
+      "purpose": "Rugged devices that carried data to AWS by post: Snowball Edge, Snowblade and Snowmobile. AWS takes no new customers and lists all three as shut down.",
+      "whenToUse": [
+        "Never for new work. It is here because older courses teach it a lot, and you should recognize the name."
+      ],
+      "whenNotToUse": [
+        "You need to move data today. AWS points to AWS DataSync for online transfer and AWS Data Transfer Terminal for physical transfer.",
+        "You need AWS computing on your own site. AWS points to AWS Outposts."
+      ],
+      "similar": [
+        "S-datasync",
+        "S-outposts"
+      ],
+      "clues": [
+        "\"petabytes with a slow internet connection\"",
+        "\"ship a physical device\""
+      ]
+    },
+    {
+      "id": "S-codedeploy",
+      "objectiveIds": [
+        "3.8.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/codedeploy/latest/userguide/welcome.html",
+        "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-out-of-scope-services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS CodeDeploy",
+      "category": "Developer Tools",
+      "listStatus": "legacy-or-unlisted",
+      "purpose": "Automates the deployment of an application to EC2 instances, on-premises servers, Lambda or ECS. The service is current, but AWS lists it as out of scope for this exam.",
+      "whenToUse": [
+        "You must install a new version on many servers without downtime."
+      ],
+      "whenNotToUse": [
+        "You need to compile and test code. Use AWS CodeBuild.",
+        "You need to connect all steps of a release. Use AWS CodePipeline."
+      ],
+      "similar": [
+        "S-codebuild",
+        "S-codepipeline",
+        "S-elastic-beanstalk"
+      ],
+      "clues": [
+        "\"automate application deployments\""
+      ]
+    },
+    {
+      "id": "S-codecommit",
+      "objectiveIds": [
+        "3.8.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/codecommit/latest/userguide/welcome.html",
+        "https://aws.amazon.com/blogs/devops/aws-codecommit-returns-to-general-availability/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS CodeCommit",
+      "category": "Developer Tools",
+      "listStatus": "legacy-or-unlisted",
+      "purpose": "Private Git repositories, hosted by AWS. AWS stepped back from it in July 2024 and returned it to full availability in November 2025, so notes that call it closed are out of date.",
+      "whenToUse": [
+        "You want to keep source code in a private Git repository inside AWS."
+      ],
+      "whenNotToUse": [
+        "You need to build or release the code. Use AWS CodeBuild or AWS CodePipeline."
+      ],
+      "similar": [
+        "S-codebuild",
+        "S-codepipeline",
+        "S-codedeploy"
+      ],
+      "clues": [
+        "\"private Git repositories\"",
+        "\"version control\""
+      ]
+    },
+    {
+      "id": "S-opsworks",
+      "objectiveIds": [
+        "3.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS OpsWorks",
+      "category": "Management and Governance",
+      "listStatus": "legacy-or-unlisted",
+      "purpose": "Managed servers with the tools Chef and Puppet. AWS shut it down on 1 May 2024.",
+      "whenToUse": [
+        "Never for new work: the service no longer exists. Know the name only to rule it out."
+      ],
+      "whenNotToUse": [
+        "You want infrastructure as code. Use AWS CloudFormation.",
+        "You want to operate and patch many servers. Use AWS Systems Manager."
+      ],
+      "similar": [
+        "S-cloudformation",
+        "S-systems-manager"
+      ],
+      "clues": [
+        "\"Chef\"",
+        "\"Puppet\""
+      ]
+    },
+    {
+      "id": "S-cloudshell",
+      "objectiveIds": [
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cloudshell/latest/userguide/welcome.html",
+        "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-out-of-scope-services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS CloudShell",
+      "category": "Developer Tools",
+      "listStatus": "legacy-or-unlisted",
+      "purpose": "A command line in the browser, already signed in with your console identity. AWS lists it as out of scope for this exam.",
+      "whenToUse": [
+        "You want to run AWS CLI commands without installing anything."
+      ],
+      "whenNotToUse": [
+        "You run scripts on your own computer or server. Install the AWS CLI."
+      ],
+      "similar": [
+        "S-cli",
+        "S-management-console"
+      ],
+      "clues": [
+        "\"browser-based shell\"",
+        "\"pre-authenticated\""
+      ]
+    }
+  ]
 }
