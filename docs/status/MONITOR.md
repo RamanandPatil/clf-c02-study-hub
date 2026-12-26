@@ -1,6 +1,6 @@
 # MONITOR
 
-Status: built and tested on 26 December 2026. Not yet run on GitHub: the first run comes after the merge.
+Status: merged and live on 26 December 2026. Not yet run on GitHub: the first scheduled run is on Monday, 28 December 2026.
 
 ## Done
 
@@ -39,7 +39,7 @@ Status: built and tested on 26 December 2026. Not yet run on GitHub: the first r
 
 ## Requests
 
-- `CLAUDE.md` (shared file, so not changed here). The spec asks for this note there. Text to add under "Content": "`monitor/objective-map.json` does not repair itself when AWS adds a point. During `check-updates`, replace each `null` with the right objective ID."
+None open. The note about the map is in `CLAUDE.md` since 26 December 2026, as Ramanand agreed.
 
 ## Facts not verified
 
