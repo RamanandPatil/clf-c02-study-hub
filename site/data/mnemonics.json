@@ -1,6 +1,3277 @@
 {
   "schemaVersion": 1,
-  "complete": false,
-  "items": [],
-  "clueWords": []
+  "complete": true,
+  "items": [
+    {
+      "id": "MN-six-advantages",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
+        "https://aws.amazon.com/what-is-cloud-computing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "The six advantages of the cloud",
+      "hook": "\"**V**ery **S**mart **C**ats **A**lways **D**odge **G**arbage\"",
+      "explains": "**V**ariable expense instead of fixed expense, economies of **S**cale, stop guessing **C**apacity, speed and **A**gility, no **D**ata centers to run, go **G**lobal in minutes."
+    },
+    {
+      "id": "MN-zones-regions",
+      "objectiveIds": [
+        "1.1.2",
+        "3.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Zones or Regions?",
+      "hook": "\"Zones save you, Regions reach them\"",
+      "explains": "Several Availability Zones protect you when a data center fails. More Regions bring you close to more users."
+    },
+    {
+      "id": "MN-elastic-scalable",
+      "objectiveIds": [
+        "1.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Elastic or scalable?",
+      "hook": "\"The rubber band and the ladder\"",
+      "explains": "A rubber band stretches **and comes back**: elasticity follows demand up and down. A ladder gets longer when you add steps: scalability only means that the system can grow."
+    },
+    {
+      "id": "MN-six-pillars",
+      "objectiveIds": [
+        "1.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/operational-excellence.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/performance-efficiency.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "The six Well-Architected pillars",
+      "hook": "\"**O**ur **S**ister **R**eally **P**refers **C**heap **S**hoes\"",
+      "explains": "**O**perational excellence, **S**ecurity, **R**eliability, **P**erformance efficiency, **C**ost optimization, **S**ustainability."
+    },
+    {
+      "id": "MN-follow-the-to",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-understanding-tradeoffs.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Find the right pillar",
+      "hook": "\"Follow the **to**\"",
+      "explains": "The words after \"to\" name the pillar. To recover: reliability. To answer faster: performance efficiency. To save money: cost optimization. To use less energy: sustainability."
+    },
+    {
+      "id": "MN-caf-perspectives",
+      "objectiveIds": [
+        "1.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/accelerating-business-outcomes.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "The six AWS CAF perspectives",
+      "hook": "\"**B**ig **P**eople **G**overn **P**latforms **S**afely **O**vernight\"",
+      "explains": "**B**usiness, **P**eople, **G**overnance, **P**latform, **S**ecurity, **O**perations."
+    },
+    {
+      "id": "MN-pillars-perspectives",
+      "objectiveIds": [
+        "1.3.1",
+        "1.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/welcome.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Pillars or perspectives?",
+      "hook": "\"A **pillar** holds one building. A **perspective** looks at the whole city\"",
+      "explains": "The Well-Architected Framework has six pillars for one workload. The Cloud Adoption Framework has six perspectives for the whole organization."
+    },
+    {
+      "id": "MN-seven-rs",
+      "objectiveIds": [
+        "1.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html",
+        "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "The seven migration strategies",
+      "hook": "\"Moving house\"",
+      "explains": "**Retire:** throw it away. **Retain:** leave it with your parents. **Rehost:** carry the sofa as it is. **Relocate:** move the mobile home. **Replatform:** put new legs on the sofa. **Repurchase:** buy a new one. **Refactor:** build your own."
+    },
+    {
+      "id": "MN-migration-tools",
+      "objectiveIds": [
+        "1.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/mgn/latest/ug/what-is-application-migration-service.html",
+        "https://docs.aws.amazon.com/transform/latest/userguide/what-is-service.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "The migration resources in order",
+      "hook": "\"**E**very **D**etective **M**oves **H**ome\"",
+      "explains": "**E**valuator: is it worth it? **D**iscovery Service: what do we have? **M**igration Service: move it. **H**ub: see everything in one place. The exam guide names all four, but Discovery Service and Migration Hub are closed to new customers."
+    },
+    {
+      "id": "MN-capex-opex",
+      "objectiveIds": [
+        "1.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
+        "https://aws.amazon.com/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "CapEx or OpEx?",
+      "hook": "\"**Cap**ture it or **op**erate it\"",
+      "explains": "Capital expense: you buy a thing and own it for years. Operating expense: you pay while you use it."
+    },
+    {
+      "id": "MN-tco-iceberg",
+      "objectiveIds": [
+        "1.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/migration-and-modernization/unleashing-the-power-of-the-cloud-with-the-aws-cloud-value-framework-cvf-cost-savings-2-7/",
+        "https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "What belongs to the total cost of ownership?",
+      "hook": "\"The iceberg and the four **P**s\"",
+      "explains": "You see the server price. Under the water are **P**ower, **P**lace, **P**eople and s**P**are capacity."
+    },
+    {
+      "id": "MN-of-or-in",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Who is responsible?",
+      "hook": "\"**Of** is Amazon's **o**ffice, **in** is what **I** put in\"",
+      "explains": "Security **of** the cloud is the job of AWS. Security **in** the cloud is your job."
+    },
+    {
+      "id": "MN-dags",
+      "objectiveIds": [
+        "2.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html",
+        "https://aws.amazon.com/compliance/shared-responsibility-model/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "What the customer always checks",
+      "hook": "\"Keep your **DAGS** on a lead\"",
+      "explains": "**D**ata, **A**ccess, **G**uest operating system, **S**ettings. Only the G goes to AWS when the service is managed."
+    },
+    {
+      "id": "MN-touch-test",
+      "objectiveIds": [
+        "2.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/data-center/controls/",
+        "https://aws.amazon.com/compliance/shared-responsibility-model/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "The touch test",
+      "hook": "\"If you must **touch** it, AWS does it\"",
+      "explains": "A task on real hardware, doors or cables in a data center always belongs to AWS."
+    },
+    {
+      "id": "MN-pca",
+      "objectiveIds": [
+        "2.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "The three shared controls",
+      "hook": "\"**P**atients **C**an **A**sk: whose layer is it?\"",
+      "explains": "**P**atch management, **C**onfiguration management, **A**wareness and training. Both sides do them, each on its own layer."
+    },
+    {
+      "id": "MN-burglary",
+      "objectiveIds": [
+        "2.4.1",
+        "2.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
+        "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "The security services",
+      "hook": "\"The night of the burglary\"",
+      "explains": "**Inspector** finds the open window. **GuardDuty** sees the burglar. **Shield** holds back the crowd. **Macie** finds the jewels on the table. **Detective** comes the next day. **Security Hub** is the room with all screens."
+    },
+    {
+      "id": "MN-watch-trail-config",
+      "objectiveIds": [
+        "2.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
+        "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "CloudWatch, CloudTrail or Config?",
+      "hook": "\"**Watch** the health, follow the **trail** of the person, check the **config** of the thing\"",
+      "explains": "CloudWatch measures. CloudTrail records who did what. Config keeps the settings and their history."
+    },
+    {
+      "id": "MN-compliance-letters",
+      "objectiveIds": [
+        "2.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/data-privacy-faq/",
+        "https://aws.amazon.com/compliance/hipaa-compliance/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Which rule for which case?",
+      "hook": "\"**P**ay with **P**CI, **h**eal with **H**IPAA, **g**uard Europe with **G**DPR, **fed**eral is **Fed**RAMP\"",
+      "explains": "PCI DSS is for card payments, HIPAA for US health data, GDPR for personal data of people in the EU, FedRAMP for US federal agencies."
+    },
+    {
+      "id": "MN-keys-certs",
+      "objectiveIds": [
+        "2.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html",
+        "https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "KMS, CloudHSM or ACM?",
+      "hook": "\"**K** keeps **K**eys, **C** keeps **C**ertificates, **HSM** is **H**ardware **S**olely **M**ine\"",
+      "explains": "AWS KMS manages keys. AWS Certificate Manager manages certificates. AWS CloudHSM gives you your own hardware for keys."
+    },
+    {
+      "id": "MN-iam-office",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "User, group, role, policy",
+      "hook": "\"The badge, the department, the visitor vest, the list of doors\"",
+      "explains": "A user has a badge. A group is the department on it. A role is a vest that you wear for a time and give back. A policy says which doors open."
+    },
+    {
+      "id": "MN-root-club",
+      "objectiveIds": [
+        "2.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/control-access-billing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Tasks for the root user",
+      "hook": "\"Only in the **CLUB**\"",
+      "explains": "**C**lose the account, **L**ockout repair, **U**pdate the root email or password, **B**illing access for IAM. For everything else, think of an administrator first."
+    },
+    {
+      "id": "MN-master-key",
+      "objectiveIds": [
+        "2.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Protecting the root user",
+      "hook": "\"Two locks, no copies, one alarm\"",
+      "explains": "Two locks: password and MFA. No copies: no access keys. One alarm: tell me when somebody uses it."
+    },
+    {
+      "id": "MN-three-cs",
+      "objectiveIds": [
+        "2.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/what_is.html",
+        "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/simple-ad-availability-change.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Which identity service?",
+      "hook": "\"**C**enter for **c**olleagues, **C**ognito for **c**ustomers, **D**irectory for **d**omains\"",
+      "explains": "IAM Identity Center is for employees. Amazon Cognito is for app users. AWS Directory Service is for Microsoft Active Directory."
+    },
+    {
+      "id": "MN-once-twice",
+      "objectiveIds": [
+        "3.1.2",
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/accessing-aws-services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Console or template?",
+      "hook": "\"Once: click. Twice: code. For everyone: catalog\"",
+      "explains": "One task: use the console. Repeated environments: AWS CloudFormation. Approved products for many teams: AWS Service Catalog."
+    },
+    {
+      "id": "MN-four-reasons-region",
+      "objectiveIds": [
+        "3.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/business-continuity-plan-bcp.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Why a second Region?",
+      "hook": "\"**D**on't **B**uy **L**azy **S**ofas\"",
+      "explains": "**D**isaster recovery, **B**usiness continuity, **L**ow latency, data **S**overeignty."
+    },
+    {
+      "id": "MN-rto-rpo",
+      "objectiveIds": [
+        "3.2.3",
+        "3.6.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+        "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "RTO or RPO?",
+      "hook": "\"R**T**O is **T**ime, R**P**O is the **P**hoto\"",
+      "explains": "RTO: how long until it works again. RPO: how old is the last photo of your data, so how much you lose."
+    },
+    {
+      "id": "MN-ec2-families",
+      "objectiveIds": [
+        "3.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/ec2/instance-types/",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "The EC2 instance families",
+      "hook": "\"**G**ood **C**ooks **M**ake **S**uper **A**pples\"",
+      "explains": "**G**eneral purpose, **C**ompute optimized, **M**emory optimized, **S**torage optimized, **A**ccelerated computing."
+    },
+    {
+      "id": "MN-containers",
+      "objectiveIds": [
+        "3.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-container-service.html",
+        "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "ECR, ECS or EKS?",
+      "hook": "\"**R** is the **R**egistry, **S** is **S**imple, **K** is **K**ubernetes\"",
+      "explains": "ECR stores the images. ECS manages containers the simple AWS way. EKS manages them with Kubernetes."
+    },
+    {
+      "id": "MN-scale-or-spread",
+      "objectiveIds": [
+        "3.3.4",
+        "3.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Auto scaling or load balancer?",
+      "hook": "\"The accordion and the host\"",
+      "explains": "Auto scaling is an accordion: it makes the group bigger or smaller. A load balancer is the host at a restaurant door: it leads each guest to a free table."
+    },
+    {
+      "id": "MN-spare-tire",
+      "objectiveIds": [
+        "3.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Multi-AZ or read replica?",
+      "hook": "\"Spare tire, extra cashier\"",
+      "explains": "Multi-AZ is a spare tire for a failure: availability. A read replica is an extra cashier who works every day: read performance."
+    },
+    {
+      "id": "MN-nosql-trio",
+      "objectiveIds": [
+        "3.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/documentdb/latest/devguide/what-is.html",
+        "https://docs.aws.amazon.com/neptune/latest/userguide/intro.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "The NoSQL databases",
+      "hook": "\"**D**ynamo by key, **Doc** for Mongo, **Neptune** has rings\"",
+      "explains": "DynamoDB finds data by a key. DocumentDB works with MongoDB code. Neptune follows connections, like rings."
+    },
+    {
+      "id": "MN-s-then-d",
+      "objectiveIds": [
+        "3.4.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html",
+        "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Introduction.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "SCT and DMS",
+      "hook": "\"New engine: first **S**, then **D**. Same engine: only **D**\"",
+      "explains": "**S**CT converts the **S**tructure. **D**MS moves the **D**ata."
+    },
+    {
+      "id": "MN-doorman",
+      "objectiveIds": [
+        "3.5.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Security group or network ACL?",
+      "hook": "\"The doorman remembers, the guard has a list\"",
+      "explains": "A security group stands at the server and is stateful: it remembers you. A network ACL stands at the subnet, checks its list each time, and can say no."
+    },
+    {
+      "id": "MN-connections",
+      "objectiveIds": [
+        "3.5.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/directconnect/latest/UserGuide/encryption-in-transit.html",
+        "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Ways to connect to AWS",
+      "hook": "\"Armored car, railway, station, private door\"",
+      "explains": "VPN: an armored car on the public road. Direct Connect: your own railway. Transit Gateway: the central station. PrivateLink: a private door to one shop."
+    },
+    {
+      "id": "MN-storage-three",
+      "objectiveIds": [
+        "3.6.1",
+        "3.6.3",
+        "3.6.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+        "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html",
+        "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Object, block or file?",
+      "hook": "\"The coat check, the desk drawer, the shared shelf\"",
+      "explains": "Object storage (S3): hand in the whole coat and get a ticket. Block storage (EBS): your own drawer at one desk. File storage (EFS, FSx): a shelf that everybody uses."
+    },
+    {
+      "id": "MN-ice",
+      "objectiveIds": [
+        "3.6.2",
+        "4.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+        "https://aws.amazon.com/s3/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "S3 storage classes",
+      "hook": "\"Colder is cheaper to keep and dearer to touch\"",
+      "explains": "The deeper you go into the Glacier classes, the less you pay to store, and the more time or money it takes to read."
+    },
+    {
+      "id": "MN-gateway-fvt",
+      "objectiveIds": [
+        "3.6.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/storagegateway/latest/vgw/WhatIsStorageGateway.html",
+        "https://docs.aws.amazon.com/storagegateway/latest/tgw/WhatIsStorageGateway.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Storage Gateway types",
+      "hook": "\"**F**ive **V**ery **T**all gates\"",
+      "explains": "**F**ile Gateway, **V**olume Gateway, **T**ape Gateway."
+    },
+    {
+      "id": "MN-ai-office",
+      "objectiveIds": [
+        "3.7.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/textract/latest/dg/what-is.html",
+        "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "The seven AI services",
+      "hook": "\"The office of seven\"",
+      "explains": "**Polly** the parrot speaks. **Transcribe** writes down speech. **Translate** is the interpreter. **Textract** takes text out of paper. **Rekognition** recognizes faces. **Comprehend** understands the mood. **Lex** talks at the front desk."
+    },
+    {
+      "id": "MN-data-river",
+      "objectiveIds": [
+        "3.7.3",
+        "3.7.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/athena/latest/ug/what-is.html",
+        "https://aws.amazon.com/kinesis/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "The analytics services",
+      "hook": "\"Catch, glue, ask, show\"",
+      "explains": "**Kinesis** catches the stream. **Glue** cleans and joins. **Athena** asks questions about files in S3. **Quick** shows the picture."
+    },
+    {
+      "id": "MN-messages",
+      "objectiveIds": [
+        "3.8.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html",
+        "https://docs.aws.amazon.com/step-functions/latest/dg/use-cases.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "SQS, SNS, EventBridge, Step Functions",
+      "hook": "\"**Q**ueue, **N**otify, sort, step\"",
+      "explains": "S**Q**S: messages wait in a **q**ueue. S**N**S: **n**otify many now. EventBridge: sort events by rules. Step Functions: one step after the other."
+    },
+    {
+      "id": "MN-spot-plans-hosts",
+      "objectiveIds": [
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html",
+        "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "EC2 purchasing options",
+      "hook": "\"Spot can stop. Plans are promises. Hosts have sockets\"",
+      "explains": "Interruption: Spot. Commitment: Savings Plans or Reserved Instances. Licenses per socket or core: Dedicated Hosts. None of these: On-Demand."
+    },
+    {
+      "id": "MN-standard-convertible",
+      "objectiveIds": [
+        "4.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-types.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-scope.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "The two Reserved Instance classes",
+      "hook": "\"**S**tandard **s**ells, **c**onvertible **c**onverts\"",
+      "explains": "You can sell a Standard Reserved Instance, but not exchange it. You can exchange a Convertible one, but not sell it."
+    },
+    {
+      "id": "MN-in-out-across",
+      "objectiveIds": [
+        "4.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/architecture/overview-of-data-transfer-costs-for-common-architectures/",
+        "https://aws.amazon.com/ec2/pricing/on-demand/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Data transfer costs",
+      "hook": "\"In is free, out has a fee, across has a cost\"",
+      "explains": "From the internet to AWS: free. From AWS to the internet: charged. Between Regions: charged."
+    },
+    {
+      "id": "MN-beeps-explores",
+      "objectiveIds": [
+        "4.2.1",
+        "4.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html",
+        "https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "The cost tools",
+      "hook": "\"**C**alculate before, **b**eep during, **e**xplore after\"",
+      "explains": "Pricing **C**alculator for plans, **B**udgets for alerts, Cost **E**xplorer for graphs of the past."
+    },
+    {
+      "id": "MN-tag-turn-track",
+      "objectiveIds": [
+        "4.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-allocation-backfill.html",
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Cost allocation tags",
+      "hook": "\"Tag, turn on, track\"",
+      "explains": "Put the tag on the resource. **Turn it on** in the billing console. Then track costs in the reports. A missing second T is why a report is empty."
+    },
+    {
+      "id": "MN-thirty-fifteen-five",
+      "objectiveIds": [
+        "4.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/premiumsupport/plans/unified-operations/",
+        "https://aws.amazon.com/premiumsupport/plans/business-plus/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Support response times",
+      "hook": "\"30, 15, 5\"",
+      "explains": "The fastest answer for critical systems: Business Support+ under **30** minutes, Enterprise **15** minutes, Unified Operations **5** minutes."
+    },
+    {
+      "id": "MN-support-ladder",
+      "objectiveIds": [
+        "4.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/premiumsupport/plans/unified-operations/",
+        "https://aws.amazon.com/premiumsupport/plans/business-plus/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "The four support plans",
+      "hook": "\"**B**ring **B**etter **E**xperts **U**p\"",
+      "explains": "From free to most expensive: **B**asic, **B**usiness Support+, **E**nterprise Support, **U**nified Operations."
+    },
+    {
+      "id": "MN-plan-find-ask",
+      "objectiveIds": [
+        "4.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/about-aws/whats-new/2023/03/aws-re-post-includes-knowledge-center-articles/",
+        "https://aws.amazon.com/about-aws/whats-new/2021/12/aws-repost-community-question-answer-service/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Three free technical resources",
+      "hook": "\"**Plan** it, **find** it, **ask** it\"",
+      "explains": "Plan with AWS Prescriptive Guidance. Find the answer in the Knowledge Center. Ask your own question on AWS re:Post."
+    },
+    {
+      "id": "MN-sell-build-run",
+      "objectiveIds": [
+        "4.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/partners/services-tiers/",
+        "https://aws.amazon.com/professional-services/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Types of AWS Partners",
+      "hook": "\"**ISV** sells it, **SI** builds it, **MSP** runs it\"",
+      "explains": "An independent software vendor sells a product. A system integrator does a project. A managed service provider runs your systems."
+    },
+    {
+      "id": "MN-ted",
+      "objectiveIds": [
+        "4.3.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/partners/training/",
+        "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Benefits for AWS Partners",
+      "hook": "\"Partners get **T.E.D.**\"",
+      "explains": "**T**raining and certification, **E**vents, volume **D**iscounts."
+    },
+    {
+      "id": "MN-advise-perform-solve",
+      "objectiveIds": [
+        "4.3.9"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/professional-services/",
+        "https://aws.amazon.com/blogs/training-and-certification/engaging-a-solutions-architect/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Who at AWS helps with what?",
+      "hook": "\"**A**rchitects **a**dvise, **P**rofessionals **p**erform, **S**upport **s**olves\"",
+      "explains": "Solutions architects advise on design. Professional Services does projects for a fee. AWS Support solves technical problems."
+    },
+    {
+      "id": "MN-bad-neighbour",
+      "objectiveIds": [
+        "4.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/abuse-signal/latest/userguide/what-is-service.html",
+        "https://aws.amazon.com/security/vulnerability-reporting/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Abuse of AWS resources",
+      "hook": "\"Bad neighbor? Tell the landlord\"",
+      "explains": "AWS is the landlord. The AWS Trust and Safety team handles reports about spam, attacks and other abuse from AWS resources."
+    }
+  ],
+  "clueWords": [
+    {
+      "id": "CW-no-large-payment-before-we-start",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is-cloud-computing/",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/what-is-cloud-computing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"No large payment before we start\"",
+      "answer": "Trade fixed expense for variable expense",
+      "why": "You pay when you use, not before."
+    },
+    {
+      "id": "CW-aws-prices-are-low-because-so-many",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is-cloud-computing/",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/what-is-cloud-computing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"AWS prices are low because so many customers share the costs\"",
+      "answer": "Economies of scale",
+      "why": "Huge total volume makes each unit cheaper."
+    },
+    {
+      "id": "CW-we-never-know-how-many-servers-to",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is-cloud-computing/",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/what-is-cloud-computing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"We never know how many servers to buy\"",
+      "answer": "Stop guessing capacity",
+      "why": "You scale with demand and do not plan years ahead."
+    },
+    {
+      "id": "CW-a-test-server-in-minutes-not-weeks",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is-cloud-computing/",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/what-is-cloud-computing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"A test server in minutes, not weeks\"",
+      "answer": "Increase speed and agility",
+      "why": "Quick access to resources lets teams try more ideas."
+    },
+    {
+      "id": "CW-open-in-a-new-country-next-week",
+      "objectiveIds": [
+        "1.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/about-aws/global-infrastructure/",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Open in a new country next week\"",
+      "answer": "Go global in minutes",
+      "why": "The AWS Regions are already there."
+    },
+    {
+      "id": "CW-more-servers-at-noon-fewer-at-night",
+      "objectiveIds": [
+        "1.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/concepts.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"More servers at noon, fewer at night\"",
+      "answer": "Elasticity",
+      "why": "Capacity follows demand in both directions."
+    },
+    {
+      "id": "CW-a-part-fails-and-nobody-notices-anything",
+      "objectiveIds": [
+        "1.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/availability-and-beyond-improving-resilience/fault-tolerance-and-fault-isolation.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"A part fails, and nobody notices anything\"",
+      "answer": "Fault tolerance",
+      "why": "It is stronger than high availability, which allows a short interruption."
+    },
+    {
+      "id": "CW-reachable-almost-all-the-time",
+      "objectiveIds": [
+        "1.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/availability-and-beyond-improving-resilience/fault-tolerance-and-fault-isolation.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Reachable almost all the time\"",
+      "answer": "High availability",
+      "why": "Usually with at least two Availability Zones."
+    },
+    {
+      "id": "CW-review-one-workload-with-questions-from-aws",
+      "objectiveIds": [
+        "1.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/userguide/tool.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Review one workload with questions from AWS\"",
+      "answer": "AWS Well-Architected Tool",
+      "why": "It is free, and you answer the questions yourself."
+    },
+    {
+      "id": "CW-break-something-on-purpose-to-practice-the",
+      "objectiveIds": [
+        "1.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/design-principles.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Break something on purpose to practice the response\"",
+      "answer": "Improve through game days",
+      "why": "This is one of the six general design principles."
+    },
+    {
+      "id": "CW-small-reversible-changes-and-runbooks",
+      "objectiveIds": [
+        "1.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/operational-excellence.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Small, reversible changes and runbooks\"",
+      "answer": "Operational excellence",
+      "why": "It is about running and improving the system."
+    },
+    {
+      "id": "CW-test-the-restore-of-the-backup",
+      "objectiveIds": [
+        "1.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Test the restore of the backup\"",
+      "answer": "Reliability",
+      "why": "Recovery belongs to reliability, not to security."
+    },
+    {
+      "id": "CW-choose-the-instance-type-that-fits-the",
+      "objectiveIds": [
+        "1.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/performance-efficiency.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Choose the instance type that fits the latency goal\"",
+      "answer": "Performance efficiency",
+      "why": "The right resource, used well."
+    },
+    {
+      "id": "CW-lower-the-carbon-footprint",
+      "objectiveIds": [
+        "1.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/sustainability.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Lower the carbon footprint\"",
+      "answer": "Sustainability",
+      "why": "It is the sixth and newest pillar."
+    },
+    {
+      "id": "CW-staff-must-learn-new-cloud-skills",
+      "objectiveIds": [
+        "1.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/welcome.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/accelerating-business-outcomes.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Staff must learn new cloud skills\"",
+      "answer": "People perspective of AWS CAF",
+      "why": "Culture, skills and leadership belong to People."
+    },
+    {
+      "id": "CW-control-the-risks-and-the-spending-of",
+      "objectiveIds": [
+        "1.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/welcome.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/accelerating-business-outcomes.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Control the risks and the spending of the cloud program\"",
+      "answer": "Governance perspective of AWS CAF",
+      "why": "The program itself is directed by Governance."
+    },
+    {
+      "id": "CW-prepare-the-whole-organization-for-the-cloud",
+      "objectiveIds": [
+        "1.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/welcome.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/accelerating-business-outcomes.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Prepare the whole organization for the cloud\"",
+      "answer": "AWS Cloud Adoption Framework",
+      "why": "Well-Architected looks at one workload only."
+    },
+    {
+      "id": "CW-lift-and-shift",
+      "objectiveIds": [
+        "1.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html",
+        "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Lift and shift\"",
+      "answer": "Rehost",
+      "why": "Nothing in the application changes."
+    },
+    {
+      "id": "CW-replace-the-old-crm-with-a-saas",
+      "objectiveIds": [
+        "1.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html",
+        "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Replace the old CRM with a SaaS product\"",
+      "answer": "Repurchase",
+      "why": "You drop the old product and shop for a new one."
+    },
+    {
+      "id": "CW-split-it-into-microservices",
+      "objectiveIds": [
+        "1.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html",
+        "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Split it into microservices\"",
+      "answer": "Refactor",
+      "why": "The architecture changes."
+    },
+    {
+      "id": "CW-same-code-but-a-managed-database",
+      "objectiveIds": [
+        "1.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html",
+        "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Same code, but a managed database\"",
+      "answer": "Replatform",
+      "why": "One small improvement on the way."
+    },
+    {
+      "id": "CW-not-ready-to-move-this-year",
+      "objectiveIds": [
+        "1.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html",
+        "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Not ready to move this year\"",
+      "answer": "Retain",
+      "why": "The application stays, and you look at it again later."
+    },
+    {
+      "id": "CW-business-case-from-our-present-servers",
+      "objectiveIds": [
+        "1.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/migration-evaluator/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Business case from our present servers\"",
+      "answer": "Migration Evaluator",
+      "why": "It starts with your real servers. The Pricing Calculator starts with a plan."
+    },
+    {
+      "id": "CW-move-complete-servers-without-changes",
+      "objectiveIds": [
+        "1.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/mgn/latest/ug/what-is-mgn.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Move complete servers without changes\"",
+      "answer": "AWS Application Migration Service",
+      "why": "Its new name is AWS Transform MGN."
+    },
+    {
+      "id": "CW-buy-hardware-and-own-it-for-years",
+      "objectiveIds": [
+        "1.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
+        "https://aws.amazon.com/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Buy hardware and own it for years\"",
+      "answer": "Capital expense (CapEx)",
+      "why": "The monthly cloud bill is an operating expense."
+    },
+    {
+      "id": "CW-power-cooling-space-and-people-too",
+      "objectiveIds": [
+        "1.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/migration-and-modernization/unleashing-the-power-of-the-cloud-with-the-aws-cloud-value-framework-cvf-cost-savings-2-7/",
+        "https://aws.amazon.com/economics/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Power, cooling, space and people, too\"",
+      "answer": "Total cost of ownership (TCO)",
+      "why": "The purchase price is only the visible part."
+    },
+    {
+      "id": "CW-use-the-licenses-that-we-already-own",
+      "objectiveIds": [
+        "1.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/license-manager/latest/userguide/license-manager.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-BYOL.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Use the licenses that we already own\"",
+      "answer": "Bring Your Own License (BYOL)",
+      "why": "You also stay responsible for the license rules."
+    },
+    {
+      "id": "CW-the-cpu-is-at-5-all-day",
+      "objectiveIds": [
+        "1.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-rightsizing.html",
+        "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"The CPU is at 5% all day\"",
+      "answer": "Rightsizing",
+      "why": "Choose a smaller size. AWS Compute Optimizer gives recommendations."
+    },
+    {
+      "id": "CW-security-of-the-cloud",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Security OF the cloud\"",
+      "answer": "AWS",
+      "why": "Buildings, hardware, network and virtualization layer."
+    },
+    {
+      "id": "CW-security-in-the-cloud",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Security IN the cloud\"",
+      "answer": "The customer",
+      "why": "Data, access, settings and applications."
+    },
+    {
+      "id": "CW-patch-the-guest-operating-system-on-ec2",
+      "objectiveIds": [
+        "2.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Patch the guest operating system on EC2\"",
+      "answer": "The customer",
+      "why": "The guest is yours. The host belongs to AWS."
+    },
+    {
+      "id": "CW-destroy-old-disks",
+      "objectiveIds": [
+        "2.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://aws.amazon.com/compliance/data-center/controls/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Destroy old disks\"",
+      "answer": "AWS",
+      "why": "Everything that you could touch in a data center."
+    },
+    {
+      "id": "CW-patch-management-configuration-management-training",
+      "objectiveIds": [
+        "2.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Patch management, configuration management, training\"",
+      "answer": "Shared controls",
+      "why": "Both sides do them, each on its own layer."
+    },
+    {
+      "id": "CW-fully-inherited-from-aws",
+      "objectiveIds": [
+        "2.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/data-center/controls/",
+        "https://aws.amazon.com/compliance/shared-responsibility-model/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Fully inherited from AWS\"",
+      "answer": "Physical and environmental controls",
+      "why": "The customer does nothing for them."
+    },
+    {
+      "id": "CW-the-auditor-wants-the-soc-report-of",
+      "objectiveIds": [
+        "2.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"The auditor wants the SOC report of AWS\"",
+      "answer": "AWS Artifact",
+      "why": "A free library of reports and agreements."
+    },
+    {
+      "id": "CW-credit-card-data",
+      "objectiveIds": [
+        "2.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/programs/",
+        "https://aws.amazon.com/compliance/pci-dss-level-1-faqs/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Credit card data\"",
+      "answer": "PCI DSS",
+      "why": "The standard for card payments."
+    },
+    {
+      "id": "CW-us-patient-data",
+      "objectiveIds": [
+        "2.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/hipaa-compliance/",
+        "https://aws.amazon.com/compliance/programs/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"US patient data\"",
+      "answer": "HIPAA",
+      "why": "You also accept a BAA in AWS Artifact."
+    },
+    {
+      "id": "CW-known-software-flaws-cve-missing-patch",
+      "objectiveIds": [
+        "2.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Known software flaws, CVE, missing patch\"",
+      "answer": "Amazon Inspector",
+      "why": "It looks for weaknesses, not for attackers."
+    },
+    {
+      "id": "CW-unusual-api-calls-crypto-mining-stolen-credentials",
+      "objectiveIds": [
+        "2.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Unusual API calls, crypto mining, stolen credentials\"",
+      "answer": "Amazon GuardDuty",
+      "why": "It detects threats from behavior and logs."
+    },
+    {
+      "id": "CW-personal-data-in-s3-buckets",
+      "objectiveIds": [
+        "2.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Personal data in S3 buckets\"",
+      "answer": "Amazon Macie",
+      "why": "Machine learning finds sensitive data in S3."
+    },
+    {
+      "id": "CW-find-the-root-cause-of-a-security",
+      "objectiveIds": [
+        "2.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Find the root cause of a security finding\"",
+      "answer": "Amazon Detective",
+      "why": "It comes after the alert."
+    },
+    {
+      "id": "CW-all-security-findings-in-one-view",
+      "objectiveIds": [
+        "2.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub-v2.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"All security findings in one view\"",
+      "answer": "AWS Security Hub",
+      "why": "It collects the findings of the other services."
+    },
+    {
+      "id": "CW-sql-injection",
+      "objectiveIds": [
+        "2.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"SQL injection\"",
+      "answer": "AWS WAF",
+      "why": "The bad code is inside a web request."
+    },
+    {
+      "id": "CW-ddos-attack",
+      "objectiveIds": [
+        "2.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"DDoS attack\"",
+      "answer": "AWS Shield",
+      "why": "Standard is free and automatic. Advanced is paid."
+    },
+    {
+      "id": "CW-the-same-firewall-rules-in-50-accounts",
+      "objectiveIds": [
+        "2.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/waf/latest/developerguide/fms-chapter.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"The same firewall rules in 50 accounts\"",
+      "answer": "AWS Firewall Manager",
+      "why": "It needs AWS Organizations."
+    },
+    {
+      "id": "CW-create-and-control-encryption-keys",
+      "objectiveIds": [
+        "2.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Create and control encryption keys\"",
+      "answer": "AWS Key Management Service (AWS KMS)",
+      "why": "It is the normal choice for encryption at rest."
+    },
+    {
+      "id": "CW-our-own-dedicated-hardware-for-keys",
+      "objectiveIds": [
+        "2.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Our own dedicated hardware for keys\"",
+      "answer": "AWS CloudHSM",
+      "why": "Single-tenant hardware that only you control."
+    },
+    {
+      "id": "CW-https-certificate-that-renews-itself",
+      "objectiveIds": [
+        "2.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"HTTPS certificate that renews itself\"",
+      "answer": "AWS Certificate Manager",
+      "why": "It handles certificates, not keys."
+    },
+    {
+      "id": "CW-who-deleted-the-database",
+      "objectiveIds": [
+        "2.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Who deleted the database?\"",
+      "answer": "AWS CloudTrail",
+      "why": "It records the identity, the action and the time."
+    },
+    {
+      "id": "CW-alarm-when-the-cpu-is-above-80",
+      "objectiveIds": [
+        "2.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Alarm when the CPU is above 80%\"",
+      "answer": "Amazon CloudWatch",
+      "why": "Measured values and alarms."
+    },
+    {
+      "id": "CW-what-were-the-settings-last-month",
+      "objectiveIds": [
+        "2.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"What were the settings last month?\"",
+      "answer": "AWS Config",
+      "why": "Configuration history and rules."
+    },
+    {
+      "id": "CW-landing-zone-and-guardrails",
+      "objectiveIds": [
+        "2.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Landing zone and guardrails\"",
+      "answer": "AWS Control Tower",
+      "why": "It builds and governs a setup with many accounts."
+    },
+    {
+      "id": "CW-use-one-subnet-in-many-accounts",
+      "objectiveIds": [
+        "2.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/ram/latest/userguide/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Use one subnet in many accounts\"",
+      "answer": "AWS Resource Access Manager",
+      "why": "It shares resources, so you create them only once."
+    },
+    {
+      "id": "CW-ip-traffic-of-a-network-interface",
+      "objectiveIds": [
+        "2.2.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"IP traffic of a network interface\"",
+      "answer": "VPC Flow Logs",
+      "why": "CloudTrail does not see network traffic."
+    },
+    {
+      "id": "CW-an-application-on-ec2-needs-access-without",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"An application on EC2 needs access, without stored keys\"",
+      "answer": "IAM role",
+      "why": "It gives temporary credentials."
+    },
+    {
+      "id": "CW-the-same-permissions-for-the-whole-team",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"The same permissions for the whole team\"",
+      "answer": "IAM group",
+      "why": "Attach the policy to the group once."
+    },
+    {
+      "id": "CW-only-the-permissions-that-the-task-needs",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Only the permissions that the task needs\"",
+      "answer": "Principle of least privilege",
+      "why": "Start small and add when needed."
+    },
+    {
+      "id": "CW-first-security-step-in-a-new-account",
+      "objectiveIds": [
+        "2.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"First security step in a new account\"",
+      "answer": "MFA for the root user",
+      "why": "Then use another identity for daily work."
+    },
+    {
+      "id": "CW-close-the-standalone-aws-account",
+      "objectiveIds": [
+        "2.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Close the standalone AWS account\"",
+      "answer": "Root user",
+      "why": "An administrator cannot do this."
+    },
+    {
+      "id": "CW-rotate-the-database-password-automatically",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Rotate the database password automatically\"",
+      "answer": "AWS Secrets Manager",
+      "why": "Parameter Store has no automatic rotation."
+    },
+    {
+      "id": "CW-work-for-a-short-time-in-another",
+      "objectiveIds": [
+        "2.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_aws-accounts.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Work for a short time in another account\"",
+      "answer": "Cross-account IAM role",
+      "why": "No second user is needed."
+    },
+    {
+      "id": "CW-employees-one-sign-in-many-aws-accounts",
+      "objectiveIds": [
+        "2.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Employees, one sign-in, many AWS accounts\"",
+      "answer": "AWS IAM Identity Center",
+      "why": "The old name is AWS Single Sign-On."
+    },
+    {
+      "id": "CW-sign-in-to-our-app-with-google",
+      "objectiveIds": [
+        "2.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Sign in to our app with Google\"",
+      "answer": "Amazon Cognito",
+      "why": "It is for the customers of your app."
+    },
+    {
+      "id": "CW-windows-servers-must-join-a-domain",
+      "objectiveIds": [
+        "2.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/what_is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Windows servers must join a domain\"",
+      "answer": "AWS Directory Service",
+      "why": "It offers a managed Microsoft Active Directory."
+    },
+    {
+      "id": "CW-security-software-from-another-company-on-the",
+      "objectiveIds": [
+        "2.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Security software from another company, on the AWS bill\"",
+      "answer": "AWS Marketplace",
+      "why": "Many sellers, one bill."
+    },
+    {
+      "id": "CW-recommendations-for-our-account-open-ports-no",
+      "objectiveIds": [
+        "2.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Recommendations for our account: open ports, no MFA on root\"",
+      "answer": "AWS Trusted Advisor",
+      "why": "It checks automatically and recommends. You fix."
+    },
+    {
+      "id": "CW-call-aws-from-the-code-of-our",
+      "objectiveIds": [
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/accessing-aws-services.html",
+        "https://docs.aws.amazon.com/awsconsolehelpdocs/latest/gsg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Call AWS from the code of our application\"",
+      "answer": "AWS SDK",
+      "why": "The CLI is for commands and scripts."
+    },
+    {
+      "id": "CW-create-the-same-environment-again-and-again",
+      "objectiveIds": [
+        "3.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Create the same environment again and again from a template\"",
+      "answer": "AWS CloudFormation",
+      "why": "This is infrastructure as code."
+    },
+    {
+      "id": "CW-teams-start-only-products-that-we-approved",
+      "objectiveIds": [
+        "3.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/servicecatalog/latest/adminguide/introduction.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Teams start only products that we approved\"",
+      "answer": "AWS Service Catalog",
+      "why": "Marketplace has products of other companies."
+    },
+    {
+      "id": "CW-aws-hardware-in-our-own-building",
+      "objectiveIds": [
+        "3.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"AWS hardware in our own building\"",
+      "answer": "AWS Outposts",
+      "why": "The result is a hybrid deployment."
+    },
+    {
+      "id": "CW-continue-when-one-data-center-fails",
+      "objectiveIds": [
+        "3.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Continue when one data center fails\"",
+      "answer": "At least two Availability Zones",
+      "why": "Zones do not share single points of failure."
+    },
+    {
+      "id": "CW-data-must-stay-in-the-country",
+      "objectiveIds": [
+        "3.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/regions.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Data must stay in the country\"",
+      "answer": "Choose a Region in that country",
+      "why": "AWS does not move your content out of the Region that you choose, unless you agree."
+    },
+    {
+      "id": "CW-pictures-load-slowly-for-users-far-away",
+      "objectiveIds": [
+        "3.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Pictures load slowly for users far away\"",
+      "answer": "Amazon CloudFront (edge locations)",
+      "why": "Copies near the users lower the latency."
+    },
+    {
+      "id": "CW-in-memory-database-on-ec2",
+      "objectiveIds": [
+        "3.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/ec2/instance-types/",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"In-memory database on EC2\"",
+      "answer": "Memory optimized instances",
+      "why": "The family says what the server is good at."
+    },
+    {
+      "id": "CW-kubernetes",
+      "objectiveIds": [
+        "3.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Kubernetes\"",
+      "answer": "Amazon EKS",
+      "why": "ECS does not use Kubernetes."
+    },
+    {
+      "id": "CW-store-container-images",
+      "objectiveIds": [
+        "3.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Store container images\"",
+      "answer": "Amazon ECR",
+      "why": "R is for registry."
+    },
+    {
+      "id": "CW-run-code-when-a-file-arrives-no",
+      "objectiveIds": [
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Run code when a file arrives, no servers\"",
+      "answer": "AWS Lambda",
+      "why": "You pay per request and for the running time."
+    },
+    {
+      "id": "CW-containers-without-servers-to-manage",
+      "objectiveIds": [
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Containers without servers to manage\"",
+      "answer": "AWS Fargate",
+      "why": "It works with ECS and EKS."
+    },
+    {
+      "id": "CW-add-and-remove-ec2-instances-automatically",
+      "objectiveIds": [
+        "3.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Add and remove EC2 instances automatically\"",
+      "answer": "Auto scaling",
+      "why": "It changes how many servers run."
+    },
+    {
+      "id": "CW-spread-requests-over-healthy-servers",
+      "objectiveIds": [
+        "3.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html",
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Spread requests over healthy servers\"",
+      "answer": "Load balancer",
+      "why": "It decides which server gets the request."
+    },
+    {
+      "id": "CW-upload-the-web-app-aws-builds-the",
+      "objectiveIds": [
+        "3.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Upload the web app, AWS builds the rest\"",
+      "answer": "AWS Elastic Beanstalk",
+      "why": "You pay only for the resources below it."
+    },
+    {
+      "id": "CW-small-site-fixed-monthly-price",
+      "objectiveIds": [
+        "3.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/lightsail/latest/userguide/what-is-amazon-lightsail.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Small site, fixed monthly price\"",
+      "answer": "Amazon Lightsail",
+      "why": "Simple bundles for small projects."
+    },
+    {
+      "id": "CW-least-operational-overhead-for-a-database",
+      "objectiveIds": [
+        "3.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"LEAST operational overhead for a database\"",
+      "answer": "A managed database, such as Amazon RDS",
+      "why": "A database on EC2 means that you patch and back up."
+    },
+    {
+      "id": "CW-standby-in-another-zone-for-a-failure",
+      "objectiveIds": [
+        "3.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Standby in another zone for a failure\"",
+      "answer": "Multi-AZ deployment",
+      "why": "A read replica is for read performance."
+    },
+    {
+      "id": "CW-mysql-compatible-built-by-aws",
+      "objectiveIds": [
+        "3.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"MySQL compatible, built by AWS\"",
+      "answer": "Amazon Aurora",
+      "why": "It also works with PostgreSQL."
+    },
+    {
+      "id": "CW-key-value-single-digit-milliseconds-serverless",
+      "objectiveIds": [
+        "3.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Key-value, single-digit milliseconds, serverless\"",
+      "answer": "Amazon DynamoDB",
+      "why": "It is NoSQL, so there are no joins."
+    },
+    {
+      "id": "CW-social-network-relationships",
+      "objectiveIds": [
+        "3.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/neptune/latest/userguide/intro.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Social network, relationships\"",
+      "answer": "Amazon Neptune",
+      "why": "It is a graph database."
+    },
+    {
+      "id": "CW-mongodb",
+      "objectiveIds": [
+        "3.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/documentdb/latest/devguide/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"MongoDB\"",
+      "answer": "Amazon DocumentDB",
+      "why": "It works with MongoDB code and tools."
+    },
+    {
+      "id": "CW-less-than-a-millisecond-cache-for-a",
+      "objectiveIds": [
+        "3.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Less than a millisecond, cache for a database\"",
+      "answer": "Amazon ElastiCache",
+      "why": "The data is in memory."
+    },
+    {
+      "id": "CW-from-oracle-to-postgresql",
+      "objectiveIds": [
+        "3.4.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"From Oracle to PostgreSQL\"",
+      "answer": "AWS SCT, then AWS DMS",
+      "why": "The engine changes, so convert the structure first."
+    },
+    {
+      "id": "CW-private-servers-must-download-updates-but-nobody",
+      "objectiveIds": [
+        "3.5.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Private servers must download updates, but nobody may reach them\"",
+      "answer": "NAT gateway",
+      "why": "It allows connections out and not in."
+    },
+    {
+      "id": "CW-block-one-ip-address-for-a-subnet",
+      "objectiveIds": [
+        "3.5.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Block one IP address for a subnet\"",
+      "answer": "Network ACL",
+      "why": "A security group has no deny rules."
+    },
+    {
+      "id": "CW-stateful-firewall-for-an-instance",
+      "objectiveIds": [
+        "3.5.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Stateful firewall for an instance\"",
+      "answer": "Security group",
+      "why": "It remembers allowed connections."
+    },
+    {
+      "id": "CW-register-a-domain-name",
+      "objectiveIds": [
+        "3.5.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Register a domain name\"",
+      "answer": "Amazon Route 53",
+      "why": "It is also DNS and does health checks."
+    },
+    {
+      "id": "CW-private-line-with-steady-speed",
+      "objectiveIds": [
+        "3.5.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/connect/latest/adminguide/what-is-amazon-connect.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Private line with steady speed\"",
+      "answer": "AWS Direct Connect",
+      "why": "It does not encrypt by default."
+    },
+    {
+      "id": "CW-encrypted-office-connection-ready-quickly",
+      "objectiveIds": [
+        "3.5.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Encrypted office connection, ready quickly\"",
+      "answer": "AWS Site-to-Site VPN",
+      "why": "It uses the internet."
+    },
+    {
+      "id": "CW-connect-hundreds-of-vpcs-through-one-hub",
+      "objectiveIds": [
+        "3.5.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Connect hundreds of VPCs through one hub\"",
+      "answer": "AWS Transit Gateway",
+      "why": "It replaces many single connections."
+    },
+    {
+      "id": "CW-fixed-ip-addresses-and-no-caching",
+      "objectiveIds": [
+        "3.5.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Fixed IP addresses and no caching\"",
+      "answer": "AWS Global Accelerator",
+      "why": "CloudFront keeps copies. The accelerator does not."
+    },
+    {
+      "id": "CW-front-door-for-apis",
+      "objectiveIds": [
+        "3.5.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Front door for APIs\"",
+      "answer": "Amazon API Gateway",
+      "why": "It often passes requests to AWS Lambda."
+    },
+    {
+      "id": "CW-unlimited-files-11-nines-of-durability",
+      "objectiveIds": [
+        "3.6.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Unlimited files, 11 nines of durability\"",
+      "answer": "Amazon S3",
+      "why": "It is object storage."
+    },
+    {
+      "id": "CW-unknown-or-changing-access-pattern",
+      "objectiveIds": [
+        "3.6.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Unknown or changing access pattern\"",
+      "answer": "S3 Intelligent-Tiering",
+      "why": "It moves objects by itself, without retrieval fees."
+    },
+    {
+      "id": "CW-keep-for-10-years-a-wait-of",
+      "objectiveIds": [
+        "3.6.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Keep for 10 years, a wait of two days is fine\"",
+      "answer": "S3 Glacier Deep Archive",
+      "why": "It has the lowest storage price."
+    },
+    {
+      "id": "CW-fastest-temporary-disk-data-can-be-lost",
+      "objectiveIds": [
+        "3.6.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-lifetime.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Fastest temporary disk, data can be lost\"",
+      "answer": "Instance store",
+      "why": "EBS keeps the data, instance store does not."
+    },
+    {
+      "id": "CW-many-linux-servers-one-shared-folder",
+      "objectiveIds": [
+        "3.6.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Many Linux servers, one shared folder\"",
+      "answer": "Amazon EFS",
+      "why": "For Windows file shares, choose Amazon FSx."
+    },
+    {
+      "id": "CW-windows-file-share-smb",
+      "objectiveIds": [
+        "3.6.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Windows file share, SMB\"",
+      "answer": "Amazon FSx for Windows File Server",
+      "why": "EFS is for Linux and NFS."
+    },
+    {
+      "id": "CW-local-applications-use-cloud-storage-with-a",
+      "objectiveIds": [
+        "3.6.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/storagegateway/latest/tgw/WhatIsStorageGateway.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Local applications use cloud storage, with a local cache\"",
+      "answer": "AWS Storage Gateway",
+      "why": "It is a hybrid storage service."
+    },
+    {
+      "id": "CW-after-90-days-cheaper-after-7-years",
+      "objectiveIds": [
+        "3.6.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"After 90 days cheaper, after 7 years deleted\"",
+      "answer": "S3 Lifecycle policy",
+      "why": "A known timeline needs rules by age."
+    },
+    {
+      "id": "CW-one-backup-plan-for-many-services",
+      "objectiveIds": [
+        "3.6.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"One backup plan for many services\"",
+      "answer": "AWS Backup",
+      "why": "It does not keep servers ready to run."
+    },
+    {
+      "id": "CW-whole-servers-run-on-aws-minutes-after",
+      "objectiveIds": [
+        "3.6.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/drs/latest/userguide/what-is-drs.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Whole servers run on AWS minutes after a disaster\"",
+      "answer": "AWS Elastic Disaster Recovery",
+      "why": "It copies the servers all the time."
+    },
+    {
+      "id": "CW-scanned-invoices-to-data",
+      "objectiveIds": [
+        "3.7.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/textract/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Scanned invoices to data\"",
+      "answer": "Amazon Textract",
+      "why": "It reads forms and tables, too."
+    },
+    {
+      "id": "CW-are-the-reviews-positive-or-negative",
+      "objectiveIds": [
+        "3.7.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Are the reviews positive or negative?\"",
+      "answer": "Amazon Comprehend",
+      "why": "This is sentiment analysis."
+    },
+    {
+      "id": "CW-subtitles-for-a-video",
+      "objectiveIds": [
+        "3.7.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Subtitles for a video\"",
+      "answer": "Amazon Transcribe",
+      "why": "Speech goes in, text comes out."
+    },
+    {
+      "id": "CW-read-the-article-aloud",
+      "objectiveIds": [
+        "3.7.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/polly/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Read the article aloud\"",
+      "answer": "Amazon Polly",
+      "why": "Text goes in, speech comes out."
+    },
+    {
+      "id": "CW-chatbot",
+      "objectiveIds": [
+        "3.7.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Chatbot\"",
+      "answer": "Amazon Lex",
+      "why": "It understands text and voice."
+    },
+    {
+      "id": "CW-build-train-and-deploy-our-own-model",
+      "objectiveIds": [
+        "3.7.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Build, train and deploy our own model\"",
+      "answer": "Amazon SageMaker AI",
+      "why": "The ready-made AI services need no training by you."
+    },
+    {
+      "id": "CW-sql-on-files-in-s3",
+      "objectiveIds": [
+        "3.7.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/athena/latest/ug/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"SQL on files in S3\"",
+      "answer": "Amazon Athena",
+      "why": "It is serverless, and you pay for what the query scans."
+    },
+    {
+      "id": "CW-data-warehouse",
+      "objectiveIds": [
+        "3.7.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Data warehouse\"",
+      "answer": "Amazon Redshift",
+      "why": "For reports over very large amounts of data."
+    },
+    {
+      "id": "CW-dashboards-for-business-users",
+      "objectiveIds": [
+        "3.7.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Dashboards for business users\"",
+      "answer": "Amazon Quick",
+      "why": "Older courses say Amazon QuickSight."
+    },
+    {
+      "id": "CW-real-time-streaming-data",
+      "objectiveIds": [
+        "3.7.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/streams/latest/dev/introduction.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Real-time streaming data\"",
+      "answer": "Amazon Kinesis",
+      "why": "Data that arrives all the time."
+    },
+    {
+      "id": "CW-serverless-etl",
+      "objectiveIds": [
+        "3.7.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Serverless ETL\"",
+      "answer": "AWS Glue",
+      "why": "It finds, cleans and moves data."
+    },
+    {
+      "id": "CW-spark-or-hadoop-cluster",
+      "objectiveIds": [
+        "3.7.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Spark or Hadoop cluster\"",
+      "answer": "Amazon EMR",
+      "why": "Managed clusters for big data."
+    },
+    {
+      "id": "CW-the-order-must-wait-until-a-worker",
+      "objectiveIds": [
+        "3.8.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"The order must wait until a worker has time\"",
+      "answer": "Amazon SQS",
+      "why": "The queue decouples two systems."
+    },
+    {
+      "id": "CW-one-message-to-many-subscribers-at-once",
+      "objectiveIds": [
+        "3.8.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sns/latest/dg/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"One message to many subscribers at once\"",
+      "answer": "Amazon SNS",
+      "why": "Publish and subscribe."
+    },
+    {
+      "id": "CW-steps-in-order-with-retries",
+      "objectiveIds": [
+        "3.8.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Steps in order, with retries\"",
+      "answer": "AWS Step Functions",
+      "why": "It controls a workflow."
+    },
+    {
+      "id": "CW-contact-center-in-the-cloud",
+      "objectiveIds": [
+        "3.8.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/connect/latest/adminguide/what-is-amazon-connect.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Contact center in the cloud\"",
+      "answer": "Amazon Connect",
+      "why": "It is not AWS Direct Connect."
+    },
+    {
+      "id": "CW-which-part-of-the-request-is-slow",
+      "objectiveIds": [
+        "3.8.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Which part of the request is slow?\"",
+      "answer": "AWS X-Ray",
+      "why": "It follows a request through the application."
+    },
+    {
+      "id": "CW-complete-virtual-desktop",
+      "objectiveIds": [
+        "3.8.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/workspaces/latest/adminguide/amazon-workspaces.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Complete virtual desktop\"",
+      "answer": "Amazon WorkSpaces",
+      "why": "AppStream 2.0 streams single applications."
+    },
+    {
+      "id": "CW-connect-sensors-and-machines",
+      "objectiveIds": [
+        "3.8.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Connect sensors and machines\"",
+      "answer": "AWS IoT Core",
+      "why": "It receives the messages of devices."
+    },
+    {
+      "id": "CW-the-job-can-be-interrupted",
+      "objectiveIds": [
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"The job can be interrupted\"",
+      "answer": "Spot Instances",
+      "why": "Up to 90% off, with a two-minute notice."
+    },
+    {
+      "id": "CW-commit-to-an-amount-per-hour",
+      "objectiveIds": [
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html",
+        "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Commit to an amount per hour\"",
+      "answer": "Savings Plans",
+      "why": "Reserved Instances commit to a configuration."
+    },
+    {
+      "id": "CW-licenses-per-socket-or-per-core",
+      "objectiveIds": [
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-instance.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Licenses per socket or per core\"",
+      "answer": "Dedicated Hosts",
+      "why": "Dedicated Instances do not show the cores."
+    },
+    {
+      "id": "CW-short-unpredictable-must-not-stop",
+      "objectiveIds": [
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Short, unpredictable, must not stop\"",
+      "answer": "On-Demand Instances",
+      "why": "No commitment and no interruption by AWS."
+    },
+    {
+      "id": "CW-capacity-must-be-there-but-no-long",
+      "objectiveIds": [
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Capacity must be there, but no long contract\"",
+      "answer": "On-Demand Capacity Reservation",
+      "why": "It guarantees capacity and gives no discount."
+    },
+    {
+      "id": "CW-we-may-change-the-instance-family-next",
+      "objectiveIds": [
+        "4.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-types.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-scope.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"We may change the instance family next year\"",
+      "answer": "Convertible Reserved Instance",
+      "why": "A Standard one cannot be exchanged."
+    },
+    {
+      "id": "CW-sell-a-reserved-instance-that-we-no",
+      "objectiveIds": [
+        "4.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Sell a Reserved Instance that we no longer need\"",
+      "answer": "Reserved Instance Marketplace",
+      "why": "Only Standard Reserved Instances can be sold."
+    },
+    {
+      "id": "CW-one-account-has-unused-reserved-instances-another",
+      "objectiveIds": [
+        "4.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"One account has unused Reserved Instances, another pays On-Demand\"",
+      "answer": "Reserved Instance sharing in AWS Organizations",
+      "why": "The owner uses the discount first."
+    },
+    {
+      "id": "CW-upload-data-from-the-internet-to-aws",
+      "objectiveIds": [
+        "4.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/architecture/overview-of-data-transfer-costs-for-common-architectures/",
+        "https://aws.amazon.com/ec2/pricing/on-demand/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Upload data from the internet to AWS\"",
+      "answer": "No data transfer charge",
+      "why": "Data in is free. Storage and requests are not."
+    },
+    {
+      "id": "CW-copy-data-to-another-region",
+      "objectiveIds": [
+        "4.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/ec2/pricing/on-demand/",
+        "https://aws.amazon.com/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Copy data to another Region\"",
+      "answer": "Charged per GB",
+      "why": "Transfer between Regions is not free."
+    },
+    {
+      "id": "CW-the-instance-is-stopped-but-the-bill",
+      "objectiveIds": [
+        "4.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"The instance is stopped, but the bill goes on\"",
+      "answer": "Amazon EBS volumes",
+      "why": "You pay for the size until you delete the volume."
+    },
+    {
+      "id": "CW-send-an-email-when-we-pass-500",
+      "objectiveIds": [
+        "4.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Send an email when we pass 500 USD\"",
+      "answer": "AWS Budgets",
+      "why": "It alerts on real and on forecast costs."
+    },
+    {
+      "id": "CW-show-me-which-service-became-more-expensive",
+      "objectiveIds": [
+        "4.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Show me which service became more expensive\"",
+      "answer": "AWS Cost Explorer",
+      "why": "Graphs and filters for past costs."
+    },
+    {
+      "id": "CW-estimate-the-price-before-we-build",
+      "objectiveIds": [
+        "4.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/pricing-calculator.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Estimate the price before we build\"",
+      "answer": "AWS Pricing Calculator",
+      "why": "It is free and needs no AWS account."
+    },
+    {
+      "id": "CW-one-bill-for-all-accounts",
+      "objectiveIds": [
+        "4.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"One bill for all accounts\"",
+      "answer": "Consolidated billing in AWS Organizations",
+      "why": "It is free and combines volume discounts."
+    },
+    {
+      "id": "CW-no-member-account-may-use-this-service",
+      "objectiveIds": [
+        "4.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html",
+        "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"No member account may use this service\"",
+      "answer": "Service control policy (SCP)",
+      "why": "It limits permissions and never grants them."
+    },
+    {
+      "id": "CW-every-line-of-the-bill-as-files",
+      "objectiveIds": [
+        "4.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Every line of the bill, as files in S3\"",
+      "answer": "AWS Cost and Usage Report",
+      "why": "The new version is CUR 2.0 in AWS Data Exports."
+    },
+    {
+      "id": "CW-costs-per-project-in-one-shared-account",
+      "objectiveIds": [
+        "4.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html",
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-allocation-backfill.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Costs per project in one shared account\"",
+      "answer": "Cost allocation tags",
+      "why": "They must be activated in the billing console."
+    },
+    {
+      "id": "CW-a-question-about-my-bill-without-a",
+      "objectiveIds": [
+        "4.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"A question about my bill, without a support plan\"",
+      "answer": "Basic Support",
+      "why": "Account and billing help is free for everybody."
+    },
+    {
+      "id": "CW-proven-patterns-for-a-migration-project",
+      "objectiveIds": [
+        "4.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/prescriptive-guidance/",
+        "https://aws.amazon.com/about-aws/whats-new/2023/03/aws-re-post-includes-knowledge-center-articles/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Proven patterns for a migration project\"",
+      "answer": "AWS Prescriptive Guidance",
+      "why": "It is a free library and does not check your account."
+    },
+    {
+      "id": "CW-ask-the-aws-community",
+      "objectiveIds": [
+        "4.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/about-aws/whats-new/2023/03/aws-re-post-includes-knowledge-center-articles/",
+        "https://aws.amazon.com/blogs/aws/aws-repost-a-reimagined-qa-experience-for-the-aws-community/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Ask the AWS community\"",
+      "answer": "AWS re:Post",
+      "why": "It replaced the AWS Forums."
+    },
+    {
+      "id": "CW-designated-technical-account-manager-lowest-price",
+      "objectiveIds": [
+        "4.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Designated Technical Account Manager, lowest price\"",
+      "answer": "AWS Enterprise Support",
+      "why": "Unified Operations has one too, but costs more."
+    },
+    {
+      "id": "CW-24-7-technical-help-lowest-price",
+      "objectiveIds": [
+        "4.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"24/7 technical help, lowest price\"",
+      "answer": "AWS Business Support+",
+      "why": "It is the first plan with technical cases."
+    },
+    {
+      "id": "CW-response-in-5-minutes-mission-critical",
+      "objectiveIds": [
+        "4.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/premiumsupport/plans/unified-operations/",
+        "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Response in 5 minutes, mission-critical\"",
+      "answer": "AWS Unified Operations",
+      "why": "It is the highest plan."
+    },
+    {
+      "id": "CW-planned-maintenance-of-my-instance",
+      "objectiveIds": [
+        "4.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Planned maintenance of my instance\"",
+      "answer": "AWS Health Dashboard",
+      "why": "It shows events at AWS that affect you."
+    },
+    {
+      "id": "CW-spam-comes-from-an-aws-ip-address",
+      "objectiveIds": [
+        "4.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/aup/",
+        "https://docs.aws.amazon.com/abuse-signal/latest/userguide/what-is-service.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Spam comes from an AWS IP address\"",
+      "answer": "AWS Trust and Safety team",
+      "why": "Send an abuse report. No support plan is needed."
+    },
+    {
+      "id": "CW-sells-its-own-software-that-runs-on",
+      "objectiveIds": [
+        "4.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/partners/",
+        "https://aws.amazon.com/partners/work-with-partners/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Sells its own software that runs on AWS\"",
+      "answer": "Independent software vendor (ISV)",
+      "why": "A system integrator builds projects."
+    },
+    {
+      "id": "CW-employees-may-buy-only-approved-software",
+      "objectiveIds": [
+        "4.3.8"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"Employees may buy only approved software\"",
+      "answer": "Private Marketplace",
+      "why": "It is a feature of AWS Marketplace."
+    },
+    {
+      "id": "CW-aws-consultants-work-in-our-project-for",
+      "objectiveIds": [
+        "4.3.9"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/professional-services/",
+        "https://aws.amazon.com/blogs/training-and-certification/engaging-a-solutions-architect/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "clue": "\"AWS consultants work in our project for a fee\"",
+      "answer": "AWS Professional Services",
+      "why": "It is not part of a support plan."
+    }
+  ]
 }
