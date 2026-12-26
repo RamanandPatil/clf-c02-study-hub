@@ -4,6 +4,7 @@ import test from 'node:test';
 import { checkPage, cleanPage } from '../../monitor/lib/pages.mjs';
 import { comparePage } from '../../monitor/lib/compare.mjs';
 import { blogItem, errorPage, feed, objectiveMap, samplePages, syllabus, url } from './pages.mjs';
+import { samplePoints } from './sample-points.mjs';
 
 const { sources } = JSON.parse(readFileSync(new URL('../../monitor/sources.json', import.meta.url), 'utf8'));
 const pages = samplePages();
@@ -18,7 +19,8 @@ function edit(id, change, context = {}) {
   return comparePage(from, cleanPage(from, before), cleanPage(from, after), { syllabus, objectiveMap, objectiveTexts: {}, ...context });
 }
 const levels = (changes) => changes.map((change) => change.level);
-const objective = (id) => syllabus.domains.flatMap((d) => d.tasks).flatMap((t) => t.objectives).find((o) => o.id === id).title;
+/** Point `position` of a task as it stands on the sample page. "Knowledge of" comes first. */
+const point = (task, position) => [...samplePoints[task].knowledge, ...samplePoints[task].skills][position - 1];
 
 test('every sample page passes the page check', () => {
   assert.equal(sources.length, 12);
@@ -53,22 +55,22 @@ test('a new guide version is a high change', () => {
 });
 
 test('a changed objective is high and names only that objective', () => {
-  const changes = edit('domain1', (text) => text.replace(`+ ${objective('1.2.3')} (`, `+ ${objective('1.2.3')} and more (`));
+  const changes = edit('domain1', (text) => text.replace(`+ ${point('1.2', 3)}`, `+ ${point('1.2', 3)} and more`));
   assert.deepEqual(levels(changes), ['high']);
   assert.deepEqual(changes[0].objectiveIds, ['1.2.3']);
-  assert.match(changes[0].before, new RegExp(objective('1.2.3').slice(0, 20)));
+  assert.match(changes[0].before, new RegExp(point('1.2', 3)));
   assert.match(changes[0].after, /and more/);
 });
 
 test('an objective added in the middle does not blame the ones after it', () => {
-  const changes = edit('domain1', (text) => text.replace(`+ ${objective('1.1.2')}`, `+ Describe quantum teapots and their brewing limits.\n+ ${objective('1.1.2')}`));
+  const changes = edit('domain1', (text) => text.replace(`+ ${point('1.1', 2)}`, `+ Describe quantum teapots and their brewing limits.\n+ ${point('1.1', 2)}`));
   assert.deepEqual(levels(changes), ['high']);
   assert.match(changes[0].title, /added/);
   assert.deepEqual(changes[0].objectiveIds, []);
 });
 
 test('a removed objective keeps its own ID', () => {
-  const changes = edit('domain1', (text) => text.replace(/^\+ Value of the AWS Cloud.*\n/m, ''));
+  const changes = edit('domain1', (text) => text.replace(`+ ${point('1.1', 1)}\n`, ''));
   assert.match(changes[0].title, /removed/);
   assert.deepEqual(changes[0].objectiveIds, ['1.1.1']);
   assert.equal(changes.length, 1);
@@ -77,21 +79,21 @@ test('a removed objective keeps its own ID', () => {
 test('IDs come from the saved map after AWS inserted an objective', () => {
   const shifted = { 1.1: ['1.1.1', null, '1.1.2', '1.1.3'] };
   const from = source('domain1');
-  const inserted = pages[from.url].replace(`+ ${objective('1.1.2')}`, `+ Describe quantum teapots.\n+ ${objective('1.1.2')}`);
-  const later = inserted.replace(`+ ${objective('1.1.3')} (`, `+ ${objective('1.1.3')} in depth (`);
+  const inserted = pages[from.url].replace(`+ ${point('1.1', 2)}`, `+ Describe quantum teapots.\n+ ${point('1.1', 2)}`);
+  const later = inserted.replace(`+ ${point('1.1', 3)}`, `+ ${point('1.1', 3)} in depth`);
   const [change] = comparePage(from, cleanPage(from, inserted), cleanPage(from, later), { syllabus, objectiveMap: shifted, objectiveTexts: {} });
   assert.deepEqual(change.objectiveIds, ['1.1.3']);
 });
 
 test('only punctuation or capitals in an objective is a low change', () => {
-  const changes = edit('domain1', (text) => text.replace('+ Value of the AWS Cloud (', '+ Value Of The AWS Cloud: ('));
+  const changes = edit('domain1', (text) => text.replace('+ What AWS offers a company', '+ What AWS Offers: a company!'));
   assert.deepEqual(levels(changes), ['low']);
 });
 
 test('changed order of objectives is a low change', () => {
   const changes = edit('domain1', (text) => {
     const lines = text.split('\n');
-    const at = lines.findIndex((line) => line.startsWith(`+ ${objective('1.1.2')}`));
+    const at = lines.findIndex((line) => line.startsWith(`+ ${point('1.1', 2)}`));
     [lines[at], lines[at + 1]] = [lines[at + 1], lines[at]];
     return lines.join('\n');
   });
@@ -101,7 +103,7 @@ test('changed order of objectives is a low change', () => {
 test('a removed task lists all its objectives', () => {
   const changes = edit('domain3', (text) => text.slice(0, text.indexOf('## Task Statement 3.4')));
   assert.equal(changes[0].level, 'high');
-  assert.deepEqual(changes[0].objectiveIds, objectiveMap['3.4']);
+  assert.deepEqual([...new Set(changes[0].objectiveIds)].sort(), [...new Set(objectiveMap['3.4'])].sort());
 });
 
 test('weightings, pass mark, question counts and exam format are high', () => {
@@ -110,7 +112,7 @@ test('weightings, pass mark, question counts and exam format are high', () => {
     ['pass mark', (text) => text.replace('score is 700', 'score is 720')],
     ['scored', (text) => text.replace('includes 50 questions', 'includes 60 questions')],
     ['unscored', (text) => text.replace('includes 15 unscored', 'includes 10 unscored')],
-    ['format', (text) => text.replace('three incorrect', 'four incorrect')],
+    ['format', (text) => text.replace('three wrong', 'four wrong')],
     ['exam code', (text) => text.replaceAll('CLF-C02', 'CLF-C03')],
     ['pass mark', (text) => text.replace('The minimum passing score is 700.', 'See the website for the passing score.')],
   ];
@@ -138,7 +140,7 @@ test('a service moved to another category is low', () => {
 
 test('other wording is low, but a retirement notice is high', () => {
   assert.deepEqual(levels(edit('guide', (text) => text.replace('A blank answer is wrong.', 'Blank answers are wrong.'))), ['low']);
-  const changes = edit('guide', (text) => text.replace('## Exam content', 'This exam will be retired on March 1, 2027.\n\n## Exam content'));
+  const changes = edit('guide', (text) => text.replace('## Exam Content', 'This exam will be retired on March 1, 2027.\n\n## Exam Content'));
   assert.equal(changes[0].level, 'high');
 });
 
@@ -159,4 +161,28 @@ test('the blog reports new posts about this exam, and ignores posts that leave t
   assert.match(low.after, /Big news & more.*big-news/s);
   assert.equal(edit('blog', add('&lt;p&gt;The Cloud&amp;nbsp;Practitioner exam will be retired in May.&lt;/p&gt;'))[0].level, 'high');
   assert.deepEqual(edit('blog', () => feed(blogItem('Other', 'other', 'x'))), []);
+});
+
+test('a change to the 3rd point of task 1.4 is about objective 1.4.1, not 1.4.3', () => {
+  const [change, ...rest] = edit('domain1', (text) => text.replace(point('1.4', 3), `${point('1.4', 3)} each month`));
+  assert.equal(change.level, 'high');
+  assert.deepEqual(change.objectiveIds, ['1.4.1']);
+  assert.deepEqual(rest, []);
+});
+
+test('CLF-C02 is the current exam and raises no alarm, a later code does', () => {
+  const news = (code) => (text) => text.replace('A blank answer is wrong.', `A blank answer is wrong. Read more about ${code}.`);
+  assert.deepEqual(levels(edit('guide', news('CLF-C02'))), ['low']);
+  const post = (code) => (text) => text.replace('</channel>', `${blogItem('Exam news', 'exam-news', `Prepare for ${code} with this course.`)}</channel>`);
+  assert.deepEqual(levels(edit('blog', post('CLF-C02'))), ['low']);
+  for (const code of ['CLF-C03', 'CLF-C04', 'CLF-C10']) {
+    assert.deepEqual(levels(edit('guide', news(code))), ['high'], code);
+    assert.deepEqual(levels(edit('blog', post(code))), ['high'], code);
+  }
+});
+
+test('a topic added to "Technologies and concepts" is medium', () => {
+  const changes = edit('concepts', (text) => text.replace('+ APIs', '+ APIs\n+ Teapots'));
+  assert.deepEqual(levels(changes), ['medium']);
+  assert.match(changes[0].title, /Teapots was added/);
 });

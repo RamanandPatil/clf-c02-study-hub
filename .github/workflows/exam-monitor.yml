@@ -1,11 +1,11 @@
-# Checks the AWS exam pages on Monday, Wednesday and Friday at 09:13 India time
-# (GitHub uses UTC). Opens an issue when something changed, saves the result on the
-# default branch, and publishes the site again.
+# Checks the AWS exam pages on Monday, Wednesday and Friday at 09:43 India time
+# (GitHub uses UTC), half an hour after the AIF-C01 monitor. Opens an issue when
+# something changed, saves the result on the default branch, and publishes the site again.
 name: Exam monitor
 
 on:
   schedule:
-    - cron: '43 3 * * 1,3,5'
+    - cron: '13 4 * * 1,3,5'
   workflow_dispatch:
     inputs:
       dry_run:
