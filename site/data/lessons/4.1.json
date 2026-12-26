@@ -71,6 +71,7 @@
             "  no",
             "  |",
             "          ON-DEMAND      no promise",
+            "-----------------------------------",
             "Capacity must be there?",
             "  add a CAPACITY RESERVATION"
           ]
@@ -405,6 +406,7 @@
             "Modify        yes         yes",
             "Exchange      NO          YES",
             "Sell          YES         NO",
+            "-----------------------------------",
             "Size flexibility (regional, Linux):",
             "1 x 2xlarge = 2 x xlarge = 4 x large",
             "      same family, same Region"

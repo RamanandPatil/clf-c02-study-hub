@@ -1145,7 +1145,7 @@
         "Cost and Usage Report: the most detailed data, as files in S3.",
         "Cost Explorer: the quick view with graphs."
       ],
-      "altExplanation": "You organize a big family party and pay for everything with one card. Afterwards, three families want to share the costs.\n\nIf you wrote a **name on each receipt**, it is easy. That is tagging. But your nephew, who adds up the numbers, must **know that he should sort by name**. That is the activation. If you tell him only on Sunday, the receipts without names from Saturday stay in a pile called \"unknown\".\n\nThe nice chart that he shows at dinner is **Cost Explorer**. The box with all receipts, sorted by hour, is the **Cost and Usage Report**.",
+      "altExplanation": "You organize a big family party and pay for everything with one card. Afterwards, three families want to share the costs.\n\nIf you wrote a **name on each receipt**, it is easy. That is tagging. But your cousin, who adds up the numbers, must **know that sorting by name is wanted**. That is the activation. If you say it only on Sunday, the receipts without names from Saturday stay in a pile called \"unknown\".\n\nThe nice chart at dinner is **Cost Explorer**. The box with all receipts, sorted by hour, is the **Cost and Usage Report**.",
       "check": [
         {
           "id": "C-4.2.4-01",
@@ -1392,7 +1392,7 @@
         },
         {
           "service": "AWS re:Post",
-          "listStatus": "in-scope",
+          "listStatus": "legacy-or-unlisted",
           "what": "Community answers and Knowledge Center articles.",
           "chooseWhen": "Your question is a common one."
         }

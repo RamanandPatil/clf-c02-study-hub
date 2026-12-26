@@ -857,7 +857,7 @@
         {
           "id": "a",
           "text": "(1) AWS Health Dashboard, (2) AWS Trusted Advisor",
-          "explanation": "The first question is about AWS, the second about the own configuration."
+          "explanation": "The first question is about AWS, the second about the team's own configuration."
         },
         {
           "id": "b",
@@ -898,7 +898,7 @@
       "options": [
         {
           "id": "a",
-          "text": "All checks need AWS Business Support+ or higher",
+          "text": "The full set needs AWS Business Support+ or higher",
           "explanation": "Basic Support has the service limit checks and some security and fault tolerance checks."
         },
         {
@@ -1092,7 +1092,7 @@
         {
           "id": "d",
           "text": "Report the Trust and Safety team for spam",
-          "explanation": "The message is about a real problem in the own account."
+          "explanation": "The message is about a real problem in the company's own account."
         }
       ],
       "correct": [
@@ -1129,13 +1129,13 @@
         },
         {
           "id": "c",
-          "text": "The own bill was paid twice",
+          "text": "The company's own bill was paid twice",
           "explanation": "This is a case for account and billing support."
         },
         {
           "id": "d",
-          "text": "The own web server returns errors",
-          "explanation": "This is a technical problem in the own account."
+          "text": "The company's own web server returns errors",
+          "explanation": "This is a technical problem in the company's account."
         }
       ],
       "correct": [
@@ -1697,7 +1697,7 @@
         },
         {
           "id": "d",
-          "text": "Physical servers for the own data center",
+          "text": "Physical servers for your own data center",
           "explanation": "The catalog has digital products and services."
         },
         {
