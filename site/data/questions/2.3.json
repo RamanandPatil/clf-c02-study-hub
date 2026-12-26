@@ -2,5 +2,224 @@
   "schemaVersion": 1,
   "taskId": "2.3",
   "complete": false,
-  "items": []
+  "items": [
+    {
+      "id": "Q-2.3.1-01",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What can a new IAM user do before anybody grants permissions?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing in the account",
+          "explanation": "A new IAM user has no permissions. Access starts when a policy is attached or the user joins a group with one."
+        },
+        {
+          "id": "b",
+          "text": "Read all resources, but change nothing",
+          "explanation": "Read access is also a permission, and somebody must grant it."
+        },
+        {
+          "id": "c",
+          "text": "Everything except billing",
+          "explanation": "Full access would be the opposite of least privilege. IAM does not start this way."
+        },
+        {
+          "id": "d",
+          "text": "Launch resources in one Region only",
+          "explanation": "IAM has no such starting permission for new users."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Before anybody grants permissions\": think about the starting point in IAM."
+    },
+    {
+      "id": "Q-2.3.1-02",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "An AWS Lambda function must write orders to an Amazon DynamoDB table. The security team does not allow stored credentials. What should the function use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An IAM role with permission to write to the table",
+          "explanation": "Lambda receives temporary credentials of the role, so nothing has to be stored in the code."
+        },
+        {
+          "id": "b",
+          "text": "An IAM user with access keys inside the code",
+          "explanation": "This works technically, but access keys in code are stored long-term credentials."
+        },
+        {
+          "id": "c",
+          "text": "An IAM group that contains the Lambda function",
+          "explanation": "Groups can contain only IAM users. A function cannot be a member."
+        },
+        {
+          "id": "d",
+          "text": "The root user of the AWS account, protected with MFA",
+          "explanation": "The root user has full access and is not for applications."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The one that needs access is a function, and nothing may be stored."
+    },
+    {
+      "id": "Q-2.3.1-03",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "An intern at a museum only has to upload photos to one folder in Amazon S3. A colleague suggests administrator access, \"so that we do not get questions later\". Which permission set BEST follows AWS recommendations?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Upload permission for that one folder in Amazon S3",
+          "explanation": "The intern can do the task and nothing else. This is least privilege."
+        },
+        {
+          "id": "b",
+          "text": "Full access to Amazon S3, but to no other service",
+          "explanation": "The intern could still delete or read every other bucket."
+        },
+        {
+          "id": "c",
+          "text": "Administrator access until the end of the internship",
+          "explanation": "A time limit does not make full access smaller while it is active."
+        },
+        {
+          "id": "d",
+          "text": "Read access to all services, plus upload to Amazon S3",
+          "explanation": "Reading all services is not part of the task."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Only has to upload photos to one folder\" is the full list of what the intern needs."
+    },
+    {
+      "id": "Q-2.3.1-04",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A company wants to give 25 database administrators the same permanent permissions. It also has a backup application on Amazon EC2 that needs access to Amazon S3. Which combination fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A group for the administrators and a role for the application",
+          "explanation": "A group manages many users together. A role gives the application temporary credentials."
+        },
+        {
+          "id": "b",
+          "text": "A role for the administrators and a group for the application",
+          "explanation": "A group cannot contain an application, so the second half does not work."
+        },
+        {
+          "id": "c",
+          "text": "One group that contains the administrators and the application",
+          "explanation": "Only IAM users can be members of a group."
+        },
+        {
+          "id": "d",
+          "text": "One user for the administrators and one user for the application",
+          "explanation": "Sharing one user hides who did what, and the application would need stored access keys."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Two different needs: many people with one job, and an application on AWS."
+    },
+    {
+      "id": "Q-2.3.1-05",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Which TWO statements about IAM policies are correct? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "A customer managed policy can be attached to several roles.",
+          "explanation": "It is a standalone policy, so you can use it again for many users, groups and roles."
+        },
+        {
+          "id": "b",
+          "text": "AWS can update the permissions in an AWS managed policy.",
+          "explanation": "AWS maintains these policies, for example when a new service is launched."
+        },
+        {
+          "id": "c",
+          "text": "An inline policy can be shared by many users.",
+          "explanation": "An inline policy belongs to exactly one identity."
+        },
+        {
+          "id": "d",
+          "text": "An AWS managed policy can be edited by the customer.",
+          "explanation": "Only AWS can change it. You can copy it and edit the copy."
+        },
+        {
+          "id": "e",
+          "text": "A policy works only when it is attached to a group.",
+          "explanation": "Policies can also be attached to users and roles."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Look at who writes a policy and how often it can be attached."
+    }
+  ]
 }

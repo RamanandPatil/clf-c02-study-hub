@@ -2,5 +2,333 @@
   "schemaVersion": 1,
   "taskId": "2.3",
   "complete": false,
-  "items": []
+  "items": [
+    {
+      "id": "L-2.3.1",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "IAM and least privilege",
+      "minutes": 14,
+      "oneSentence": "AWS Identity and Access Management (IAM) decides **who can sign in** and **what each identity may do** in your AWS account, and least privilege says: give only the permissions that the task needs.",
+      "whyItMatters": "One AWS account can hold servers, customer data and bills. If everybody has full access, one mistake or one stolen password can damage all of it.\n\nIAM lets you give each person and each application its own access. The exam describes a person, a team or an application and asks which part of IAM fits: a **user**, a **group**, a **role** or a **policy**.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Create an identity",
+            "text": "A **user** is for one person or application. A **role** is for anybody or anything that needs access for a limited time."
+          },
+          {
+            "title": "Collect users in groups",
+            "text": "People with the same job go into one **group**, for example Developers."
+          },
+          {
+            "title": "Write or choose a policy",
+            "text": "A **policy** is a document that lists allowed or denied actions on resources."
+          },
+          {
+            "title": "Attach the policy",
+            "text": "Attach it to a user, a group or a role. A new user can do nothing until you do this."
+          },
+          {
+            "title": "AWS checks each request",
+            "text": "First: who are you (**authentication**)? Then: may you do this (**authorization**)? If any policy says deny, the deny wins."
+          },
+          {
+            "title": "Review and reduce",
+            "text": "Remove access that nobody uses. This keeps you close to least privilege."
+          }
+        ],
+        "diagram": {
+          "alt": "A policy is attached to a group or a role. Users in the group receive its permissions. An application or a user takes the role for a limited time.",
+          "lines": [
+            "POLICY (allowed actions)",
+            "  |                  |",
+            "  v                  v",
+            "GROUP               ROLE",
+            "  |                  |",
+            "  v                  v",
+            "USERS          app, service, user",
+            "long-term      temporary",
+            "credentials    credentials"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "IAM",
+          "meaning": "AWS Identity and Access Management. The service that controls authentication (who you are) and authorization (what you may do). It has no additional charge."
+        },
+        {
+          "term": "User",
+          "meaning": "An IAM identity for one person or application. It can have long-term credentials: a password, access keys, or both."
+        },
+        {
+          "term": "Group",
+          "meaning": "A collection of IAM users. Permissions on the group apply to every user in it. A group cannot contain another group."
+        },
+        {
+          "term": "Role",
+          "meaning": "An IAM identity with permissions but no password and no access keys of its own. Whoever assumes it gets temporary credentials."
+        },
+        {
+          "term": "Policy",
+          "meaning": "A document that says which actions are allowed or denied, on which resources and under which conditions."
+        },
+        {
+          "term": "Managed policy",
+          "meaning": "A standalone policy that you can attach to many users, groups and roles. An **AWS managed policy** is written and updated by AWS, and you cannot change it."
+        },
+        {
+          "term": "Custom policy",
+          "meaning": "A policy that you write for your own needs. AWS calls it a **customer managed policy**. You can change it at any time."
+        },
+        {
+          "term": "Inline policy",
+          "meaning": "A policy that is part of exactly one user, group or role. It is deleted together with that identity."
+        },
+        {
+          "term": "Principle of least privilege",
+          "meaning": "Give only the permissions that are required for a task, and nothing more."
+        }
+      ],
+      "analogy": "Think of role-based access control in a backend system. A user belongs to a team, the team has permissions, and a service account runs the application. IAM groups are the teams, IAM policies are the permission sets, and an IAM role is close to the service account. The analogy stops in one place: a service account often has a stored secret. An IAM role has none, and AWS gives out temporary credentials each time.",
+      "onAws": [
+        {
+          "service": "AWS IAM",
+          "listStatus": "in-scope",
+          "what": "Manages users, groups, roles and policies for an AWS account.",
+          "chooseWhen": "You need to control access to AWS resources."
+        },
+        {
+          "service": "AWS IAM Identity Center",
+          "listStatus": "in-scope",
+          "what": "Gives your employees one sign-in for several AWS accounts and applications.",
+          "chooseWhen": "Many people need access, and you do not want an IAM user for each of them."
+        },
+        {
+          "service": "AWS Organizations",
+          "listStatus": "in-scope",
+          "what": "Manages several accounts together. Its service control policies set the maximum permissions in member accounts.",
+          "chooseWhen": "You need limits that apply to whole accounts, not to single users."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "risk",
+          "text": "Broad permissions are quick to set up, but a stolen credential can then do more damage. Least privilege keeps the damage small."
+        },
+        {
+          "aspect": "speed",
+          "text": "AWS managed policies let you start in minutes. They are made for all customers, so they often allow more than you need. A custom policy takes more time and fits better."
+        },
+        {
+          "aspect": "cost",
+          "text": "IAM has no additional charge. The cost is the time to write, test and review permissions."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"the same permissions for a whole team\"",
+            "pointsTo": "IAM group"
+          },
+          {
+            "clue": "\"an application or an AWS service needs access\" or \"no stored credentials\"",
+            "pointsTo": "IAM role"
+          },
+          {
+            "clue": "\"temporary access\"",
+            "pointsTo": "IAM role"
+          },
+          {
+            "clue": "\"only the permissions that are needed\"",
+            "pointsTo": "Principle of least privilege"
+          },
+          {
+            "clue": "\"start quickly with common permissions\"",
+            "pointsTo": "AWS managed policy"
+          },
+          {
+            "clue": "\"exact permissions for our own case\"",
+            "pointsTo": "Customer managed (custom) policy"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Putting an application into an IAM group.",
+            "truth": "Groups contain **users** only. An application that runs on AWS should use a **role**."
+          },
+          {
+            "trap": "Thinking that a new IAM user can see everything.",
+            "truth": "A new user has **no permissions** until somebody grants them."
+          },
+          {
+            "trap": "Thinking that an allow in one policy cancels a deny in another.",
+            "truth": "An **explicit deny always wins**."
+          },
+          {
+            "trap": "Editing an AWS managed policy.",
+            "truth": "You cannot. Copy it into a customer managed policy and change the copy."
+          },
+          {
+            "trap": "Good engineering, wrong answer: a developer needs one bucket, and you give administrator access \"to avoid tickets\".",
+            "truth": "The exam always prefers the smallest access that does the job."
+          }
+        ]
+      },
+      "memoryHook": "Picture an office building. A **user** is a person with a badge. A **group** is the department printed on the badge. A **role** is the visitor vest at the desk: you wear it, do the job and give it back. A **policy** is the list of doors that open.",
+      "rememberThis": [
+        "User = one person or application. Group = many users. Role = temporary access, no stored credentials.",
+        "Policies hold the permissions. A new user has none.",
+        "AWS managed policy: AWS writes it. Customer managed policy: you write it.",
+        "An explicit deny always wins.",
+        "Least privilege: only what the task needs."
+      ],
+      "altExplanation": "Think of a hotel. The receptionist is a **user**: a known person with a personal login. All receptionists belong to the **group** Reception, so a new colleague gets the right access on the first day. The plumber comes once. The hotel does not hire the plumber. It hands over a key card that works until this evening: that is a **role**.\n\nThe list \"this card opens rooms 101 to 120\" is a **policy**. The hotel can use the standard list from the lock company (**AWS managed**) or write its own (**customer managed**). **Least privilege** means that the plumber's card opens the room with the broken pipe, not the safe.",
+      "check": [
+        {
+          "id": "C-2.3.1-01",
+          "objectiveIds": [
+            "2.3.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
+            "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which IAM identity gives temporary credentials and has no password or access keys of its own?",
+          "options": [
+            {
+              "id": "a",
+              "text": "IAM role",
+              "explanation": "A role is assumed for a session, and AWS then provides temporary credentials."
+            },
+            {
+              "id": "b",
+              "text": "IAM user",
+              "explanation": "A user belongs to one person or application and can have a password and access keys."
+            },
+            {
+              "id": "c",
+              "text": "IAM group",
+              "explanation": "A group only collects users. Nobody can sign in as a group."
+            },
+            {
+              "id": "d",
+              "text": "Root user",
+              "explanation": "The root user signs in with the email address and the password of the account."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Temporary\" and \"no password\" describe the identity that you assume, not one that you own."
+        },
+        {
+          "id": "C-2.3.1-02",
+          "objectiveIds": [
+            "2.3.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups.html",
+            "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A software company hires ten testers every month. All testers need the same permissions, and testers often move to other teams. What is the LEAST work for the administrator?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Attach the policy to a group, and add or remove users",
+              "explanation": "The permissions are managed in one place. A change of team is only a change of group."
+            },
+            {
+              "id": "b",
+              "text": "Attach the policy to each user when the person starts",
+              "explanation": "This works, but the administrator repeats it for every person and every change."
+            },
+            {
+              "id": "c",
+              "text": "Give all testers one shared user and one password",
+              "explanation": "Shared credentials hide who did what, and the password must change each time somebody leaves."
+            },
+            {
+              "id": "d",
+              "text": "Write a separate custom policy for each new tester",
+              "explanation": "The permissions are the same, so separate policies only add work."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"The same permissions\" for many people, and people who come and go."
+        },
+        {
+          "id": "C-2.3.1-03",
+          "objectiveIds": [
+            "2.3.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A team wants to allow a user to read exactly one Amazon S3 bucket. An AWS managed policy allows reading all buckets. What should the team do to follow least privilege?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Create a customer managed policy for the one bucket",
+              "explanation": "You write this policy yourself, so it can name one bucket and only the read actions."
+            },
+            {
+              "id": "b",
+              "text": "Edit the AWS managed policy so that it names one bucket",
+              "explanation": "You cannot change the permissions in an AWS managed policy."
+            },
+            {
+              "id": "c",
+              "text": "Attach the AWS managed policy and ask the user to be careful",
+              "explanation": "The user could still read every bucket, so this is more than the task needs."
+            },
+            {
+              "id": "d",
+              "text": "Add the user to a group that has the AWS managed policy",
+              "explanation": "A group changes how permissions are given, not how wide they are."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Exactly one bucket\" is narrower than the policy that AWS wrote for everybody."
+        }
+      ]
+    }
+  ]
 }

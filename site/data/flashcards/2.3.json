@@ -2,5 +2,82 @@
   "schemaVersion": 1,
   "taskId": "2.3",
   "complete": false,
-  "items": []
+  "items": [
+    {
+      "id": "F-2.3.1-01",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is an IAM role?",
+      "back": "An identity with permissions but no stored credentials. Whoever assumes it gets temporary credentials."
+    },
+    {
+      "id": "F-2.3.1-02",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "AWS managed policy or customer managed policy: which one can you edit?",
+      "back": "The customer managed policy. AWS writes and updates AWS managed policies, and you cannot change them."
+    },
+    {
+      "id": "F-2.3.1-03",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "One policy allows a user to delete files. Another policy denies it. What happens?",
+      "back": "The delete is refused. An explicit deny always wins over an allow."
+    },
+    {
+      "id": "F-2.3.1-04",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "Forty analysts need the same read access. Which part of IAM saves the most work?",
+      "back": "An IAM group. Attach one policy to the group and add the analysts as users."
+    },
+    {
+      "id": "F-2.3.1-05",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What does the principle of least privilege say?",
+      "back": "Grant only the permissions that are required to do a task, and nothing more."
+    }
+  ]
 }
