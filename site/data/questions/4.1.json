@@ -1,6 +1,1235 @@
 {
   "schemaVersion": 1,
   "taskId": "4.1",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "Q-4.1.1-01",
+      "objectiveIds": [
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-instance-termination-notices.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which Amazon EC2 purchasing option can AWS interrupt with a two-minute notice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Spot Instances",
+          "explanation": "They use spare capacity. When EC2 needs it back, you get a notice two minutes before."
+        },
+        {
+          "id": "b",
+          "text": "Reserved Instances",
+          "explanation": "This is a billing discount for a commitment. It does not cause interruptions."
+        },
+        {
+          "id": "c",
+          "text": "Dedicated Instances",
+          "explanation": "They run on hardware for one account. They are not spare capacity."
+        },
+        {
+          "id": "d",
+          "text": "On-Demand Instances",
+          "explanation": "You decide when they stop. EC2 does not take them back to free capacity."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Two-minute notice\" belongs to spare capacity."
+    },
+    {
+      "id": "Q-4.1.1-02",
+      "objectiveIds": [
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "The catalog of a national library runs on two instances of the same type, day and night. The library is sure that nothing will change for the next 3 years. Which option has the LOWEST cost and still fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Standard Reserved Instances for 3 years",
+          "explanation": "Steady, known usage for 3 years earns a discount of up to 72%."
+        },
+        {
+          "id": "b",
+          "text": "On-Demand Instances for 3 years",
+          "explanation": "This is flexible, but the library pays full price for flexibility that it does not need."
+        },
+        {
+          "id": "c",
+          "text": "Spot Instances with automatic restarts",
+          "explanation": "Cheaper per hour, but the catalog must run day and night. EC2 can interrupt Spot."
+        },
+        {
+          "id": "d",
+          "text": "Capacity Reservations for 3 years",
+          "explanation": "They guarantee capacity at the On-Demand rate, so there is no saving."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Constant usage and a certain 3 year period."
+    },
+    {
+      "id": "Q-4.1.1-03",
+      "objectiveIds": [
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-instance.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "An insurance company moves a database to EC2. It owns licenses that are counted per physical CPU socket and wants to keep using them. Which option should it choose?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dedicated Hosts",
+          "explanation": "The company gets a full physical server and can see its sockets, which such licenses require."
+        },
+        {
+          "id": "b",
+          "text": "Dedicated Instances",
+          "explanation": "The hardware is not shared with other accounts, but the sockets are not visible."
+        },
+        {
+          "id": "c",
+          "text": "Compute Savings Plans",
+          "explanation": "They lower the price of compute. They do not show the physical hardware."
+        },
+        {
+          "id": "d",
+          "text": "Standard Reserved Instances",
+          "explanation": "They are a billing discount, not a physical server."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The license is counted per socket."
+    },
+    {
+      "id": "Q-4.1.1-04",
+      "objectiveIds": [
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A broadcaster needs 40 instances in one Availability Zone for a four-day sports event. The capacity must be there, and no long contract is allowed. Which option fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "On-Demand Capacity Reservation",
+          "explanation": "It holds capacity in one zone for as long as you want, without a commitment of years."
+        },
+        {
+          "id": "b",
+          "text": "Zonal Reserved Instance",
+          "explanation": "It also reserves capacity, but you commit to 1 or 3 years for a four-day event."
+        },
+        {
+          "id": "c",
+          "text": "Compute Savings Plan",
+          "explanation": "It needs 1 or 3 years and does not reserve any capacity."
+        },
+        {
+          "id": "d",
+          "text": "Spot Instances",
+          "explanation": "They are cheap, but the capacity is not guaranteed and can be taken back during the event."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Guaranteed capacity, but only for four days."
+    },
+    {
+      "id": "Q-4.1.1-05",
+      "objectiveIds": [
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html",
+        "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which TWO options give a lower EC2 price in return for a commitment of 1 or 3 years? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reserved Instances",
+          "explanation": "You commit to an instance configuration for the term."
+        },
+        {
+          "id": "b",
+          "text": "Savings Plans",
+          "explanation": "You commit to an hourly spend for the term."
+        },
+        {
+          "id": "c",
+          "text": "Spot Instances",
+          "explanation": "They are cheaper because the capacity is spare. There is no commitment."
+        },
+        {
+          "id": "d",
+          "text": "On-Demand Instances",
+          "explanation": "They need no commitment and have no discount."
+        },
+        {
+          "id": "e",
+          "text": "On-Demand Capacity Reservations",
+          "explanation": "They hold capacity at the On-Demand rate. By themselves they give no discount."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Look for the two options that are contracts over years."
+    },
+    {
+      "id": "Q-4.1.1-06",
+      "objectiveIds": [
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "easy",
+      "stem": "A start-up tests a new booking site. Nobody knows how much traffic will come, and the test may end after a few weeks. A stop in the middle of a booking is not acceptable. Which option fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "On-Demand Instances",
+          "explanation": "No commitment for a test that may end soon, and no interruption by EC2."
+        },
+        {
+          "id": "b",
+          "text": "Spot Instances",
+          "explanation": "EC2 could stop a server in the middle of a booking."
+        },
+        {
+          "id": "c",
+          "text": "Reserved Instances for 1 year",
+          "explanation": "The start-up would keep paying after the test ends."
+        },
+        {
+          "id": "d",
+          "text": "An EC2 Instance Savings Plan for 3 years",
+          "explanation": "A long promise does not match a test of a few weeks."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Short, unknown and not interruptible."
+    },
+    {
+      "id": "Q-4.1.1-07",
+      "objectiveIds": [
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-instance.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A bank has a rule: its instances must not run on hardware that other customers use. It brings no licenses of its own and does not want to manage servers. It prefers to pay per instance. Which option fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dedicated Instances",
+          "explanation": "The hardware is used by one account only, and the bank pays per instance."
+        },
+        {
+          "id": "b",
+          "text": "Dedicated Hosts",
+          "explanation": "This also separates the hardware, but the bank would rent and manage whole servers. It has no license that needs this."
+        },
+        {
+          "id": "c",
+          "text": "Reserved Instances with shared tenancy",
+          "explanation": "They give a discount. The hardware is still shared with other customers."
+        },
+        {
+          "id": "d",
+          "text": "On-Demand Instances with default tenancy",
+          "explanation": "Default tenancy means shared hardware."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Own hardware, pay per instance, no licenses."
+    },
+    {
+      "id": "Q-4.1.2-01",
+      "objectiveIds": [
+        "4.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-types.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ri-convertible-exchange.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "easy",
+      "stem": "A news agency wants Reserved Instances for 3 years. It expects to move to another instance family after about one year. Which type should it buy?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Convertible Reserved Instances",
+          "explanation": "They can be exchanged for another family during the term."
+        },
+        {
+          "id": "b",
+          "text": "Standard Reserved Instances",
+          "explanation": "The discount is bigger, but the agency could not exchange them for another family."
+        },
+        {
+          "id": "c",
+          "text": "Zonal Reserved Instances of the Standard class",
+          "explanation": "They match one size in one zone. This is the least flexible choice."
+        },
+        {
+          "id": "d",
+          "text": "On-Demand Capacity Reservations",
+          "explanation": "They reserve capacity and give no discount."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The instance family will change during the term."
+    },
+    {
+      "id": "Q-4.1.2-02",
+      "objectiveIds": [
+        "4.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-types.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What is an advantage of a Standard Reserved Instance over a Convertible one?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A larger discount",
+          "explanation": "Standard saves up to 72%, Convertible up to 66%."
+        },
+        {
+          "id": "b",
+          "text": "The option to cancel at any time",
+          "explanation": "No Reserved Instance can be cancelled."
+        },
+        {
+          "id": "c",
+          "text": "The exchange for another operating system",
+          "explanation": "This is what Convertible offers."
+        },
+        {
+          "id": "d",
+          "text": "A term of only 6 months",
+          "explanation": "The terms are 1 or 3 years for both."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Less flexibility is rewarded with a better price."
+    },
+    {
+      "id": "Q-4.1.2-03",
+      "objectiveIds": [
+        "4.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/apply_ri.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-types.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A furniture maker has a steady Linux workload. The instance family is fixed, but the team often switches between the sizes large and xlarge in several Availability Zones. It wants the biggest discount. Which Reserved Instance fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Regional Standard Reserved Instance",
+          "explanation": "The discount moves between sizes and zones of the same family, and Standard has the higher discount."
+        },
+        {
+          "id": "b",
+          "text": "Zonal Standard Reserved Instance",
+          "explanation": "It works for one size in one zone only."
+        },
+        {
+          "id": "c",
+          "text": "Regional Convertible Reserved Instance",
+          "explanation": "It would work, but the discount is lower. The family is fixed, so the exchange is not needed."
+        },
+        {
+          "id": "d",
+          "text": "Zonal Convertible Reserved Instance",
+          "explanation": "Lower discount and no flexibility of size."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The size and the zone change. The family does not."
+    },
+    {
+      "id": "Q-4.1.2-04",
+      "objectiveIds": [
+        "4.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ri-modifying.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-scope.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A travel agency bought a zonal Reserved Instance for an m5.xlarge in one Availability Zone. Last month it moved the server to another zone of the same Region. The bill now shows the On-Demand rate for the server. What is the BEST fix?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Modify the Reserved Instance to regional scope",
+          "explanation": "The change is free. The discount then applies in every zone of the Region."
+        },
+        {
+          "id": "b",
+          "text": "Buy a second Reserved Instance for the new zone",
+          "explanation": "The agency would pay for two commitments and use only one."
+        },
+        {
+          "id": "c",
+          "text": "Restart the server, so the discount is found again",
+          "explanation": "Matching is automatic. A restart does not change the zone of the reservation."
+        },
+        {
+          "id": "d",
+          "text": "Ask AWS to cancel the Reserved Instance",
+          "explanation": "A Reserved Instance cannot be cancelled."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "A zonal one gives the discount in its own zone only."
+    },
+    {
+      "id": "Q-4.1.2-05",
+      "objectiveIds": [
+        "4.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ri-market-general.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-scope.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Which TWO statements about Reserved Instances are correct? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "A Standard Reserved Instance can be sold in the Reserved Instance Marketplace",
+          "explanation": "Customers can sell the remaining term of a Standard one."
+        },
+        {
+          "id": "b",
+          "text": "A regional Reserved Instance applies in every Availability Zone of its Region",
+          "explanation": "Regional scope is not tied to one zone."
+        },
+        {
+          "id": "c",
+          "text": "A Convertible Reserved Instance has the largest discount of all",
+          "explanation": "Standard has the larger discount."
+        },
+        {
+          "id": "d",
+          "text": "A Reserved Instance renews itself at the end of the term",
+          "explanation": "It ends. The instances continue at the On-Demand rate."
+        },
+        {
+          "id": "e",
+          "text": "A Reserved Instance is a physical server for one customer",
+          "explanation": "It is a billing discount. A physical server is a Dedicated Host."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "One fact is about selling, the other is about the scope."
+    },
+    {
+      "id": "Q-4.1.3-01",
+      "objectiveIds": [
+        "4.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ri-behavior.html",
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "easy",
+      "stem": "A hotel group has 12 AWS accounts and 12 separate bills. Some accounts have unused Reserved Instances, others pay On-Demand for the same instance type. What should the group do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Put the accounts into one organization with consolidated billing",
+          "explanation": "The unused discounts can then apply to matching usage in the other accounts."
+        },
+        {
+          "id": "b",
+          "text": "Exchange the unused Reserved Instances for Spot Instances",
+          "explanation": "There is no such exchange."
+        },
+        {
+          "id": "c",
+          "text": "Move all servers into the account with the unused Reserved Instances",
+          "explanation": "This is a lot of work. Consolidated billing gives the same result."
+        },
+        {
+          "id": "d",
+          "text": "Create an IAM role that shares the Reserved Instances",
+          "explanation": "IAM controls access. It does not share billing discounts."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Many accounts, and unused discounts in some of them."
+    },
+    {
+      "id": "Q-4.1.3-02",
+      "objectiveIds": [
+        "4.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ri-turn-off.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which account controls if Reserved Instance discounts are shared in an organization?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The management account",
+          "explanation": "It activates or deactivates sharing for each account in the billing preferences."
+        },
+        {
+          "id": "b",
+          "text": "The member account that bought the Reserved Instance",
+          "explanation": "It owns the commitment, but it does not control the sharing."
+        },
+        {
+          "id": "c",
+          "text": "The first member account that joined",
+          "explanation": "The order of joining has no meaning."
+        },
+        {
+          "id": "d",
+          "text": "An account of AWS Support",
+          "explanation": "AWS Support does not set your billing preferences."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The account that pays the bill has the control."
+    },
+    {
+      "id": "Q-4.1.3-03",
+      "objectiveIds": [
+        "4.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ri-turn-off.html",
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ri-behavior.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "The research team of a company paid for its Reserved Instances from a public grant. The grant rules say that no other team may benefit from them. All teams are in one organization. What should the company do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Deactivate discount sharing for the research account in the management account",
+          "explanation": "The unused discount then stays in the research account."
+        },
+        {
+          "id": "b",
+          "text": "Change the Reserved Instances to Convertible",
+          "explanation": "The class has no effect on sharing."
+        },
+        {
+          "id": "c",
+          "text": "Add cost allocation tags to the Reserved Instances",
+          "explanation": "Tags help to report costs. They do not stop the sharing."
+        },
+        {
+          "id": "d",
+          "text": "Ask the other teams to use another payment card",
+          "explanation": "The organization has one bill. The card has no effect on discounts."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The discount must stay in one account."
+    },
+    {
+      "id": "Q-4.1.3-04",
+      "objectiveIds": [
+        "4.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ri-turn-off.html",
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ri-behavior.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A company deactivates Reserved Instance sharing for all its accounts. Nothing else changes. Each account has different unused reservations every month. What is the MOST likely effect on the total bill?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It goes up",
+          "explanation": "Unused discounts are lost, and other accounts pay On-Demand for usage that was covered before."
+        },
+        {
+          "id": "b",
+          "text": "It goes down",
+          "explanation": "Sharing never adds a cost, so stopping it cannot save money."
+        },
+        {
+          "id": "c",
+          "text": "It stays exactly the same",
+          "explanation": "This would be true only if every account used its own reservations fully."
+        },
+        {
+          "id": "d",
+          "text": "It becomes zero for the accounts without reservations",
+          "explanation": "These accounts now pay more, not less."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Unused discounts can no longer help other accounts."
+    },
+    {
+      "id": "Q-4.1.3-05",
+      "objectiveIds": [
+        "4.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ri-turn-off.html",
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidatedbilling-other.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Account B wants to benefit from an unused Reserved Instance of account A. Which TWO conditions are necessary? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both accounts are in the same organization",
+          "explanation": "Discounts are shared only inside one organization."
+        },
+        {
+          "id": "b",
+          "text": "Sharing is activated for both accounts",
+          "explanation": "The account that owns and the account that receives must both take part."
+        },
+        {
+          "id": "c",
+          "text": "Both accounts have the same root user email",
+          "explanation": "Every AWS account has its own root user email."
+        },
+        {
+          "id": "d",
+          "text": "Account A pays for a support plan",
+          "explanation": "Support plans have no role in discount sharing."
+        },
+        {
+          "id": "e",
+          "text": "The Reserved Instance is moved to account B first",
+          "explanation": "Nothing is moved. The discount is applied in the bill."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "One condition is about membership, one about a setting."
+    },
+    {
+      "id": "Q-4.1.4-01",
+      "objectiveIds": [
+        "4.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/s3/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "easy",
+      "stem": "A medical lab sends 10 TB of new images from its building to Amazon S3 every month over the internet. Nobody downloads them. Which charge will the lab NOT see on its bill?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Data transfer into Amazon S3",
+          "explanation": "Incoming data from the internet has no transfer charge."
+        },
+        {
+          "id": "b",
+          "text": "Storage of the images",
+          "explanation": "The lab pays for every GB that is stored."
+        },
+        {
+          "id": "c",
+          "text": "PUT requests for the uploads",
+          "explanation": "S3 charges for requests, also for uploads."
+        },
+        {
+          "id": "d",
+          "text": "More storage each month, as images are added",
+          "explanation": "The storage grows by 10 TB each month, and so does its cost."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The data only comes in."
+    },
+    {
+      "id": "Q-4.1.4-02",
+      "objectiveIds": [
+        "4.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/ec2/pricing/on-demand/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "How does AWS charge for data that an EC2 application sends to users on the internet?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Per GB, with a lower rate for higher amounts",
+          "explanation": "The price has tiers. The first 100 GB each month are free."
+        },
+        {
+          "id": "b",
+          "text": "A fixed price per month for each instance",
+          "explanation": "The amount of data counts, not the number of instances."
+        },
+        {
+          "id": "c",
+          "text": "Per user who opens the application",
+          "explanation": "AWS does not count your users."
+        },
+        {
+          "id": "d",
+          "text": "Not at all, because it is included in the instance price",
+          "explanation": "Data transfer out is a separate line on the bill."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Outgoing data is measured in GB."
+    },
+    {
+      "id": "Q-4.1.4-03",
+      "objectiveIds": [
+        "4.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/ec2/pricing/on-demand/",
+        "https://aws.amazon.com/blogs/architecture/overview-of-data-transfer-costs-for-common-architectures/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "For disaster recovery, a law firm copies its backups every night from the Frankfurt Region to the Ireland Region. Which extra charge should the firm expect, besides the second storage?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Data transfer between Regions",
+          "explanation": "Data that leaves one Region for another is charged per GB."
+        },
+        {
+          "id": "b",
+          "text": "Data transfer in from the internet",
+          "explanation": "The data does not come from the internet, and incoming data is free."
+        },
+        {
+          "id": "c",
+          "text": "A fee for the use of a second Region",
+          "explanation": "There is no fee for using a Region."
+        },
+        {
+          "id": "d",
+          "text": "Data transfer between Availability Zones",
+          "explanation": "The copy leaves the Region. This is another price."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The data goes from Frankfurt to Ireland."
+    },
+    {
+      "id": "Q-4.1.4-04",
+      "objectiveIds": [
+        "4.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/ec2/pricing/on-demand/",
+        "https://aws.amazon.com/blogs/architecture/overview-of-data-transfer-costs-for-common-architectures/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "Two groups of EC2 instances exchange a lot of data. A new design puts them in two Availability Zones of the same Region instead of one zone. How does the data transfer cost change?",
+      "options": [
+        {
+          "id": "a",
+          "text": "From free to a small charge per GB",
+          "explanation": "Private traffic in one zone is free. Between zones it is charged in each direction."
+        },
+        {
+          "id": "b",
+          "text": "From a small charge to free",
+          "explanation": "It is the other way round."
+        },
+        {
+          "id": "c",
+          "text": "It stays free, because the Region is the same",
+          "explanation": "This is a common mistake. The Region is the same, but the zone is not."
+        },
+        {
+          "id": "d",
+          "text": "It becomes as expensive as data out to the internet",
+          "explanation": "Traffic between zones is much cheaper than data to the internet."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Same Region, but no longer the same zone."
+    },
+    {
+      "id": "Q-4.1.4-05",
+      "objectiveIds": [
+        "4.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/ec2/pricing/on-demand/",
+        "https://aws.amazon.com/blogs/architecture/overview-of-data-transfer-costs-for-common-architectures/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which TWO data transfers are normally free of charge? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "From the internet to an EC2 instance",
+          "explanation": "Incoming data is free."
+        },
+        {
+          "id": "b",
+          "text": "Between two EC2 instances in the same Availability Zone over private IP addresses",
+          "explanation": "Private traffic in one zone has no charge."
+        },
+        {
+          "id": "c",
+          "text": "From an EC2 instance to the internet, 5 TB each month",
+          "explanation": "Only the first 100 GB each month are free."
+        },
+        {
+          "id": "d",
+          "text": "From one AWS Region to another",
+          "explanation": "This is charged per GB."
+        },
+        {
+          "id": "e",
+          "text": "Between EC2 instances in two Availability Zones",
+          "explanation": "This has a small charge in each direction."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "One comes in from outside, the other never leaves its zone."
+    },
+    {
+      "id": "Q-4.1.4-06",
+      "objectiveIds": [
+        "4.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/cloudfront/pricing/",
+        "https://aws.amazon.com/s3/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A podcast company stores its files in Amazon S3 and delivers them with Amazon CloudFront. The finance team asks which part of the path is free of data transfer charges. What is the correct answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "From Amazon S3 to CloudFront",
+          "explanation": "AWS does not charge for data from an AWS origin to CloudFront."
+        },
+        {
+          "id": "b",
+          "text": "From CloudFront to the listeners, in any amount",
+          "explanation": "This is delivery to the internet. It is charged or part of a CloudFront plan."
+        },
+        {
+          "id": "c",
+          "text": "The whole path from S3 to the listeners",
+          "explanation": "Only the first part has no transfer charge."
+        },
+        {
+          "id": "d",
+          "text": "No part, because S3 charges for all outgoing data",
+          "explanation": "S3 charges for data to the internet. CloudFront is an exception."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The path has two parts: to CloudFront, and to the listener."
+    },
+    {
+      "id": "Q-4.1.5-01",
+      "objectiveIds": [
+        "4.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/s3/storage-classes/",
+        "https://aws.amazon.com/s3/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A photo app stores millions of pictures in Amazon S3. Some become popular again after a year, others are never opened. The team cannot predict it and wants no retrieval fees. Which storage class fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "S3 Intelligent-Tiering",
+          "explanation": "It moves objects between tiers by their real use and has no retrieval fees."
+        },
+        {
+          "id": "b",
+          "text": "S3 Standard-IA",
+          "explanation": "Cheaper storage, but each read has a retrieval fee."
+        },
+        {
+          "id": "c",
+          "text": "S3 Glacier Flexible Retrieval",
+          "explanation": "A popular picture would need minutes or hours to open."
+        },
+        {
+          "id": "d",
+          "text": "S3 One Zone-IA",
+          "explanation": "It has retrieval fees and keeps the data in one Availability Zone."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Nobody can predict the access."
+    },
+    {
+      "id": "Q-4.1.5-02",
+      "objectiveIds": [
+        "4.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/ebs/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A company stops all EC2 instances of a finished project but does not delete anything. The next bill still has storage charges for this project. What is the reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The EBS volumes still exist",
+          "explanation": "Volumes are billed until they are deleted, also when the instance is stopped."
+        },
+        {
+          "id": "b",
+          "text": "Stopped instances are billed at half of the compute rate",
+          "explanation": "A stopped On-Demand Instance has no compute charge."
+        },
+        {
+          "id": "c",
+          "text": "AWS keeps a copy of the memory for one year",
+          "explanation": "AWS does not do this."
+        },
+        {
+          "id": "d",
+          "text": "Data transfer between the instances continues",
+          "explanation": "Stopped instances send no data, and this is not a storage charge."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Stopped is not deleted."
+    },
+    {
+      "id": "Q-4.1.5-03",
+      "objectiveIds": [
+        "4.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/efs/pricing/",
+        "https://aws.amazon.com/ebs/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "Several Linux servers must share the same files. Nobody knows how much space is needed, and the company wants to pay only for the files that it stores. Which option fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon EFS",
+          "explanation": "It grows and shrinks by itself, many servers can use it, and you pay for the stored data."
+        },
+        {
+          "id": "b",
+          "text": "Amazon EBS gp3 volume",
+          "explanation": "You must choose a size and pay for all of it. It is made for one server."
+        },
+        {
+          "id": "c",
+          "text": "EC2 instance store",
+          "explanation": "The disk belongs to one instance, and its data is lost when the instance stops."
+        },
+        {
+          "id": "d",
+          "text": "AWS Snowball Edge",
+          "explanation": "A device to move data. It is not a shared file system for daily work."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Shared files, unknown size, pay for what is stored."
+    },
+    {
+      "id": "Q-4.1.5-04",
+      "objectiveIds": [
+        "4.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/s3/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which TWO items can be part of the cost of an Amazon S3 bucket? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "The amount of data that is stored",
+          "explanation": "Storage is charged per GB and month, by storage class."
+        },
+        {
+          "id": "b",
+          "text": "The number of requests, such as PUT and GET",
+          "explanation": "S3 charges for requests."
+        },
+        {
+          "id": "c",
+          "text": "The data transfer from the internet into S3",
+          "explanation": "Incoming data from the internet has no charge."
+        },
+        {
+          "id": "d",
+          "text": "The operating system of the bucket",
+          "explanation": "A bucket has no operating system."
+        },
+        {
+          "id": "e",
+          "text": "A minimum monthly fee for each AWS account",
+          "explanation": "S3 has no minimum charge."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "S3 counts what you keep and how often you ask for it."
+    },
+    {
+      "id": "Q-4.1.5-05",
+      "objectiveIds": [
+        "4.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/s3/pricing/",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "What is typical for a colder storage tier such as S3 Standard-IA, compared with S3 Standard?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lower storage price, but a fee to read the data",
+          "explanation": "Colder tiers are made for data that you rarely read."
+        },
+        {
+          "id": "b",
+          "text": "Higher storage price, but free reading",
+          "explanation": "It is the other way round."
+        },
+        {
+          "id": "c",
+          "text": "Lower storage price and much lower durability",
+          "explanation": "These classes are designed for the same very high durability."
+        },
+        {
+          "id": "d",
+          "text": "Same price, but without encryption",
+          "explanation": "S3 encrypts new objects in all classes."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Cheaper to keep, dearer to touch."
+    }
+  ]
 }

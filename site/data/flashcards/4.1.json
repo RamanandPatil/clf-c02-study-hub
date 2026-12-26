@@ -1,6 +1,382 @@
 {
   "schemaVersion": 1,
   "taskId": "4.1",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "F-4.1.1-01",
+      "objectiveIds": [
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-instance-termination-notices.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What are Spot Instances?",
+      "back": "Spare EC2 capacity at up to 90% off. EC2 can take it back with a two-minute notice."
+    },
+    {
+      "id": "F-4.1.1-02",
+      "objectiveIds": [
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html",
+        "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Savings Plans or Reserved Instances: what exactly do you promise?",
+      "back": "Savings Plans: an amount of money per hour. Reserved Instances: an instance configuration. Both for 1 or 3 years."
+    },
+    {
+      "id": "F-4.1.1-03",
+      "objectiveIds": [
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "A software license is counted per physical core. Which EC2 option fits?",
+      "back": "Dedicated Hosts. You see the sockets and cores of the physical server."
+    },
+    {
+      "id": "F-4.1.1-04",
+      "objectiveIds": [
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-instance.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Dedicated Hosts or Dedicated Instances: which one do you pay per instance?",
+      "back": "Dedicated Instances. A Dedicated Host is billed for the whole physical server."
+    },
+    {
+      "id": "F-4.1.1-05",
+      "objectiveIds": [
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/capacity-reservations-pricing-billing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A three-day event needs guaranteed EC2 capacity in one Availability Zone. No long contract. What do you use?",
+      "back": "An On-Demand Capacity Reservation. You pay the On-Demand rate, used or not."
+    },
+    {
+      "id": "F-4.1.1-06",
+      "objectiveIds": [
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A new app has unknown traffic, must not be interrupted, and may close after two months. Which EC2 option?",
+      "back": "On-Demand Instances: no commitment, and AWS does not reclaim them for spare capacity."
+    },
+    {
+      "id": "F-4.1.2-01",
+      "objectiveIds": [
+        "4.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-types.html",
+        "https://aws.amazon.com/ec2/pricing/reserved-instances/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Standard or Convertible Reserved Instance: which one has the bigger discount?",
+      "back": "Standard, up to 72%. Convertible saves up to 66% but can be exchanged."
+    },
+    {
+      "id": "F-4.1.2-02",
+      "objectiveIds": [
+        "4.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/apply_ri.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-scope.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is instance size flexibility?",
+      "back": "The discount of a regional Reserved Instance also covers other sizes in the same instance family."
+    },
+    {
+      "id": "F-4.1.2-03",
+      "objectiveIds": [
+        "4.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ri-market-general.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-types.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A company no longer needs its Standard Reserved Instance. What can it do?",
+      "back": "Sell it in the Reserved Instance Marketplace. It cannot cancel or exchange it."
+    },
+    {
+      "id": "F-4.1.2-04",
+      "objectiveIds": [
+        "4.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-scope.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Regional or zonal Reserved Instance: which one reserves capacity?",
+      "back": "Zonal, in one Availability Zone. Regional gives flexibility of zone and size, but no reserved capacity."
+    },
+    {
+      "id": "F-4.1.3-01",
+      "objectiveIds": [
+        "4.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ri-behavior.html",
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ri-turn-off.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "Account A does not use all its Reserved Instances. Account B is in the same organization. Who gets the unused discount?",
+      "back": "Account B, if it has matching instances and sharing is activated for both accounts."
+    },
+    {
+      "id": "F-4.1.3-02",
+      "objectiveIds": [
+        "4.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ri-behavior.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is Reserved Instance sharing?",
+      "back": "The unused discount of one account lowers the cost of matching usage in other accounts of the organization."
+    },
+    {
+      "id": "F-4.1.3-03",
+      "objectiveIds": [
+        "4.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ri-turn-off.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which account can deactivate Reserved Instance sharing?",
+      "back": "The management account, in the billing preferences, for each account."
+    },
+    {
+      "id": "F-4.1.3-04",
+      "objectiveIds": [
+        "4.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ri-behavior.html",
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ri-turn-off.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Owner or other accounts: who gets the discount of a shared Reserved Instance first?",
+      "back": "The account that owns it. Only the unused part goes to the others."
+    },
+    {
+      "id": "F-4.1.4-01",
+      "objectiveIds": [
+        "4.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/s3/pricing/",
+        "https://aws.amazon.com/ec2/pricing/on-demand/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A company uploads 50 TB from its office to Amazon S3 over the internet. What does the data transfer cost?",
+      "back": "Nothing. Data in from the internet is free. Storage and requests are charged."
+    },
+    {
+      "id": "F-4.1.4-02",
+      "objectiveIds": [
+        "4.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/ec2/pricing/on-demand/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Data in or data out: which one does AWS charge?",
+      "back": "Data out to the internet, per GB. The first 100 GB each month are free."
+    },
+    {
+      "id": "F-4.1.4-03",
+      "objectiveIds": [
+        "4.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/ec2/pricing/on-demand/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What does AWS charge for data that moves between two Regions?",
+      "back": "A price per GB that depends on the Regions."
+    },
+    {
+      "id": "F-4.1.4-04",
+      "objectiveIds": [
+        "4.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/cloudfront/pricing/",
+        "https://aws.amazon.com/s3/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which service can lower the cost of sending the same files to many internet users?",
+      "back": "Amazon CloudFront. The transfer from an AWS origin to CloudFront is free."
+    },
+    {
+      "id": "F-4.1.4-05",
+      "objectiveIds": [
+        "4.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/ec2/pricing/on-demand/",
+        "https://aws.amazon.com/blogs/architecture/overview-of-data-transfer-costs-for-common-architectures/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Same Availability Zone or two zones: where is EC2 traffic with private IP addresses free?",
+      "back": "In the same Availability Zone. Between zones there is a small charge per GB."
+    },
+    {
+      "id": "F-4.1.5-01",
+      "objectiveIds": [
+        "4.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/ebs/pricing/",
+        "https://aws.amazon.com/s3/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Amazon S3 or an EBS gp3 volume: which one is billed for its full created size?",
+      "back": "The EBS volume. S3 is billed for the data that you really store."
+    },
+    {
+      "id": "F-4.1.5-02",
+      "objectiveIds": [
+        "4.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/s3/storage-classes/",
+        "https://aws.amazon.com/s3/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "The access pattern of your S3 objects is unknown. Which storage class avoids retrieval fees and picks the tier for you?",
+      "back": "S3 Intelligent-Tiering. It has a small monitoring fee per object."
+    },
+    {
+      "id": "F-4.1.5-03",
+      "objectiveIds": [
+        "4.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/s3/pricing/",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "You delete an object from S3 Glacier Deep Archive after 20 days. What do you pay for?",
+      "back": "For 180 days, the minimum storage duration of this class."
+    },
+    {
+      "id": "F-4.1.5-04",
+      "objectiveIds": [
+        "4.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/s3/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is a retrieval fee in storage pricing?",
+      "back": "A price per GB for reading data from a colder tier, such as S3 Standard-IA."
+    },
+    {
+      "id": "F-4.1.5-05",
+      "objectiveIds": [
+        "4.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/ebs/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "An EC2 instance is stopped for a month. Which storage charge continues?",
+      "back": "The EBS volumes. You pay for them until you delete them."
+    }
+  ]
 }
