@@ -1,6 +1,661 @@
 {
   "schemaVersion": 1,
   "taskId": "1.3",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "Q-1.3.1-01",
+      "objectiveIds": [
+        "1.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/accelerating-business-outcomes.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which TWO are business outcomes that AWS CAF names? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Improved environmental, social and governance (ESG) performance",
+          "explanation": "This is one of the four outcomes in AWS CAF."
+        },
+        {
+          "id": "b",
+          "text": "Increased operational efficiency",
+          "explanation": "This is one of the four outcomes: the same work with less effort and cost."
+        },
+        {
+          "id": "c",
+          "text": "A guaranteed discount on all AWS services",
+          "explanation": "AWS CAF is guidance. It does not change prices."
+        },
+        {
+          "id": "d",
+          "text": "The end of all compliance duties of the customer",
+          "explanation": "Customers keep their own compliance duties in the cloud."
+        },
+        {
+          "id": "e",
+          "text": "Free migration of all servers by AWS employees",
+          "explanation": "AWS CAF does not move servers, and it promises no free work."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Outcomes are results for the business, not offers from AWS."
+    },
+    {
+      "id": "Q-1.3.1-02",
+      "objectiveIds": [
+        "1.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/foundational-capabilities.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "What does the Operations perspective of AWS CAF focus on?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Delivering cloud services at a level that meets the needs of the business",
+          "explanation": "Operations leaders and site reliability engineers are typical stakeholders."
+        },
+        {
+          "id": "b",
+          "text": "Building a scalable hybrid platform and modernizing the existing workloads",
+          "explanation": "This is the Platform perspective, with architects and engineers."
+        },
+        {
+          "id": "c",
+          "text": "Making sure that cloud investments support the goals of the whole company",
+          "explanation": "This is the Business perspective, with leaders such as the CEO and CFO."
+        },
+        {
+          "id": "d",
+          "text": "Developing a culture of learning, with new roles and strong leadership",
+          "explanation": "This is the People perspective, which connects technology and business."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Operations is about running services day by day."
+    },
+    {
+      "id": "Q-1.3.1-03",
+      "objectiveIds": [
+        "1.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/foundational-capabilities.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "The chief risk officer of an insurance company wants to coordinate all cloud projects, get the most benefit from them, and keep the risks of the change low. Which AWS CAF perspective supports this BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Governance",
+          "explanation": "It directs cloud initiatives, maximizes benefits and minimizes the risks of the transformation."
+        },
+        {
+          "id": "b",
+          "text": "Security",
+          "explanation": "It protects data and workloads. The goal here is to direct a whole program of projects."
+        },
+        {
+          "id": "c",
+          "text": "Platform",
+          "explanation": "It is about building the technology. A chief risk officer does not typically own this."
+        },
+        {
+          "id": "d",
+          "text": "People",
+          "explanation": "It is about culture and skills, not about the coordination of projects and risks."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Coordinate all cloud projects\" and \"risks of the change\" describe the program."
+    },
+    {
+      "id": "Q-1.3.1-04",
+      "objectiveIds": [
+        "1.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/your-cloud-transformation-journey.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A logistics company has a list of cloud ideas, and all leaders agree on the plan. Now it runs two small projects in production to show their value. In which AWS CAF phase is the company?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Launch",
+          "explanation": "This phase delivers pilot projects in production and shows their value."
+        },
+        {
+          "id": "b",
+          "text": "Envision",
+          "explanation": "This phase finds and ranks opportunities. The company already has its list."
+        },
+        {
+          "id": "c",
+          "text": "Align",
+          "explanation": "This phase finds gaps and gets agreement. The leaders already agree."
+        },
+        {
+          "id": "d",
+          "text": "Scale",
+          "explanation": "This phase grows successful pilots. The company is still running the first ones."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Two small projects in production are pilots."
+    },
+    {
+      "id": "Q-1.3.1-05",
+      "objectiveIds": [
+        "1.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/foundational-capabilities.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/governance-perspective.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A consultant says: \"Your systems are well designed. But your teams have no cloud skills, and nobody plans or controls what they spend in the cloud.\" Which guidance does the company need next?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The People and Governance perspectives of AWS CAF",
+          "explanation": "Skills belong to People. Cloud financial management, which plans and controls the spend, belongs to Governance."
+        },
+        {
+          "id": "b",
+          "text": "The Security and Reliability pillars of Well-Architected",
+          "explanation": "The systems are well designed already. The gaps are in the organization."
+        },
+        {
+          "id": "c",
+          "text": "The Platform and Operations perspectives of AWS CAF",
+          "explanation": "These are about technology and running services, where no gap is named."
+        },
+        {
+          "id": "d",
+          "text": "The Cost and Performance pillars of Well-Architected",
+          "explanation": "Pillars evaluate a workload. They do not train teams or set up spending control for a company."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Two gaps are named: skills, and control of the spending."
+    },
+    {
+      "id": "Q-1.3.2-01",
+      "objectiveIds": [
+        "1.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What happens to an application with the \"retire\" strategy?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is switched off, because it has no more business value.",
+          "explanation": "The company saves the cost of running it and removes a security risk."
+        },
+        {
+          "id": "b",
+          "text": "It stays in the data center, because it is not ready to move.",
+          "explanation": "This is the retain strategy."
+        },
+        {
+          "id": "c",
+          "text": "It moves to the cloud first, and the team improves it later.",
+          "explanation": "This describes rehosting with a later modernization."
+        },
+        {
+          "id": "d",
+          "text": "It is replaced by a product that another company sells.",
+          "explanation": "This is the repurchase strategy."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "People who retire stop working."
+    },
+    {
+      "id": "Q-1.3.2-02",
+      "objectiveIds": [
+        "1.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "The contract for a data center ends in four months. A company must move 300 servers to AWS before that date. It has no time to change the applications, and wants to improve them later. Which strategy fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rehost",
+          "explanation": "The servers move without changes, which is fast. AWS recommends to modernize after a large move."
+        },
+        {
+          "id": "b",
+          "text": "Refactor",
+          "explanation": "A new architecture for so many applications would take far more than four months."
+        },
+        {
+          "id": "c",
+          "text": "Repurchase",
+          "explanation": "The company would have to select and buy other products and train its users."
+        },
+        {
+          "id": "d",
+          "text": "Retain",
+          "explanation": "The servers would stay in a data center that the company must leave."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Little time, many servers and no changes."
+    },
+    {
+      "id": "Q-1.3.2-03",
+      "objectiveIds": [
+        "1.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A shopping site is one large application. Each small change takes weeks to release. The owners want to split it into small independent services that use serverless functions. Which strategy is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Refactor",
+          "explanation": "The architecture changes completely, in order to use cloud features."
+        },
+        {
+          "id": "b",
+          "text": "Replatform",
+          "explanation": "This would optimize some parts and keep the core architecture."
+        },
+        {
+          "id": "c",
+          "text": "Relocate",
+          "explanation": "This moves servers to a cloud version of the same platform, without new code."
+        },
+        {
+          "id": "d",
+          "text": "Rehost",
+          "explanation": "This would move the large application as it is, with the same slow releases."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Splitting one application into services is a new architecture."
+    },
+    {
+      "id": "Q-1.3.2-04",
+      "objectiveIds": [
+        "1.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A bank reviews four applications. Which TWO decisions use the correct name of the strategy? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "The HR system is replaced by a SaaS product: repurchase.",
+          "explanation": "A different product replaces the application."
+        },
+        {
+          "id": "b",
+          "text": "A system that controls special machines in a plant stays there for now: retain.",
+          "explanation": "It depends on hardware without a cloud equivalent, so it stays in its place."
+        },
+        {
+          "id": "c",
+          "text": "A report tool that nobody opens is switched off: relocate.",
+          "explanation": "Switching off an application is the retire strategy."
+        },
+        {
+          "id": "d",
+          "text": "A web shop moves without any changes: refactor.",
+          "explanation": "A move without changes is the rehost strategy."
+        },
+        {
+          "id": "e",
+          "text": "A mail system moves to a managed service with small changes: retire.",
+          "explanation": "A move with small optimizations is the replatform strategy."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Check each pair: what happens, and which R describes it?"
+    },
+    {
+      "id": "Q-1.3.2-05",
+      "objectiveIds": [
+        "1.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html",
+        "https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A company moves from an Oracle database to Amazon Aurora PostgreSQL. It uses one tool to translate the table structure and code, and another one to move the data and keep it in sync. Which pair is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS SCT translates the structure. AWS DMS moves the data.",
+          "explanation": "SCT converts a schema between different engines. DMS migrates and replicates the data."
+        },
+        {
+          "id": "b",
+          "text": "AWS DMS translates the structure. Amazon S3 moves the data.",
+          "explanation": "Amazon S3 stores objects. It does not replicate a running database."
+        },
+        {
+          "id": "c",
+          "text": "AWS SCT moves the data. AWS Backup translates the structure.",
+          "explanation": "SCT is for the schema, and AWS Backup manages backups."
+        },
+        {
+          "id": "d",
+          "text": "AWS Backup moves the data. AWS SCT keeps it in sync.",
+          "explanation": "Neither service replicates a running database to a new engine."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Two jobs: the schema, and the data."
+    },
+    {
+      "id": "Q-1.3.3-01",
+      "objectiveIds": [
+        "1.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/migrationhub/latest/ug/whatishub.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What is the purpose of AWS Migration Hub?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To plan and track application migrations in a single place",
+          "explanation": "It shows the status, also when several migration tools are used."
+        },
+        {
+          "id": "b",
+          "text": "To copy the disks of servers to AWS block by block",
+          "explanation": "AWS Application Migration Service does this."
+        },
+        {
+          "id": "c",
+          "text": "To convert a database schema for another engine",
+          "explanation": "AWS Schema Conversion Tool does this."
+        },
+        {
+          "id": "d",
+          "text": "To compare the prices of AWS Regions for a new system",
+          "explanation": "AWS Pricing Calculator helps with price estimates."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "A hub is a central point, not a transport."
+    },
+    {
+      "id": "Q-1.3.3-02",
+      "objectiveIds": [
+        "1.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/application-discovery/latest/userguide/what-is-appdiscovery.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "Before a migration, a manufacturer must find out which of its 400 servers talk to each other and how busy they are. Which service in the exam guide has this purpose?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Application Discovery Service",
+          "explanation": "It collects configuration, usage and network connections of on-premises servers."
+        },
+        {
+          "id": "b",
+          "text": "AWS Application Migration Service",
+          "explanation": "It moves servers. The manufacturer first needs information about them."
+        },
+        {
+          "id": "c",
+          "text": "AWS Trusted Advisor",
+          "explanation": "It checks resources in an AWS account. It does not collect data about servers in a factory."
+        },
+        {
+          "id": "d",
+          "text": "AWS Database Migration Service",
+          "explanation": "It moves data between databases. It does not look at 400 servers."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Find out\" and \"talk to each other\" are about information and dependencies."
+    },
+    {
+      "id": "Q-1.3.3-03",
+      "objectiveIds": [
+        "1.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/migration-evaluator/",
+        "https://aws.amazon.com/migration-evaluator/faqs/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A university owns many Microsoft licenses. Before it decides on a migration, it wants a cost comparison based on its current servers. The report should include the use of its own licenses. What fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Migration Evaluator",
+          "explanation": "It analyzes the current servers and can model Bring Your Own License in the business case."
+        },
+        {
+          "id": "b",
+          "text": "AWS License Manager",
+          "explanation": "It tracks licenses and enforces limits. It does not create a migration business case."
+        },
+        {
+          "id": "c",
+          "text": "AWS Migration Hub",
+          "explanation": "It tracks migrations that are planned or running. The university has not decided yet."
+        },
+        {
+          "id": "d",
+          "text": "AWS Budgets",
+          "explanation": "It watches AWS costs after the university starts to use AWS."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The report comes before the decision, and it starts from the current servers."
+    },
+    {
+      "id": "Q-1.3.3-04",
+      "objectiveIds": [
+        "1.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/mgn/latest/ug/what-is-application-migration-service.html",
+        "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A travel company moves an application with 12 servers and one large database that must stay in use. It does not want to change the application. Which TWO services should do the move? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Application Migration Service, for the servers",
+          "explanation": "It rehosts complete servers with little downtime."
+        },
+        {
+          "id": "b",
+          "text": "AWS Database Migration Service, for the database",
+          "explanation": "It can replicate changes while the source database stays in use."
+        },
+        {
+          "id": "c",
+          "text": "Migration Evaluator, for the servers",
+          "explanation": "It creates a business case and does not move anything."
+        },
+        {
+          "id": "d",
+          "text": "AWS Application Discovery Service, for the database",
+          "explanation": "It collects information and does not move data."
+        },
+        {
+          "id": "e",
+          "text": "AWS Pricing Calculator, for the servers and the database",
+          "explanation": "It estimates cost only."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Two parts must move: servers and a database. Ignore the tools that only plan."
+    },
+    {
+      "id": "Q-1.3.3-05",
+      "objectiveIds": [
+        "1.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/migration-evaluator/",
+        "https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "Two teams need cost numbers. Team A has a drawing of a new system and wants an estimate for it. Team B has 200 old servers and wants to know what a move would cost. Which pair of tools fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Team A: AWS Pricing Calculator. Team B: Migration Evaluator.",
+          "explanation": "The calculator works from a setup that you enter. The evaluator works from the current servers."
+        },
+        {
+          "id": "b",
+          "text": "Team A: Migration Evaluator. Team B: AWS Pricing Calculator.",
+          "explanation": "Team A has no servers to analyze, and Team B would have to enter 200 servers by hand."
+        },
+        {
+          "id": "c",
+          "text": "Team A: AWS Budgets. Team B: AWS Cost Explorer.",
+          "explanation": "Both tools work with costs that already exist in an AWS account."
+        },
+        {
+          "id": "d",
+          "text": "Team A: AWS Migration Hub. Team B: AWS Budgets.",
+          "explanation": "The hub tracks migrations, and AWS Budgets watches spending. Neither creates these estimates."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "One team starts from a plan, the other from existing servers."
+    }
+  ]
 }

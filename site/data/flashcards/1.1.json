@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "taskId": "1.1",
-  "complete": false,
+  "complete": true,
   "items": [
     {
       "id": "F-1.1.1-01",
@@ -63,6 +63,146 @@
       "kind": "scenario",
       "front": "Developers waited five weeks for each test server. In the cloud they wait minutes. Which advantage is this?",
       "back": "Increase speed and agility. The team can try ideas sooner and at lower cost."
+    },
+    {
+      "id": "F-1.1.2-01",
+      "objectiveIds": [
+        "1.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is an AWS Region?",
+      "back": "A separate geographic area that contains several Availability Zones."
+    },
+    {
+      "id": "F-1.1.2-02",
+      "objectiveIds": [
+        "1.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Goal: serve distant users faster. More Availability Zones or another Region?",
+      "back": "Another Region near those users. Zones of one Region are close together and help availability, not distance."
+    },
+    {
+      "id": "F-1.1.2-03",
+      "objectiveIds": [
+        "1.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which service delivers web content from edge locations around the world?",
+      "back": "Amazon CloudFront. It sends each request to the edge location with the lowest latency."
+    },
+    {
+      "id": "F-1.1.2-04",
+      "objectiveIds": [
+        "1.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
+        "https://aws.amazon.com/about-aws/global-infrastructure/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A bank must open its app in a new country next month and has no building there. Which AWS benefit helps?",
+      "back": "Global reach with fast deployment. It selects a Region there and deploys in minutes."
+    },
+    {
+      "id": "F-1.1.3-01",
+      "objectiveIds": [
+        "1.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is elasticity in the cloud?",
+      "back": "Getting resources as you need them and releasing them when you do not. It can be automatic."
+    },
+    {
+      "id": "F-1.1.3-02",
+      "objectiveIds": [
+        "1.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Scalability or elasticity: which one also includes giving resources back?",
+      "back": "Elasticity. Scalability only means that the system can grow with demand."
+    },
+    {
+      "id": "F-1.1.3-03",
+      "objectiveIds": [
+        "1.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/availability-and-beyond-improving-resilience/fault-tolerance-and-fault-isolation.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/concepts.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "High availability or fault tolerance: which one promises almost no visible effect when a part fails?",
+      "back": "Fault tolerance. High availability accepts a short interruption during recovery."
+    },
+    {
+      "id": "F-1.1.3-04",
+      "objectiveIds": [
+        "1.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which service adds EC2 instances when demand rises and removes them when it falls?",
+      "back": "Amazon EC2 Auto Scaling. It also replaces unhealthy instances."
+    },
+    {
+      "id": "F-1.1.3-05",
+      "objectiveIds": [
+        "1.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A product team tests four ideas a week because servers are ready in minutes. Which advantage is this?",
+      "back": "Agility. The organization can experiment quickly and at low cost."
     }
   ]
 }
