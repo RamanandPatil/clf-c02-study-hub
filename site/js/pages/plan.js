@@ -76,7 +76,8 @@ function saveGoal(progress, { startDate, weeklyHours, examDate, autoTarget, ente
 /**
  * @param {{objectives: {id, title, domainId}[], progress: object, today?: string}} input
  * @returns { weeks: [{ start, end, minutes, items: [{ type, id?, title, minutes }] }], left: items that do not fit,
- *     started, realistic, neededHours, availableHours, hoursPerWeekNeeded, earliestDate, lessonsLeft }
+ *     started, realistic, neededHours, availableHours, earliestDate, lessonsLeft, lessonsShort: lessons that do not fit,
+ *     hoursPerWeekNeeded: enough for this date, or null when the plan is realistic or no number of hours is enough }
  *   or { past: true } when the target date is not after today
  */
 export function buildPlan({ objectives, progress, today = dayString() }) {
@@ -100,44 +101,70 @@ export function buildPlan({ objectives, progress, today = dayString() }) {
     const week = weeks.find(({ last }) => used <= perDay * last + 0.001);
     if (week) { week.items.push(item); week.minutes += item.minutes; } else left.push(item);
   }
+  const realistic = daysNeeded <= days;
+  // The same hours that the form fills in for a chosen date.
+  const enough = realistic ? null : hoursFor({ objectives, progress, startDate, examDate, today });
   return {
-    weeks, left, lessonsLeft, started: startDate <= today,
-    realistic: daysNeeded <= days,
+    weeks, left, lessonsLeft, started: startDate <= today, realistic,
+    lessonsShort: left.filter(({ type }) => type === 'lesson').length,
     tooLateForMastery: needed <= available && daysNeeded > days,
     neededHours: Math.ceil(needed / (1 - REVIEW_SHARE) / 60),
     availableHours: Math.floor((weeklyHours * days) / 7),
-    hoursPerWeekNeeded: Math.ceil((needed / (1 - REVIEW_SHARE) / 60) / (days / 7)), hoursPerDay: Math.round((weeklyHours / 7) * 10) / 10,
+    hoursPerWeekNeeded: enough && workload({ objectives, progress, weeklyHours: enough }).daysNeeded <= days ? enough : null,
+    hoursPerDay: Math.round((weeklyHours / 7) * 10) / 10,
     earliestDate: addDays(from, daysNeeded),
   };
+}
+
+const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
+/** Why a plan is not realistic, what is short, and what to change. */
+export function shortageText(plan) {
+  const advice = `${plan.hoursPerWeekNeeded ? `Study ${count(plan.hoursPerWeekNeeded, 'hour')} a week, or move` : `Even ${MAX_HOURS} hours a week are not enough. Move`} the exam to ${longDay(plan.earliestDate)} or later.`;
+  if (plan.tooLateForMastery) return `The hours fit, but the lessons end less than ${MASTERY_DAYS} days before the exam. That is too late to prove that you remember them. ${advice}`;
+  const other = plan.left.length - plan.lessonsShort; // mocks, the official practice exam, the final review
+  const missing = [
+    plan.lessonsShort && `${plan.lessonsShort} of ${count(plan.lessonsLeft, 'lesson')}`,
+    other && `${count(other, 'other step')} (mock exams, final review)`,
+  ].filter(Boolean).join(' and ');
+  return `Not enough time. You are about ${count(plan.neededHours - plan.availableHours, 'hour')} short: the work takes about ${plan.neededHours} hours, and you have about ${plan.availableHours}. ${missing} ${plan.left.length === 1 ? 'does' : 'do'} not fit before the exam. ${advice}`;
+}
+
+/** A copy of the saved progress with this goal in it. Nothing is saved. */
+function withGoal(goal) {
+  const progress = structuredClone(store.get());
+  saveGoal(progress, goal);
+  return progress;
 }
 
 /**
  * The form for start date, weekly hours and target date. Settings uses it too.
  * Target calculated: start and hours give the date. Target chosen: start and date give the hours.
+ * It opens with today as the start, or with a later start that was saved, and calculates from there.
+ * When the time is too short it warns, and saving is still possible.
  * onChange gets the goal on screen, not saved yet, or null when it is not complete.
  */
 export function goalForm(objectives, { onSaved = () => {}, onChange = () => {} } = {}) {
   const goal = goalOf(store.get());
   const entered = { ...goal.entered };
   const problem = h('p', { class: 'form-problem', role: 'alert' });
-  const start = h('input', { type: 'date', id: 'start-date', name: 'startDate', value: goal.startDate });
+  const start = h('input', { type: 'date', id: 'start-date', name: 'startDate', value: firstDay(goal.startDate, dayString()) });
   const hours = h('input', { type: 'number', id: 'weekly-hours', name: 'weeklyHours', min: '0.5', max: MAX_HOURS, step: '0.5', inputmode: 'decimal', value: goal.weeklyHours, 'aria-describedby': 'target-help' });
   const target = h('input', { type: 'date', id: 'exam-date', name: 'examDate', value: goal.examDate, 'aria-describedby': 'target-help' });
   const auto = choice({ type: 'checkbox', name: 'autoTarget', value: 'yes', checked: goal.autoTarget }, 'Calculate the target date for me');
   const automatic = auto.querySelector('input');
   const help = h('p', { id: 'target-help', class: 'plan-hours' });
   const status = h('p', { class: 'goal-status', role: 'status' });
+  const warning = h('div', { class: 'goal-warning', role: 'status' });
   const hoursOk = () => !hours.validity.badInput && Number(hours.value) >= 0.5 && Number(hours.value) <= MAX_HOURS;
   const targetOk = () => isDay(target.value) && target.value > dayString() && target.value > start.value;
   const calculated = {}; // what each mode showed last, to show the same again
 
   function showMode() {
     target.readOnly = automatic.checked;
-    const unsaved = store.get().plan ? '' : store.get().studyDays.length
-      ? ' The start is the first day you studied.' : ' Until you save or start to study, the start date is always today.';
     help.textContent = `${automatic.checked
       ? 'The target moves when you change the start date or the hours. Booked your exam? Turn this off and enter the real date.'
-      : 'Enter your exam date, and the weekly hours are calculated. You can change them.'}${unsaved}`;
+      : 'Enter your exam date, and the weekly hours are calculated. You can change them.'} The start is always today, unless you choose a later date.`;
   }
   /** Fills in the field that the site calculates, and shows the result before it is saved. */
   function recalculate() {
@@ -165,10 +192,24 @@ export function goalForm(objectives, { onSaved = () => {}, onChange = () => {} }
     if (same || (!automatic.checked && !entered.date)) { problem.textContent = ''; preview(); } else recalculate();
   }
   function preview() {
-    const complete = isDay(start.value) && hoursOk() && targetOk();
-    status.textContent = complete
-      ? `${automatic.checked ? `Target: ${longDay(target.value)}` : `${hours.value} ${Number(hours.value) === 1 ? 'hour' : 'hours'} a week from ${longDay(start.value)} to ${longDay(target.value)}`}. Not saved yet.` : '';
-    onChange(complete ? values() : null);
+    const goal = isDay(start.value) && hoursOk() && targetOk() ? values() : null;
+    const plan = goal && buildPlan({ objectives, progress: withGoal(goal) });
+    status.textContent = goal ? `${resultText(goal)}${savedText(goal)}` : '';
+    warning.replaceChildren(...(plan && !plan.realistic ? [notice('warning', shortageText(plan))] : []));
+    onChange(goal);
+  }
+  function resultText({ startDate, weeklyHours, examDate, autoTarget, entered: { keepHours } }) {
+    if (autoTarget) return `Target: ${longDay(examDate)}.`;
+    const time = `${count(weeklyHours, 'hour')} a week from ${startDate <= dayString() ? 'today' : longDay(startDate)} to ${longDay(examDate)}.`;
+    return keepHours ? `Your choice: ${time}` : `You need ${time}`;
+  }
+  /** Says when the form is not what is saved. A start that only moved on to today is no change. */
+  function savedText(goal) {
+    const before = goalOf(store.get());
+    const start = (day) => firstDay(day, dayString());
+    if (goal.examDate === before.examDate && goal.weeklyHours === before.weeklyHours && goal.autoTarget === before.autoTarget
+      && start(goal.startDate) === start(before.startDate)) return '';
+    return ` Not saved yet.${store.get().plan && goal.examDate !== before.examDate ? ` Your saved target is ${longDay(before.examDate)}.` : ''}`;
   }
   const values = () => ({
     startDate: start.value, weeklyHours: Number(hours.value), examDate: target.value, autoTarget: automatic.checked,
@@ -196,6 +237,7 @@ export function goalForm(objectives, { onSaved = () => {}, onChange = () => {} }
   h('div', { class: 'field' }, h('label', { for: 'weekly-hours' }, 'Study hours per week'), hours),
   h('div', { class: 'field' }, h('label', { for: 'exam-date' }, 'Target exam date'), target),
   h('div', { class: 'goal-auto' }, auto, help, status),
+  warning,
   problem,
   h('button', { type: 'submit', class: 'button' }, 'Save'));
   start.addEventListener('input', recalculate);
@@ -211,6 +253,8 @@ export function goalForm(objectives, { onSaved = () => {}, onChange = () => {} }
   });
   automatic.addEventListener('input', switchMode);
   showMode();
+  // A chosen date that has passed stays as it is: the page asks for a new one.
+  if (automatic.checked || targetOk()) recalculate();
   return form;
 }
 
@@ -225,11 +269,9 @@ function planView(plan, progress) {
   if (!plan) return notice('info', 'Enter a start date, your weekly hours and an exam date after both today and the start date. The plan appears here.');
   if (plan.past) return notice('warning', 'Your target date is today or in the past. Enter a new date above, or press Save to calculate it again.');
   const { weeklyHours } = goalOf(progress);
+  // When it does not fit, the form above says so.
   const verdict = plan.realistic
-    ? h('p', { class: 'verdict' }, icon('check'), h('span', {}, `This plan fits. The work that is left takes about ${plan.neededHours} hours. With ${weeklyHours} hours a week you have about ${plan.availableHours}.${plan.hoursPerDay > 2 ? ` That is ${plan.hoursPerDay} hours every day, so check that you really have the time.` : ''}`))
-    : notice('warning', plan.tooLateForMastery
-      ? `The hours fit, but the lessons end less than ${MASTERY_DAYS} days before the exam. That is too late to prove that you remember them. Move the exam to ${longDay(plan.earliestDate)} or later, or study more hours each week.`
-      : `This is not realistic. You need about ${plan.neededHours} hours and have about ${plan.availableHours}. ${plan.hoursPerWeekNeeded <= 80 ? `Study about ${plan.hoursPerWeekNeeded} hours a week, or move` : 'Move'} the exam to ${longDay(plan.earliestDate)} or later.`);
+    && h('p', { class: 'verdict' }, icon('check'), h('span', {}, `This plan fits. The work that is left takes about ${plan.neededHours} hours. With ${weeklyHours} hours a week you have about ${plan.availableHours}.${plan.hoursPerDay > 2 ? ` That is ${plan.hoursPerDay} hours every day, so check that you really have the time.` : ''}`));
   return h('div', {}, verdict,
     !progress.diagnostic && h('p', {}, h('a', { href: '#/diagnostic' }, 'Take the diagnostic'), ' to give your weaker domains more time in this plan.'),
     progress.diagnostic && h('p', {}, 'Lessons in domains below 50% in your diagnostic get more time. Domains at 80% or higher get less.'),
@@ -250,10 +292,9 @@ export async function render(root, { page }) {
   const result = h('div', { class: 'plan' });
   /** Draws the plan for the saved goal, or for the goal in the form while it changes. */
   const draw = (goal) => {
-    const progress = goal ? structuredClone(store.get()) : store.get();
-    if (goal) saveGoal(progress, goal); // only in this copy
+    const progress = goal ? withGoal(goal) : store.get();
     result.replaceChildren(planView(goal === null ? null : buildPlan({ objectives, progress }), progress));
   };
+  draw(); // first, because the form draws again when it calculates a new goal
   root.append(pageHeader(page.title, page.about), goalForm(objectives, { onSaved: () => draw(), onChange: draw }), result);
-  draw();
 }
