@@ -29,7 +29,8 @@
         "S-redshift",
         "S-glue",
         "S-quick",
-        "S-emr"
+        "S-emr",
+        "S-opensearch-service"
       ],
       "clues": [
         "\"SQL queries on data in Amazon S3\"",
@@ -672,8 +673,7 @@
       "clues": [
         "\"virtual server\"",
         "\"control of the operating system\"",
-        "\"instance type\"",
-        "\"lift and shift\""
+        "\"instance type\""
       ]
     },
     {
@@ -1050,8 +1050,7 @@
         "S-rds"
       ],
       "clues": [
-        "\"in-memory\"",
-        "\"cache\"",
+        "\"in-memory cache\"",
         "\"microsecond latency\"",
         "\"Redis\"",
         "\"reduce the load on the database\""
@@ -1189,6 +1188,7 @@
       "similar": [
         "S-codepipeline",
         "S-codedeploy",
+        "S-codecommit",
         "S-x-ray"
       ],
       "clues": [
@@ -1315,7 +1315,7 @@
       "name": "Amazon WorkSpaces",
       "category": "End User Computing",
       "listStatus": "in-scope",
-      "purpose": "Complete virtual desktops in the cloud, with Windows or Linux. The variant with shared desktops, WorkSpaces Pools, ends on 31 December 2027. Personal desktops stay.",
+      "purpose": "Complete virtual desktops in the cloud, with Windows or Linux. The variant with temporary desktops, WorkSpaces Pools, ends on 31 December 2027. Personal desktops stay.",
       "whenToUse": [
         "Remote employees need a full desktop that keeps their settings.",
         "You want to add and remove desktops quickly, without buying computers."
@@ -1455,7 +1455,7 @@
       "name": "Amazon Comprehend",
       "category": "Machine Learning",
       "listStatus": "in-scope",
-      "purpose": "Reads text and finds its meaning: mood, names, key phrases and language. Its topic modelling, event detection and prompt safety features are closed to new customers.",
+      "purpose": "Reads text and finds its meaning: mood, names, key phrases and language. Its topic modeling, event detection and prompt safety features are closed to new customers.",
       "whenToUse": [
         "You want to know if customer reviews are positive or negative.",
         "You want to find names, places or personal data in text."
@@ -2213,7 +2213,7 @@
         "S-support"
       ],
       "clues": [
-        "\"service limits\"",
+        "\"increase a service limit\"",
         "\"request a quota increase\""
       ]
     },
@@ -2285,11 +2285,12 @@
         "S-compute-optimizer",
         "S-well-architected-tool",
         "S-health-dashboard",
+        "S-service-quotas",
         "S-inspector"
       ],
       "clues": [
         "\"best-practice recommendations\"",
-        "\"service limits\"",
+        "\"close to a service limit\"",
         "\"cost, security, and performance checks\""
       ]
     },
@@ -2598,7 +2599,7 @@
       ],
       "clues": [
         "\"content delivery network (CDN)\"",
-        "\"cache\"",
+        "\"cache content\"",
         "\"edge locations\"",
         "\"low latency for global users\""
       ]
@@ -2627,6 +2628,7 @@
         "Single employees connect from home. Use AWS Client VPN."
       ],
       "similar": [
+        "S-vpn",
         "S-site-to-site-vpn",
         "S-transit-gateway",
         "S-privatelink",
@@ -3185,7 +3187,8 @@
         "S-inspector",
         "S-macie",
         "S-detective",
-        "S-security-hub"
+        "S-security-hub",
+        "S-waf"
       ],
       "clues": [
         "\"threat detection\"",
@@ -3940,7 +3943,7 @@
       ],
       "clues": [
         "\"distribute incoming traffic\"",
-        "\"health checks\"",
+        "\"healthy targets\"",
         "\"across multiple targets\""
       ]
     },
@@ -4058,7 +4061,7 @@
       "listStatus": "legacy-or-unlisted",
       "purpose": "Rugged devices that carried data to AWS by post: Snowball Edge, Snowblade and Snowmobile. AWS takes no new customers and lists all three as shut down.",
       "whenToUse": [
-        "Never for new work. It is here because older courses teach it a lot, and you should recognise the name."
+        "Never for new work. It is here because older courses teach it a lot, and you should recognize the name."
       ],
       "whenNotToUse": [
         "You need to move data today. AWS points to AWS DataSync for online transfer and AWS Data Transfer Terminal for physical transfer.",
