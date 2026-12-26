@@ -89,7 +89,7 @@
       "status": "verified",
       "sourceUrls": [
         "https://aws.amazon.com/compliance/hipaa-compliance/",
-        "https://aws.amazon.com/compliance/pci-dss-level-1-faqs/"
+        "https://aws.amazon.com/compliance/pci-faqs/"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",

@@ -54,7 +54,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html",
         "https://aws.amazon.com/compliance/soc-faqs/",
-        "https://aws.amazon.com/compliance/data-center/controls/"
+        "https://aws.amazon.com/trust-center/data-center/our-controls/"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -139,7 +139,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://aws.amazon.com/compliance/pci-dss-level-1-faqs/",
+        "https://aws.amazon.com/compliance/pci-faqs/",
         "https://aws.amazon.com/compliance/programs/",
         "https://aws.amazon.com/compliance/shared-responsibility-model/"
       ],
@@ -234,7 +234,7 @@
       "sourceUrls": [
         "https://aws.amazon.com/compliance/hipaa-compliance/",
         "https://aws.amazon.com/compliance/gdpr-center/",
-        "https://aws.amazon.com/compliance/pci-dss-level-1-faqs/",
+        "https://aws.amazon.com/compliance/pci-faqs/",
         "https://aws.amazon.com/compliance/soc-faqs/"
       ],
       "lastVerified": "2026-12-26",
@@ -367,7 +367,7 @@
       "sourceUrls": [
         "https://aws.amazon.com/compliance/programs/",
         "https://aws.amazon.com/compliance/gdpr-center/",
-        "https://aws.amazon.com/compliance/pci-dss-level-1-faqs/"
+        "https://aws.amazon.com/compliance/pci-faqs/"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -388,8 +388,8 @@
         },
         {
           "id": "c",
-          "text": "The programming language of its applications",
-          "explanation": "Compliance rules do not depend on a language."
+          "text": "The AWS services that its competitors use",
+          "explanation": "Other companies have their own rules and their own data. Their choice of services proves nothing for this company."
         },
         {
           "id": "d",
@@ -633,7 +633,7 @@
         "https://aws.amazon.com/compliance/shared-responsibility-model/",
         "https://docs.aws.amazon.com/wellarchitected/latest/framework/security.html",
         "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
-        "https://aws.amazon.com/compliance/data-center/controls/"
+        "https://aws.amazon.com/trust-center/data-center/our-controls/"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -1416,13 +1416,13 @@
         },
         {
           "id": "c",
-          "text": "Send the results, but only outside of business hours",
-          "explanation": "The time of day changes nothing about the rule."
+          "text": "Send the results after the team encrypts them with AWS KMS",
+          "explanation": "Encryption is good practice, but it does not make a service HIPAA eligible."
         },
         {
           "id": "d",
-          "text": "Close the account, because the service exists in it",
-          "explanation": "The service can stay in use for data without health information."
+          "text": "Send the results, and ask for a SOC report of the service",
+          "explanation": "A SOC report describes controls. It does not add the service to the HIPAA list."
         }
       ],
       "correct": [
@@ -1438,7 +1438,7 @@
       "status": "verified",
       "sourceUrls": [
         "https://aws.amazon.com/compliance/services-in-scope/",
-        "https://aws.amazon.com/compliance/pci-dss-level-1-faqs/"
+        "https://aws.amazon.com/compliance/pci-faqs/"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -1481,7 +1481,7 @@
       "status": "verified",
       "sourceUrls": [
         "https://aws.amazon.com/compliance/shared-responsibility-model/",
-        "https://aws.amazon.com/compliance/pci-dss-level-1-faqs/",
+        "https://aws.amazon.com/compliance/pci-faqs/",
         "https://aws.amazon.com/compliance/services-in-scope/",
         "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html"
       ],
@@ -1525,7 +1525,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://aws.amazon.com/compliance/pci-dss-level-1-faqs/",
+        "https://aws.amazon.com/compliance/pci-faqs/",
         "https://aws.amazon.com/compliance/shared-responsibility-model/",
         "https://aws.amazon.com/compliance/services-in-scope/",
         "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"

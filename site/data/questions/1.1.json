@@ -158,17 +158,17 @@
         },
         {
           "id": "c",
-          "text": "AWS promises that the site will earn money in the first year.",
-          "explanation": "No cloud provider promises business results. AWS provides the resources, not the customers."
+          "text": "She pays less for each unit because she signs a three-year contract.",
+          "explanation": "A long commitment is a risk when nobody knows if visitors will come. Pay-as-you-go needs no contract."
         },
         {
           "id": "d",
-          "text": "She receives her own physical servers to keep at home.",
-          "explanation": "AWS owns and maintains the hardware. She uses it over the internet."
+          "text": "She buys servers that are large enough for the busiest day.",
+          "explanation": "This is the old way: guess the peak and pay for it first. She has no money for that."
         },
         {
           "id": "e",
-          "text": "AWS writes and tests the code of the website for her.",
+          "text": "She no longer has to maintain the code of her own website.",
           "explanation": "The cloud provides the infrastructure and the services. The website is still her work."
         }
       ],
@@ -250,8 +250,8 @@
         },
         {
           "id": "c",
-          "text": "AWS translates each application into the language of the country.",
-          "explanation": "The infrastructure gives locations, not translations. The customer adapts the application."
+          "text": "Data moves to the Region with the lowest price automatically.",
+          "explanation": "Data stays in the Region that the customer selects. AWS does not move it to save money."
         },
         {
           "id": "d",
@@ -260,7 +260,7 @@
         },
         {
           "id": "e",
-          "text": "Local laws about data no longer apply to the customer's workload.",
+          "text": "The customer no longer has to check the data laws of a country.",
           "explanation": "Laws still apply. The customer selects a Region that fits them."
         }
       ],
