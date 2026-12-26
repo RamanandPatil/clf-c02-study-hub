@@ -7893,7 +7893,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/wellarchitected/latest/framework/the-review-process.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/userguide/tool.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",

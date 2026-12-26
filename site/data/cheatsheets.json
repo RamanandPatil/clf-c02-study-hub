@@ -1,5 +1,683 @@
 {
   "schemaVersion": 1,
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "CS-D1",
+      "objectiveIds": [
+        "1.1.1",
+        "1.1.2",
+        "1.1.3",
+        "1.2.1",
+        "1.2.2",
+        "1.2.3",
+        "1.3.1",
+        "1.3.2",
+        "1.3.3",
+        "1.4.1",
+        "1.4.2",
+        "1.4.3",
+        "1.4.4",
+        "1.4.5",
+        "1.4.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is-cloud-computing/",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/welcome.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html",
+        "https://aws.amazon.com/migration-evaluator/",
+        "https://aws.amazon.com/blogs/migration-and-modernization/unleashing-the-power-of-the-cloud-with-the-aws-cloud-value-framework-cvf-cost-savings-2-7/",
+        "https://docs.aws.amazon.com/license-manager/latest/userguide/license-manager.html",
+        "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost10.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Domain 1: Cloud Concepts (24%)",
+      "sections": [
+        {
+          "heading": "Six advantages of the cloud",
+          "points": [
+            "**Variable expense** instead of fixed: pay for use",
+            "**Economies of scale**: many customers, low unit price",
+            "**Stop guessing capacity**: scale with demand",
+            "**Speed and agility**: resources in minutes",
+            "**No data centers** to run: work on your customers",
+            "**Global in minutes**: Regions are already there"
+          ]
+        },
+        {
+          "heading": "Words that sound alike",
+          "points": [
+            "**High availability**: usable almost all the time",
+            "**Fault tolerance**: a part fails, nobody notices",
+            "**Elasticity**: up **and down** with demand",
+            "**Scalability**: can grow",
+            "**Agility**: the speed of the **team**"
+          ]
+        },
+        {
+          "heading": "Six pillars, for one workload",
+          "points": [
+            "**Operational excellence**: run, automate, improve",
+            "**Security**: protect data and access",
+            "**Reliability**: recover, tested backups, several zones",
+            "**Performance efficiency**: right resource, fast",
+            "**Cost optimization**: lowest price that meets the need",
+            "**Sustainability**: less energy",
+            "The goal after \"to\" decides, not the service",
+            "Well-Architected **Tool**: you answer questions, free"
+          ]
+        },
+        {
+          "heading": "AWS CAF, for the organization",
+          "points": [
+            "**Business**: value, investment",
+            "**People**: culture, skills, leadership",
+            "**Governance**: program, its risks, cloud spend",
+            "**Platform**: build and modernize",
+            "**Security**: protect data and workloads",
+            "**Operations**: service level for the business",
+            "Benefits: less business risk, better ESG, more revenue, more operational efficiency"
+          ]
+        },
+        {
+          "heading": "Seven migration strategies",
+          "points": [
+            "**Rehost**: no change, lift and shift",
+            "**Relocate**: same platform, other place",
+            "**Replatform**: small change, managed database",
+            "**Refactor**: new architecture",
+            "**Repurchase**: other product, often SaaS",
+            "**Retire**: switch off. **Retain**: stay for now"
+          ]
+        },
+        {
+          "heading": "Migration tools",
+          "points": [
+            "**Migration Evaluator**: business case, free",
+            "**Application Migration Service**: whole servers. New name: AWS Transform MGN",
+            "**DMS**: data in databases. **SCT**: new engine",
+            "**Discovery Service** collects, **Migration Hub** tracks. Both closed to new customers"
+          ]
+        },
+        {
+          "heading": "Cloud economics",
+          "points": [
+            "**Fixed** stays, **variable** follows usage",
+            "**CapEx**: buy and own. **OpEx**: pay as you run",
+            "Rent is fixed **and** OpEx",
+            "**TCO**: also power, place, people, spare capacity",
+            "**BYOL**: your own licenses. **Included**: in the price",
+            "Per core or socket: **Dedicated Host**",
+            "**Rightsizing**: measure, then fit. Before any commitment",
+            "**Compute Optimizer** recommends sizes",
+            "**Automation**: faster, same result, fewer errors"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CS-D2",
+      "objectiveIds": [
+        "2.1.1",
+        "2.1.2",
+        "2.1.3",
+        "2.1.4",
+        "2.1.5",
+        "2.2.1",
+        "2.2.2",
+        "2.2.3",
+        "2.2.4",
+        "2.2.5",
+        "2.2.6",
+        "2.2.7",
+        "2.3.1",
+        "2.3.2",
+        "2.3.3",
+        "2.3.4",
+        "2.3.5",
+        "2.3.6",
+        "2.4.1",
+        "2.4.2",
+        "2.4.3",
+        "2.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html",
+        "https://aws.amazon.com/compliance/programs/",
+        "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
+        "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+        "https://aws.amazon.com/compliance/services-in-scope/",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html",
+        "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html",
+        "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
+        "https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html",
+        "https://aws.amazon.com/about-aws/whats-new/2023/03/aws-re-post-includes-knowledge-center-articles/",
+        "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Domain 2: Security and Compliance (30%)",
+      "sections": [
+        {
+          "heading": "Shared responsibility",
+          "points": [
+            "**AWS, OF the cloud**: buildings, hardware, network, virtualization layer",
+            "**You, IN the cloud**: data, access, settings, code",
+            "**EC2**: you also patch the guest operating system",
+            "**RDS**: AWS patches. **Lambda**: you own code and permissions",
+            "**Shared**: patching, configuration, training, each on its own layer",
+            "**Inherited**: physical and environmental"
+          ]
+        },
+        {
+          "heading": "Compliance",
+          "points": [
+            "**Artifact**: reports about AWS, agreements (BAA)",
+            "Cards: **PCI DSS**. US health: **HIPAA**",
+            "EU personal data: **GDPR**. US federal: **FedRAMP**",
+            "Programs cover a **list** of services, not all",
+            "Data must stay in a country: choose the Region"
+          ]
+        },
+        {
+          "heading": "Governance and logs",
+          "points": [
+            "**CloudTrail**: who did what. 90 days free, trail to S3 for longer",
+            "**CloudWatch**: metrics, logs, alarms",
+            "**Config**: settings, history, rules",
+            "**VPC Flow Logs**: IP traffic, no content",
+            "**Control Tower**: many accounts with guardrails",
+            "**RAM**: share one resource with other accounts"
+          ]
+        },
+        {
+          "heading": "Encryption",
+          "points": [
+            "At rest: **KMS** keys",
+            "Own hardware for keys: **CloudHSM**",
+            "In transit: TLS certificate from **ACM**"
+          ]
+        },
+        {
+          "heading": "IAM",
+          "points": [
+            "**User**: long-term. **Group**: only users",
+            "**Role**: temporary, for apps and other accounts",
+            "**Policy**: what is allowed. Explicit deny wins",
+            "New user: no permissions. **Least privilege**",
+            "**Credential report**: all users, keys, MFA"
+          ]
+        },
+        {
+          "heading": "Root user",
+          "points": [
+            "MFA, no access keys, no daily use",
+            "Only root: close a standalone account, repair a lockout, change the root email, open billing for IAM"
+          ]
+        },
+        {
+          "heading": "Sign-in and secrets",
+          "points": [
+            "**Identity Center**: employees, many accounts",
+            "**Cognito**: customers of your app",
+            "**Directory Service**: Microsoft Active Directory",
+            "**Secrets Manager**: rotates passwords",
+            "**Parameter Store**: settings, no rotation"
+          ]
+        },
+        {
+          "heading": "Find and stop attacks",
+          "points": [
+            "**Inspector**: known flaws. **GuardDuty**: threats",
+            "**Macie**: sensitive data in S3",
+            "**Detective**: root cause",
+            "**Security Hub**: all findings in one view",
+            "**WAF**: bad web requests, SQL injection",
+            "**Shield**: DDoS. Standard free, Advanced paid",
+            "**Firewall Manager**: rules for many accounts",
+            "**Trusted Advisor**: open ports, no MFA on root"
+          ]
+        },
+        {
+          "heading": "Where to look",
+          "points": [
+            "**Security Center**: overview, bulletins. **Blog**: news",
+            "**Marketplace**: security products of others"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CS-D3",
+      "objectiveIds": [
+        "3.1.1",
+        "3.1.2",
+        "3.1.3",
+        "3.2.1",
+        "3.2.2",
+        "3.2.3",
+        "3.2.4",
+        "3.3.1",
+        "3.3.2",
+        "3.3.3",
+        "3.3.4",
+        "3.3.5",
+        "3.3.6",
+        "3.4.1",
+        "3.4.2",
+        "3.4.3",
+        "3.4.4",
+        "3.4.5",
+        "3.5.1",
+        "3.5.2",
+        "3.5.3",
+        "3.5.4",
+        "3.5.5",
+        "3.6.1",
+        "3.6.2",
+        "3.6.3",
+        "3.6.4",
+        "3.6.5",
+        "3.6.6",
+        "3.6.7",
+        "3.7.1",
+        "3.7.2",
+        "3.7.3",
+        "3.7.4",
+        "3.8.1",
+        "3.8.2",
+        "3.8.3",
+        "3.8.4",
+        "3.8.5",
+        "3.8.6",
+        "3.8.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/accessing-aws-services.html",
+        "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+        "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html",
+        "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-compute-service.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html",
+        "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html",
+        "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html",
+        "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html",
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html",
+        "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+        "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html",
+        "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
+        "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html",
+        "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html",
+        "https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html",
+        "https://docs.aws.amazon.com/athena/latest/ug/what-is.html",
+        "https://aws.amazon.com/kinesis/",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/sns-or-sqs-or-eventbridge.html",
+        "https://docs.aws.amazon.com/connect/latest/adminguide/what-is-amazon-connect.html",
+        "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html",
+        "https://docs.aws.amazon.com/codebuild/latest/userguide/welcome.html",
+        "https://docs.aws.amazon.com/appstream2/latest/developerguide/what-is-appstream.html",
+        "https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html",
+        "https://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Domain 3: Cloud Technology and Services (34%)",
+      "sections": [
+        {
+          "heading": "Access and places",
+          "points": [
+            "**Console** click, **CLI** type, **SDK** code, **CloudFormation** template",
+            "**Service Catalog**: approved products. **Outposts**: AWS in your building",
+            "**Region**: area. **Zone**: data centers. **Edge**: near users",
+            "Two zones: availability. Two Regions: disaster, distance, law"
+          ]
+        },
+        {
+          "heading": "Compute",
+          "points": [
+            "**EC2** full control. **Lambda** code after an event",
+            "**ECS** simple, **EKS** Kubernetes, **ECR** images",
+            "**Fargate**: containers without servers",
+            "**Beanstalk**: upload the app. **Lightsail**: fixed price. **Batch**: many jobs",
+            "Types: general, compute, memory, storage, accelerated",
+            "**Auto scaling**: how many. **Load balancer**: which one"
+          ]
+        },
+        {
+          "heading": "Databases",
+          "points": [
+            "**RDS**: six engines. **Aurora**: MySQL, PostgreSQL",
+            "Multi-AZ: availability. Read replica: reads",
+            "**DynamoDB** key, **DocumentDB** MongoDB, **Neptune** graph",
+            "**ElastiCache** memory. **Redshift** warehouse",
+            "New engine: **SCT**, then **DMS**"
+          ]
+        },
+        {
+          "heading": "Network",
+          "points": [
+            "**Internet gateway** in and out. **NAT gateway** only out",
+            "**Security group**: instance, stateful, allow only",
+            "**Network ACL**: subnet, stateless, can deny",
+            "**Route 53**: DNS. **CloudFront**: cache at the edge",
+            "**Global Accelerator**: fixed IPs, no cache",
+            "**VPN**: encrypted, internet. **Direct Connect**: private line",
+            "**Transit Gateway**: hub. **PrivateLink**: one service"
+          ]
+        },
+        {
+          "heading": "Storage",
+          "points": [
+            "**S3** objects. **EBS** disk. **Instance store** is lost at stop",
+            "**EFS** Linux. **FSx** Windows and others",
+            "Unknown pattern: Intelligent-Tiering. Rare: Standard-IA",
+            "Re-creatable: One Zone-IA. Archive: Glacier Instant (ms), Flexible (to 12 h), Deep (9 to 48 h)",
+            "**Lifecycle**: by age. **Storage Gateway**: local cache",
+            "**Backup**: copies. **Elastic DR**: servers in minutes"
+          ]
+        },
+        {
+          "heading": "AI and data",
+          "points": [
+            "**Textract** scans, **Rekognition** pictures, **Comprehend** mood",
+            "**Transcribe** speech to text, **Polly** text to speech",
+            "**Lex** chatbot, **Translate**, **SageMaker AI** own model",
+            "**Athena** SQL on S3, **Quick** dashboards, **OpenSearch** logs",
+            "**Kinesis** streams, **Glue** ETL, **EMR** Spark"
+          ]
+        },
+        {
+          "heading": "Messages and more",
+          "points": [
+            "**SQS** queue, **SNS** many now, **EventBridge** rules, **Step Functions** order",
+            "**Connect** contact center, **SES** email, **IoT Core** devices",
+            "**CodeBuild**, **CodePipeline**, **X-Ray** traces, **Amplify** apps",
+            "**WorkSpaces** desktop, **AppStream 2.0** one app"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CS-D4",
+      "objectiveIds": [
+        "4.1.1",
+        "4.1.2",
+        "4.1.3",
+        "4.1.4",
+        "4.1.5",
+        "4.2.1",
+        "4.2.2",
+        "4.2.3",
+        "4.2.4",
+        "4.2.5",
+        "4.3.1",
+        "4.3.2",
+        "4.3.3",
+        "4.3.4",
+        "4.3.5",
+        "4.3.6",
+        "4.3.7",
+        "4.3.8",
+        "4.3.9"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-types.html",
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ri-behavior.html",
+        "https://aws.amazon.com/ec2/pricing/on-demand/",
+        "https://aws.amazon.com/s3/pricing/",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html",
+        "https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html",
+        "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html",
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html",
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-what-is.html",
+        "https://docs.aws.amazon.com/",
+        "https://aws.amazon.com/prescriptive-guidance/",
+        "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html",
+        "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html",
+        "https://aws.amazon.com/aup/",
+        "https://aws.amazon.com/partners/",
+        "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html",
+        "https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html",
+        "https://aws.amazon.com/professional-services/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Domain 4: Billing, Pricing, and Support (12%)",
+      "sections": [
+        {
+          "heading": "How to buy EC2",
+          "points": [
+            "**On-Demand**: no promise, must not stop",
+            "**Savings Plans**: money per hour, 1 or 3 years, up to 72% off",
+            "**Reserved Instances**: a configuration, 1 or 3 years, up to 72% off",
+            "**Spot**: can be stopped, up to 90% off, two-minute notice",
+            "**Dedicated Host**: licenses per socket or core",
+            "**Dedicated Instance**: hardware not shared",
+            "**Capacity Reservation**: capacity, no discount"
+          ]
+        },
+        {
+          "heading": "Reserved Instance details",
+          "points": [
+            "**Standard**: sell, no exchange. **Convertible**: exchange, no sale",
+            "**Regional**: size flexibility. **Zonal**: keeps capacity",
+            "Shared in an organization: owner first"
+          ]
+        },
+        {
+          "heading": "Data transfer and storage",
+          "points": [
+            "In from the internet: **free**",
+            "Out to the internet and between Regions: **per GB**",
+            "100 GB out each month free",
+            "S3, EFS: pay for what you store. EBS: for the size you create",
+            "Stopped instance: the EBS volume still costs",
+            "Colder class: cheaper to keep, dearer to read"
+          ]
+        },
+        {
+          "heading": "Cost tools",
+          "points": [
+            "**Pricing Calculator**: before you build",
+            "**Budgets**: alert, real or forecast",
+            "**Cost Explorer**: graphs, forecast",
+            "**Cost and Usage Report**: every line, to S3",
+            "**Cost allocation tags**: activate them first",
+            "**Organizations**: one bill, volume discounts, free"
+          ]
+        },
+        {
+          "heading": "Free Tier for new customers",
+          "points": [
+            "USD 100 credits, and up to USD 100 more",
+            "Free plan ends after 6 months or when the credits are used",
+            "Some services are always free up to a limit"
+          ]
+        },
+        {
+          "heading": "Support plans (minimum per month)",
+          "points": [
+            "**Basic**: free. Account and billing questions",
+            "**Business Support+**: USD 29. 24/7 technical, under 30 min, all Trusted Advisor checks",
+            "**Enterprise**: USD 5,000. 15 min, designated TAM",
+            "**Unified Operations**: USD 50,000. 5 min",
+            "Developer, Business, Enterprise On-Ramp: end on 1 January 2027"
+          ]
+        },
+        {
+          "heading": "Advice and information",
+          "points": [
+            "**Trusted Advisor**: your account. **Health**: events at AWS",
+            "**Documentation** how, **whitepapers** depth, **blogs** news",
+            "**Prescriptive Guidance**: patterns for projects",
+            "**Knowledge Center**: common problems. **re:Post**: ask people"
+          ]
+        },
+        {
+          "heading": "People",
+          "points": [
+            "**Solutions architects** advise. **Professional Services** do projects, paid",
+            "**Trust and Safety**: report abuse",
+            "Partners: **ISV** sells, **SI** builds, **MSP** runs",
+            "Partner benefits: training, events, discounts",
+            "**Marketplace**: cost, governance, entitlement"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CS-ALL",
+      "objectiveIds": [
+        "1.1.1",
+        "1.2.2",
+        "1.3.1",
+        "1.3.2",
+        "2.1.1",
+        "2.2.5",
+        "2.3.1",
+        "2.3.2",
+        "2.4.1",
+        "3.2.1",
+        "3.3.6",
+        "3.4.3",
+        "3.5.2",
+        "3.6.2",
+        "3.7.1",
+        "3.8.1",
+        "4.1.1",
+        "4.2.1",
+        "4.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is-cloud-computing/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/welcome.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html",
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
+        "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-compute-service.html",
+        "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+        "https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/sns-or-sqs-or-eventbridge.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html",
+        "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html",
+        "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "The whole exam on one page",
+      "sections": [
+        {
+          "heading": "The exam",
+          "points": [
+            "65 questions, 90 minutes, pass at 700 of 1,000",
+            "A wrong answer costs nothing: answer everything",
+            "Look for the word in capitals: MOST, LEAST, BEST, NOT",
+            "\"Least effort\" points to the managed service"
+          ]
+        },
+        {
+          "heading": "Concepts (24%)",
+          "points": [
+            "Pay for use, economies of scale, no guessing, agility, no data centers, global",
+            "Elastic: up **and down**. Agile: the **team**",
+            "Pillars: operations, security, reliability, performance, cost, sustainability",
+            "CAF: business, people, governance, platform, security, operations",
+            "Rehost: no change. Replatform: small. Refactor: new design. Repurchase: SaaS",
+            "CapEx: own it. OpEx: run it"
+          ]
+        },
+        {
+          "heading": "Security (30%)",
+          "points": [
+            "AWS: **of** the cloud. You: **in** the cloud",
+            "Guest system on EC2: you. On RDS: AWS",
+            "Root: MFA, no keys, no daily use",
+            "App needs access: **role**. Employees: **Identity Center**. App users: **Cognito**",
+            "CloudTrail **who**, CloudWatch **how much**, Config **settings**",
+            "Inspector flaws, GuardDuty threats, Macie S3 data, Detective cause",
+            "WAF web requests, Shield DDoS",
+            "KMS keys, ACM certificates, Secrets Manager passwords",
+            "Artifact: audit reports of AWS"
+          ]
+        },
+        {
+          "heading": "Technology (34%)",
+          "points": [
+            "Zones for availability, Regions for disaster and law, edge for speed",
+            "EC2 control, Lambda events, Fargate containers, Beanstalk web app",
+            "RDS and Aurora tables, DynamoDB keys, Neptune graph, ElastiCache memory, Redshift reports",
+            "Security group: stateful, allow. Network ACL: can deny",
+            "VPN: internet. Direct Connect: private line. Transit Gateway: hub",
+            "CloudFront caches, Global Accelerator does not, Route 53 names",
+            "S3 objects, EBS disk, EFS Linux files, FSx Windows files",
+            "Archive: Glacier. Unknown pattern: Intelligent-Tiering",
+            "SQS waits, SNS tells many, Step Functions orders",
+            "Athena asks S3, Glue prepares, Kinesis streams, Quick shows",
+            "Textract paper, Rekognition pictures, Polly speaks, Lex chats"
+          ]
+        },
+        {
+          "heading": "Billing and support (12%)",
+          "points": [
+            "Can stop: Spot. Steady: Savings Plans or Reserved. Short: On-Demand",
+            "Socket or core: Dedicated Host",
+            "Data in: free. Data out: per GB",
+            "Calculator before, Budgets alert, Explorer graphs, CUR details",
+            "One bill: Organizations",
+            "Support: Basic free, Business Support+ 30 min, Enterprise 15 min and TAM, Unified Operations 5 min",
+            "Trusted Advisor: your account. Health: AWS events",
+            "Professional Services: AWS consultants. Partners: other companies"
+          ]
+        },
+        {
+          "heading": "Top traps",
+          "points": [
+            "Good engineering is not always the exam answer: take what the question asks",
+            "Tool from AWS does not mean task of AWS",
+            "A budget warns. It does not stop costs",
+            "Stopped instance: the disk still costs"
+          ]
+        }
+      ]
+    }
+  ]
 }
