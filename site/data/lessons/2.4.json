@@ -1,6 +1,1306 @@
 {
   "schemaVersion": 1,
   "taskId": "2.4",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "L-2.4.1",
+      "objectiveIds": [
+        "2.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
+        "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html",
+        "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-advanced-summary-capabilities.html",
+        "https://aws.amazon.com/shield/pricing/",
+        "https://docs.aws.amazon.com/waf/latest/developerguide/fms-chapter.html",
+        "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
+        "https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_data-sources.html",
+        "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
+        "https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html",
+        "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
+        "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html",
+        "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub-v2.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Security features and services",
+      "minutes": 15,
+      "oneSentence": "Each AWS security service has one main job: **WAF** filters web requests, **Shield** stops DDoS attacks, **Firewall Manager** manages protections in many accounts, **GuardDuty** detects threats, **Macie** finds sensitive data, and **Detective** finds the cause.",
+      "whyItMatters": "No single tool stops every attack. One attacker sends harmful web requests, another floods your site with traffic, and a third uses stolen credentials and behaves like a normal user. Each problem needs a different service.\n\nThe names sound similar, so this is a favorite place for exam questions. Do not learn long feature lists. Learn the **one job** of each service and the **clue word** that points to it.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Block bad web requests",
+            "text": "**AWS WAF** reads HTTP and HTTPS requests and blocks them by your rules, for example SQL injection, or all requests from one country."
+          },
+          {
+            "title": "Absorb floods of traffic",
+            "text": "**AWS Shield** protects against DDoS attacks. Shield Standard is automatic and has no additional cost. Shield Advanced is a paid subscription."
+          },
+          {
+            "title": "Keep rules the same everywhere",
+            "text": "**AWS Firewall Manager** applies WAF rules, Shield Advanced and security groups across the accounts of an organization."
+          },
+          {
+            "title": "Detect threats",
+            "text": "**Amazon GuardDuty** reads logs all the time and reports suspicious behavior, for example stolen credentials or crypto mining."
+          },
+          {
+            "title": "Find sensitive data",
+            "text": "**Amazon Macie** looks into Amazon S3 for personal or financial data, and warns about public buckets."
+          },
+          {
+            "title": "Investigate",
+            "text": "**Amazon Detective** connects the events and shows how an incident started and what it touched."
+          }
+        ],
+        "diagram": {
+          "alt": "Before an attack reaches the application, Shield and WAF protect it. Firewall Manager sets the rules for all accounts. Inside, GuardDuty detects threats, Macie finds sensitive data, and Detective investigates.",
+          "lines": [
+            "internet",
+            "   |",
+            "[Shield]  stops floods (DDoS)",
+            "   |",
+            "[WAF]     filters web requests",
+            "   |",
+            " your app      Firewall Manager:",
+            "               rules for all accounts",
+            "--------------------------------",
+            "GuardDuty  something looks bad",
+            "Macie      sensitive data in S3",
+            "Detective  how did it happen?"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "AWS WAF",
+          "meaning": "A web application firewall. It allows, blocks or counts web requests by rules, such as IP address, country or harmful code in the request."
+        },
+        {
+          "term": "AWS Shield",
+          "meaning": "Protection against DDoS attacks. **Standard** is on for all customers. **Advanced** adds more protection, reports and help from the Shield Response Team."
+        },
+        {
+          "term": "DDoS attack",
+          "meaning": "Distributed denial of service. Many computers flood a target with traffic, so that real users cannot reach it."
+        },
+        {
+          "term": "AWS Firewall Manager",
+          "meaning": "Manages firewall rules and protections centrally for many accounts and resources in AWS Organizations, also for new ones."
+        },
+        {
+          "term": "Amazon GuardDuty",
+          "meaning": "A threat detection service. It analyzes AWS CloudTrail events, VPC flow logs and DNS logs with machine learning and threat lists."
+        },
+        {
+          "term": "Amazon Macie",
+          "meaning": "A data security service. It finds sensitive data in Amazon S3 with machine learning and pattern matching."
+        },
+        {
+          "term": "Amazon Detective",
+          "meaning": "A service for investigation. It collects log data and shows connections, so that you find the root cause of a finding."
+        },
+        {
+          "term": "Finding",
+          "meaning": "A report of a security service about one possible problem."
+        }
+      ],
+      "analogy": "Compare them with tools around a backend. WAF is the filter in front of the HTTP endpoints. Shield is protection against a traffic flood before it reaches the load balancer. Firewall Manager is the central configuration that every team inherits. GuardDuty is anomaly detection on the logs. Macie scans the stored data. Detective is the trace view that you open after the alert.",
+      "onAws": [
+        {
+          "service": "AWS WAF",
+          "listStatus": "in-scope",
+          "what": "Filters web requests for CloudFront, Application Load Balancer, API Gateway and more.",
+          "chooseWhen": "You must block harmful or unwanted web requests."
+        },
+        {
+          "service": "AWS Shield",
+          "listStatus": "in-scope",
+          "what": "Protects against DDoS attacks.",
+          "chooseWhen": "The threat is a flood of traffic."
+        },
+        {
+          "service": "AWS Firewall Manager",
+          "listStatus": "in-scope",
+          "what": "One place for protections in many accounts.",
+          "chooseWhen": "You use AWS Organizations and want the same rules everywhere."
+        },
+        {
+          "service": "Amazon GuardDuty",
+          "listStatus": "in-scope",
+          "what": "Detects threats from logs and activity.",
+          "chooseWhen": "You want to know if somebody misuses the account."
+        },
+        {
+          "service": "Amazon Macie",
+          "listStatus": "in-scope",
+          "what": "Finds sensitive data in Amazon S3.",
+          "chooseWhen": "You must know where personal data is stored."
+        },
+        {
+          "service": "Amazon Detective",
+          "listStatus": "in-scope",
+          "what": "Shows the history and the links behind a finding.",
+          "chooseWhen": "You have a finding and need the root cause."
+        },
+        {
+          "service": "Amazon Inspector",
+          "listStatus": "in-scope",
+          "what": "Scans EC2 instances, container images and Lambda functions for software vulnerabilities.",
+          "chooseWhen": "You look for weak software, not for an attacker."
+        },
+        {
+          "service": "AWS Security Hub",
+          "listStatus": "in-scope",
+          "what": "Collects findings from other services in one place. The part with checks against standards is now named AWS Security Hub CSPM.",
+          "chooseWhen": "You want one view of all findings."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Shield Standard has no additional cost. Shield Advanced costs 3,000 USD a month in the AWS pricing examples, plus usage, with a commitment of one year. GuardDuty has a free trial of 30 days."
+        },
+        {
+          "aspect": "risk",
+          "text": "GuardDuty, Macie and Detective **report** problems. They do not repair them for you. Somebody must act on a finding."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "A WAF rule that is too strict blocks real customers. You can first let a rule only count requests, and then switch it to block."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"SQL injection\", \"cross-site scripting\", \"block by country or IP address\"",
+            "pointsTo": "AWS WAF"
+          },
+          {
+            "clue": "\"DDoS\"",
+            "pointsTo": "AWS Shield"
+          },
+          {
+            "clue": "\"DDoS\" and \"Shield Response Team\" or \"cost protection\"",
+            "pointsTo": "AWS Shield Advanced"
+          },
+          {
+            "clue": "\"centrally manage firewall rules in many accounts\"",
+            "pointsTo": "AWS Firewall Manager"
+          },
+          {
+            "clue": "\"intelligent threat detection\", \"unusual API calls\", \"crypto mining\"",
+            "pointsTo": "Amazon GuardDuty"
+          },
+          {
+            "clue": "\"personal data in Amazon S3\"",
+            "pointsTo": "Amazon Macie"
+          },
+          {
+            "clue": "\"root cause\", \"investigate a finding\"",
+            "pointsTo": "Amazon Detective"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Mixing up GuardDuty and Inspector.",
+            "truth": "GuardDuty looks for an **attacker** (behavior). Inspector looks for a **weakness** (software with known problems)."
+          },
+          {
+            "trap": "Mixing up GuardDuty and Detective.",
+            "truth": "GuardDuty says **that** something is wrong. Detective helps you see **how** it happened."
+          },
+          {
+            "trap": "Choosing WAF for every attack from the internet.",
+            "truth": "A flood of network traffic is a job for Shield. WAF works with web requests."
+          },
+          {
+            "trap": "Buying Shield Advanced because a question says \"DDoS\".",
+            "truth": "All customers already have Shield Standard. Choose Advanced only for clues such as expert help or cost protection."
+          },
+          {
+            "trap": "Thinking that Macie scans databases or servers.",
+            "truth": "At this level, connect Macie with **Amazon S3**."
+          },
+          {
+            "trap": "Carrying over old notes.",
+            "truth": "The service that older courses call Security Hub is now AWS Security Hub CSPM. AWS Security Hub is now the wider service that brings findings together."
+          }
+        ]
+      },
+      "memoryHook": "A night club. **Shield** holds back the crowd in the street. **WAF** checks each person at the door. **Firewall Manager** writes the door rules for all clubs of the owner. **GuardDuty** watches the cameras. **Macie** finds the wallets that lie around. **Detective** comes the next morning and asks what happened.",
+      "rememberThis": [
+        "WAF = web requests. Shield = DDoS. Firewall Manager = many accounts.",
+        "GuardDuty = threats. Inspector = vulnerabilities.",
+        "Macie = sensitive data in Amazon S3.",
+        "Detective = root cause, after a finding.",
+        "Shield Standard is automatic for everybody. Shield Advanced is paid."
+      ],
+      "altExplanation": "Think of a bank branch. Outside, a barrier stops a hundred cars from blocking the entrance: **Shield**. At the door, a guard checks what each visitor carries: **WAF**. The head office sends the same door rules to all branches: **Firewall Manager**.\n\nInside, an alarm system knows normal behavior. It rings when an employee card opens a door at 3 a.m. in another city: **GuardDuty**. A clerk walks through the archive and marks the folders with customer data that lie open: **Macie**. After an incident, an investigator puts video, card data and times on one wall and finds out how it began: **Detective**.",
+      "check": [
+        {
+          "id": "C-2.4.1-01",
+          "objectiveIds": [
+            "2.4.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which AWS service finds sensitive data, such as personal information, in Amazon S3?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Amazon Macie",
+              "explanation": "It uses machine learning and pattern matching to find sensitive data in S3."
+            },
+            {
+              "id": "b",
+              "text": "Amazon GuardDuty",
+              "explanation": "It detects threats from logs and activity. It does not list where personal data is stored."
+            },
+            {
+              "id": "c",
+              "text": "Amazon Inspector",
+              "explanation": "It looks for software vulnerabilities and unintended network exposure."
+            },
+            {
+              "id": "d",
+              "text": "AWS WAF",
+              "explanation": "It filters web requests to an application."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Sensitive data\" and \"Amazon S3\" together point to one service."
+        },
+        {
+          "id": "C-2.4.1-02",
+          "objectiveIds": [
+            "2.4.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
+            "https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_data-sources.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A sports club gets an unusual AWS bill. A consultant thinks that somebody uses stolen credentials to mine cryptocurrency. Which service would continuously watch for this kind of activity?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Amazon GuardDuty",
+              "explanation": "It analyzes logs and reports threats such as misused credentials and crypto mining."
+            },
+            {
+              "id": "b",
+              "text": "Amazon Macie",
+              "explanation": "It finds sensitive data in Amazon S3."
+            },
+            {
+              "id": "c",
+              "text": "AWS Shield Standard",
+              "explanation": "It protects against DDoS attacks."
+            },
+            {
+              "id": "d",
+              "text": "AWS Firewall Manager",
+              "explanation": "It applies protections to many accounts. It does not look for stolen credentials."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Stolen credentials\" and \"mine cryptocurrency\" describe a threat in the account."
+        },
+        {
+          "id": "C-2.4.1-03",
+          "objectiveIds": [
+            "2.4.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
+            "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html",
+            "https://docs.aws.amazon.com/waf/latest/developerguide/fms-chapter.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A company already uses AWS WAF. It now has 80 accounts in AWS Organizations, and every account must get the same WAF rules, also accounts that are added later. What should it add?",
+          "options": [
+            {
+              "id": "a",
+              "text": "AWS Firewall Manager",
+              "explanation": "It applies the WAF rules to all accounts from one place, and also to new accounts."
+            },
+            {
+              "id": "b",
+              "text": "AWS Shield Advanced",
+              "explanation": "It improves the protection against DDoS attacks. It is not the tool that spreads WAF rules."
+            },
+            {
+              "id": "c",
+              "text": "Amazon Detective",
+              "explanation": "It investigates the cause of findings."
+            },
+            {
+              "id": "d",
+              "text": "Amazon GuardDuty",
+              "explanation": "It detects threats. It does not manage firewall rules."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The rules exist. The new problem is the number of accounts."
+        }
+      ]
+    },
+    {
+      "id": "L-2.4.2",
+      "objectiveIds": [
+        "2.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html",
+        "https://docs.aws.amazon.com/marketplace/latest/buyerguide/buyer-paying-for-products.html",
+        "https://aws.amazon.com/marketplace/solutions/security",
+        "https://aws.amazon.com/security/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Third-party security products",
+      "minutes": 7,
+      "oneSentence": "When an AWS service does not cover your need, or you already trust another vendor, you can buy **third-party security products in AWS Marketplace** and pay for them on your AWS bill.",
+      "whyItMatters": "AWS has many security services, but companies also use products of other vendors. A team may know one firewall very well, or an auditor may ask for a special tool. Buying it the classic way means a new supplier, a new contract and a new invoice.\n\n**AWS Marketplace** makes this shorter. The exam wants you to know that these products exist, where to find them and how they are billed. It does not ask for product names.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Find a product",
+            "text": "Search the catalog of AWS Marketplace, for example for firewalls, endpoint protection or identity tools."
+          },
+          {
+            "title": "Compare the offers",
+            "text": "Look at the pricing model: free trial, hourly, monthly, yearly, or your own license (BYOL)."
+          },
+          {
+            "title": "Subscribe",
+            "text": "Accept the price and the terms of the seller. A seller can also make you a private offer."
+          },
+          {
+            "title": "Deploy",
+            "text": "Start it as an Amazon Machine Image (a template for a server), or use it as software as a service."
+          },
+          {
+            "title": "Pay with your AWS bill",
+            "text": "The charges for the software appear on the AWS bill. The AWS resources that it uses cost extra."
+          },
+          {
+            "title": "Do your part",
+            "text": "You still configure and update the product as its vendor describes."
+          }
+        ],
+        "diagram": {
+          "alt": "A vendor offers a security product in AWS Marketplace. The customer subscribes and deploys it. The charge appears on the AWS bill.",
+          "lines": [
+            "vendor",
+            "  |  offers a product",
+            "  v",
+            "AWS MARKETPLACE",
+            "  |  you subscribe",
+            "  v",
+            "your AWS account",
+            "  |  software fee",
+            "  |  + AWS resources",
+            "  v",
+            "one AWS bill"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "AWS Marketplace",
+          "meaning": "A digital catalog where you find, buy, deploy and manage software, data and services of other companies."
+        },
+        {
+          "term": "Third-party security products",
+          "meaning": "Security software from companies other than AWS, for example firewalls, endpoint protection or monitoring."
+        },
+        {
+          "term": "Independent software vendor (ISV)",
+          "meaning": "A company that makes and sells software. Many sellers in AWS Marketplace are ISVs."
+        },
+        {
+          "term": "Bring Your Own License (BYOL)",
+          "meaning": "You already own a license from the vendor and use it for the product on AWS."
+        },
+        {
+          "term": "Amazon Machine Image (AMI)",
+          "meaning": "A template for an EC2 instance. A product can be delivered this way, already installed."
+        }
+      ],
+      "analogy": "AWS Marketplace is close to an app store for a company. The store shows products of many makers, handles the payment and gives you a known way to install them. The maker still writes and supports the product. One difference: products here can also be large contracts with a private price.",
+      "onAws": [
+        {
+          "service": "AWS Marketplace",
+          "listStatus": "in-scope",
+          "what": "Catalog for software, data and services of other companies.",
+          "chooseWhen": "You want a product of another vendor with AWS billing."
+        },
+        {
+          "service": "AWS WAF",
+          "listStatus": "in-scope",
+          "what": "Can use managed rule groups from AWS Marketplace sellers.",
+          "chooseWhen": "You want ready-made web rules of a security vendor."
+        },
+        {
+          "service": "AWS Security Hub CSPM",
+          "listStatus": "in-scope",
+          "what": "Can receive findings from supported third-party products.",
+          "chooseWhen": "You want findings of AWS services and other products together."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "You pay the seller's fee **and** the AWS resources that the product uses. Compare this with the AWS service that does a similar job."
+        },
+        {
+          "aspect": "speed",
+          "text": "Many products start with a few clicks. You avoid a separate invoice and a long purchase."
+        },
+        {
+          "aspect": "risk",
+          "text": "A product from the catalog is not managed by AWS. You choose the settings, and the vendor gives the support that its offer describes."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"third-party security software\"",
+            "pointsTo": "AWS Marketplace"
+          },
+          {
+            "clue": "\"a firewall from a vendor that the company already uses\"",
+            "pointsTo": "AWS Marketplace"
+          },
+          {
+            "clue": "\"charges for the software on the AWS bill\"",
+            "pointsTo": "AWS Marketplace"
+          },
+          {
+            "clue": "\"use an existing license\"",
+            "pointsTo": "BYOL offer in AWS Marketplace"
+          },
+          {
+            "clue": "\"free trial of vendor software\"",
+            "pointsTo": "AWS Marketplace"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Choosing AWS Artifact to get security software.",
+            "truth": "Artifact gives you **compliance documents**. Software comes from AWS Marketplace."
+          },
+          {
+            "trap": "Thinking that products in AWS Marketplace are made by AWS.",
+            "truth": "Most are made by other companies. AWS runs the catalog and the billing."
+          },
+          {
+            "trap": "Thinking that the software fee includes the servers.",
+            "truth": "Resources such as EC2 instances are charged in addition."
+          },
+          {
+            "trap": "Good engineering, wrong answer: \"Download the vendor image and install it by hand.\"",
+            "truth": "This works. If the question says fast deployment or one bill, the exam wants AWS Marketplace."
+          }
+        ]
+      },
+      "memoryHook": "**Marketplace = many sellers, one cash desk.** On a market square, each stall has its own owner. Here you walk past the stalls and pay everything at one desk: your AWS bill.",
+      "rememberThis": [
+        "Third-party security products are available in AWS Marketplace.",
+        "The software charges appear on your AWS bill.",
+        "Pricing can be free, trial, hourly, monthly, yearly or BYOL.",
+        "The AWS resources of the product cost extra.",
+        "AWS Artifact is for compliance reports, not for software."
+      ],
+      "altExplanation": "Imagine that you move into an office building with a good basic lock on each door. That is the set of AWS services. You want a special alarm from a maker that you know from your last office.\n\nThe building has a **shop with approved makers** in the entrance hall. You choose the alarm, somebody installs it the same day, and the price is added to your **monthly rent bill**. That is **AWS Marketplace**. The maker is still responsible for the alarm, and you still decide the code. The electricity that the alarm uses is on the bill too: that is the cost of the AWS resources.",
+      "check": [
+        {
+          "id": "C-2.4.2-01",
+          "objectiveIds": [
+            "2.4.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html",
+            "https://aws.amazon.com/marketplace/solutions/security"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Where can an AWS customer find and buy security software of other vendors?",
+          "options": [
+            {
+              "id": "a",
+              "text": "AWS Marketplace",
+              "explanation": "It is the catalog for software, data and services of other companies."
+            },
+            {
+              "id": "b",
+              "text": "AWS Artifact",
+              "explanation": "It gives access to compliance reports and agreements."
+            },
+            {
+              "id": "c",
+              "text": "AWS Trusted Advisor",
+              "explanation": "It checks an account and gives recommendations."
+            },
+            {
+              "id": "d",
+              "text": "AWS Security Blog",
+              "explanation": "It publishes articles. You cannot buy software there."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Other vendors\" means that the product is not an AWS service."
+        },
+        {
+          "id": "C-2.4.2-02",
+          "objectiveIds": [
+            "2.4.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html",
+            "https://docs.aws.amazon.com/marketplace/latest/buyerguide/buyer-paying-for-products.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A clothing company wants to use a firewall from a vendor that its engineers know well. The finance team does not want another monthly invoice from a new supplier. What should the company do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Subscribe to the product in AWS Marketplace",
+              "explanation": "The software charges then appear on the AWS bill."
+            },
+            {
+              "id": "b",
+              "text": "Replace the product with AWS Shield Standard",
+              "explanation": "Shield protects against DDoS attacks. It is not the firewall of this vendor."
+            },
+            {
+              "id": "c",
+              "text": "Download the vendor contract from AWS Artifact",
+              "explanation": "Artifact offers documents about AWS compliance, not vendor products."
+            },
+            {
+              "id": "d",
+              "text": "Ask AWS Support to install the product",
+              "explanation": "AWS Support helps with cases. It does not sell or install vendor firewalls."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "A known vendor product, but no separate invoice."
+        },
+        {
+          "id": "C-2.4.2-03",
+          "objectiveIds": [
+            "2.4.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html",
+            "https://docs.aws.amazon.com/marketplace/latest/buyerguide/buyer-paying-for-products.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A team subscribes to a security product that runs on Amazon EC2 and is billed hourly in AWS Marketplace. What does the team pay for?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The software and the EC2 instance",
+              "explanation": "The seller sets the software fee. The EC2 instance is charged in addition."
+            },
+            {
+              "id": "b",
+              "text": "Only the software, because it includes the instance",
+              "explanation": "The infrastructure is not included in the software fee."
+            },
+            {
+              "id": "c",
+              "text": "Only the EC2 instance, because the software is free",
+              "explanation": "A product can be free, but this one has an hourly fee."
+            },
+            {
+              "id": "d",
+              "text": "Nothing until the end of the first year",
+              "explanation": "An hourly product is charged for the hours it runs."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "There are two separate things: the software, and the server it runs on."
+        }
+      ]
+    },
+    {
+      "id": "L-2.4.3",
+      "objectiveIds": [
+        "2.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/about-aws/whats-new/2023/03/aws-re-post-includes-knowledge-center-articles/",
+        "https://aws.amazon.com/security/",
+        "https://aws.amazon.com/about-aws/whats-new/2009/06/08/new-aws-security-center-and-security-whitepaper/",
+        "https://aws.amazon.com/blogs/security/",
+        "https://aws.amazon.com/security/security-bulletins/",
+        "https://aws.amazon.com/blogs/security/introducing-the-aws-trust-center/",
+        "https://aws.amazon.com/security/vulnerability-reporting/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Where to find security information",
+      "minutes": 7,
+      "oneSentence": "Look in the **Knowledge Center** for the answer to one technical question, in the **Security Center** for the official overview and bulletins, and in the **Security Blog** for news and how-to articles.",
+      "whyItMatters": "When something looks wrong, people search the whole internet and find old or false advice. AWS publishes security information itself, and it is free to read.\n\nThe exam gives a situation and asks for the right place. The three names in the exam guide sound alike, so connect each one with a **type of content**: an answer, an overview or an article.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "You have one concrete question",
+            "text": "Example: \"Why can my user not open this bucket?\" Open the **AWS Knowledge Center**. It has articles and videos for the most frequent questions."
+          },
+          {
+            "title": "You want the official security overview",
+            "text": "Open the **AWS Security Center**, the security pages at aws.amazon.com/security. They link to best practices, compliance and learning."
+          },
+          {
+            "title": "You want to know if a vulnerability affects you",
+            "text": "Open the **Security Bulletins**. They are part of the same security pages."
+          },
+          {
+            "title": "You want news and examples",
+            "text": "Read the **AWS Security Blog**. It announces new features and explains how to use them."
+          },
+          {
+            "title": "You found a problem in AWS itself",
+            "text": "Use the vulnerability reporting page of AWS."
+          }
+        ],
+        "diagram": {
+          "alt": "One question leads to the Knowledge Center. The official overview and bulletins are in the Security Center. News and how-to articles are in the Security Blog.",
+          "lines": [
+            "WHAT DO YOU NEED?",
+            "--------------------------------",
+            "an answer to    -> Knowledge",
+            "one question       Center",
+            "--------------------------------",
+            "overview and    -> Security",
+            "bulletins          Center",
+            "--------------------------------",
+            "news and        -> Security",
+            "how-to posts       Blog"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "AWS Knowledge Center",
+          "meaning": "Articles and videos from AWS with answers to the most frequent technical questions. It is now part of AWS re:Post, and its articles show an \"AWS Official\" badge."
+        },
+        {
+          "term": "AWS Security Center",
+          "meaning": "The central security pages of AWS. The page is now titled **AWS Cloud Security**. The exam guide still says Security Center."
+        },
+        {
+          "term": "AWS Security Blog",
+          "meaning": "Articles about new security features, best practices and step-by-step examples."
+        },
+        {
+          "term": "Security Bulletin",
+          "meaning": "An official notice about a vulnerability and what customers should do."
+        },
+        {
+          "term": "AWS re:Post",
+          "meaning": "The question-and-answer community of AWS. It also contains the Knowledge Center."
+        },
+        {
+          "term": "AWS Trust Center",
+          "meaning": "A newer page about how AWS itself protects the cloud. It is not named in the exam guide."
+        }
+      ],
+      "analogy": "You know this from open-source software. The **FAQ** answers one question: Knowledge Center. The **security page with advisories** says what is affected: Security Center. The **project blog** explains the new release: Security Blog. You would not search the blog for an urgent advisory, and you would not search the advisories for a tutorial.",
+      "onAws": [
+        {
+          "service": "AWS Trusted Advisor",
+          "listStatus": "in-scope",
+          "what": "Checks **your** account. The pages in this lesson are general and know nothing about your account.",
+          "chooseWhen": "You want findings about your own settings."
+        },
+        {
+          "service": "AWS Artifact",
+          "listStatus": "in-scope",
+          "what": "Offers compliance reports of AWS for download.",
+          "chooseWhen": "An auditor asks for a report, not for an article."
+        },
+        {
+          "service": "AWS Support",
+          "listStatus": "in-scope",
+          "what": "Answers account and billing questions for everybody. Technical cases need a paid plan.",
+          "chooseWhen": "The public pages do not solve the problem."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "All three sources are free to read, and no support plan is needed."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "A blog post shows the state on its date. For current limits and steps, check the service documentation too."
+        },
+        {
+          "aspect": "speed",
+          "text": "A Knowledge Center article is often faster than a support case, if your question is a common one."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"most frequent questions\", \"how do I fix this error\"",
+            "pointsTo": "AWS Knowledge Center"
+          },
+          {
+            "clue": "\"security bulletins\", \"central place for security information\"",
+            "pointsTo": "AWS Security Center"
+          },
+          {
+            "clue": "\"announcements\", \"how-to articles\", \"latest security features\"",
+            "pointsTo": "AWS Security Blog"
+          },
+          {
+            "clue": "\"community of users answers\"",
+            "pointsTo": "AWS re:Post"
+          },
+          {
+            "clue": "\"compliance reports\"",
+            "pointsTo": "AWS Artifact"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Mixing up the Security Center and AWS Security Hub.",
+            "truth": "The Security Center is a **set of web pages**. Security Hub is a **service** that collects findings from your accounts."
+          },
+          {
+            "trap": "Mixing up the Knowledge Center and the Support Center.",
+            "truth": "The Knowledge Center has public articles. In the Support Center you open and follow your own cases."
+          },
+          {
+            "trap": "Looking for a SOC report in the Security Blog.",
+            "truth": "Compliance reports are in **AWS Artifact**."
+          },
+          {
+            "trap": "Thinking that you need a paid support plan to read the Knowledge Center.",
+            "truth": "It is public."
+          }
+        ]
+      },
+      "memoryHook": "Think of a library. The **Knowledge Center** is the information desk: one question, one answer. The **Security Center** is the notice board at the entrance: official overview and warnings. The **Security Blog** is the magazine rack: news and stories.",
+      "rememberThis": [
+        "Knowledge Center: answers to frequent technical questions, now on AWS re:Post.",
+        "Security Center: official overview and bulletins, now titled AWS Cloud Security.",
+        "Security Blog: news, best practices and how-to articles.",
+        "All three are free and public.",
+        "Security Center is a website. Security Hub is a service."
+      ],
+      "altExplanation": "Think of your doctor's practice. You have one question: \"Can I take this medicine with milk?\" The desk has a **sheet with frequent questions**. That is the **Knowledge Center**.\n\nOn the wall hangs the **official board**: opening hours, rules, and a warning that one medicine was recalled. That is the **Security Center** with its bulletins. On the table lies a **magazine** with new treatments and a long article about healthy sleep. That is the **Security Blog**.\n\nNone of them knows your own blood test. For that, somebody has to examine you, as **Trusted Advisor** examines your account.",
+      "check": [
+        {
+          "id": "C-2.4.3-01",
+          "objectiveIds": [
+            "2.4.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/about-aws/whats-new/2023/03/aws-re-post-includes-knowledge-center-articles/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "What does the AWS Knowledge Center offer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Articles and videos that answer common questions",
+              "explanation": "AWS writes them, and they are now part of AWS re:Post."
+            },
+            {
+              "id": "b",
+              "text": "Compliance reports from independent auditors",
+              "explanation": "These reports are in AWS Artifact."
+            },
+            {
+              "id": "c",
+              "text": "Security findings about the resources in your account",
+              "explanation": "Services such as AWS Security Hub show findings."
+            },
+            {
+              "id": "d",
+              "text": "Security software of other companies",
+              "explanation": "This software is in AWS Marketplace."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The key words are frequent questions and answers."
+        },
+        {
+          "id": "C-2.4.3-02",
+          "objectiveIds": [
+            "2.4.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/security/security-bulletins/",
+            "https://aws.amazon.com/security/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A newspaper reports a vulnerability in a widely used software library. A company wants to read the official AWS statement and see if it must act. Where should it look?",
+          "options": [
+            {
+              "id": "a",
+              "text": "In the AWS Security Bulletins",
+              "explanation": "AWS publishes there which vulnerabilities affect its services and what customers should do."
+            },
+            {
+              "id": "b",
+              "text": "In AWS Artifact, under agreements",
+              "explanation": "Agreements are contracts, not notices about vulnerabilities."
+            },
+            {
+              "id": "c",
+              "text": "In the AWS Pricing Calculator",
+              "explanation": "It estimates costs."
+            },
+            {
+              "id": "d",
+              "text": "In the IAM credential report",
+              "explanation": "It lists the users of an account and their credentials."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "An official statement about a vulnerability has its own name at AWS."
+        },
+        {
+          "id": "C-2.4.3-03",
+          "objectiveIds": [
+            "2.4.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/about-aws/whats-new/2009/06/08/new-aws-security-center-and-security-whitepaper/",
+            "https://aws.amazon.com/security/",
+            "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub-v2.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "What is the difference between the AWS Security Center and AWS Security Hub?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The Security Center is a set of web pages, and Security Hub is a service",
+              "explanation": "The pages give general information. The service collects findings from your accounts."
+            },
+            {
+              "id": "b",
+              "text": "The Security Center is a paid service, and Security Hub is a blog",
+              "explanation": "The Security Center is public web content, and Security Hub is not a blog."
+            },
+            {
+              "id": "c",
+              "text": "The Security Center detects threats, and Security Hub sells software",
+              "explanation": "GuardDuty detects threats, and AWS Marketplace offers software."
+            },
+            {
+              "id": "d",
+              "text": "There is no difference, because the service was renamed",
+              "explanation": "They are two separate things with similar names."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "One is something you read. The other works with data from your accounts."
+        }
+      ]
+    },
+    {
+      "id": "L-2.4.4",
+      "objectiveIds": [
+        "2.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html",
+        "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor-check-reference.html",
+        "https://docs.aws.amazon.com/awssupport/latest/user/security-checks.html",
+        "https://docs.aws.amazon.com/awssupport/latest/user/get-started-with-aws-trusted-advisor.html",
+        "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html",
+        "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
+        "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Services that find security issues",
+      "minutes": 9,
+      "oneSentence": "**AWS Trusted Advisor** compares your account with AWS best practices and warns about security gaps, such as open ports, public buckets and a root user without MFA.",
+      "whyItMatters": "Most cloud incidents do not need a clever attacker. A bucket is public by mistake, a port is open to the world, or an old access key was never changed. These are **settings**, and a machine can check them.\n\nTrusted Advisor does this check for you. The exam asks which service gives **recommendations for your account**, which checks exist, and what you get with your support plan.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Trusted Advisor looks at your account",
+            "text": "It compares the settings with best practices."
+          },
+          {
+            "title": "It sorts the checks",
+            "text": "There are six categories: cost optimization, performance, **security**, fault tolerance, service limits and operational excellence."
+          },
+          {
+            "title": "It shows a color",
+            "text": "Red: action recommended. Yellow: investigation recommended. Green: no problem detected."
+          },
+          {
+            "title": "You read the recommendation",
+            "text": "It names the affected resource and the step to fix it."
+          },
+          {
+            "title": "You fix the setting",
+            "text": "Trusted Advisor recommends. The change is your job."
+          },
+          {
+            "title": "Your support plan decides how much you see",
+            "text": "Basic Support gives all service limit checks and only a few security checks. The paid plans give all checks."
+          }
+        ],
+        "diagram": {
+          "alt": "Trusted Advisor checks the settings of your account and shows red, yellow or green. You then fix the setting.",
+          "lines": [
+            "your AWS account",
+            "      |  settings",
+            "      v",
+            "TRUSTED ADVISOR",
+            "      |  compares with",
+            "      |  best practices",
+            "      v",
+            "RED     action recommended",
+            "YELLOW  investigate",
+            "GREEN   no problem detected",
+            "      |",
+            "      v",
+            "you fix the setting"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "AWS Trusted Advisor",
+          "meaning": "A service that inspects your AWS environment and recommends how to save money, improve performance and availability, and close security gaps."
+        },
+        {
+          "term": "Security issues",
+          "meaning": "Weak points or threats that can lead to damage: a wrong setting, vulnerable software, or suspicious activity."
+        },
+        {
+          "term": "Check",
+          "meaning": "One rule that Trusted Advisor tests, for example \"MFA on root account\"."
+        },
+        {
+          "term": "Best practice",
+          "meaning": "A way of working that AWS recommends, because it proved itself with many customers."
+        },
+        {
+          "term": "Service limit (quota)",
+          "meaning": "The maximum number of something that your account may use, for example instances. Trusted Advisor warns you near the limit."
+        }
+      ],
+      "analogy": "Trusted Advisor is close to a static analysis tool for your account. It does not wait for an attack. It reads the configuration, compares it with known rules and gives you a list with priorities. Like a code scanner, it finds typical mistakes, but it cannot tell you that your design is good.",
+      "onAws": [
+        {
+          "service": "AWS Trusted Advisor",
+          "listStatus": "in-scope",
+          "what": "Checks settings against best practices in six categories.",
+          "chooseWhen": "You want recommendations for the whole account."
+        },
+        {
+          "service": "Amazon Inspector",
+          "listStatus": "in-scope",
+          "what": "Scans workloads for software vulnerabilities and unintended network exposure.",
+          "chooseWhen": "You ask: does our software have known weaknesses?"
+        },
+        {
+          "service": "Amazon GuardDuty",
+          "listStatus": "in-scope",
+          "what": "Detects threats and suspicious activity.",
+          "chooseWhen": "You ask: is somebody attacking us?"
+        },
+        {
+          "service": "AWS Security Hub CSPM",
+          "listStatus": "in-scope",
+          "what": "Checks the account against security standards and collects findings from other services.",
+          "chooseWhen": "You need checks against a standard such as CIS or PCI DSS."
+        },
+        {
+          "service": "AWS IAM Access Analyzer",
+          "listStatus": "in-scope",
+          "what": "Finds resources that are shared with somebody outside your account or organization. It is a feature of IAM.",
+          "chooseWhen": "You ask: who from outside can reach our resources?"
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "The basic set of checks has no additional charge. All checks need AWS Business Support+, AWS Enterprise Support or AWS Unified Operations."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "A check knows typical mistakes, not your intention. A public bucket for a website can be correct, and you can exclude it."
+        },
+        {
+          "aspect": "risk",
+          "text": "A green result does not mean that you are safe. It means that this one check found no problem."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"recommendations based on AWS best practices\"",
+            "pointsTo": "AWS Trusted Advisor"
+          },
+          {
+            "clue": "\"cost, performance, security, fault tolerance, service limits\" in one tool",
+            "pointsTo": "AWS Trusted Advisor"
+          },
+          {
+            "clue": "\"check for open ports, public buckets and MFA on the root user\"",
+            "pointsTo": "AWS Trusted Advisor"
+          },
+          {
+            "clue": "\"close to a service quota\"",
+            "pointsTo": "AWS Trusted Advisor"
+          },
+          {
+            "clue": "\"software vulnerabilities on EC2 instances\"",
+            "pointsTo": "Amazon Inspector"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Expecting Trusted Advisor to repair the problem.",
+            "truth": "It **recommends**. You make the change."
+          },
+          {
+            "trap": "Choosing Trusted Advisor for an attack that is happening.",
+            "truth": "It checks settings. **GuardDuty** detects threats."
+          },
+          {
+            "trap": "Thinking that every customer sees every check.",
+            "truth": "With Basic Support you see all service limit checks and selected security and fault tolerance checks."
+          },
+          {
+            "trap": "Learning old plan names. Older courses say that all checks need Business or Enterprise Support.",
+            "truth": "Developer, Business and Enterprise On-Ramp end on 1 January 2027. Now it is Business Support+, Enterprise Support or Unified Operations."
+          },
+          {
+            "trap": "Mixing up Trusted Advisor and the Well-Architected Tool.",
+            "truth": "Trusted Advisor checks your resources automatically. In the Well-Architected Tool, you answer questions about a workload."
+          }
+        ]
+      },
+      "memoryHook": "Trusted Advisor is the **yearly inspection of a car**. The mechanic looks at brakes, lights and tires, and gives you a list in **red, yellow and green**. The mechanic does not chase car thieves (GuardDuty), and you still pay for the new brakes yourself.",
+      "rememberThis": [
+        "Trusted Advisor = recommendations for your account from AWS best practices.",
+        "Six categories: cost, performance, security, fault tolerance, service limits, operational excellence.",
+        "Typical security checks: open ports, public buckets, MFA on the root user.",
+        "All checks need Business Support+, Enterprise Support or Unified Operations.",
+        "It recommends. You fix."
+      ],
+      "altExplanation": "Think of a fire safety visit in a restaurant. The inspector walks through the rooms with a list. The emergency exit is blocked: **red**. A fire extinguisher is nearly too old: **yellow**. The smoke alarm works: **green**. The inspector writes a report and leaves. You move the boxes away from the exit yourself.\n\nThis is **Trusted Advisor**. The inspector does not wait for a fire. That is the job of the smoke alarm, which is closer to **GuardDuty**. A free visit covers a short list. With a better contract, the inspector checks everything: that is the difference between **Basic Support** and the paid plans.",
+      "check": [
+        {
+          "id": "C-2.4.4-01",
+          "objectiveIds": [
+            "2.4.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html",
+            "https://docs.aws.amazon.com/awssupport/latest/user/get-started-with-aws-trusted-advisor.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "What does AWS Trusted Advisor do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It checks an account and recommends improvements based on best practices",
+              "explanation": "The recommendations cover cost, performance, security and more."
+            },
+            {
+              "id": "b",
+              "text": "It blocks web requests with harmful code before they reach an application",
+              "explanation": "AWS WAF filters web requests."
+            },
+            {
+              "id": "c",
+              "text": "It records which user made each API call in the account",
+              "explanation": "AWS CloudTrail records API calls."
+            },
+            {
+              "id": "d",
+              "text": "It stores passwords and changes them on a schedule",
+              "explanation": "AWS Secrets Manager does this."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Advisor\" already says it: it gives advice."
+        },
+        {
+          "id": "C-2.4.4-02",
+          "objectiveIds": [
+            "2.4.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/awssupport/latest/user/security-checks.html",
+            "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A furniture shop runs a small website on AWS. The owner wants one tool that shows if ports are open to everybody, if a bucket is public, and if the root user has no MFA. Which service fits BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "AWS Trusted Advisor",
+              "explanation": "It has a check for each of these three settings."
+            },
+            {
+              "id": "b",
+              "text": "Amazon GuardDuty",
+              "explanation": "It detects threats from activity and logs, not a list of wrong settings."
+            },
+            {
+              "id": "c",
+              "text": "AWS Shield",
+              "explanation": "It protects against DDoS attacks."
+            },
+            {
+              "id": "d",
+              "text": "Amazon Macie",
+              "explanation": "It looks at Amazon S3. It does not check ports or the root user."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Three different settings in the account, and one list for all of them."
+        },
+        {
+          "id": "C-2.4.4-03",
+          "objectiveIds": [
+            "2.4.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html",
+            "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
+            "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "Which question is BEST answered by AWS Trusted Advisor?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Do our account settings follow AWS best practices?",
+              "explanation": "This is the job of Trusted Advisor, with checks in six categories."
+            },
+            {
+              "id": "b",
+              "text": "Is somebody using stolen credentials in our account?",
+              "explanation": "Amazon GuardDuty detects suspicious activity."
+            },
+            {
+              "id": "c",
+              "text": "Which of our EC2 instances run software with known vulnerabilities?",
+              "explanation": "Amazon Inspector scans workloads for vulnerabilities."
+            },
+            {
+              "id": "d",
+              "text": "Which user deleted the database last Tuesday?",
+              "explanation": "AWS CloudTrail shows who made a request."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Trusted Advisor compares settings with best practices."
+        }
+      ]
+    }
+  ]
 }
