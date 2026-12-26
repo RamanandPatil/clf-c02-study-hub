@@ -6,8 +6,8 @@ import { linesOf, parseFacts, parseLists, parseTasks, parseVersions } from './pa
 export const LEVELS = ['low', 'medium', 'high'];
 export const highest = (changes) => LEVELS[Math.max(0, ...changes.map((change) => LEVELS.indexOf(change.level)))];
 
-/** A new exam code, or a retirement. */
-const ALARM = /\bCLF-?C0[3-9]\b|\bretir(?:e|es|ed|ing|ement)\b/i;
+/** An exam code after CLF-C02, or a retirement. */
+const ALARM = /\bCLF-?C(?:0[3-9]|[1-9]\d)\b|\bretir(?:e|es|ed|ing|ement)\b/i;
 
 const words = (text) => new Set(text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []);
 const plain = (text) => (text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []).join(' ');

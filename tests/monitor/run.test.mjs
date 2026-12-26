@@ -8,6 +8,7 @@ import { runMonitor } from '../../monitor/lib/run.mjs';
 import { readData } from '../../scripts/lib/content.mjs';
 import { validateData as validate } from '../../scripts/lib/validate.mjs';
 import { errorPage, samplePages, url } from './pages.mjs';
+import { samplePoints } from './sample-points.mjs';
 
 const REPO = fileURLToPath(new URL('../../', import.meta.url));
 
@@ -129,7 +130,7 @@ test('a new version opens one issue, then saves everything', async (t) => {
 test('a changed objective gets a Verify flag', async (t) => {
   const world = await setup(t);
   await world.run();
-  change(world, 'cloud-practitioner-02-domain1', '+ Value of the AWS Cloud (', '+ Value of the AWS Cloud and history (');
+  change(world, 'cloud-practitioner-02-domain1', '+ What AWS offers a company', '+ What AWS offers a company and a school');
   await world.run();
   assert.match(world.github.issues[0].body, /1\.1\.1/);
   const [entry] = (await world.data('changelog.json')).entries;
@@ -140,7 +141,7 @@ test('a changed objective gets a Verify flag', async (t) => {
 test('an added objective shifts the saved IDs, and heals after the syllabus is updated', async (t) => {
   const world = await setup(t);
   await world.run();
-  change(world, 'cloud-practitioner-02-domain1', '+ Value of the AWS Cloud (', '+ Describe quantum teapots.\n+ Value of the AWS Cloud (');
+  change(world, 'cloud-practitioner-02-domain1', '+ What AWS offers a company', '+ Describe quantum teapots.\n+ What AWS offers a company');
   await world.run();
   const map = async () => JSON.parse(await readFile(join(world.root, 'monitor/objective-map.json'), 'utf8'))['1.1'];
   assert.deepEqual(await map(), [null, '1.1.1', '1.1.2', '1.1.3']);
@@ -149,6 +150,54 @@ test('an added objective shifts the saved IDs, and heals after the syllabus is u
   await writeFile(join(world.root, 'site/data/syllabus.json'), JSON.stringify(syllabus));
   await world.run();
   assert.deepEqual(await map(), ['1.1.4', '1.1.1', '1.1.2', '1.1.3']);
+});
+
+test('a change to the 3rd point of task 1.4 puts a Verify flag on 1.4.1 only', async (t) => {
+  const world = await setup(t);
+  await world.run();
+  const text = samplePoints['1.4'].skills[0];
+  change(world, 'cloud-practitioner-02-domain1', text, `${text} each month`);
+  await world.run();
+  assert.match(world.github.issues[0].title, /Objective 1\.4\.1 changed/);
+  assert.deepEqual((await world.data('review-flags.json')).flags.map((flag) => flag.objectiveId), ['1.4.1']);
+  assert.deepEqual(await world.valid(), []);
+});
+
+test('when several points share an objective, a new point stays without an ID, and the report says so', async (t) => {
+  const world = await setup(t);
+  await world.run();
+  const text = samplePoints['1.4'].skills[5];
+  change(world, 'cloud-practitioner-02-domain1', text, `${text}\n+ Describe quantum teapots`);
+  await world.run();
+  const map = join(world.root, 'monitor/objective-map.json');
+  const saved = JSON.parse(await readFile(map, 'utf8'));
+  assert.deepEqual(saved['1.4'], ['1.4.1', '1.4.2', '1.4.1', '1.4.2', '1.4.3', '1.4.4', '1.4.5', '1.4.6', null]);
+  const syllabus = await world.data('syllabus.json');
+  syllabus.domains[0].tasks[3].objectives.push({ id: '1.4.7', title: 'Teapots', terms: ['teapot'] });
+  await writeFile(join(world.root, 'site/data/syllabus.json'), JSON.stringify(syllabus));
+  assert.match((await world.run()).report, /objective-map\.json.*task 1\.4, point 9/);
+  saved['1.4'][8] = '1.4.7';
+  await writeFile(map, JSON.stringify(saved));
+  assert.doesNotMatch((await world.run()).report, /objective-map\.json/);
+  assert.deepEqual(JSON.parse(await readFile(map, 'utf8'))['1.4'], saved['1.4']);
+});
+
+test('the report says what was read', async (t) => {
+  const world = await setup(t);
+  const { report } = await world.run({ dryRun: true });
+  assert.match(report, /Read: 4 weightings, 19 tasks with 135 points, 111 in-scope services\./);
+  assert.doesNotMatch(report, /different from the site/);
+  world.pages[url('clf-02-in-scope-services')] = '';
+  assert.match((await world.run({ dryRun: true })).report, /Read: 4 weightings, 19 tasks with 135 points\. Not read: in-scope services\./);
+});
+
+test('a first snapshot that differs from the site is reported, because it opens no issue', async (t) => {
+  const world = await setup(t);
+  change(world, 'cloud-practitioner-02', '(24% of', '(26% of');
+  change(world, 'clf-02-in-scope-services', '+ Amazon Athena\n', '+ Amazon Teapot\n');
+  change(world, 'cloud-practitioner-02-domain1', '+ What AWS offers a company\n', '+ What AWS offers a company\n+ Teapots\n');
+  const { report } = await world.run();
+  for (const text of ['different from the site', 'domain 1 has 26%, the site has 24%', 'Amazon Teapot is new', 'Amazon Athena is gone', 'task 1.1 has 4 points, the map has 3']) assert.ok(report.includes(text), text);
 });
 
 test('a second change is added to the open issue as a comment', async (t) => {

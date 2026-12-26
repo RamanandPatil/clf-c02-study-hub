@@ -5,7 +5,7 @@ import { LEVELS, highest } from './compare.mjs';
 const word = (level) => level[0].toUpperCase() + level.slice(1);
 const MEANING = {
   high: 'It can change what you must study, or how the exam works.',
-  medium: 'A service list changed. Check the lessons and service entries that name it.',
+  medium: 'A list of services or topics changed. Check the lessons and service entries that name it.',
   low: 'Wording, or news about this exam. Probably nothing new to study.',
 };
 /** GitHub refuses an issue text over 65,536 characters. */
@@ -74,7 +74,7 @@ export const brokenBody = (rows, marker) => [
 ].join('\n\n');
 
 /** For the log and the summary page of the GitHub run. */
-export function runReport({ rows, updates, baselines, dryRun, notes }) {
+export function runReport({ rows, updates, baselines, dryRun, read, notes }) {
   const failed = rows.filter((row) => row.failedRuns > 0);
   const found = updates.length ? `${updates.length} changed.`
     : failed.length === rows.length ? 'Nothing could be compared.'
@@ -82,6 +82,7 @@ export function runReport({ rows, updates, baselines, dryRun, notes }) {
   const lines = [
     `## Exam monitor${dryRun ? ' (dry run: nothing was saved)' : ''}`,
     `${rows.length - failed.length} of ${rows.length} pages checked. ${found}`,
+    read,
   ];
   if (baselines.length) lines.push(`First snapshot of: ${baselines.join(', ')}. The next run compares with it.`);
   lines.push(...notes);
