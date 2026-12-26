@@ -1392,7 +1392,7 @@
           "meaning": "An address that does not change. Customers can put it on the allow list of their firewall."
         }
       ],
-      "analogy": "You know API Gateway from microservices: one entry point that does authentication, limits and routing, so that each service does not repeat this. CloudFront is a reverse proxy cache in hundreds of cities. Global Accelerator is not a cache at all, but a shorter way through the network. The analogy stops in one place: you do not run any of these servers.",
+      "analogy": "You know API Gateway from microservices: one entry point that does authentication, limits and routing, so that each service does not repeat this. CloudFront is a reverse proxy cache in many cities. Global Accelerator is not a cache at all, but a shorter way through the network. The analogy stops in one place: you do not run any of these servers.",
       "onAws": [
         {
           "service": "Amazon CloudFront",
