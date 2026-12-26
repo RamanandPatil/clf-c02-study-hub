@@ -7,7 +7,7 @@ import { emptyProgress } from '../../site/js/core/store.js';
 import { ankiCsv, cardQueue } from '../../site/js/pages/flashcards.js';
 import { deeperPrompt, explainPrompt, redrawCheck, teachBackPrompt } from '../../site/js/pages/learn.js';
 import { chooseRetests } from '../../site/js/pages/mistakes.js';
-import { buildPlan, hoursFor, targetDate, updateTarget } from '../../site/js/pages/plan.js';
+import { buildPlan, hoursFor, shortageText, targetDate, updateTarget } from '../../site/js/pages/plan.js';
 import { buildQuiz, challengePrompt, newSession, objectivesIn, seededRandom } from '../../site/js/pages/quiz.js';
 import { progressText, sessionSteps } from '../../site/js/pages/today.js';
 import { question, realFiles } from '../helpers.mjs';
@@ -131,6 +131,22 @@ test('plan: warns when there is not enough time, and its advice works', () => {
   assert.ok(plan.neededHours > plan.availableHours);
   assert.equal(planFor(28, plan.hoursPerWeekNeeded).left.length, 0);
   assert.equal(buildPlan({ objectives, today, progress: { ...emptyProgress(), plan: { startDate: today, autoTarget: false }, settings: { examDate: plan.earliestDate, weeklyHours: 5 } } }).realistic, true);
+});
+
+test('plan: the warning says how many hours and lessons are short', () => {
+  const plan = planFor(28, 5);
+  assert.equal(plan.lessonsShort, plan.left.filter((item) => item.type === 'lesson').length);
+  const text = shortageText(plan);
+  assert.ok(text.includes(`about ${plan.neededHours - plan.availableHours} hours short`), text);
+  assert.ok(text.includes(`${plan.lessonsShort} of 97 lessons and 6 other steps (mock exams, final review) do not fit`), text);
+  assert.ok(text.includes(`Study ${plan.hoursPerWeekNeeded} hours a week`), text);
+  assert.equal(plan.hoursPerWeekNeeded, hoursFor({ objectives, progress: emptyProgress(), startDate: today, examDate: addDays(today, 28), today }), 'the same as the form fills in');
+  const allLessonsDone = planFor(5, 3, (p) => { for (const { id } of objectives) p.lessons[id] = done; });
+  assert.match(shortageText(allLessonsDone), /fit before the exam/);
+  assert.equal(allLessonsDone.lessonsShort, 0);
+  assert.ok(!shortageText(allLessonsDone).includes('lesson'));
+  assert.match(shortageText(planFor(3, 5)), /Even 80 hours a week are not enough\. Move the exam to/);
+  assert.match(shortageText(planFor(9, 80)), /too late to prove/);
 });
 
 test('plan: hours alone are not enough, mastery needs a week', () => {

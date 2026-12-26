@@ -1,6 +1,1125 @@
 {
   "schemaVersion": 1,
   "taskId": "2.1",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "Q-2.1.1-01",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "In the AWS shared responsibility model, what does \"security of the cloud\" mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS protects the infrastructure that runs its services",
+          "explanation": "This includes hardware, software, networking and facilities."
+        },
+        {
+          "id": "b",
+          "text": "Customers protect the applications that they deploy",
+          "explanation": "Applications belong to the customer, and this is security in the cloud."
+        },
+        {
+          "id": "c",
+          "text": "AWS protects all data by choosing who can read it",
+          "explanation": "AWS does not decide who reads customer data. The customer sets the permissions."
+        },
+        {
+          "id": "d",
+          "text": "Customers protect the buildings that hold their servers",
+          "explanation": "Customers have no role in the physical protection of AWS data centers."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Of the cloud\" means the cloud itself, not its contents."
+    },
+    {
+      "id": "Q-2.1.1-02",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "The founder of a food delivery startup says: \"We are on AWS now, so security is no longer our job.\" The startup runs its app on EC2 instances. Which reply is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The startup still secures its data, its access rights and its guest operating systems",
+          "explanation": "These are the customer part for EC2. AWS secures the layers below them."
+        },
+        {
+          "id": "b",
+          "text": "The founder is right, because AWS accepts the full responsibility for each workload",
+          "explanation": "AWS is responsible for the infrastructure only. The model always leaves tasks with the customer."
+        },
+        {
+          "id": "c",
+          "text": "The startup still secures the physical servers, while AWS secures the operating systems",
+          "explanation": "This turns the model around. Physical servers belong to AWS, and EC2 guest systems to the customer."
+        },
+        {
+          "id": "d",
+          "text": "The founder is right if the startup buys the highest support plan for its account",
+          "explanation": "A support plan gives help and faster answers. It does not move responsibility to AWS."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"No longer our job\" is the misunderstanding. EC2 leaves the guest operating system with the customer."
+    },
+    {
+      "id": "Q-2.1.1-03",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://aws.amazon.com/compliance/data-center/controls/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which TWO tasks belong to security IN the cloud? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Setting permissions for the users of an AWS account",
+          "explanation": "The customer decides who can do what in the account."
+        },
+        {
+          "id": "b",
+          "text": "Classifying business data by how sensitive it is",
+          "explanation": "Only the customer knows its data, so it must classify and protect it."
+        },
+        {
+          "id": "c",
+          "text": "Maintaining the cables between Availability Zones",
+          "explanation": "The global network belongs to AWS."
+        },
+        {
+          "id": "d",
+          "text": "Securing the entrance of a data center",
+          "explanation": "Physical protection is security of the cloud, which belongs to AWS."
+        },
+        {
+          "id": "e",
+          "text": "Patching the software that separates virtual servers",
+          "explanation": "This is the virtualization layer, which AWS operates."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Look for things that only the customer can know or decide."
+    },
+    {
+      "id": "Q-2.1.1-04",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A sports magazine runs its website on an EC2 instance. A consultant draws a line between the AWS part and the customer part. Where does the line belong?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Between the virtualization layer and the guest operating system",
+          "explanation": "AWS manages up to the host and the virtualization layer. The guest operating system and everything above it belong to the customer."
+        },
+        {
+          "id": "b",
+          "text": "Between the guest operating system and the website application",
+          "explanation": "This would give the guest operating system to AWS. On EC2 the customer patches and configures it."
+        },
+        {
+          "id": "c",
+          "text": "Between the physical servers and the host operating system",
+          "explanation": "The host operating system also belongs to AWS, so this line is too low."
+        },
+        {
+          "id": "d",
+          "text": "Between the website application and the data of the readers",
+          "explanation": "Both of these belong to the customer. The line is much lower for EC2."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The service is EC2, so the customer has the guest operating system."
+    },
+    {
+      "id": "Q-2.1.1-05",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://aws.amazon.com/compliance/data-center/controls/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A games company finds two tasks that nobody did. Task 1: replace a worn-out storage device in an AWS data center. Task 2: remove the IAM user of a contractor who left. Who is responsible for each task?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Task 1: AWS. Task 2: the company",
+          "explanation": "Hardware is security of the cloud. Removing old users is access management, which is security in the cloud."
+        },
+        {
+          "id": "b",
+          "text": "Task 1: the company. Task 2: AWS",
+          "explanation": "This turns the model around. The company cannot touch the hardware, and AWS does not know who left."
+        },
+        {
+          "id": "c",
+          "text": "Task 1: AWS. Task 2: AWS",
+          "explanation": "AWS provides IAM, but the customer creates and removes the users in its account."
+        },
+        {
+          "id": "d",
+          "text": "Task 1: the company. Task 2: the company",
+          "explanation": "The second part is right. But devices in an AWS data center are managed by AWS."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "A device in a data center is infrastructure. An IAM user is access."
+    },
+    {
+      "id": "Q-2.1.2-01",
+      "objectiveIds": [
+        "2.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which task is the customer responsible for, no matter which AWS service is used?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Deciding who may access the customer data",
+          "explanation": "Access to customer data stays with the customer on every service."
+        },
+        {
+          "id": "b",
+          "text": "Updating the operating system of the servers",
+          "explanation": "This depends on the service. On managed services, AWS does it."
+        },
+        {
+          "id": "c",
+          "text": "Replacing server hardware that has failed",
+          "explanation": "Hardware always belongs to AWS."
+        },
+        {
+          "id": "d",
+          "text": "Installing the database software and its updates",
+          "explanation": "This depends on the service. On Amazon RDS, for example, AWS does it."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"No matter which service\" removes every task that can move to AWS."
+    },
+    {
+      "id": "Q-2.1.2-02",
+      "objectiveIds": [
+        "2.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/update-management.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A real estate company runs its website on an EC2 instance. Attackers used a flaw in the Linux system of the instance. A patch for this flaw had been available for eight months. Who was responsible for installing it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The real estate company",
+          "explanation": "On EC2, the customer updates and patches the guest operating system."
+        },
+        {
+          "id": "b",
+          "text": "AWS, as owner of the server",
+          "explanation": "AWS owns the physical server and the host. The Linux system in the instance is the guest."
+        },
+        {
+          "id": "c",
+          "text": "The company and AWS together",
+          "explanation": "Patch management is a shared control, but each side patches its own layer. This layer belongs to the company."
+        },
+        {
+          "id": "d",
+          "text": "The authors of the Linux system",
+          "explanation": "They published the patch. Installing it is the task of the instance owner."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"The Linux system of the instance\" is the guest operating system."
+    },
+    {
+      "id": "Q-2.1.2-03",
+      "objectiveIds": [
+        "2.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html",
+        "https://aws.amazon.com/compliance/data-center/controls/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A travel company runs a booking application on EC2 instances. Which TWO tasks must the travel company do? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Allow only the needed traffic in the security groups",
+          "explanation": "AWS provides the firewall, and the customer configures it."
+        },
+        {
+          "id": "b",
+          "text": "Update the libraries that the booking application uses",
+          "explanation": "Application software is the customer part on every service."
+        },
+        {
+          "id": "c",
+          "text": "Install updates for the host operating system",
+          "explanation": "The host is operated and patched by AWS."
+        },
+        {
+          "id": "d",
+          "text": "Test the fire alarms in the Availability Zones",
+          "explanation": "Environmental controls of the facilities belong to AWS."
+        },
+        {
+          "id": "e",
+          "text": "Exchange network cards that no longer work",
+          "explanation": "Hardware maintenance belongs to AWS."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Look for what sits inside or directly around the instance."
+    },
+    {
+      "id": "Q-2.1.2-04",
+      "objectiveIds": [
+        "2.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "easy",
+      "stem": "An accountant left a trading company three weeks ago. Yesterday, the accountant still signed in to the AWS account of the company and opened reports. Which responsibility did the company neglect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Access management",
+          "explanation": "The company must remove or disable access when somebody leaves."
+        },
+        {
+          "id": "b",
+          "text": "Physical security",
+          "explanation": "Nobody entered a data center. That control belongs to AWS anyway."
+        },
+        {
+          "id": "c",
+          "text": "Hardware maintenance",
+          "explanation": "All systems worked. The problem is a user that should not exist any more."
+        },
+        {
+          "id": "d",
+          "text": "Virtualization security",
+          "explanation": "This is the separation between virtual servers, and AWS takes care of it."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "A person who left could \"still sign in\"."
+    },
+    {
+      "id": "Q-2.1.2-05",
+      "objectiveIds": [
+        "2.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/update-management.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A team uses AWS Systems Manager Patch Manager to install updates on its EC2 instances every Sunday. One Sunday the job was switched off, and the instances missed a critical patch. Who is responsible for the missing patch?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The team, because patching EC2 guest systems is its task even with an AWS tool",
+          "explanation": "Automation helps the team to do its part. It does not move the task to AWS."
+        },
+        {
+          "id": "b",
+          "text": "AWS, because the team uses an AWS service to install all of the updates",
+          "explanation": "AWS is responsible that Patch Manager is available. The team decides what it patches and when."
+        },
+        {
+          "id": "c",
+          "text": "AWS, because EC2 instances run on hosts that AWS operates and patches",
+          "explanation": "The host is a different layer. The missing patch is in the guest system."
+        },
+        {
+          "id": "d",
+          "text": "Nobody, because an automated job removes the responsibility from both sides",
+          "explanation": "Responsibility never disappears. Somebody must check that the job runs."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The tool comes from AWS, but the layer that needs the patch belongs to the customer."
+    },
+    {
+      "id": "Q-2.1.3-01",
+      "objectiveIds": [
+        "2.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://aws.amazon.com/compliance/data-center/controls/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which of these is always the responsibility of AWS?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Controlling who can enter an AWS data center",
+          "explanation": "Physical access to the facilities is security of the cloud."
+        },
+        {
+          "id": "b",
+          "text": "Controlling who can sign in to a customer account",
+          "explanation": "Sign-in and permissions in an account belong to the customer."
+        },
+        {
+          "id": "c",
+          "text": "Controlling which ports are open on an EC2 instance",
+          "explanation": "The customer writes the security group rules."
+        },
+        {
+          "id": "d",
+          "text": "Controlling which files in a bucket are confidential",
+          "explanation": "Classifying data is a task of its owner, the customer."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "All options control something. Only one of them is physical."
+    },
+    {
+      "id": "Q-2.1.3-02",
+      "objectiveIds": [
+        "2.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html",
+        "https://aws.amazon.com/compliance/data-center/controls/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A bank wants to use AWS. Its regulator asks for evidence that the data center doors are guarded and that access is logged. How should the bank provide this evidence?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Download third-party audit reports from AWS Artifact",
+          "explanation": "Independent auditors check the AWS controls, and the bank can hand over their reports."
+        },
+        {
+          "id": "b",
+          "text": "Bring the regulator to a tour of the data center",
+          "explanation": "Data center access is given only to approved people with a valid business reason."
+        },
+        {
+          "id": "c",
+          "text": "Turn on Amazon Inspector for all of its accounts",
+          "explanation": "Inspector scans customer workloads for vulnerabilities. It says nothing about doors."
+        },
+        {
+          "id": "d",
+          "text": "Write its own report about the building security",
+          "explanation": "The bank does not operate the building, so it cannot confirm these controls itself."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The evidence is about an AWS control, so it has to come from AWS and its auditors."
+    },
+    {
+      "id": "Q-2.1.3-03",
+      "objectiveIds": [
+        "2.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "A company runs workloads on EC2. Which TWO tasks belong to AWS? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Maintaining the virtualization layer below the instances",
+          "explanation": "AWS operates everything up to the host and the virtualization layer."
+        },
+        {
+          "id": "b",
+          "text": "Replacing a faulty network device in an Availability Zone",
+          "explanation": "Network hardware is part of the AWS infrastructure."
+        },
+        {
+          "id": "c",
+          "text": "Installing antivirus software in the instances",
+          "explanation": "Software inside an instance is the customer part."
+        },
+        {
+          "id": "d",
+          "text": "Choosing the IAM role that an instance uses",
+          "explanation": "Permissions are configured by the customer."
+        },
+        {
+          "id": "e",
+          "text": "Encrypting files before the application uploads them",
+          "explanation": "Encryption on the client side is done by the customer."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Look for tasks below the instance that a customer cannot reach."
+    },
+    {
+      "id": "Q-2.1.3-04",
+      "objectiveIds": [
+        "2.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "An online school stores videos in Amazon S3. An S3 storage server needs a security update for its operating system. What does the school have to do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing, because AWS operates the servers behind S3",
+          "explanation": "For S3, AWS runs the infrastructure, the operating system and the platform."
+        },
+        {
+          "id": "b",
+          "text": "Install the update in the next maintenance window",
+          "explanation": "The school has no access to the servers behind S3 and no maintenance window for them."
+        },
+        {
+          "id": "c",
+          "text": "Move the videos to another bucket during the update",
+          "explanation": "AWS updates its service without such steps from customers."
+        },
+        {
+          "id": "d",
+          "text": "Approve the update in the console of the S3 service",
+          "explanation": "S3 does not ask customers to approve updates of its servers."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The server is part of S3 itself, not an EC2 instance of the school."
+    },
+    {
+      "id": "Q-2.1.3-05",
+      "objectiveIds": [
+        "2.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A logistics company lists four network tasks for its application on EC2. Which one belongs to AWS?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Protecting the cables between two Availability Zones",
+          "explanation": "The physical network between zones is AWS global infrastructure."
+        },
+        {
+          "id": "b",
+          "text": "Closing an unused port in a security group",
+          "explanation": "The customer configures the security groups."
+        },
+        {
+          "id": "c",
+          "text": "Placing the database in a private subnet",
+          "explanation": "The customer designs its own virtual network."
+        },
+        {
+          "id": "d",
+          "text": "Requiring HTTPS between users and application",
+          "explanation": "The customer decides how traffic to its application is encrypted."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Only one of the four tasks is about a physical thing."
+    },
+    {
+      "id": "Q-2.1.4-01",
+      "objectiveIds": [
+        "2.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What does \"shared control\" mean in the AWS shared responsibility model?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS and the customer each apply the control to their own layer",
+          "explanation": "The control has the same name on both sides, but the work is separate."
+        },
+        {
+          "id": "b",
+          "text": "AWS and the customer take turns to do the same work each month",
+          "explanation": "Nobody takes turns. Each side always has its own layer."
+        },
+        {
+          "id": "c",
+          "text": "AWS does the control for the customer and sends a separate bill",
+          "explanation": "The model does not describe a paid service."
+        },
+        {
+          "id": "d",
+          "text": "Several customers on one server do the control for each other",
+          "explanation": "Customers have no duties for each other. The two sides are AWS and the customer."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Same kind of task, but separate contexts."
+    },
+    {
+      "id": "Q-2.1.4-02",
+      "objectiveIds": [
+        "2.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Which THREE controls does AWS list as shared controls? (Choose THREE.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Patch management",
+          "explanation": "AWS patches the infrastructure. Customers patch guest systems and applications."
+        },
+        {
+          "id": "b",
+          "text": "Configuration management",
+          "explanation": "AWS configures its devices. Customers configure their own systems."
+        },
+        {
+          "id": "c",
+          "text": "Awareness and training",
+          "explanation": "Each side trains its own employees."
+        },
+        {
+          "id": "d",
+          "text": "Environmental controls",
+          "explanation": "Customers fully inherit these from AWS."
+        },
+        {
+          "id": "e",
+          "text": "Physical controls",
+          "explanation": "Customers fully inherit these from AWS."
+        },
+        {
+          "id": "f",
+          "text": "Zone security of an application",
+          "explanation": "This is a customer specific control, because it depends on the application."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ],
+      "clue": "Leave out everything that only one side does."
+    },
+    {
+      "id": "Q-2.1.4-03",
+      "objectiveIds": [
+        "2.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "An insurance company installs a database on an EC2 instance and leaves the default administrator password in place. Weeks later, somebody uses this password. Which part of the shared responsibility model failed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The customer part of configuration management",
+          "explanation": "The customer configures its guest operating systems, databases and applications."
+        },
+        {
+          "id": "b",
+          "text": "The AWS part of configuration management",
+          "explanation": "AWS configures its infrastructure devices, not a database that a customer installed."
+        },
+        {
+          "id": "c",
+          "text": "The AWS part of patch management",
+          "explanation": "No patch was missing. The setting was unsafe, and it was not in the AWS layer."
+        },
+        {
+          "id": "d",
+          "text": "An inherited environmental control",
+          "explanation": "Environmental controls are things like power and fire protection."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "A default password is a setting, in a database that the customer installed."
+    },
+    {
+      "id": "Q-2.1.4-04",
+      "objectiveIds": [
+        "2.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://aws.amazon.com/compliance/data-center/controls/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "easy",
+      "stem": "An auditor checks a pharmacy that runs on AWS. One line of the list says: \"Protection against fire and power failure in the data center.\" How should the pharmacy describe this control?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An inherited control, which AWS provides completely",
+          "explanation": "Physical and environmental controls are fully inherited from AWS."
+        },
+        {
+          "id": "b",
+          "text": "A shared control, where the pharmacy does one half",
+          "explanation": "The pharmacy has no task in the data center."
+        },
+        {
+          "id": "c",
+          "text": "A customer specific control, which only it can do",
+          "explanation": "The pharmacy cannot install fire protection in an AWS building."
+        },
+        {
+          "id": "d",
+          "text": "A control that does not exist in the AWS model",
+          "explanation": "AWS names physical and environmental controls directly."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Fire and power in a data center are environmental topics."
+    },
+    {
+      "id": "Q-2.1.4-05",
+      "objectiveIds": [
+        "2.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A company runs an application on EC2. Which statement about patching is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS patches the host systems, and the company patches the guest systems",
+          "explanation": "Both sides patch, each on its own layer. That makes patch management a shared control."
+        },
+        {
+          "id": "b",
+          "text": "AWS patches the guest systems, and the company patches the host systems",
+          "explanation": "Customers cannot reach the host, and AWS does not patch EC2 guest systems."
+        },
+        {
+          "id": "c",
+          "text": "AWS patches the host and guest systems, and the company patches nothing",
+          "explanation": "On EC2, guest systems and applications stay with the customer."
+        },
+        {
+          "id": "d",
+          "text": "The company patches the host and guest systems, and AWS patches nothing",
+          "explanation": "AWS is responsible for fixing flaws in its infrastructure, including the host."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Host\" is below the instance, and \"guest\" is inside it."
+    },
+    {
+      "id": "Q-2.1.5-01",
+      "objectiveIds": [
+        "2.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "With which service does the customer have the MOST security configuration work?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon EC2",
+          "explanation": "EC2 is infrastructure as a service. The customer does the security configuration of the guest system and more."
+        },
+        {
+          "id": "b",
+          "text": "Amazon S3",
+          "explanation": "AWS runs the operating system and the platform. The customer manages data and permissions."
+        },
+        {
+          "id": "c",
+          "text": "AWS Lambda",
+          "explanation": "AWS runs the servers. The customer manages code and permissions."
+        },
+        {
+          "id": "d",
+          "text": "Amazon DynamoDB",
+          "explanation": "AWS runs the servers and the database software. The customer manages data and permissions."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Most work\" belongs to the service with the least management by AWS."
+    },
+    {
+      "id": "Q-2.1.5-02",
+      "objectiveIds": [
+        "2.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/lambda/latest/dg/lambda-security.html",
+        "https://docs.aws.amazon.com/lambda/latest/dg/runtimes-update.html",
+        "https://docs.aws.amazon.com/lambda/latest/dg/security-dataprotection.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A cinema chain resizes its film posters with an AWS Lambda function. The code uses a runtime managed by AWS and an open-source image library that the developers added. A security hole is found in the image library. Who must update the library?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The cinema chain",
+          "explanation": "The function code and the libraries that the customer adds are the customer part."
+        },
+        {
+          "id": "b",
+          "text": "AWS, with a runtime update",
+          "explanation": "AWS updates the managed runtime. It does not change libraries that the customer added."
+        },
+        {
+          "id": "c",
+          "text": "AWS, because Lambda is serverless",
+          "explanation": "Serverless removes the server work. The code still belongs to the customer."
+        },
+        {
+          "id": "d",
+          "text": "AWS Support, after a request",
+          "explanation": "Support can give advice, but it does not change customer code."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The library was \"added by the developers\", so it is part of their code."
+    },
+    {
+      "id": "Q-2.1.5-03",
+      "objectiveIds": [
+        "2.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A publisher moves a PostgreSQL database from EC2 to Amazon RDS. Which TWO tasks does the publisher still have to do? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Decide which applications can connect to the database",
+          "explanation": "The customer controls network access and database users."
+        },
+        {
+          "id": "b",
+          "text": "Improve a database query that runs too slowly",
+          "explanation": "Query tuning is a customer task on RDS."
+        },
+        {
+          "id": "c",
+          "text": "Install security updates of the operating system",
+          "explanation": "AWS patches the operating system for RDS."
+        },
+        {
+          "id": "d",
+          "text": "Install the PostgreSQL software on the server",
+          "explanation": "AWS installs the database software for RDS."
+        },
+        {
+          "id": "e",
+          "text": "Replace the disks when a storage device fails",
+          "explanation": "Hardware is always the AWS part."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Access and queries depend on the business of the publisher, so AWS cannot take them over."
+    },
+    {
+      "id": "Q-2.1.5-04",
+      "objectiveIds": [
+        "2.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/lambda/latest/dg/lambda-security.html",
+        "https://docs.aws.amazon.com/lambda/latest/dg/runtimes-update.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html",
+        "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A two-person startup needs to run a short piece of code each time a customer uploads a receipt. The founders do not want to patch or manage any server. Which service gives them the LEAST operational responsibility?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Lambda",
+          "explanation": "Lambda runs code on events, and AWS manages the servers and the managed runtimes."
+        },
+        {
+          "id": "b",
+          "text": "Amazon EC2",
+          "explanation": "The founders would have to patch the guest operating system."
+        },
+        {
+          "id": "c",
+          "text": "Amazon RDS",
+          "explanation": "RDS is a managed database. It is not made to run this code on an upload."
+        },
+        {
+          "id": "d",
+          "text": "Amazon EBS",
+          "explanation": "EBS provides disks for EC2 instances. It stores data and does not run code."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"A short piece of code each time\" and \"no server\" describe event-driven, serverless compute."
+    },
+    {
+      "id": "Q-2.1.5-05",
+      "objectiveIds": [
+        "2.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.html",
+        "https://docs.aws.amazon.com/lambda/latest/dg/lambda-security.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A company uses Amazon EC2, Amazon RDS and AWS Lambda. Which task is the responsibility of the company for ALL three services?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Define with IAM who can manage the resources",
+          "explanation": "Access management stays with the customer on every service."
+        },
+        {
+          "id": "b",
+          "text": "Install patches for the operating system",
+          "explanation": "This is a customer task on EC2 only. AWS does it for RDS and Lambda."
+        },
+        {
+          "id": "c",
+          "text": "Create the backups of the stored databases",
+          "explanation": "RDS manages the database backups."
+        },
+        {
+          "id": "d",
+          "text": "Maintain the hosts that run the workloads",
+          "explanation": "AWS maintains the hosts for all three services."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"All three\" removes every task that AWS takes over in a managed service."
+    }
+  ]
 }

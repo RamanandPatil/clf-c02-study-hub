@@ -13,6 +13,6 @@
 @media (min-width: 40rem) {
   .page-plan .goal { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .75rem 1rem; }
   .page-plan .goal .field { margin: 0; }
-  .page-plan .goal-auto, .page-plan .goal .form-problem { grid-column: 1 / -1; }
+  .page-plan .goal-auto, .page-plan .goal-warning, .page-plan .goal .form-problem { grid-column: 1 / -1; }
   .page-plan .goal .button { justify-self: start; }
 }

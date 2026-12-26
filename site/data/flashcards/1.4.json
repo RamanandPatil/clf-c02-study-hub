@@ -1,6 +1,375 @@
 {
   "schemaVersion": 1,
   "taskId": "1.4",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "F-1.4.1-01",
+      "objectiveIds": [
+        "1.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is a fixed cost? Give an example from a data center.",
+      "back": "A cost that does not change with usage. Example: servers that you bought."
+    },
+    {
+      "id": "F-1.4.1-02",
+      "objectiveIds": [
+        "1.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/enterprise-strategy/the-digital-cfo/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Capital expense or operating expense: which one is a monthly cloud bill?",
+      "back": "Usually operating expense. Buying servers is usually a capital expense."
+    },
+    {
+      "id": "F-1.4.1-03",
+      "objectiveIds": [
+        "1.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A startup pays 5 USD in a quiet month and 500 USD in a busy one. Which type of cost is this?",
+      "back": "Variable cost. It follows the usage."
+    },
+    {
+      "id": "F-1.4.1-04",
+      "objectiveIds": [
+        "1.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Is a variable cost always lower than a fixed cost?",
+      "back": "No. It follows usage. With high, steady usage, a commitment can be cheaper."
+    },
+    {
+      "id": "F-1.4.2-01",
+      "objectiveIds": [
+        "1.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/migration-and-modernization/unleashing-the-power-of-the-cloud-with-the-aws-cloud-value-framework-cvf-cost-savings-2-7/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What does total cost of ownership (TCO) include for a data center?",
+      "back": "Hardware and its replacement, space, power, cooling, network, licenses, and staff."
+    },
+    {
+      "id": "F-1.4.2-02",
+      "objectiveIds": [
+        "1.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
+        "https://aws.amazon.com/blogs/migration-and-modernization/unleashing-the-power-of-the-cloud-with-the-aws-cloud-value-framework-cvf-cost-savings-2-7/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A company moves to AWS. Who pays for racks, power and cooling now?",
+      "back": "AWS runs the data centers. The costs are included in the AWS prices."
+    },
+    {
+      "id": "F-1.4.2-03",
+      "objectiveIds": [
+        "1.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/migration-evaluator/",
+        "https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which AWS offer compares the cost of your current servers with AWS?",
+      "back": "Migration Evaluator. AWS Pricing Calculator estimates a setup that you describe."
+    },
+    {
+      "id": "F-1.4.2-04",
+      "objectiveIds": [
+        "1.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "After a move to EC2: which work goes away, and which stays?",
+      "back": "Hardware work goes away. Managing applications, data and access stays."
+    },
+    {
+      "id": "F-1.4.3-01",
+      "objectiveIds": [
+        "1.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/windows/faq/",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-BYOL.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What does BYOL mean?",
+      "back": "Bring Your Own License: you use software licenses that you already own for software on AWS."
+    },
+    {
+      "id": "F-1.4.3-02",
+      "objectiveIds": [
+        "1.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/windows/faq/",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Oracle.Concepts.Licensing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "BYOL or license included: which one fits a company that owns no licenses?",
+      "back": "License included. The license is part of the AWS price."
+    },
+    {
+      "id": "F-1.4.3-03",
+      "objectiveIds": [
+        "1.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/license-manager/latest/userguide/license-manager.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which service tracks software licenses across accounts and can enforce limits?",
+      "back": "AWS License Manager."
+    },
+    {
+      "id": "F-1.4.3-04",
+      "objectiveIds": [
+        "1.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A license is bound to physical sockets. Which EC2 option should you use?",
+      "back": "A Dedicated Host. It shows the sockets and cores of the server."
+    },
+    {
+      "id": "F-1.4.4-01",
+      "objectiveIds": [
+        "1.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost06.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is rightsizing?",
+      "back": "Matching the type and size of resources to the real need, at the lowest cost."
+    },
+    {
+      "id": "F-1.4.4-02",
+      "objectiveIds": [
+        "1.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which service recommends better instance sizes from real usage data?",
+      "back": "AWS Compute Optimizer. You must opt in first."
+    },
+    {
+      "id": "F-1.4.4-03",
+      "objectiveIds": [
+        "1.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost06.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Rightsizing or elasticity: which one changes the number of servers during the day?",
+      "back": "Elasticity. Rightsizing changes the type or size to fit the need."
+    },
+    {
+      "id": "F-1.4.4-04",
+      "objectiveIds": [
+        "1.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost06.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A team wants to buy a three-year commitment for oversized servers. What should it do first?",
+      "back": "Rightsize. If not, it commits to paying for capacity it does not need."
+    },
+    {
+      "id": "F-1.4.5-01",
+      "objectiveIds": [
+        "1.4.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost10.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/ops-operations-as-code.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "Name three benefits of automation in the cloud.",
+      "back": "Less manual work, fewer human errors, and the same result every time. It is also faster."
+    },
+    {
+      "id": "F-1.4.5-02",
+      "objectiveIds": [
+        "1.4.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which service creates AWS resources from a template?",
+      "back": "AWS CloudFormation. The same template gives the same result each time."
+    },
+    {
+      "id": "F-1.4.5-03",
+      "objectiveIds": [
+        "1.4.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost10.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "Test servers are often forgotten and run all weekend. How can automation lower the cost?",
+      "back": "A scheduled task stops them on Friday, so nobody has to remember it."
+    },
+    {
+      "id": "F-1.4.5-04",
+      "objectiveIds": [
+        "1.4.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost10.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Automation or economies of scale: which one lowers your own operating effort?",
+      "back": "Automation. Economies of scale lower the prices of AWS."
+    },
+    {
+      "id": "F-1.4.6-01",
+      "objectiveIds": [
+        "1.4.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What are economies of scale?",
+      "back": "The cost of one unit falls when the total volume is very large."
+    },
+    {
+      "id": "F-1.4.6-02",
+      "objectiveIds": [
+        "1.4.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Economies of scale or scalability: which one is about the cost of a unit?",
+      "back": "Economies of scale. Scalability means that a system can grow."
+    },
+    {
+      "id": "F-1.4.6-03",
+      "objectiveIds": [
+        "1.4.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "Why can a tiny startup get low AWS prices?",
+      "back": "AWS adds up the usage of all customers, and the large total lowers the cost of each unit."
+    },
+    {
+      "id": "F-1.4.6-04",
+      "objectiveIds": [
+        "1.4.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is tiered pricing?",
+      "back": "The price per unit falls when you use more. Amazon S3 storage is an example."
+    }
+  ]
 }
