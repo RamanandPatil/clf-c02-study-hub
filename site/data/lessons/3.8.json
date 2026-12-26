@@ -1485,8 +1485,8 @@
             },
             {
               "id": "b",
-              "text": "A rented office with a desk in an AWS building",
-              "explanation": "AWS offers no office rooms with this service. The \"space\" is virtual."
+              "text": "A private network line between home and AWS",
+              "explanation": "A private line to AWS is AWS Direct Connect. It is made for company sites, not for one employee."
             },
             {
               "id": "c",

@@ -653,15 +653,15 @@
         },
         {
           "id": "e",
-          "text": "Please find new customers for our company in Spain.",
-          "explanation": "This is not a topic for AWS Support."
+          "text": "Please assign a fixed account manager (TAM) to us.",
+          "explanation": "A Technical Account Manager comes with Enterprise Support or Unified Operations, not with this plan."
         }
       ],
       "correct": [
         "a",
         "b"
       ],
-      "clue": "Support explains and helps with AWS. It does not do your work for you."
+      "clue": "Support explains and helps with AWS. It does not do your work, and a TAM belongs to a higher plan."
     },
     {
       "id": "Q-3.8.4-01",
@@ -820,13 +820,13 @@
         },
         {
           "id": "c",
-          "text": "AWS CodeBuild, to compile the ten microservices once again",
-          "explanation": "A new build does not show where the error is."
+          "text": "AWS CodeBuild, to build and test the microservices again",
+          "explanation": "It works before a release. It does not show where the requests of live customers fail."
         },
         {
           "id": "d",
-          "text": "Amazon Athena, to ask the microservices questions in SQL",
-          "explanation": "It queries data in Amazon S3. It cannot question running services."
+          "text": "Amazon Inspector, to scan the microservices for weaknesses",
+          "explanation": "It finds known vulnerabilities. It does not follow failed requests."
         }
       ],
       "correct": [
@@ -1135,8 +1135,8 @@
         },
         {
           "id": "c",
-          "text": "Make old audio recordings louder and easier to hear",
-          "explanation": "The name is a trap. Amplify has nothing to do with sound."
+          "text": "Stream a Windows desktop program to a web browser",
+          "explanation": "This is Amazon AppStream 2.0, now called Amazon WorkSpaces Applications."
         },
         {
           "id": "d",

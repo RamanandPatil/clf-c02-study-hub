@@ -37,8 +37,8 @@
         },
         {
           "id": "d",
-          "text": "Tape storage in your office",
-          "explanation": "S3 is a cloud service. Nobody handles tapes in your office."
+          "text": "Shared Windows storage",
+          "explanation": "Amazon FSx for Windows File Server provides Windows file shares."
         }
       ],
       "correct": [
@@ -168,13 +168,13 @@
         },
         {
           "id": "d",
-          "text": "Make the bucket public, so that everybody has a copy",
-          "explanation": "This would publish the contracts. It is a serious security problem."
+          "text": "Move the contracts to the S3 One Zone-IA storage class",
+          "explanation": "This class stores the data in one Availability Zone for a lower price. It does not undo a deletion."
         },
         {
           "id": "e",
-          "text": "Give every contract a longer key",
-          "explanation": "The name of an object does not protect it."
+          "text": "Turn on encryption for all contracts",
+          "explanation": "Encryption stops strangers from reading a contract. It does not bring back a deleted one."
         }
       ],
       "correct": [
@@ -219,8 +219,8 @@
         },
         {
           "id": "d",
-          "text": "A security group for the database, a route table for the videos",
-          "explanation": "These are parts of a network. They do not store data."
+          "text": "Object storage for the database, object storage for the videos",
+          "explanation": "The videos fit. But the database changes small pieces, and an object is normally replaced as a whole."
         }
       ],
       "correct": [
@@ -896,8 +896,8 @@
         },
         {
           "id": "d",
-          "text": "EBS, EFS and S3 are three different names for the same type of AWS storage",
-          "explanation": "They are different types with different uses."
+          "text": "EBS is a disk for a server, EFS stores objects, S3 is a shared file system",
+          "explanation": "EBS is right, but EFS and S3 are swapped."
         }
       ],
       "correct": [
@@ -974,8 +974,8 @@
         },
         {
           "id": "b",
-          "text": "An internet gateway in a new VPC",
-          "explanation": "It connects a VPC to the internet. It has nothing to do with tapes."
+          "text": "A File Gateway of AWS Storage Gateway",
+          "explanation": "It offers a file share, not a tape library. The bank would have to change its daily process."
         },
         {
           "id": "c",
@@ -984,8 +984,8 @@
         },
         {
           "id": "d",
-          "text": "An Amazon EFS file system that runs on the physical tapes",
-          "explanation": "EFS is a file system in AWS. It does not run on tapes."
+          "text": "A backup plan in the AWS Backup service",
+          "explanation": "AWS Backup makes its own backups. The software of the bank could not write its tapes to it."
         }
       ],
       "correct": [

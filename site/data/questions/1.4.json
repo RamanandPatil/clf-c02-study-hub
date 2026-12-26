@@ -161,13 +161,13 @@
         },
         {
           "id": "b",
-          "text": "AWS pays the costs of the test if the product idea fails.",
-          "explanation": "AWS does not share the business risk of a customer."
+          "text": "The company gets a refund for all servers that it did not use.",
+          "explanation": "There is no refund for running servers that do no work. The saving comes from stopping them."
         },
         {
           "id": "c",
-          "text": "The servers become the property of the company after the test.",
-          "explanation": "AWS owns the hardware. The company only uses it."
+          "text": "The company buys the servers and sells them after the test.",
+          "explanation": "This is the on-premises way. It needs a large payment first, and used hardware loses value."
         },
         {
           "id": "d",
@@ -262,8 +262,8 @@
         },
         {
           "id": "e",
-          "text": "Estimating and checking the yearly IT budget",
-          "explanation": "The customer still plans and controls its spending."
+          "text": "Paying for the licenses of the business software",
+          "explanation": "Licenses still cost money on AWS: you bring them, or they are part of the price."
         }
       ],
       "correct": [
@@ -338,8 +338,8 @@
         },
         {
           "id": "b",
-          "text": "The cost of writing its articles",
-          "explanation": "The work of the authors does not depend on the servers."
+          "text": "The cost of software development",
+          "explanation": "The publisher still develops and maintains its own applications."
         },
         {
           "id": "c",
@@ -348,8 +348,8 @@
         },
         {
           "id": "d",
-          "text": "The cost of its office buildings",
-          "explanation": "The offices are still needed for the staff. The question is about idle servers."
+          "text": "The cost of training its employees",
+          "explanation": "Employees need training in both environments, often even more during a move."
         }
       ],
       "correct": [
@@ -688,17 +688,17 @@
         },
         {
           "id": "b",
-          "text": "The number of employees who work in your company",
-          "explanation": "The size of the company says nothing about the load on a server."
+          "text": "The list prices of the instances and your monthly budget",
+          "explanation": "A price list and a budget do not show how busy a resource is."
         },
         {
           "id": "c",
-          "text": "The prices that other cloud providers publish each week",
-          "explanation": "It compares AWS options for your own resources."
+          "text": "The usage data of other AWS customers in your industry",
+          "explanation": "It analyzes your own resources, because each workload has its own need."
         },
         {
           "id": "d",
-          "text": "The answers that you give in a yearly questionnaire",
+          "text": "The answers that you give about your workload in a review",
           "explanation": "A guided set of questions is part of the AWS Well-Architected Tool."
         }
       ],
@@ -832,8 +832,8 @@
         },
         {
           "id": "d",
-          "text": "Remove the metrics, so that the team sees no warning",
-          "explanation": "This hides the problem and does not solve it."
+          "text": "Buy a Savings Plan for the small instance to lower its price",
+          "explanation": "A commitment lowers the price. It does not add capacity, and it locks in the wrong size."
         }
       ],
       "correct": [
@@ -960,8 +960,8 @@
         },
         {
           "id": "d",
-          "text": "The servers can never fail again.",
-          "explanation": "Hardware and software can still fail. Automation helps to react."
+          "text": "The servers are always the right size for the work.",
+          "explanation": "A script repeats the size that you wrote in it. Finding the right size is rightsizing."
         },
         {
           "id": "e",
@@ -1046,13 +1046,13 @@
         },
         {
           "id": "c",
-          "text": "Add a second employee who watches the first one",
-          "explanation": "This adds manual work and cost."
+          "text": "Write a checklist, so that each employee starts the same servers",
+          "explanation": "A checklist helps against mistakes, but a person must still be there on time."
         },
         {
           "id": "d",
-          "text": "Stop the evening sale, so that the traffic stays low",
-          "explanation": "This removes the business instead of the manual work."
+          "text": "Move to one larger server, so that nobody has to add more",
+          "explanation": "The large server is idle for most of the day, and the shop still pays for it."
         }
       ],
       "correct": [
@@ -1126,8 +1126,8 @@
         },
         {
           "id": "b",
-          "text": "They become owners of a part of the hardware",
-          "explanation": "AWS owns the hardware. Customers use it as a service."
+          "text": "They get a discount only after they reach a high usage",
+          "explanation": "The lower prices reach all customers. Extra volume discounts for one customer are a different thing."
         },
         {
           "id": "c",
@@ -1136,8 +1136,8 @@
         },
         {
           "id": "d",
-          "text": "They get each new service for free for one year",
-          "explanation": "The term describes unit costs, not free services."
+          "text": "They can add servers in minutes when demand grows",
+          "explanation": "This is elasticity or scalability. Economies of scale are about the cost of a unit."
         }
       ],
       "correct": [
@@ -1215,17 +1215,17 @@
         },
         {
           "id": "c",
-          "text": "AWS does not have to pay for electricity in its data centers.",
-          "explanation": "AWS pays for power too. It uses it for much more usage."
+          "text": "AWS lets each customer add more servers when demand grows.",
+          "explanation": "This is scalability. It does not explain why one server costs AWS less."
         },
         {
           "id": "d",
-          "text": "AWS customers bring their own servers to its data centers.",
-          "explanation": "AWS buys and owns the hardware."
+          "text": "AWS customers pay only for the time that they use a server.",
+          "explanation": "This is variable expense. It explains how customers pay, not why the unit cost is low."
         },
         {
           "id": "e",
-          "text": "AWS uses each server only for one customer for its lifetime.",
+          "text": "AWS reserves each physical server for only one customer.",
           "explanation": "By default, many customers share the hardware, which improves its use."
         }
       ],

@@ -212,7 +212,7 @@
           "status": "verified",
           "sourceUrls": [
             "https://aws.amazon.com/compliance/shared-responsibility-model/",
-            "https://aws.amazon.com/compliance/data-center/controls/"
+            "https://aws.amazon.com/trust-center/data-center/our-controls/"
           ],
           "lastVerified": "2026-12-26",
           "guideVersion": "1.3",
@@ -233,13 +233,13 @@
             },
             {
               "id": "c",
-              "text": "Both, because each side sends its own guards to the building",
-              "explanation": "Customers do not take part in physical security. AWS does it alone."
+              "text": "Both, because physical security is a shared control for EC2",
+              "explanation": "Physical controls are inherited from AWS. Customers do not take part in them."
             },
             {
               "id": "d",
-              "text": "Nobody, because a virtual server does not need a building",
-              "explanation": "A virtual server still runs on physical hardware in a data center."
+              "text": "The charity, because EC2 leaves more tasks to the customer",
+              "explanation": "EC2 leaves the guest operating system to the customer, but never the building."
             }
           ],
           "correct": [
@@ -255,7 +255,7 @@
           "status": "verified",
           "sourceUrls": [
             "https://aws.amazon.com/compliance/shared-responsibility-model/",
-            "https://aws.amazon.com/compliance/data-center/controls/"
+            "https://aws.amazon.com/trust-center/data-center/our-controls/"
           ],
           "lastVerified": "2026-12-26",
           "guideVersion": "1.3",
@@ -605,7 +605,7 @@
       "status": "verified",
       "sourceUrls": [
         "https://aws.amazon.com/compliance/shared-responsibility-model/",
-        "https://aws.amazon.com/compliance/data-center/controls/",
+        "https://aws.amazon.com/trust-center/data-center/our-controls/",
         "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html"
       ],
@@ -771,7 +771,7 @@
           "status": "verified",
           "sourceUrls": [
             "https://aws.amazon.com/compliance/shared-responsibility-model/",
-            "https://aws.amazon.com/compliance/data-center/controls/"
+            "https://aws.amazon.com/trust-center/data-center/our-controls/"
           ],
           "lastVerified": "2026-12-26",
           "guideVersion": "1.3",
@@ -813,7 +813,7 @@
           ],
           "status": "verified",
           "sourceUrls": [
-            "https://aws.amazon.com/compliance/data-center/controls/",
+            "https://aws.amazon.com/trust-center/data-center/our-controls/",
             "https://aws.amazon.com/compliance/shared-responsibility-model/"
           ],
           "lastVerified": "2026-12-26",
@@ -903,7 +903,7 @@
       "sourceUrls": [
         "https://aws.amazon.com/compliance/shared-responsibility-model/",
         "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html",
-        "https://aws.amazon.com/compliance/data-center/controls/"
+        "https://aws.amazon.com/trust-center/data-center/our-controls/"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -1064,7 +1064,7 @@
           "status": "verified",
           "sourceUrls": [
             "https://aws.amazon.com/compliance/shared-responsibility-model/",
-            "https://aws.amazon.com/compliance/data-center/controls/"
+            "https://aws.amazon.com/trust-center/data-center/our-controls/"
           ],
           "lastVerified": "2026-12-26",
           "guideVersion": "1.3",
@@ -1156,27 +1156,27 @@
           "type": "multiple-choice",
           "style": "comparison",
           "difficulty": "medium",
-          "stem": "What is the difference between an inherited control and a shared control?",
+          "stem": "A bakery chain sorts its controls for an audit. The fire protection of the data centers is an inherited control. Training people about security is a shared control. What does this mean for the bakery chain?",
           "options": [
             {
               "id": "a",
-              "text": "AWS does an inherited control alone, and both sides work on a shared control",
-              "explanation": "You get an inherited control completely. In a shared control, each side has a part."
+              "text": "It relies on AWS for the fire protection, and it trains its own employees",
+              "explanation": "You receive an inherited control completely. In a shared control, each side does its own part."
             },
             {
               "id": "b",
-              "text": "The customer does an inherited control alone, and AWS does a shared control alone",
-              "explanation": "A control that only the customer does is called customer specific."
+              "text": "It relies on AWS for both, because AWS also trains the employees of customers",
+              "explanation": "AWS trains AWS employees. The customer trains its own."
             },
             {
               "id": "c",
-              "text": "An inherited control needs a paid contract, and a shared control is free of charge",
-              "explanation": "The names describe who does the work, not what it costs."
+              "text": "It must work on both, because every control in the cloud has two sides",
+              "explanation": "Physical controls belong to AWS alone. The customer has no part in them."
             },
             {
               "id": "d",
-              "text": "An inherited control is for networks, and a shared control is for storage only",
-              "explanation": "The types do not depend on a technology."
+              "text": "It must check the fire protection itself, and AWS does all of the training",
+              "explanation": "This is the wrong way around. Customers use the audit reports of AWS as proof."
             }
           ],
           "correct": [

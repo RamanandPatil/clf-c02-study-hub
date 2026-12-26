@@ -743,13 +743,13 @@
         },
         {
           "id": "d",
-          "text": "An employee who sends a password by private email",
-          "explanation": "This happens outside AWS."
+          "text": "A server that communicates with a known malicious address",
+          "explanation": "This is threat detection, which is the job of Amazon GuardDuty."
         },
         {
           "id": "e",
-          "text": "A broken lock at the door of an AWS data center",
-          "explanation": "Physical security is the job of AWS, and Trusted Advisor checks your account."
+          "text": "A file in Amazon S3 that contains credit card numbers",
+          "explanation": "Amazon Macie finds sensitive data. Trusted Advisor checks the settings of the bucket."
         }
       ],
       "correct": [
@@ -817,7 +817,7 @@
       "type": "multiple-choice",
       "style": "comparison",
       "difficulty": "medium",
-      "stem": "A wine dealer uses Amazon EC2 instances with an old version of a web server. The dealer wants to know if the installed software has known security problems. An employee suggests AWS Trusted Advisor. Which service fits BETTER?",
+      "stem": "A wine dealer has a Business Support+ plan and sees no open security items in AWS Trusted Advisor. The dealer concludes that the web server software on its EC2 instances has no known flaws. Which service should the dealer use to check this?",
       "options": [
         {
           "id": "a",
@@ -843,7 +843,7 @@
       "correct": [
         "a"
       ],
-      "clue": "The question is about installed software, not about account settings."
+      "clue": "Trusted Advisor looks at settings. The question is about installed software."
     },
     {
       "id": "Q-2.4.4-05",
@@ -870,7 +870,7 @@
         },
         {
           "id": "b",
-          "text": "Ignore all security checks from now on",
+          "text": "Turn off the security checks for the whole account",
           "explanation": "One intended exception does not make the other checks useless."
         },
         {
@@ -880,8 +880,8 @@
         },
         {
           "id": "d",
-          "text": "Delete the bucket, because red always means an attack",
-          "explanation": "Red means \"action recommended\". It is not a sign of an attack."
+          "text": "Delete the bucket and create a new one with the same pictures",
+          "explanation": "The new bucket must be public too, so the check would mark it again."
         }
       ],
       "correct": [

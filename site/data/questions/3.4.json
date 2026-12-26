@@ -292,13 +292,13 @@
         },
         {
           "id": "c",
-          "text": "An Amazon S3 bucket, and move the live orders into it",
-          "explanation": "S3 is object storage. The shop still needs its relational database."
+          "text": "A larger storage volume, and keep the reports on the main database",
+          "explanation": "More space does not lower the number of reads on the main database."
         },
         {
           "id": "d",
-          "text": "A second internet gateway, and send the managers through it",
-          "explanation": "The network is not the problem. The database has too many reads."
+          "text": "A daily snapshot, and send the queries of the reports to it",
+          "explanation": "A snapshot is a backup. RDS must first restore it to a new database before it can answer queries."
         }
       ],
       "correct": [
@@ -479,8 +479,8 @@
         },
         {
           "id": "d",
-          "text": "Use only for data that nobody needs later",
-          "explanation": "NoSQL databases store important business data, for example shopping carts."
+          "text": "SQL as the only way to ask for data",
+          "explanation": "SQL is the language of relational databases. Many NoSQL databases have their own interface."
         }
       ],
       "correct": [
@@ -749,8 +749,8 @@
         },
         {
           "id": "c",
-          "text": "AWS Backup",
-          "explanation": "It protects data with backups. It does not serve live data."
+          "text": "Amazon Athena",
+          "explanation": "It runs SQL queries on files in Amazon S3. It is not made for answers in less than a millisecond."
         },
         {
           "id": "d",
@@ -800,8 +800,8 @@
         },
         {
           "id": "d",
-          "text": "AWS Schema Conversion Tool on each instance",
-          "explanation": "This tool converts database schemas. It stores no sessions."
+          "text": "A Multi-AZ standby of the main database",
+          "explanation": "The standby waits for a failure. It is not a fast store that the instances can read."
         }
       ],
       "correct": [
@@ -844,13 +844,13 @@
         },
         {
           "id": "d",
-          "text": "The company no longer needs a database",
-          "explanation": "The cache holds copies. The database stays the main home of the data."
+          "text": "The database no longer needs backups",
+          "explanation": "A cache holds temporary copies. The database is the main home of the data and still needs backups."
         },
         {
           "id": "e",
-          "text": "The tables of the database are converted",
-          "explanation": "A cache does not change the schema of the database."
+          "text": "The database gets a standby in a second zone",
+          "explanation": "This is a Multi-AZ deployment, a feature of Amazon RDS."
         }
       ],
       "correct": [
@@ -1017,18 +1017,18 @@
         },
         {
           "id": "b",
-          "text": "Use AWS SCT to convert the database, then print it and enter it again",
-          "explanation": "The engine does not change, so there is nothing to convert. Entering data by hand takes months."
+          "text": "Use AWS SCT to convert the schema, then load last night's export",
+          "explanation": "The engine does not change, so there is nothing to convert. All changes since the export would be missing."
         },
         {
           "id": "c",
-          "text": "Stop the database for a week, and copy the files to Amazon S3",
-          "explanation": "A week is far more than a few minutes, and S3 does not run PostgreSQL."
+          "text": "Stop the database, copy it with a backup file, then start in AWS",
+          "explanation": "This works, but the database is offline during the whole copy. That is usually more than a few minutes."
         },
         {
           "id": "d",
-          "text": "Create an Amazon VPC, and wait until the database moves into it",
-          "explanation": "A VPC is only a network. Nothing moves into it by itself."
+          "text": "Use AWS Storage Gateway to copy the database files each night",
+          "explanation": "It gives on-premises applications access to cloud storage. It does not keep two databases in sync."
         }
       ],
       "correct": [

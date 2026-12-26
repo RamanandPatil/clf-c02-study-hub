@@ -346,8 +346,8 @@
         },
         {
           "id": "d",
-          "text": "Ask each dentist to create the resources in an account",
-          "explanation": "The work moves to customers who do not know AWS. It does not become less."
+          "text": "Save one server as an image for each new customer",
+          "explanation": "An image helps to copy a server. The other resources and their settings are still manual work."
         }
       ],
       "correct": [
@@ -481,8 +481,8 @@
         },
         {
           "id": "d",
-          "text": "A cloud account that is protected by a strong password",
-          "explanation": "A password protects access. It does not change where the resources run."
+          "text": "A physical EC2 server that is reserved for one customer",
+          "explanation": "This is an Amazon EC2 Dedicated Host. It still runs in an AWS data center, so it is in the cloud."
         }
       ],
       "correct": [

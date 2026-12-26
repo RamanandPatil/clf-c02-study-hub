@@ -1185,27 +1185,27 @@
           "type": "multiple-choice",
           "style": "recall",
           "difficulty": "easy",
-          "stem": "What does AWS Trusted Advisor do?",
+          "stem": "A new cloud administrator opens AWS Trusted Advisor for the first time. What will the administrator find there?",
           "options": [
             {
               "id": "a",
-              "text": "It checks an account and recommends improvements based on best practices",
-              "explanation": "The recommendations cover cost, performance, security and more."
+              "text": "Recommendations for the account, based on AWS best practices",
+              "explanation": "They cover cost, performance, security, fault tolerance, service limits and operations."
             },
             {
               "id": "b",
-              "text": "It blocks web requests with harmful code before they reach an application",
-              "explanation": "AWS WAF filters web requests."
+              "text": "Rules that block harmful web requests before they reach an application",
+              "explanation": "This is AWS WAF."
             },
             {
               "id": "c",
-              "text": "It records which user made each API call in the account",
-              "explanation": "AWS CloudTrail records API calls."
+              "text": "A record of the user behind each API call in the account",
+              "explanation": "This is AWS CloudTrail."
             },
             {
               "id": "d",
-              "text": "It stores passwords and changes them on a schedule",
-              "explanation": "AWS Secrets Manager does this."
+              "text": "A store for passwords that changes them on a schedule",
+              "explanation": "This is AWS Secrets Manager."
             }
           ],
           "correct": [
