@@ -364,7 +364,7 @@
       "type": "multiple-choice",
       "style": "scenario",
       "difficulty": "medium",
-      "stem": "A health insurance company has millions of files in Amazon S3. Nobody knows which files contain names, addresses or card numbers. Which AWS service can find them automatically?",
+      "stem": "A group of clinics has millions of files in Amazon S3. Nobody knows which files contain names, addresses or card numbers. Which AWS service can find them automatically?",
       "options": [
         {
           "id": "a",
@@ -1335,11 +1335,11 @@
       "type": "multiple-response",
       "style": "scenario",
       "difficulty": "medium",
-      "stem": "A travel insurance company reviews its claims system with the security pillar of the AWS Well-Architected Framework. Which TWO actions belong to this pillar? (Choose TWO.)",
+      "stem": "A car rental company reviews its booking system with the security pillar of the AWS Well-Architected Framework. Which TWO actions belong to this pillar? (Choose TWO.)",
       "options": [
         {
           "id": "a",
-          "text": "Sort the claims data by how sensitive it is.",
+          "text": "Sort the booking data by how sensitive it is.",
           "explanation": "Data classification is part of data protection in the security pillar."
         },
         {
@@ -1359,7 +1359,7 @@
         },
         {
           "id": "e",
-          "text": "Move old claims to a cheaper storage class.",
+          "text": "Move old bookings to a cheaper storage class.",
           "explanation": "A lower price for rarely used data belongs to cost optimization."
         }
       ],

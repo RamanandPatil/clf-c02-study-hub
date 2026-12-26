@@ -2631,7 +2631,7 @@
       "type": "multiple-choice",
       "style": "recall",
       "difficulty": "medium",
-      "stem": "A health insurance company wants to know if a certain AWS service was included in the assessment for a compliance program. Where does AWS publish this information?",
+      "stem": "The compliance officer of a hospital wants to know if a certain AWS service was included in the assessment for a compliance program. Where does AWS publish this information?",
       "options": [
         {
           "id": "a",
@@ -2657,7 +2657,7 @@
       "correct": [
         "a"
       ],
-      "clue": "The question is about the AWS service itself, not about the account of the company."
+      "clue": "The question is about the AWS service itself, not about the account of the hospital."
     },
     {
       "id": "M2-Q61",
