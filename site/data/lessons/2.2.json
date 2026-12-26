@@ -1,6 +1,2205 @@
 {
   "schemaVersion": 1,
   "taskId": "2.2",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "L-2.2.1",
+      "objectiveIds": [
+        "2.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html",
+        "https://docs.aws.amazon.com/artifact/latest/ug/managing-agreements.html",
+        "https://docs.aws.amazon.com/artifact/latest/ug/downloading-documents.html",
+        "https://aws.amazon.com/what-is/cloud-governance/",
+        "https://aws.amazon.com/compliance/programs/",
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://aws.amazon.com/compliance/soc-faqs/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Compliance, governance and AWS Artifact",
+      "minutes": 10,
+      "oneSentence": "**Governance** is the set of rules for how your company uses the cloud, **compliance** is proving that you meet the rules that apply to you, and **AWS Artifact** gives you the proof for the AWS part.",
+      "whyItMatters": "Before a bank or a hospital may use a new supplier, somebody asks: \"Can you prove that it is safe?\" AWS answers this question once for all customers. Independent auditors check AWS, and you download the result.\n\nThe exam often describes an auditor who asks for a document. If the document is **about AWS**, the answer is AWS Artifact. If it is **about your own resources**, the answer is a different service.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Find the rules that apply",
+            "text": "They come from laws, from your industry and from your own company."
+          },
+          {
+            "title": "Set your governance",
+            "text": "Decide on policies, such as which Regions people may use, and enforce them."
+          },
+          {
+            "title": "Get proof for the AWS part",
+            "text": "Open **AWS Artifact** in the console and download reports, such as SOC, PCI and ISO documents."
+          },
+          {
+            "title": "Accept agreements",
+            "text": "Artifact also shows legal agreements with AWS. You review them, accept them and track their status, for one account or for your whole organization."
+          },
+          {
+            "title": "Prove your own part",
+            "text": "Show that your settings, access and data handling follow the rules. AWS cannot do this for you."
+          }
+        ],
+        "diagram": {
+          "alt": "An auditor asks two questions. Proof that AWS does its part comes from AWS Artifact. Proof that you do your part comes from your own records, for example AWS Config and AWS CloudTrail.",
+          "lines": [
+            "AUDITOR asks for proof",
+            "   |",
+            "   +-> \"Is AWS secure?\"",
+            "   |     AWS Artifact:",
+            "   |     SOC, PCI, ISO reports",
+            "   |",
+            "   +-> \"Are YOU secure?\"",
+            "         your own evidence:",
+            "         Config, CloudTrail"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Compliance",
+          "meaning": "Meeting the laws, standards and internal rules that apply to you, and being able to prove it."
+        },
+        {
+          "term": "Governance",
+          "meaning": "Defining policies for how your organization uses the cloud, and making sure that people follow them."
+        },
+        {
+          "term": "AWS Artifact",
+          "meaning": "A free self-service portal for AWS compliance reports and for agreements with AWS."
+        },
+        {
+          "term": "Audit artifact",
+          "meaning": "A piece of evidence for an auditor, such as a report that you download from AWS Artifact."
+        },
+        {
+          "term": "SOC report",
+          "meaning": "A report by an independent auditor about the controls of AWS. SOC means System and Organization Controls."
+        },
+        {
+          "term": "Business Associate Addendum (BAA)",
+          "meaning": "An agreement that US health companies typically need before patient data goes to AWS. You accept it in AWS Artifact."
+        }
+      ],
+      "analogy": "Think of a signed test report for a library that you depend on. You did not run the tests, but an independent party did, and you can show the result. It says nothing about your own code. AWS Artifact is that report for the platform. The analogy stops here: a test report is technical, while Artifact also holds legal agreements.",
+      "onAws": [
+        {
+          "service": "AWS Artifact",
+          "listStatus": "in-scope",
+          "what": "Compliance reports about AWS, and agreements with AWS.",
+          "chooseWhen": "Somebody asks for proof of the AWS controls, or you must accept an agreement."
+        },
+        {
+          "service": "AWS Config",
+          "listStatus": "in-scope",
+          "what": "Checks the configuration of your own resources against rules.",
+          "chooseWhen": "You need proof that your resources follow your policy."
+        },
+        {
+          "service": "AWS CloudTrail",
+          "listStatus": "in-scope",
+          "what": "Records who did what in your account.",
+          "chooseWhen": "You need proof of the actions in your account."
+        },
+        {
+          "service": "AWS Audit Manager",
+          "listStatus": "legacy-or-unlisted",
+          "what": "Collects evidence for audits of your own usage. It no longer accepts new customers.",
+          "chooseWhen": "You already use it. It is not in the list of services for this exam."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "AWS Artifact is free. The work of collecting evidence for your own part is not."
+        },
+        {
+          "aspect": "speed",
+          "text": "You download a report yourself in minutes, with no request to a sales team."
+        },
+        {
+          "aspect": "risk",
+          "text": "Reports are confidential and have a watermark made for you. Share them only in a secure way, not as an email attachment."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"auditor needs the SOC, PCI or ISO report **of AWS**\"",
+            "pointsTo": "AWS Artifact"
+          },
+          {
+            "clue": "\"accept the BAA\", \"agreement with AWS\"",
+            "pointsTo": "AWS Artifact"
+          },
+          {
+            "clue": "\"self-service\", \"on-demand\", \"compliance documents\"",
+            "pointsTo": "AWS Artifact"
+          },
+          {
+            "clue": "\"are **our** resources configured by the rules?\"",
+            "pointsTo": "AWS Config, not Artifact"
+          },
+          {
+            "clue": "\"policies that guide the use of the cloud\"",
+            "pointsTo": "Governance"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Choosing AWS Artifact to check your own resources.",
+            "truth": "Artifact is a **document library**. It does not scan anything."
+          },
+          {
+            "trap": "Thinking that an AWS report makes your application compliant.",
+            "truth": "It covers the AWS controls. You must still prove your own controls."
+          },
+          {
+            "trap": "Mixing up AWS Artifact and AWS Trusted Advisor.",
+            "truth": "Trusted Advisor gives recommendations about your account. Artifact gives documents about AWS."
+          },
+          {
+            "trap": "As an engineer, thinking of an artifact repository for builds.",
+            "truth": "AWS **Artifact** has nothing to do with build packages. Here, an artifact is a piece of audit evidence."
+          }
+        ]
+      },
+      "memoryHook": "An **artifact** in a museum proves the past. AWS **Artifact** proves the controls of AWS. You look at it. It does not look at you.",
+      "rememberThis": [
+        "Governance = your rules for the cloud. Compliance = meeting the rules and proving it.",
+        "AWS Artifact = reports **about AWS**, plus agreements such as the BAA. It is free.",
+        "Artifact does not scan or check your resources.",
+        "AWS compliance does not make your application compliant."
+      ],
+      "altExplanation": "Imagine that you open a restaurant in a rented building. The health inspector asks for two things.\n\nFirst: \"Is the **building** safe?\" The owner of the building has certificates for the fire exits and the electricity. You ask for a copy and show it. That folder of certificates is **AWS Artifact**.\n\nSecond: \"Is your **kitchen** clean?\" No certificate from the building owner helps you here. You show your own cleaning records.\n\nThe rules that you give to your cooks, such as \"wash your hands\", are your **governance**. Passing the inspection is **compliance**.",
+      "check": [
+        {
+          "id": "C-2.2.1-01",
+          "objectiveIds": [
+            "2.2.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "What can a customer do in AWS Artifact?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Download compliance reports about AWS",
+              "explanation": "Artifact is the self-service portal for AWS compliance documents and agreements."
+            },
+            {
+              "id": "b",
+              "text": "Scan servers for missing patches",
+              "explanation": "Finding software vulnerabilities is the job of Amazon Inspector."
+            },
+            {
+              "id": "c",
+              "text": "Record all API calls in the account",
+              "explanation": "AWS CloudTrail records the activity in an account."
+            },
+            {
+              "id": "d",
+              "text": "Store packages for software builds",
+              "explanation": "The name sounds similar, but Artifact holds audit documents, not packages."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "An artifact is a piece of evidence for an audit."
+        },
+        {
+          "id": "C-2.2.1-02",
+          "objectiveIds": [
+            "2.2.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html",
+            "https://docs.aws.amazon.com/artifact/latest/ug/downloading-documents.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A tax advisor uses AWS. A customer asks for the newest ISO certificate of AWS. Where can the tax advisor get it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "AWS Artifact",
+              "explanation": "It offers ISO certifications and other compliance documents of AWS on demand."
+            },
+            {
+              "id": "b",
+              "text": "AWS Config",
+              "explanation": "Config shows the configuration of your own resources. It holds no AWS certificates."
+            },
+            {
+              "id": "c",
+              "text": "AWS Trusted Advisor",
+              "explanation": "Trusted Advisor gives recommendations for your account, not certificates."
+            },
+            {
+              "id": "d",
+              "text": "Amazon CloudWatch",
+              "explanation": "CloudWatch monitors resources and applications."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The certificate is about AWS, not about the tax advisor."
+        },
+        {
+          "id": "C-2.2.1-03",
+          "objectiveIds": [
+            "2.2.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/what-is/cloud-governance/",
+            "https://aws.amazon.com/compliance/shared-responsibility-model/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A company decides that all teams may use only two AWS Regions, and it blocks the others. What is the BEST name for setting and enforcing such rules?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Cloud governance",
+              "explanation": "Governance means defining and implementing the policies that guide the use of the cloud."
+            },
+            {
+              "id": "b",
+              "text": "Cloud elasticity",
+              "explanation": "Elasticity is about adding and removing capacity with demand."
+            },
+            {
+              "id": "c",
+              "text": "An inherited control",
+              "explanation": "An inherited control comes completely from AWS. This rule comes from the company."
+            },
+            {
+              "id": "d",
+              "text": "An audit report",
+              "explanation": "A report describes a result. The company here makes a rule."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The company \"decides\" a rule and enforces it."
+        }
+      ]
+    },
+    {
+      "id": "L-2.2.2",
+      "objectiveIds": [
+        "2.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/programs/",
+        "https://aws.amazon.com/compliance/pci-dss-level-1-faqs/",
+        "https://aws.amazon.com/compliance/hipaa-compliance/",
+        "https://aws.amazon.com/compliance/gdpr-center/",
+        "https://aws.amazon.com/compliance/fedramp/",
+        "https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/whatis.html",
+        "https://aws.amazon.com/compliance/data-privacy-faq/",
+        "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Compliance by location and industry",
+      "minutes": 11,
+      "oneSentence": "Which rules you must follow depends on **where** you and your users are and on **what kind of business** you run.",
+      "whyItMatters": "A photo blog and a hospital can use the same AWS services, but they do not have the same rules. The hospital has health data laws. A shop has card rules. A company with users in Europe has privacy rules.\n\nYou do not have to be a lawyer for this exam. You need to match the well-known names (PCI DSS, HIPAA, GDPR, FedRAMP) with their situation, and know that **you** select the Region where your data is stored.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Ask about location",
+            "text": "Where are your users, and in which country must the data stay? Laws can depend on both."
+          },
+          {
+            "title": "Ask about industry",
+            "text": "Payments, health and government each have their own standards."
+          },
+          {
+            "title": "Find the program",
+            "text": "AWS lists its compliance programs on one page: certifications, laws and regulations, and frameworks."
+          },
+          {
+            "title": "Select the Region",
+            "text": "You choose where your content is stored. AWS does not move or copy it to another Region without your agreement, except to provide a service that you started or to obey the law."
+          },
+          {
+            "title": "Do your part",
+            "text": "AWS gives you features, reports and agreements. You remain responsible for following the laws."
+          }
+        ],
+        "diagram": {
+          "alt": "Card payments lead to PCI DSS. US health data leads to HIPAA. Personal data of people in the EU leads to GDPR. US federal agencies lead to FedRAMP.",
+          "lines": [
+            "SITUATION             NAME",
+            "--------------------------------",
+            "card payments      -> PCI DSS",
+            "US patient data    -> HIPAA",
+            "people in the EU   -> GDPR",
+            "US federal agency  -> FedRAMP",
+            "--------------------------------",
+            "data must stay in",
+            "one country        -> choose the",
+            "                      Region"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Geographic compliance needs",
+          "meaning": "Rules that depend on a place, such as the GDPR for personal data of people in the European Union."
+        },
+        {
+          "term": "Industry compliance needs",
+          "meaning": "Rules that depend on the business, such as PCI DSS for card payments and HIPAA for US health data."
+        },
+        {
+          "term": "AWS compliance programs",
+          "meaning": "The list of standards, laws and frameworks that AWS supports. Independent auditors assess the certifications."
+        },
+        {
+          "term": "Data residency",
+          "meaning": "The requirement that data stays in a certain country or area. You meet it by selecting the right Region."
+        },
+        {
+          "term": "PCI DSS",
+          "meaning": "The security standard for everyone who stores, processes or transmits payment card data."
+        },
+        {
+          "term": "HIPAA",
+          "meaning": "A US law that protects health information of patients."
+        },
+        {
+          "term": "GDPR",
+          "meaning": "The EU law that protects personal data. It can also apply to companies outside the EU."
+        },
+        {
+          "term": "FedRAMP",
+          "meaning": "A US government program for checking the security of cloud services that federal agencies use."
+        }
+      ],
+      "analogy": "It is like the constraints on a deployment. The same container image can run anywhere, but one customer adds \"only in this zone\" and another adds \"only on encrypted nodes\". The application is the same, and the constraints come from outside. The analogy stops here: a scheduler refuses a wrong placement, while AWS will not stop you from storing data in a Region that your law does not allow.",
+      "onAws": [
+        {
+          "service": "AWS Artifact",
+          "listStatus": "in-scope",
+          "what": "Reports for many compliance programs, and agreements such as the BAA.",
+          "chooseWhen": "You need the documents for your industry or country."
+        },
+        {
+          "service": "AWS GovCloud (US)",
+          "listStatus": "legacy-or-unlisted",
+          "what": "Separate Regions for US government agencies and customers with strict US rules. It is a part of the infrastructure, not a service in the exam list.",
+          "chooseWhen": "A US workload needs FedRAMP High or similar rules."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "risk",
+          "text": "A wrong Region can break a law, even when the technology works. Check the location rules before you store the first record."
+        },
+        {
+          "aspect": "cost",
+          "text": "Prices differ between Regions, so the Region that a law needs is not always the cheapest one."
+        },
+        {
+          "aspect": "speed",
+          "text": "Not every AWS service is available in every Region. A strict location rule can limit your choices."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"credit card data\"",
+            "pointsTo": "PCI DSS"
+          },
+          {
+            "clue": "\"patient records\" in the US",
+            "pointsTo": "HIPAA, and a BAA in AWS Artifact"
+          },
+          {
+            "clue": "\"personal data of people in the EU\"",
+            "pointsTo": "GDPR"
+          },
+          {
+            "clue": "\"US federal agency\"",
+            "pointsTo": "FedRAMP, often AWS GovCloud (US)"
+          },
+          {
+            "clue": "\"data must stay in the country\"",
+            "pointsTo": "Select a Region in that country"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Thinking that the GDPR is only for companies in the EU.",
+            "truth": "It also applies to companies elsewhere that offer goods or services to people in the EU."
+          },
+          {
+            "trap": "Thinking that AWS picks the location for legal reasons.",
+            "truth": "**You** select the Region. AWS does not know which laws apply to you."
+          },
+          {
+            "trap": "Thinking that several Availability Zones in one Region move data abroad.",
+            "truth": "They stay inside the Region. Copying to a **second Region** is what can change the country."
+          },
+          {
+            "trap": "As an engineer, selecting the Region with the lowest latency.",
+            "truth": "If the question names a law about location, compliance comes before speed and price."
+          }
+        ]
+      },
+      "memoryHook": "**P**ayments: **P**CI. **H**ospital: **H**IPAA. **E**urope: **G**DPR (**G**uards **E**uropean data). **F**ederal: **F**edRAMP. Three of the four share their first letter with the situation.",
+      "rememberThis": [
+        "Two questions decide: **where** and **which industry**.",
+        "Cards: PCI DSS. US health: HIPAA. EU personal data: GDPR. US federal: FedRAMP.",
+        "You choose the Region, and that is how you meet data residency rules.",
+        "AWS supports compliance. You stay responsible for the laws that apply to you."
+      ],
+      "altExplanation": "Think of driving a car. The car is the same everywhere, but the rules are not. In one country you drive on the left. A taxi needs an extra license. A truck with chemicals needs a special permit.\n\nThe **country** is your geographic need. The **kind of transport** is your industry need. Both can apply at the same time: a chemical truck that drives on the left.\n\nAWS builds the car and gives you papers that prove its quality. You choose the **road**, which is the Region, and you must know the traffic rules there.",
+      "check": [
+        {
+          "id": "C-2.2.2-01",
+          "objectiveIds": [
+            "2.2.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/compliance/pci-dss-level-1-faqs/",
+            "https://aws.amazon.com/compliance/hipaa-compliance/",
+            "https://aws.amazon.com/compliance/fedramp/",
+            "https://aws.amazon.com/compliance/gdpr-center/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which standard applies to companies that store or process payment card data?",
+          "options": [
+            {
+              "id": "a",
+              "text": "PCI DSS",
+              "explanation": "The Payment Card Industry Data Security Standard covers all who store, process or transmit card data."
+            },
+            {
+              "id": "b",
+              "text": "HIPAA",
+              "explanation": "HIPAA protects health information in the United States."
+            },
+            {
+              "id": "c",
+              "text": "FedRAMP",
+              "explanation": "FedRAMP is for cloud services that US federal agencies use."
+            },
+            {
+              "id": "d",
+              "text": "GDPR",
+              "explanation": "The GDPR protects personal data of people in the EU. It is not a card standard."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "PCI stands for Payment Card Industry."
+        },
+        {
+          "id": "C-2.2.2-02",
+          "objectiveIds": [
+            "2.2.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/compliance/data-privacy-faq/",
+            "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A Canadian university must keep its student data in Canada. How does it meet this need on AWS?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It stores the data in a Region in Canada",
+              "explanation": "The customer selects the Region, and AWS does not move the content to another one without agreement."
+            },
+            {
+              "id": "b",
+              "text": "It asks AWS Support to choose a location",
+              "explanation": "Support does not select the location. This is a decision of the customer."
+            },
+            {
+              "id": "c",
+              "text": "It encrypts the data and uses any Region",
+              "explanation": "Encryption protects the data but does not keep it in the country."
+            },
+            {
+              "id": "d",
+              "text": "It downloads the ISO report of AWS",
+              "explanation": "A report is evidence about AWS controls. It does not control where data is stored."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Must keep in Canada\" is a location rule."
+        },
+        {
+          "id": "C-2.2.2-03",
+          "objectiveIds": [
+            "2.2.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/compliance/pci-dss-level-1-faqs/",
+            "https://aws.amazon.com/compliance/gdpr-center/",
+            "https://aws.amazon.com/compliance/programs/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "Which need depends on the INDUSTRY and not on the location of the company?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A shop follows PCI DSS because it accepts cards",
+              "explanation": "PCI DSS applies to card data, wherever the shop is."
+            },
+            {
+              "id": "b",
+              "text": "A firm keeps files in Germany due to a national rule",
+              "explanation": "This rule depends on a country."
+            },
+            {
+              "id": "c",
+              "text": "An app follows the GDPR because it has EU users",
+              "explanation": "This need depends on where the users are."
+            },
+            {
+              "id": "d",
+              "text": "A city keeps its records in its own country by law",
+              "explanation": "This is data residency, which is a geographic need."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Look for the reason that would stay the same in every country."
+        }
+      ]
+    },
+    {
+      "id": "L-2.2.3",
+      "objectiveIds": [
+        "2.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
+        "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub-v2.html",
+        "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html",
+        "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
+        "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html",
+        "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-standard-summary.html",
+        "https://aws.amazon.com/shield/pricing/",
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/security.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Securing resources on AWS",
+      "minutes": 13,
+      "oneSentence": "Four services watch over your resources: **Inspector** finds weak spots, **GuardDuty** finds attackers, **Shield** stops floods of traffic, and **Security Hub** shows everything in one place.",
+      "whyItMatters": "Security teams have two problems: they do not see everything, and they get too many separate alarms. AWS offers services that you can turn on without installing servers for them.\n\nThis is a big benefit of cloud security. You inherit the physical protection from AWS, you turn on encryption and detection as features, and you automate the checks.\n\nThe exam gives a situation and asks for the service. The four names are easy to mix up, so learn the **one verb** for each.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Before an attack: Amazon Inspector",
+            "text": "It scans EC2 instances, container images and Lambda functions for known software vulnerabilities and unintended network exposure."
+          },
+          {
+            "title": "During an attack: Amazon GuardDuty",
+            "text": "It continuously analyzes logs and other data in your account and reports suspicious behavior, such as the use of stolen credentials."
+          },
+          {
+            "title": "Against a flood: AWS Shield",
+            "text": "It protects against DDoS attacks. **Shield Standard** is automatic and has no extra charge. **Shield Advanced** is a paid subscription with more protection."
+          },
+          {
+            "title": "The overview: AWS Security Hub",
+            "text": "It collects the findings of the other services in one place, across accounts and Regions."
+          },
+          {
+            "title": "React",
+            "text": "These services tell you about a problem. In most cases, you decide what to do, or you automate the reaction."
+          }
+        ],
+        "diagram": {
+          "alt": "Amazon Inspector finds vulnerabilities. Amazon GuardDuty finds threats. Both send findings to AWS Security Hub. AWS Shield stands in front and protects against DDoS attacks.",
+          "lines": [
+            "internet traffic",
+            "      |",
+            "  [ Shield ]     blocks floods",
+            "      |",
+            "your resources",
+            "  |         |",
+            "Inspector  GuardDuty",
+            "weak spot  attacker",
+            "  |         |",
+            "  +-> Security Hub <-+",
+            "      one overview"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Benefits of cloud security",
+          "meaning": "You inherit audited physical controls, you get security features such as encryption as a service, and you can automate checks across all resources."
+        },
+        {
+          "term": "Amazon Inspector",
+          "meaning": "Vulnerability management. It scans workloads for known flaws and unintended network exposure."
+        },
+        {
+          "term": "Amazon GuardDuty",
+          "meaning": "Threat detection. It analyzes activity and finds suspicious behavior."
+        },
+        {
+          "term": "AWS Shield",
+          "meaning": "Protection against DDoS attacks. The Standard level is included for all customers."
+        },
+        {
+          "term": "AWS Security Hub",
+          "meaning": "Brings the security findings of several services together. Today AWS has two parts: **Security Hub** for the unified view, and **Security Hub CSPM** for checks against standards. Older courses use one name for both."
+        },
+        {
+          "term": "DDoS attack",
+          "meaning": "Distributed denial of service: many computers send traffic at the same time, so that real users cannot reach the site."
+        },
+        {
+          "term": "Finding",
+          "meaning": "A report about one security problem, with details and often with advice."
+        }
+      ],
+      "analogy": "You know these roles from operations. Inspector is the dependency scanner in your pipeline: it tells you that a library has a known flaw. GuardDuty is anomaly detection on your logs: it tells you that somebody behaves strangely right now. Shield is the traffic protection at the edge. Security Hub is the dashboard above all of them. The analogy stops here: a scanner in a pipeline runs at build time, while Inspector keeps scanning running workloads.",
+      "onAws": [
+        {
+          "service": "Amazon Inspector",
+          "listStatus": "in-scope",
+          "what": "Scans for vulnerabilities and unintended network exposure.",
+          "chooseWhen": "You ask: \"Do our systems have known flaws?\""
+        },
+        {
+          "service": "Amazon GuardDuty",
+          "listStatus": "in-scope",
+          "what": "Detects threats from logs and activity.",
+          "chooseWhen": "You ask: \"Is somebody attacking us or misusing an account?\""
+        },
+        {
+          "service": "AWS Shield",
+          "listStatus": "in-scope",
+          "what": "Protects against DDoS attacks.",
+          "chooseWhen": "You ask: \"What happens when a flood of traffic hits our site?\""
+        },
+        {
+          "service": "AWS Security Hub",
+          "listStatus": "in-scope",
+          "what": "One view of the findings from many services and accounts.",
+          "chooseWhen": "You ask: \"Can we see all security problems in one place?\""
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Shield Standard has no extra charge. The detection and scanning services cost money by usage, and Shield Advanced needs a subscription for one year."
+        },
+        {
+          "aspect": "risk",
+          "text": "A finding does not fix anything. If nobody reads the findings, the risk stays."
+        },
+        {
+          "aspect": "speed",
+          "text": "You turn the services on in a short time, with no servers to install."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "Threat detection can report normal behavior as suspicious. Somebody must check the findings."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"vulnerability\", \"missing patch\", \"CVE\"",
+            "pointsTo": "Amazon Inspector"
+          },
+          {
+            "clue": "\"suspicious activity\", \"stolen credentials\", \"malicious IP address\"",
+            "pointsTo": "Amazon GuardDuty"
+          },
+          {
+            "clue": "\"DDoS\", \"flood of traffic\"",
+            "pointsTo": "AWS Shield"
+          },
+          {
+            "clue": "\"single view\", \"combine findings\", \"across accounts\"",
+            "pointsTo": "AWS Security Hub"
+          },
+          {
+            "clue": "\"check against security best practices and standards\"",
+            "pointsTo": "AWS Security Hub (now Security Hub CSPM)"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Mixing up Inspector and GuardDuty.",
+            "truth": "Inspector finds an **open window**. GuardDuty finds the **burglar**."
+          },
+          {
+            "trap": "Paying for Shield to get basic DDoS protection.",
+            "truth": "Shield **Standard** is automatic and has no extra charge. Only **Advanced** costs money."
+          },
+          {
+            "trap": "Thinking that Security Hub detects threats by itself.",
+            "truth": "It **collects** findings from services such as GuardDuty and Inspector."
+          },
+          {
+            "trap": "As an engineer, building your own log analysis.",
+            "truth": "If the question wants threat detection with little effort, the answer is GuardDuty, not a pipeline of your own."
+          }
+        ]
+      },
+      "memoryHook": "A house at night. The **inspector** checks for broken locks. The **guard** on **duty** sees a person who climbs the wall. The **shield** holds back a crowd at the gate. The **hub** is the room with all the screens.",
+      "rememberThis": [
+        "Inspector = vulnerabilities in your workloads.",
+        "GuardDuty = threats and suspicious activity.",
+        "Shield = DDoS. Standard is automatic with no extra charge, Advanced is paid.",
+        "Security Hub = all findings in one place.",
+        "Finding a problem is not fixing it. You still act on the findings."
+      ],
+      "altExplanation": "Think of the health of a person. A **check-up** finds a weakness before you get sick: \"Your vitamin level is low.\" That is **Inspector**. A **fever alarm** tells you that something is wrong right now. That is **GuardDuty**.\n\nA **raincoat** protects you from a heavy storm. You do not analyze each drop. You simply stay dry. That is **Shield**.\n\nYour family doctor keeps all the results in **one file** and tells you what is most urgent. That is **Security Hub**.\n\nNone of them takes the medicine for you. Acting on the result is still your job.",
+      "check": [
+        {
+          "id": "C-2.2.3-01",
+          "objectiveIds": [
+            "2.2.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which service scans EC2 instances for known software vulnerabilities?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Amazon Inspector",
+              "explanation": "It continually scans workloads for software vulnerabilities and unintended network exposure."
+            },
+            {
+              "id": "b",
+              "text": "AWS Shield",
+              "explanation": "Shield protects against DDoS attacks."
+            },
+            {
+              "id": "c",
+              "text": "AWS Artifact",
+              "explanation": "Artifact offers compliance documents about AWS."
+            },
+            {
+              "id": "d",
+              "text": "AWS CloudTrail",
+              "explanation": "CloudTrail records account activity. It does not scan software."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Vulnerabilities\" is the word for Inspector."
+        },
+        {
+          "id": "C-2.2.3-02",
+          "objectiveIds": [
+            "2.2.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub-v2.html",
+            "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A security officer must open five consoles each morning to read the security findings of 12 AWS accounts. Which service gives the officer one place for them?",
+          "options": [
+            {
+              "id": "a",
+              "text": "AWS Security Hub",
+              "explanation": "It aggregates findings from several services across accounts and Regions."
+            },
+            {
+              "id": "b",
+              "text": "Amazon GuardDuty",
+              "explanation": "It creates threat findings. The officer needs one place for the findings of all services."
+            },
+            {
+              "id": "c",
+              "text": "AWS Artifact",
+              "explanation": "It holds documents about AWS, not findings about accounts."
+            },
+            {
+              "id": "d",
+              "text": "AWS Shield",
+              "explanation": "It protects against DDoS attacks and does not collect findings from other services."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"One place\" for findings from several services."
+        },
+        {
+          "id": "C-2.2.3-03",
+          "objectiveIds": [
+            "2.2.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
+            "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "What is the difference between Amazon Inspector and Amazon GuardDuty?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Inspector finds weak spots in workloads, and GuardDuty finds suspicious activity",
+              "explanation": "A weak spot can exist without an attack. Suspicious activity means that something happens now."
+            },
+            {
+              "id": "b",
+              "text": "Inspector finds suspicious activity, and GuardDuty finds weak spots in workloads",
+              "explanation": "This is the wrong way around."
+            },
+            {
+              "id": "c",
+              "text": "Inspector protects against DDoS attacks, and GuardDuty encrypts the stored data",
+              "explanation": "DDoS protection is AWS Shield. Encryption keys are managed in AWS KMS."
+            },
+            {
+              "id": "d",
+              "text": "Inspector works for EC2 only, and GuardDuty works for Amazon S3 buckets only",
+              "explanation": "Inspector also scans container images and Lambda functions. GuardDuty covers much more than S3."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "One looks at the state of the software, the other at behavior."
+        }
+      ]
+    },
+    {
+      "id": "L-2.2.4",
+      "objectiveIds": [
+        "2.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
+        "https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html",
+        "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html",
+        "https://docs.aws.amazon.com/acm/latest/userguide/acm-services.html",
+        "https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html",
+        "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/security.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Encryption options",
+      "minutes": 12,
+      "oneSentence": "Encrypt data **at rest** with keys from **AWS KMS** or **AWS CloudHSM**, and encrypt data **in transit** with certificates from **AWS Certificate Manager**.",
+      "whyItMatters": "Encryption turns data into text that nobody can read without the key. If somebody steals a disk or listens on the network, they get nothing useful.\n\nMany rules ask for encryption, so it is a popular exam topic. You do not need the mathematics. You need two decisions: is the data **stored** or **moving**, and **who controls the key**?",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Is the data stored?",
+            "text": "This is **at rest**: files in Amazon S3, disks in Amazon EBS, databases. You encrypt it with a key."
+          },
+          {
+            "title": "Is the data moving?",
+            "text": "This is **in transit**: from a browser to your site, or between two services. You encrypt it with TLS, which you see as HTTPS."
+          },
+          {
+            "title": "Select who manages the keys",
+            "text": "**AWS KMS** creates and protects keys in a managed service. **AWS CloudHSM** gives you your own hardware security modules, and you manage the keys and their users."
+          },
+          {
+            "title": "Get a certificate",
+            "text": "**AWS Certificate Manager (ACM)** creates, stores and renews TLS certificates for services such as load balancers and Amazon CloudFront."
+          },
+          {
+            "title": "Know the defaults",
+            "text": "Amazon S3 encrypts all new objects at rest automatically. For other services, check the setting."
+          }
+        ],
+        "diagram": {
+          "alt": "A browser sends data over HTTPS with a certificate from ACM. This is encryption in transit. The server stores the data in S3 or EBS with a key from AWS KMS. This is encryption at rest.",
+          "lines": [
+            "browser",
+            "   |  IN TRANSIT: HTTPS / TLS",
+            "   |  certificate from ACM",
+            "   v",
+            "your application",
+            "   |",
+            "   v",
+            "S3, EBS, database",
+            "      AT REST: encrypted",
+            "      key in KMS or CloudHSM"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Encryption in transit",
+          "meaning": "Protects data while it moves over a network. The usual technology is TLS, which HTTPS uses."
+        },
+        {
+          "term": "Encryption at rest",
+          "meaning": "Protects data while it is stored, for example on a disk, in a bucket or in a database."
+        },
+        {
+          "term": "AWS KMS",
+          "meaning": "AWS Key Management Service: a managed service that creates and controls encryption keys."
+        },
+        {
+          "term": "AWS CloudHSM",
+          "meaning": "Hardware security modules in the cloud that only you use. You have full control of the keys."
+        },
+        {
+          "term": "AWS Certificate Manager (ACM)",
+          "meaning": "Creates, stores and renews TLS certificates for your websites and applications."
+        },
+        {
+          "term": "Hardware security module (HSM)",
+          "meaning": "A special device that stores keys and does the encryption work inside protected hardware."
+        },
+        {
+          "term": "Client-side encryption",
+          "meaning": "You encrypt the data before you send it to AWS. You manage the process and the keys."
+        },
+        {
+          "term": "Server-side encryption",
+          "meaning": "The AWS service encrypts the data when it stores it, and decrypts it for people with permission."
+        }
+      ],
+      "analogy": "You use both kinds every day. TLS on your API is encryption in transit. An encrypted disk under your database is encryption at rest. One does not replace the other: TLS ends at the server, and the disk below needs its own protection. The analogy stops here: on your own servers you had to store the key yourself, while KMS keys never leave the service unencrypted.",
+      "onAws": [
+        {
+          "service": "AWS Key Management Service (AWS KMS)",
+          "listStatus": "in-scope",
+          "what": "Managed encryption keys that work with many AWS services.",
+          "chooseWhen": "You want encryption at rest with little effort and central control."
+        },
+        {
+          "service": "AWS CloudHSM",
+          "listStatus": "in-scope",
+          "what": "Your own single-tenant hardware security modules.",
+          "chooseWhen": "A rule says that only you may control the hardware for the keys."
+        },
+        {
+          "service": "AWS Certificate Manager (ACM)",
+          "listStatus": "in-scope",
+          "what": "TLS certificates with managed renewal.",
+          "chooseWhen": "You need HTTPS for a website or an API."
+        },
+        {
+          "service": "AWS Secrets Manager",
+          "listStatus": "in-scope",
+          "what": "Stores passwords and other secrets. It is not a place for encryption keys.",
+          "chooseWhen": "An application needs a database password. Objective 2.3.4 covers it."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Public certificates from ACM have no additional charge. KMS is paid by keys and requests. CloudHSM means paying for your own modules."
+        },
+        {
+          "aspect": "risk",
+          "text": "If you delete or lose a key, the data stays unreadable. With CloudHSM, that risk is fully yours."
+        },
+        {
+          "aspect": "speed",
+          "text": "KMS is ready in minutes and connected to many services. CloudHSM gives more control and needs more work."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"stored data\", \"disk\", \"bucket\"",
+            "pointsTo": "Encryption at rest, usually with AWS KMS"
+          },
+          {
+            "clue": "\"over the network\", \"HTTPS\", \"TLS\"",
+            "pointsTo": "Encryption in transit, with a certificate from ACM"
+          },
+          {
+            "clue": "\"single-tenant\", \"dedicated hardware\", \"full control of the keys\"",
+            "pointsTo": "AWS CloudHSM"
+          },
+          {
+            "clue": "\"managed keys\", \"LEAST effort\"",
+            "pointsTo": "AWS KMS"
+          },
+          {
+            "clue": "\"renew certificates automatically\"",
+            "pointsTo": "AWS Certificate Manager"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Choosing KMS when a question asks for a certificate.",
+            "truth": "KMS manages **keys**. ACM manages **certificates** for HTTPS."
+          },
+          {
+            "trap": "Choosing CloudHSM whenever security is important.",
+            "truth": "KMS is secure and simpler. CloudHSM is for a rule about **your own hardware**."
+          },
+          {
+            "trap": "Thinking that HTTPS also protects the stored file.",
+            "truth": "HTTPS ends at the server. Stored data needs encryption at rest."
+          },
+          {
+            "trap": "As an engineer, managing keys yourself for more control.",
+            "truth": "Without a special rule in the question, the managed service is the better answer."
+          }
+        ]
+      },
+      "memoryHook": "**K**MS holds **K**eys. **C**ertificate Manager holds **C**ertificates. Cloud**HSM** means **H**ardware that is **S**olely **M**ine. And data is like you: it is either **resting** or **in transit**.",
+      "rememberThis": [
+        "At rest = stored. In transit = moving over a network.",
+        "KMS = managed keys, the default choice.",
+        "CloudHSM = your own single-tenant hardware, with full control and more work.",
+        "ACM = TLS certificates for HTTPS, with managed renewal.",
+        "Amazon S3 encrypts new objects at rest by default."
+      ],
+      "altExplanation": "Think of cash. When it lies in a **safe**, it is at rest. When an **armored car** drives it across the city, it is in transit. A good safe does not help on the road, and an armored car does not help at night in the office. You need both.\n\nWho keeps the key of the safe? You can use a **key service** in a bank: professionals protect the key, and you decide who may use it. That is **AWS KMS**. Or you buy **your own vault** that nobody else shares, and you are the only one who can open it. That is **AWS CloudHSM**.\n\nThe armored car also needs papers that show who it belongs to. Those papers are the certificate from **ACM**.",
+      "check": [
+        {
+          "id": "C-2.2.4-01",
+          "objectiveIds": [
+            "2.2.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html",
+            "https://docs.aws.amazon.com/wellarchitected/latest/framework/security.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "What does encryption at rest protect?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Data that is stored on a disk or in a bucket",
+              "explanation": "\"At rest\" means that the data is stored and does not move."
+            },
+            {
+              "id": "b",
+              "text": "Data that travels from a browser to a server",
+              "explanation": "This is data in transit, which TLS protects."
+            },
+            {
+              "id": "c",
+              "text": "Data center doors when nobody is at work",
+              "explanation": "Encryption is about data. Doors belong to physical security."
+            },
+            {
+              "id": "d",
+              "text": "Accounts of users who have not signed in lately",
+              "explanation": "This is a topic of access management, not of encryption."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Data that rests does not move."
+        },
+        {
+          "id": "C-2.2.4-02",
+          "objectiveIds": [
+            "2.2.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html",
+            "https://docs.aws.amazon.com/acm/latest/userguide/acm-services.html",
+            "https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A theater wants HTTPS for its website, which uses an Application Load Balancer. The last certificate expired and nobody noticed. Which service helps?",
+          "options": [
+            {
+              "id": "a",
+              "text": "AWS Certificate Manager",
+              "explanation": "It provides certificates for load balancers and renews eligible certificates."
+            },
+            {
+              "id": "b",
+              "text": "AWS CloudHSM",
+              "explanation": "It stores keys in dedicated hardware. It does not manage website certificates for the theater."
+            },
+            {
+              "id": "c",
+              "text": "Amazon GuardDuty",
+              "explanation": "It detects threats, not expired certificates."
+            },
+            {
+              "id": "d",
+              "text": "AWS Artifact",
+              "explanation": "It offers audit documents. The \"certificates\" there are compliance certificates."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"HTTPS\" and \"certificate expired\" lead to the certificate service."
+        },
+        {
+          "id": "C-2.2.4-03",
+          "objectiveIds": [
+            "2.2.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
+            "https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A company compares AWS KMS and AWS CloudHSM. Which statement is correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "CloudHSM gives more control over the hardware, and KMS needs less work",
+              "explanation": "CloudHSM offers single-tenant modules that you manage. KMS is a managed service."
+            },
+            {
+              "id": "b",
+              "text": "KMS gives more control over the hardware, and CloudHSM needs less work",
+              "explanation": "This is the wrong way around."
+            },
+            {
+              "id": "c",
+              "text": "KMS is for data in transit only, and CloudHSM is for passwords only",
+              "explanation": "Both work with encryption keys. Passwords belong in a secrets store."
+            },
+            {
+              "id": "d",
+              "text": "Both services are the same, but they are offered in different Regions",
+              "explanation": "They differ in who manages the modules, the keys and their users."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "More control always comes with more work."
+        }
+      ]
+    },
+    {
+      "id": "L-2.2.5",
+      "objectiveIds": [
+        "2.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+        "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
+        "https://docs.aws.amazon.com/config/latest/developerguide/evaluate-config.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html",
+        "https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html",
+        "https://docs.aws.amazon.com/ram/latest/userguide/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Services for governance and audit",
+      "minutes": 14,
+      "oneSentence": "**CloudWatch** tells you how your systems are doing, **CloudTrail** tells you who did what, and **Config** tells you how your resources are and were configured.",
+      "whyItMatters": "After an incident, a manager asks three questions: What was slow? Who changed something? What did the setting look like before? Each question has its own service.\n\nThese three names are among the easiest to confuse in this exam. Two more services help when you have many accounts: **Control Tower** sets rules for all of them, and **Resource Access Manager** shares resources between them.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Monitor: Amazon CloudWatch",
+            "text": "It collects metrics and logs, shows dashboards and sends an alarm when a value crosses a limit."
+          },
+          {
+            "title": "Audit actions: AWS CloudTrail",
+            "text": "It records the actions of users, roles and AWS services: who, what, when and from where."
+          },
+          {
+            "title": "Audit configuration: AWS Config",
+            "text": "It records how resources are configured over time, and marks the ones that break your rules."
+          },
+          {
+            "title": "Report access",
+            "text": "The **IAM credential report** lists all IAM users and the state of their passwords, access keys and MFA. IAM Access Analyzer shows resources that are shared with others."
+          },
+          {
+            "title": "Govern many accounts",
+            "text": "**AWS Control Tower** sets up accounts by best practices, with controls (guardrails). **AWS RAM** lets accounts use one shared resource."
+          }
+        ],
+        "diagram": {
+          "alt": "How is it running: CloudWatch. Who did it: CloudTrail. How is it set up: Config. Who has credentials: IAM credential report. Rules for all accounts: Control Tower. Share a resource: Resource Access Manager.",
+          "lines": [
+            "QUESTION              ANSWER",
+            "--------------------------------",
+            "How is it running? -> CloudWatch",
+            "Who did it?        -> CloudTrail",
+            "How is it set up?  -> Config",
+            "Who has passwords",
+            "  and keys?        -> credential",
+            "                      report",
+            "Rules for all",
+            "  accounts?        -> Control",
+            "                      Tower",
+            "Share a resource?  -> RAM"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Amazon CloudWatch",
+          "meaning": "Monitors resources and applications with metrics, logs, dashboards and alarms."
+        },
+        {
+          "term": "AWS CloudTrail",
+          "meaning": "Records the activity in your account: every action by a user, a role or an AWS service is an event."
+        },
+        {
+          "term": "AWS Config",
+          "meaning": "Shows the current and earlier configuration of your resources, and checks it against rules."
+        },
+        {
+          "term": "Access reports",
+          "meaning": "Reports about who has access. Example: the IAM credential report, with all IAM users and the state of their passwords, keys and MFA devices."
+        },
+        {
+          "term": "AWS Control Tower",
+          "meaning": "Sets up and governs an environment with many accounts, with ready-made controls."
+        },
+        {
+          "term": "AWS Resource Access Manager",
+          "meaning": "AWS RAM: shares resources, such as subnets, with other accounts, so you create them only once."
+        },
+        {
+          "term": "Guardrail",
+          "meaning": "Another word for a control in AWS Control Tower: a rule that applies to your accounts all the time."
+        },
+        {
+          "term": "Landing zone",
+          "meaning": "The multi-account environment that AWS Control Tower builds by best practices."
+        }
+      ],
+      "analogy": "Compare it with your own tools. CloudWatch is your metrics and alerting system. CloudTrail is the audit log of the API. Config is the Git history of your infrastructure settings: you can see what a resource looked like last Tuesday. The analogy stops here: Git changes nothing by itself, while Config also marks a resource as noncompliant when it breaks a rule.",
+      "onAws": [
+        {
+          "service": "Amazon CloudWatch",
+          "listStatus": "in-scope",
+          "what": "Metrics, logs, dashboards and alarms.",
+          "chooseWhen": "You need to know about performance and health."
+        },
+        {
+          "service": "AWS CloudTrail",
+          "listStatus": "in-scope",
+          "what": "Record of the actions in your account.",
+          "chooseWhen": "You need to know who did something, and when."
+        },
+        {
+          "service": "AWS Config",
+          "listStatus": "in-scope",
+          "what": "Configuration history and rules.",
+          "chooseWhen": "You need to know how a resource is set up and if it follows the rules."
+        },
+        {
+          "service": "AWS Control Tower",
+          "listStatus": "in-scope",
+          "what": "Setup and governance of many accounts.",
+          "chooseWhen": "You start or manage many accounts and want the same rules everywhere."
+        },
+        {
+          "service": "AWS Resource Access Manager (AWS RAM)",
+          "listStatus": "in-scope",
+          "what": "Sharing of resources between accounts.",
+          "chooseWhen": "Several accounts need the same resource, and you do not want copies."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "The CloudTrail event history has no charge. Longer storage, Config recordings and many custom metrics cost money."
+        },
+        {
+          "aspect": "risk",
+          "text": "Config and CloudTrail tell you what happened. They do not stop an action before it happens."
+        },
+        {
+          "aspect": "speed",
+          "text": "Control Tower builds a good multi-account setup in less than an hour. In return, you follow its structure."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"CPU\", \"latency\", \"alarm\", \"dashboard\"",
+            "pointsTo": "Amazon CloudWatch"
+          },
+          {
+            "clue": "\"who deleted\", \"API call\", \"user activity\"",
+            "pointsTo": "AWS CloudTrail"
+          },
+          {
+            "clue": "\"configuration history\", \"noncompliant resource\"",
+            "pointsTo": "AWS Config"
+          },
+          {
+            "clue": "\"list all users and their MFA status\"",
+            "pointsTo": "IAM credential report"
+          },
+          {
+            "clue": "\"new accounts with guardrails\", \"landing zone\"",
+            "pointsTo": "AWS Control Tower"
+          },
+          {
+            "clue": "\"share a subnet with another account\"",
+            "pointsTo": "AWS Resource Access Manager"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Mixing up CloudTrail and Config.",
+            "truth": "CloudTrail records the **action** and the person. Config records the **state** of the resource, before and after."
+          },
+          {
+            "trap": "Mixing up CloudWatch and CloudTrail.",
+            "truth": "You **watch** performance. You follow the **trail** of a person."
+          },
+          {
+            "trap": "Mixing up Control Tower and AWS Organizations.",
+            "truth": "Organizations groups the accounts. Control Tower uses Organizations and adds a ready setup with controls."
+          },
+          {
+            "trap": "As an engineer, searching in CloudWatch Logs for the person who changed a setting.",
+            "truth": "The logs can hold it if you send it there, but the service that **records** the activity is CloudTrail."
+          }
+        ]
+      },
+      "memoryHook": "**Watch** the health, follow the **trail** of the person, check the **config** of the thing. And from the **tower**, you see all accounts.",
+      "rememberThis": [
+        "CloudWatch = performance and alarms.",
+        "CloudTrail = who did what, and when.",
+        "Config = how a resource is and was set up, and if it follows the rules.",
+        "IAM credential report = all IAM users with passwords, keys and MFA status.",
+        "Control Tower = rules for many accounts. RAM = sharing between accounts."
+      ],
+      "altExplanation": "Think of an office building. The **thermometer** on the wall shows the temperature and rings when it is too hot. That is **CloudWatch**.\n\nThe **visitor book** shows who entered which room, and when. That is **CloudTrail**.\n\nThe **photo album** has a picture of each room for every change: here the window was closed, here it is open. A colleague compares each photo with the house rules. That is **Config**.\n\nIf the window is open this morning, the thermometer tells you that it is cold. The album tells you since when the window is open. The visitor book tells you who was there.\n\nWith many buildings, a head office gives every building the same rules: **Control Tower**. And one meeting room for all companies saves money: **Resource Access Manager**.",
+      "check": [
+        {
+          "id": "C-2.2.5-01",
+          "objectiveIds": [
+            "2.2.5"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which service records the actions of users in an AWS account?",
+          "options": [
+            {
+              "id": "a",
+              "text": "AWS CloudTrail",
+              "explanation": "It records actions of users, roles and AWS services as events."
+            },
+            {
+              "id": "b",
+              "text": "Amazon CloudWatch",
+              "explanation": "It monitors metrics and logs, such as the load of a server."
+            },
+            {
+              "id": "c",
+              "text": "AWS Control Tower",
+              "explanation": "It sets up and governs many accounts."
+            },
+            {
+              "id": "d",
+              "text": "AWS Artifact",
+              "explanation": "It provides compliance documents about AWS."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Actions leave a trail."
+        },
+        {
+          "id": "C-2.2.5-02",
+          "objectiveIds": [
+            "2.2.5"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A web shop wants a message when the CPU load of a server is above 80% for ten minutes. Which service fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Amazon CloudWatch",
+              "explanation": "Its alarms compare a metric with a limit and send a notification."
+            },
+            {
+              "id": "b",
+              "text": "AWS CloudTrail",
+              "explanation": "It records actions in the account, not the load of a server."
+            },
+            {
+              "id": "c",
+              "text": "AWS Config",
+              "explanation": "It checks the configuration of resources, not their performance."
+            },
+            {
+              "id": "d",
+              "text": "AWS RAM",
+              "explanation": "The name suggests memory, but it shares resources between accounts."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "A metric with a limit is an alarm."
+        },
+        {
+          "id": "C-2.2.5-03",
+          "objectiveIds": [
+            "2.2.5"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
+            "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "hard",
+          "stem": "An S3 bucket became public last week. A manager wants to see what the settings of the bucket looked like on each day of that week. Which service shows this BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "AWS Config",
+              "explanation": "It keeps the configuration history of a resource."
+            },
+            {
+              "id": "b",
+              "text": "AWS CloudTrail",
+              "explanation": "It shows who made the change. The manager asks for the state of the settings over time."
+            },
+            {
+              "id": "c",
+              "text": "Amazon CloudWatch",
+              "explanation": "It shows metrics and logs, not the settings of a bucket."
+            },
+            {
+              "id": "d",
+              "text": "AWS Security Hub",
+              "explanation": "It shows security findings, not a history of settings."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"What the settings looked like\" asks for the state, not for the person."
+        }
+      ]
+    },
+    {
+      "id": "L-2.2.6",
+      "objectiveIds": [
+        "2.2.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html",
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerLogs.html",
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-access-logs.html",
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-query-logs.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Where to find security logs",
+      "minutes": 12,
+      "oneSentence": "Each layer writes its own log: **CloudTrail** for account activity, **VPC Flow Logs** for network traffic, and **access logs** for requests, and most of them end up in **Amazon S3** or **CloudWatch Logs**.",
+      "whyItMatters": "You cannot investigate what you did not record. Many logs are **off by default**, so the decision must come before the incident.\n\nThe exam asks two things: which log answers this question, and where is it stored? You do not have to read or write a log format.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Account activity: AWS CloudTrail",
+            "text": "The **event history** shows the management events of the last 90 days in a Region. It is on by default and has no charge."
+          },
+          {
+            "title": "Keep it longer: a trail",
+            "text": "A **trail** delivers the events to an Amazon S3 bucket, so you can keep them for years."
+          },
+          {
+            "title": "Network traffic: VPC Flow Logs",
+            "text": "They record information about the IP traffic of network interfaces. You must turn them on."
+          },
+          {
+            "title": "Requests: access logs",
+            "text": "Amazon S3 and Elastic Load Balancing can write a record for each request. Both are off by default."
+          },
+          {
+            "title": "Applications and systems: CloudWatch Logs",
+            "text": "It collects log files from EC2 instances and many AWS services, so you can search them and create alarms."
+          }
+        ],
+        "diagram": {
+          "alt": "CloudTrail records account activity. VPC Flow Logs record network traffic. Access logs record requests to S3 and load balancers. Applications write log files. The logs are stored in Amazon S3 or CloudWatch Logs.",
+          "lines": [
+            "CAPTURE              FIND IT IN",
+            "--------------------------------",
+            "CloudTrail",
+            "  last 90 days  -> event history",
+            "  longer: trail -> S3 bucket",
+            "VPC Flow Logs   -> S3 or",
+            "                   CloudWatch",
+            "                   Logs",
+            "load balancer",
+            "  access logs   -> S3 bucket",
+            "application     -> CloudWatch",
+            "  log files        Logs"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Security logs",
+          "meaning": "Records that help you to detect and investigate security problems: who acted, which traffic came in, which file was requested."
+        },
+        {
+          "term": "Log capture",
+          "meaning": "Turning on a log, so that it is recorded. Some logs are on by default, and many are not."
+        },
+        {
+          "term": "Log location",
+          "meaning": "The place where a log is stored. On AWS this is mostly an Amazon S3 bucket or Amazon CloudWatch Logs."
+        },
+        {
+          "term": "CloudTrail event history",
+          "meaning": "The free view of management events from the last 90 days, for one account and one Region."
+        },
+        {
+          "term": "Trail",
+          "meaning": "A CloudTrail setting that sends events to an S3 bucket continuously, and to CloudWatch Logs if you want."
+        },
+        {
+          "term": "VPC Flow Logs",
+          "meaning": "Information about the IP traffic to and from network interfaces. They do not contain the content of the traffic."
+        },
+        {
+          "term": "Management event and data event",
+          "meaning": "A management event changes or reads a resource, such as deleting a bucket. A data event works inside it, such as reading one file. Data events are not recorded by default."
+        }
+      ],
+      "analogy": "You know this from a distributed system. The API gateway log, the network log and the application log each see a different part of one request. You send all of them to one place to follow the story. The analogy stops here: in your own system, you decide on every log. On AWS, the CloudTrail event history exists from the first day, also when you forget about it.",
+      "onAws": [
+        {
+          "service": "AWS CloudTrail",
+          "listStatus": "in-scope",
+          "what": "Records account activity.",
+          "chooseWhen": "You want to know who did what."
+        },
+        {
+          "service": "Amazon CloudWatch",
+          "listStatus": "in-scope",
+          "what": "Its Logs feature stores, searches and monitors log files.",
+          "chooseWhen": "You want to search logs or get an alarm from a log line."
+        },
+        {
+          "service": "Amazon S3",
+          "listStatus": "in-scope",
+          "what": "Stores log files for a long time.",
+          "chooseWhen": "You must keep logs for years."
+        },
+        {
+          "service": "Amazon VPC",
+          "listStatus": "in-scope",
+          "what": "Its Flow Logs feature records IP traffic information.",
+          "chooseWhen": "You want to know which addresses talked to an instance."
+        },
+        {
+          "service": "Amazon Security Lake",
+          "listStatus": "legacy-or-unlisted",
+          "what": "Collects security logs from many sources in one data lake.",
+          "chooseWhen": "It is not in the list of services for this exam. One line is enough."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Each log needs storage, and busy systems write a lot. Decide what to keep and for how long."
+        },
+        {
+          "aspect": "risk",
+          "text": "A log that was off during an incident cannot be created afterwards."
+        },
+        {
+          "aspect": "speed",
+          "text": "CloudWatch Logs is good for quick searches and alarms. Amazon S3 is good for long storage."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"who made this API call **last month**\"",
+            "pointsTo": "CloudTrail event history"
+          },
+          {
+            "clue": "\"keep account activity for **years**\"",
+            "pointsTo": "A CloudTrail trail to Amazon S3"
+          },
+          {
+            "clue": "\"IP traffic\", \"network interface\"",
+            "pointsTo": "VPC Flow Logs"
+          },
+          {
+            "clue": "\"requests to the load balancer\"",
+            "pointsTo": "Access logs in Amazon S3"
+          },
+          {
+            "clue": "\"application log files\", \"search\", \"alarm on an error\"",
+            "pointsTo": "CloudWatch Logs"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Thinking that CloudTrail keeps events forever.",
+            "truth": "The event history covers **90 days**. For longer storage, create a trail."
+          },
+          {
+            "trap": "Looking for network traffic in CloudTrail.",
+            "truth": "CloudTrail records API activity. IP traffic is in **VPC Flow Logs**."
+          },
+          {
+            "trap": "Thinking that VPC Flow Logs show the content of messages.",
+            "truth": "They show who talked to whom, on which port, and if it was allowed. They do not show the content."
+          },
+          {
+            "trap": "As an engineer, choosing CloudTrail Lake from an older course.",
+            "truth": "CloudTrail Lake no longer accepts new customers. Trails and the event history are current."
+          }
+        ]
+      },
+      "memoryHook": "**Trail** for people, **flow** for packets, **access** for requests. And remember the **90**-day rule: after **90** days, the free footprints in the sand are gone, unless a trail saved them in S3.",
+      "rememberThis": [
+        "CloudTrail event history: 90 days, on by default, no charge.",
+        "Longer than 90 days: create a trail to Amazon S3.",
+        "IP traffic: VPC Flow Logs, to S3 or CloudWatch Logs.",
+        "Requests to S3 or a load balancer: access logs, off by default.",
+        "Search log files and create alarms: CloudWatch Logs."
+      ],
+      "altExplanation": "Think of a hotel after a theft. The police ask for records.\n\nThe **reception book** shows who asked for which key. That is **CloudTrail**. The hotel keeps the open book for 90 days. If the owner wants older pages, somebody must copy them to the archive every day: that is a **trail** to **Amazon S3**.\n\nThe **camera at the street** shows which cars came and left, but not what was in the bags. That is **VPC Flow Logs**.\n\nThe **room service list** shows each order. Those are the **access logs**.\n\nAnd the **night manager** reads all notes in one office and calls you when something looks wrong. That is **CloudWatch Logs** with an alarm. If the camera was off that night, no money can buy the pictures.",
+      "check": [
+        {
+          "id": "C-2.2.6-01",
+          "objectiveIds": [
+            "2.2.6"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "How long does the CloudTrail event history keep management events?",
+          "options": [
+            {
+              "id": "a",
+              "text": "90 days",
+              "explanation": "The event history shows the past 90 days of management events in a Region."
+            },
+            {
+              "id": "b",
+              "text": "7 days",
+              "explanation": "The event history goes back much longer than a week."
+            },
+            {
+              "id": "c",
+              "text": "1 year",
+              "explanation": "For events older than 90 days, you need a trail."
+            },
+            {
+              "id": "d",
+              "text": "Forever",
+              "explanation": "There is a limit. For long storage, a trail delivers events to Amazon S3."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The free history has a fixed limit of about three months."
+        },
+        {
+          "id": "C-2.2.6-02",
+          "objectiveIds": [
+            "2.2.6"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html",
+            "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A bookstore wants to know which IP addresses tried to reach one of its EC2 instances yesterday. The right log was already on. Which log is it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "VPC Flow Logs",
+              "explanation": "They record information about the IP traffic to and from network interfaces."
+            },
+            {
+              "id": "b",
+              "text": "CloudTrail event history",
+              "explanation": "It shows API activity in the account, not connections to an instance."
+            },
+            {
+              "id": "c",
+              "text": "IAM credential report",
+              "explanation": "It lists users and their credentials."
+            },
+            {
+              "id": "d",
+              "text": "S3 server access logs",
+              "explanation": "They record requests to a bucket, not to an instance."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"IP addresses\" and \"EC2 instance\" mean network traffic."
+        },
+        {
+          "id": "C-2.2.6-03",
+          "objectiveIds": [
+            "2.2.6"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+            "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html",
+            "https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A company must keep a record of its account activity for five years. What should it do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Create a CloudTrail trail that delivers events to Amazon S3",
+              "explanation": "A trail gives a continuous record, and S3 can keep the files for years."
+            },
+            {
+              "id": "b",
+              "text": "Use the CloudTrail event history and check it once each year",
+              "explanation": "The event history covers 90 days only."
+            },
+            {
+              "id": "c",
+              "text": "Turn on VPC Flow Logs for each network of the company",
+              "explanation": "Flow logs record IP traffic, not account activity."
+            },
+            {
+              "id": "d",
+              "text": "Download the SOC report from AWS Artifact each year",
+              "explanation": "This report is about AWS, not about the activity in the account."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Five years\" is longer than the free history."
+        }
+      ]
+    },
+    {
+      "id": "L-2.2.7",
+      "objectiveIds": [
+        "2.2.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/services-in-scope/",
+        "https://aws.amazon.com/compliance/hipaa-eligible-services-reference/",
+        "https://aws.amazon.com/compliance/pci-dss-level-1-faqs/",
+        "https://aws.amazon.com/compliance/programs/",
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://docs.aws.amazon.com/lambda/latest/dg/security-compliance.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Compliance differs between services",
+      "minutes": 9,
+      "oneSentence": "A compliance program covers **a list of AWS services, not all of AWS**, so check the list before you put regulated data into a service.",
+      "whyItMatters": "\"AWS is PCI compliant\" is only half of the truth. Auditors look at services one by one. A service can be in scope for one program and not yet for another. New services often need time before an auditor has checked them.\n\nYour own work also differs. On a virtual server, you must prove that you patch the system. On a managed database service, that proof comes from AWS.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Name the program",
+            "text": "For example PCI DSS, HIPAA, SOC or ISO."
+          },
+          {
+            "title": "Open the list",
+            "text": "The AWS page **Services in Scope by Compliance Program** shows which services belong to each program. HIPAA has its own list of **eligible services**."
+          },
+          {
+            "title": "Compare it with your design",
+            "text": "Check each service that will store, process or transmit the regulated data."
+          },
+          {
+            "title": "Decide about services outside the list",
+            "text": "You can still use them, but keep the regulated data away from them. For HIPAA, this is a condition of AWS."
+          },
+          {
+            "title": "Configure your part",
+            "text": "An in-scope service with wrong settings is still a problem. The shared responsibility model applies to each service."
+          }
+        ],
+        "diagram": {
+          "alt": "Is the service in scope for the program? If yes, use it for regulated data and configure it correctly. If no, use it only for other data or select another service.",
+          "lines": [
+            "regulated data -> which service?",
+            "            |",
+            "   in scope for the program?",
+            "      |               |",
+            "     YES              NO",
+            "      |               |",
+            "use it, and      keep regulated",
+            "set it up        data out, or",
+            "correctly        choose another"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Services in scope of a compliance program",
+          "meaning": "The AWS services that auditors checked for that program. AWS publishes the list on its website."
+        },
+        {
+          "term": "HIPAA eligible service",
+          "meaning": "A service that may process and store protected health information, after you accept a BAA with AWS."
+        },
+        {
+          "term": "Protected health information (PHI)",
+          "meaning": "Health data that belongs to a person, such as a diagnosis or a lab result."
+        },
+        {
+          "term": "Regulated data",
+          "meaning": "Data that a law or a standard protects, such as card numbers or patient records."
+        }
+      ],
+      "analogy": "Think of a dependency list. Your company allows certain open-source licenses. You do not ask \"Is open source allowed?\" You check each library. In the same way, you do not ask \"Is AWS compliant?\" You check each service for your program. The analogy stops here: a library with the wrong license is forbidden, while an AWS service outside the list can still be used for other data.",
+      "onAws": [
+        {
+          "service": "AWS Artifact",
+          "listStatus": "in-scope",
+          "what": "The reports for each compliance program.",
+          "chooseWhen": "You need the document that shows what an auditor checked."
+        },
+        {
+          "service": "Amazon EC2",
+          "listStatus": "in-scope",
+          "what": "You must prove more yourself, such as patching of the guest operating system.",
+          "chooseWhen": "You need full control and accept more compliance work."
+        },
+        {
+          "service": "Amazon DynamoDB",
+          "listStatus": "in-scope",
+          "what": "AWS runs the servers and the software, so your part is data, access and settings.",
+          "chooseWhen": "You want less to prove on your side."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "risk",
+          "text": "Regulated data in a service outside the list can break a law or a contract, even if the service is secure."
+        },
+        {
+          "aspect": "cost",
+          "text": "Managed services reduce the number of controls that you must prove, and this saves audit work."
+        },
+        {
+          "aspect": "speed",
+          "text": "A new service can be attractive. For regulated data, you may have to wait until it is in scope."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"may we use **this service** for card data\"",
+            "pointsTo": "Check the services in scope for PCI DSS"
+          },
+          {
+            "clue": "\"patient data\" and \"which services\"",
+            "pointsTo": "The list of HIPAA eligible services"
+          },
+          {
+            "clue": "\"the service is not on the list\"",
+            "pointsTo": "Usable, but not for the regulated data"
+          },
+          {
+            "clue": "\"which service needs the least compliance work\"",
+            "pointsTo": "The more managed service"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Thinking that all AWS services are in scope for every program.",
+            "truth": "The list is different for each program."
+          },
+          {
+            "trap": "Thinking that a service outside the list is forbidden.",
+            "truth": "You can use it for data that the program does not cover."
+          },
+          {
+            "trap": "Thinking that an in-scope service makes your workload compliant.",
+            "truth": "You must still configure it correctly and protect access."
+          },
+          {
+            "trap": "As an engineer, judging a service by its technical security.",
+            "truth": "The question is about the **scope of an audit**. A very secure service can be missing in the list."
+          }
+        ]
+      },
+      "memoryHook": "Read the **guest list** at the door. The club (your compliance program) lets in only the services on **its** list. Another club has another list.",
+      "rememberThis": [
+        "Compliance programs cover a list of services, not all of AWS.",
+        "Look at **AWS Services in Scope by Compliance Program** before you build.",
+        "HIPAA: eligible services **and** an accepted BAA for patient data.",
+        "Not on the list does not mean forbidden. Keep the regulated data out.",
+        "In scope does not mean that your settings are correct."
+      ],
+      "altExplanation": "Think of a kitchen that cooks for people with a nut allergy. The kitchen has 30 machines. A tester checked 25 of them and wrote: \"free of nuts\".\n\nMay you use the other five? Yes, for guests without the allergy. For the allergy menu, you use only the 25 machines on the **list**.\n\nA second tester checks for gluten, and the list looks different. The same machine can be on one list and not on the other.\n\nAnd even with a tested machine, you can make a mistake: if **you** put nuts into it, the list does not help. The tester is the auditor, the machines are the AWS services, and the allergy menu is your regulated data.",
+      "check": [
+        {
+          "id": "C-2.2.7-01",
+          "objectiveIds": [
+            "2.2.7"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/compliance/services-in-scope/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Where can a customer see which AWS services are covered by a certain compliance program?",
+          "options": [
+            {
+              "id": "a",
+              "text": "On the AWS page for services in scope by compliance program",
+              "explanation": "This page has a list for each program."
+            },
+            {
+              "id": "b",
+              "text": "In the AWS Pricing Calculator, next to the price of a service",
+              "explanation": "The calculator estimates costs. It has no compliance information."
+            },
+            {
+              "id": "c",
+              "text": "In the CloudTrail event history of the management account",
+              "explanation": "The history shows activity in an account."
+            },
+            {
+              "id": "d",
+              "text": "On the dashboard of AWS Shield, under protected resources",
+              "explanation": "Shield is about DDoS protection."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The page has the answer in its name: \"in scope\"."
+        },
+        {
+          "id": "C-2.2.7-02",
+          "objectiveIds": [
+            "2.2.7"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/compliance/hipaa-eligible-services-reference/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A US physiotherapy practice wants to store patient records in an AWS service. What must it check about the service first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "That the service is on the list of HIPAA eligible services",
+              "explanation": "Only eligible services may process and store protected health information, with a BAA in place."
+            },
+            {
+              "id": "b",
+              "text": "That the service is included in the Free Tier of AWS",
+              "explanation": "The price does not decide about compliance."
+            },
+            {
+              "id": "c",
+              "text": "That the service was released in the last twelve months",
+              "explanation": "New services can even be missing in a compliance list."
+            },
+            {
+              "id": "d",
+              "text": "That the service is available in all Regions of AWS",
+              "explanation": "The number of Regions says nothing about HIPAA."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"US\" and \"patient records\" mean HIPAA."
+        },
+        {
+          "id": "C-2.2.7-03",
+          "objectiveIds": [
+            "2.2.7"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/compliance/services-in-scope/",
+            "https://aws.amazon.com/compliance/pci-dss-level-1-faqs/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "An AWS service is not on the list for PCI DSS. What does this mean for a customer who must follow PCI DSS?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The customer can use it, but should keep card data out of it",
+              "explanation": "The list is about regulated data. Other data can go into the service."
+            },
+            {
+              "id": "b",
+              "text": "The customer must close all accounts that use this service",
+              "explanation": "Services outside the list are not forbidden."
+            },
+            {
+              "id": "c",
+              "text": "The service has a security hole that AWS has not fixed yet",
+              "explanation": "The list shows what auditors have assessed, not where flaws are."
+            },
+            {
+              "id": "d",
+              "text": "The customer can add the service to the list with a request",
+              "explanation": "AWS and its auditors decide about the list."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The scope of an audit is about certain data, not about all use."
+        }
+      ]
+    }
+  ]
 }
