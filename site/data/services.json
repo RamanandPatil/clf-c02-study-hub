@@ -1441,6 +1441,322 @@
       ]
     },
     {
+      "id": "S-comprehend",
+      "objectiveIds": [
+        "3.7.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html",
+        "https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Comprehend",
+      "category": "Machine Learning",
+      "listStatus": "in-scope",
+      "purpose": "Reads text and finds its meaning: mood, names, key phrases and language. Its topic modelling, event detection and prompt safety features are closed to new customers.",
+      "whenToUse": [
+        "You want to know if customer reviews are positive or negative.",
+        "You want to find names, places or personal data in text."
+      ],
+      "whenNotToUse": [
+        "The text is inside a scanned page. First use Amazon Textract.",
+        "The input is audio. First use Amazon Transcribe."
+      ],
+      "similar": [
+        "S-textract",
+        "S-translate",
+        "S-lex",
+        "S-transcribe"
+      ],
+      "clues": [
+        "\"sentiment\"",
+        "\"natural language processing (NLP)\"",
+        "\"key phrases\"",
+        "\"meaning of text\""
+      ]
+    },
+    {
+      "id": "S-lex",
+      "objectiveIds": [
+        "3.7.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Lex",
+      "category": "Machine Learning",
+      "listStatus": "in-scope",
+      "purpose": "Builds chatbots that understand text and voice.",
+      "whenToUse": [
+        "Customers should book or ask something in a chat window or by voice.",
+        "A phone line in Amazon Connect needs an automatic assistant."
+      ],
+      "whenNotToUse": [
+        "You only turn text into speech. Use Amazon Polly.",
+        "Developers or employees want a ready AI assistant. Look at Amazon Q."
+      ],
+      "similar": [
+        "S-polly",
+        "S-q",
+        "S-connect",
+        "S-comprehend"
+      ],
+      "clues": [
+        "\"chatbot\"",
+        "\"conversational interface\"",
+        "\"voice bot\""
+      ]
+    },
+    {
+      "id": "S-polly",
+      "objectiveIds": [
+        "3.7.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/polly/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Polly",
+      "category": "Machine Learning",
+      "listStatus": "in-scope",
+      "purpose": "Turns text into natural speech.",
+      "whenToUse": [
+        "An app should read articles aloud.",
+        "You need spoken announcements in several languages."
+      ],
+      "whenNotToUse": [
+        "You need text from a recording. That is the other direction: use Amazon Transcribe.",
+        "The system must also understand the user. Use Amazon Lex."
+      ],
+      "similar": [
+        "S-transcribe",
+        "S-lex",
+        "S-translate"
+      ],
+      "clues": [
+        "\"text to speech\"",
+        "\"lifelike speech\"",
+        "\"read aloud\""
+      ]
+    },
+    {
+      "id": "S-q",
+      "objectiveIds": [
+        "3.7.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/what-is.html",
+        "https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/what-is.html",
+        "https://docs.aws.amazon.com/general/latest/gr/sunset_services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Q",
+      "category": "Machine Learning",
+      "listStatus": "in-scope",
+      "purpose": "A generative AI assistant for work and for AWS. It is still in the exam guide, but parts of it are ending: Q Business takes no new customers, the Q Developer plugins for code editors end on 30 April 2027, and the chat in the console is now called AWS assistant.",
+      "whenToUse": [
+        "In a question: a developer wants an AI assistant for code and AWS questions (Amazon Q Developer).",
+        "In a question: employees ask questions about company documents and get answers with sources (Amazon Q Business)."
+      ],
+      "whenNotToUse": [
+        "You want to train your own model. Use Amazon SageMaker AI.",
+        "You want a chatbot with fixed dialogues for customers. Use Amazon Lex.",
+        "You start a real project today. AWS points to Amazon Quick instead of Q Business, and to Kiro instead of the editor plugins."
+      ],
+      "similar": [
+        "S-sagemaker-ai",
+        "S-lex",
+        "S-quick"
+      ],
+      "clues": [
+        "\"generative AI assistant\"",
+        "\"ask questions about company data\"",
+        "\"AI help for developers\""
+      ]
+    },
+    {
+      "id": "S-rekognition",
+      "objectiveIds": [
+        "3.7.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Rekognition",
+      "category": "Machine Learning",
+      "listStatus": "in-scope",
+      "purpose": "Analyzes images and videos: objects, faces, text and unsafe content.",
+      "whenToUse": [
+        "You want to find objects or faces in many photos.",
+        "You want to filter unsafe images that users upload."
+      ],
+      "whenNotToUse": [
+        "You need the content of forms and tables from a document. Use Amazon Textract.",
+        "You want to train your own special model from the ground up. Use Amazon SageMaker AI."
+      ],
+      "similar": [
+        "S-textract",
+        "S-sagemaker-ai",
+        "S-comprehend"
+      ],
+      "clues": [
+        "\"image and video analysis\"",
+        "\"facial recognition\"",
+        "\"detect objects\"",
+        "\"content moderation\""
+      ]
+    },
+    {
+      "id": "S-sagemaker-ai",
+      "objectiveIds": [
+        "3.7.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html",
+        "https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon SageMaker AI",
+      "category": "Machine Learning",
+      "listStatus": "in-scope",
+      "purpose": "A managed platform to build, train and deploy your own machine learning models. Until December 2024 its name was Amazon SageMaker. AWS closed several smaller features to new customers in 2026, for example Ground Truth and Clarify, but not the service.",
+      "whenToUse": [
+        "Data scientists need a model for a special problem, with your own data.",
+        "You want to train and run models without managing the servers."
+      ],
+      "whenNotToUse": [
+        "A ready AI service already does the task, for example Rekognition or Translate. That is less work.",
+        "You only want an AI assistant. Look at Amazon Q."
+      ],
+      "similar": [
+        "S-q",
+        "S-rekognition",
+        "S-comprehend"
+      ],
+      "clues": [
+        "\"build, train, and deploy ML models\"",
+        "\"data scientists\"",
+        "\"custom model\""
+      ]
+    },
+    {
+      "id": "S-textract",
+      "objectiveIds": [
+        "3.7.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/textract/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Textract",
+      "category": "Machine Learning",
+      "listStatus": "in-scope",
+      "purpose": "Takes text, handwriting, forms and tables out of scanned documents.",
+      "whenToUse": [
+        "You want data from invoices, receipts or paper forms without typing it."
+      ],
+      "whenNotToUse": [
+        "You want to know what is on a photo. Use Amazon Rekognition.",
+        "You already have the text and want its mood or key phrases. Use Amazon Comprehend."
+      ],
+      "similar": [
+        "S-rekognition",
+        "S-comprehend",
+        "S-transcribe"
+      ],
+      "clues": [
+        "\"extract text from scanned documents\"",
+        "\"forms and tables\"",
+        "\"invoices\"",
+        "\"handwriting\""
+      ]
+    },
+    {
+      "id": "S-transcribe",
+      "objectiveIds": [
+        "3.7.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Transcribe",
+      "category": "Machine Learning",
+      "listStatus": "in-scope",
+      "purpose": "Turns speech into text, live or from a recording.",
+      "whenToUse": [
+        "You want written records of customer calls or meetings.",
+        "Videos need subtitles."
+      ],
+      "whenNotToUse": [
+        "You need speech from text. Use Amazon Polly.",
+        "You need another language. Send the text to Amazon Translate afterwards."
+      ],
+      "similar": [
+        "S-polly",
+        "S-translate",
+        "S-comprehend",
+        "S-lex"
+      ],
+      "clues": [
+        "\"speech to text\"",
+        "\"subtitles\"",
+        "\"transcripts of calls\""
+      ]
+    },
+    {
+      "id": "S-translate",
+      "objectiveIds": [
+        "3.7.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/translate/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Translate",
+      "category": "Machine Learning",
+      "listStatus": "in-scope",
+      "purpose": "Translates text from one language to another.",
+      "whenToUse": [
+        "A website or chat must work in many languages.",
+        "You translate large amounts of text quickly."
+      ],
+      "whenNotToUse": [
+        "You only want to know which language a text has. Amazon Comprehend can tell you.",
+        "The input is audio. First use Amazon Transcribe."
+      ],
+      "similar": [
+        "S-comprehend",
+        "S-transcribe",
+        "S-polly"
+      ],
+      "clues": [
+        "\"translate text\"",
+        "\"multiple languages\"",
+        "\"localize content\""
+      ]
+    },
+    {
       "id": "S-elastic-load-balancing",
       "objectiveIds": [
         "3.3.5"
