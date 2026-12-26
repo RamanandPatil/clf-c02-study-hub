@@ -11,7 +11,8 @@ import { progressText } from './today.js';
 
 const when = (time) => new Date(time).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
 const lessonsIn = (progress) => Object.values(progress.lessons).filter((lesson) => lesson.completedAt).length;
-const summary = (progress) => `${lessonsIn(progress)} lessons done, ${progress.attempts.length} answers, ${Object.keys(progress.reviews).length} items in review, last changed ${progress.updatedAt ? when(progress.updatedAt) : 'never'}`;
+const count = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+const summary = (progress) => `${count(lessonsIn(progress), 'lesson')} done, ${count(progress.attempts.length, 'answer')}, ${count(Object.keys(progress.reviews).length, 'item')} in review, last changed ${progress.updatedAt ? when(progress.updatedAt) : 'never'}`;
 
 function exportButton(quiet = false) {
   return h('button', {

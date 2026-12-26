@@ -50,19 +50,11 @@ Read on AWS pages on 26 December 2026. Check again before you write about one of
 | Amazon S3 Glacier | The S3 Glacier storage classes are current. The older service with vaults takes no new customers | [Glacier](https://docs.aws.amazon.com/amazonglacier/latest/dev/introduction.html) |
 | Cost and Usage Reports | Still in scope. AWS now calls them "legacy" and offers AWS Data Exports | [CUR](https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html) |
 | Application Migration Service | An AWS list calls it "AWS Transform MGN". Check the current name | [Sunset list](https://docs.aws.amazon.com/general/latest/gr/sunset_services.html) |
+| AWS Lambda | The longest run time of a standard function is 30 minutes. Older material says 15 minutes | [Timeout](https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html) |
 
-## Not finished: tests that need content
+## Tests that needed content
 
-`npm test`, `validate`, `status` and `smoke` pass. So does `tests/exam/browser.mjs`. These longer browser tests still have steps that fail, because they open content that is not written yet:
-
-| Test | Steps that fail now | Content they need |
-|---|---|---|
-| `tests/engine/browser.mjs` | 4: diagnostic (2), plan opened from the diagnostic, retest of a mistake made in the diagnostic | `diagnostic.json` |
-| `tests/extras/browser.mjs` | 7: labs, cheat sheets, compare, glossary, memory, services, search | SERVICES, REFERENCE |
-| `tests/site/browser.mjs` | 4: quiz, flashcard, memory, mock exam | CONTENT, REFERENCE, MOCKS |
-| `tests/site/flows.mjs` | 2: content update, running mock on Today | CONTENT, MOCKS |
-
-AUDIT-SITE must make all of them pass. Update the content IDs in them when the content exists.
+All longer browser tests pass since AUDIT-SITE, on 26 December 2026.
 
 ## For MONITOR
 

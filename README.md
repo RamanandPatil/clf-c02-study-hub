@@ -8,17 +8,19 @@ It follows AWS exam guide version 1.3. A script checks the official AWS exam pag
 
 ## What is inside
 
-The site code is complete. The content is being written, one package at a time: see the [work plan](docs/WORK_PLAN.md).
+All content is written and was audited once. Counts on 26 December 2026:
 
-| Part | Ready now | Planned minimum |
+| Part | On the site | Planned minimum |
 |---|---|---|
-| Lessons, one for each objective, with a 3-question check | 1 | 97 |
-| Flashcards with spaced review | 4 | 388 |
-| Practice questions | 5 | 485 |
-| Mock exams of 65 questions, 90 minutes | 0 | 4 |
-| Diagnostic test | 0 | 20 questions |
-| Service pages | 0 | 111 |
-| Comparisons, glossary, cheat sheets, mnemonics, labs | 0 | See the work plan |
+| Lessons, one for each objective, with a 3-question check | 97 | 97 |
+| Flashcards with spaced review | 445 | 388 |
+| Practice questions | 491 | 485 |
+| Mock exams of 65 questions, 90 minutes | 4 | 4 |
+| Diagnostic test | 20 questions | 20 questions |
+| Service pages | 111, and 9 legacy or unlisted | 111 |
+| Comparisons, each with 3 questions | 34 | 34 |
+| Cheat sheets, one A4 page each | 5 | 5 |
+| Glossary terms, memory aids, labs, topics beyond the exam | 540, 52, 10, 15 | |
 
 `npm run status` prints the exact counts. A yellow **Verify** badge marks a fact that could not be checked on an AWS page.
 
@@ -38,7 +40,8 @@ On a phone, use **Add to Home Screen** (iPhone, in the Share menu) or **Install 
 2. **Turn on GitHub Pages.** Open **Settings > Pages**. Under **Build and deployment > Source**, choose **GitHub Actions**.
 3. **Publish the site.** Open **Actions > Deploy > Run workflow**, and wait until the run is green. Then open the live site. After this, every merge to `main` publishes the site.
 4. **Save the starting snapshots.** Open **Actions > Exam monitor > Run workflow**.
-5. **Turn on alerts.** Choose **Watch > All activity** on the repo page, or check **Settings > Notifications** in your GitHub account. This way you hear about exam change issues.
+5. **Check the links.** Open **Actions > Link check > Run workflow**, and read the list of links that do not work.
+6. **Turn on alerts.** Choose **Watch > All activity** on the repo page, or check **Settings > Notifications** in your GitHub account. This way you hear about exam change issues.
 
 If the Deploy run fails at the "deploy" step, check step 2 first. Then open the failed run and choose **Re-run jobs**.
 
@@ -89,7 +92,7 @@ The exam monitor opens a GitHub issue with the label `exam-update`, and the **Up
 
 The [AIF-C01 Study Hub](https://ramanandpatil.github.io/aif-c01-study-hub/) is on the same address, so both sites share one browser storage. This site uses its own names there (`clfc02...`), so the two never mix.
 
-Progress stays in one browser on one device. It is lost if you clear the browser data. Content updates do not touch it, because it is saved by content ID. To move to another device, use **Export** and **Import** in Settings.
+Progress stays in one browser on one device. It is lost if you clear the browser data. Content updates do not touch it, because it is saved by content ID. To move to another device, use **Export** and **Import** in Settings. An import replaces all progress on the device. The site refuses a backup that belongs to another exam, and warns when a file does not say which exam it is for.
 
 ## Disclaimer
 
