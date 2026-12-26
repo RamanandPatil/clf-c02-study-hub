@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "taskId": "1.1",
-  "complete": false,
+  "complete": true,
   "items": [
     {
       "id": "Q-1.1.1-01",
@@ -220,6 +220,447 @@
         "a"
       ],
       "clue": "The change is in the waiting time and in the number of ideas. The cost did not change."
+    },
+    {
+      "id": "Q-1.1.2-01",
+      "objectiveIds": [
+        "1.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
+        "https://aws.amazon.com/about-aws/global-infrastructure/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which TWO are benefits of the AWS global infrastructure? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Applications can be deployed in new parts of the world quickly.",
+          "explanation": "The data centers already exist, so the customer only selects a Region and deploys."
+        },
+        {
+          "id": "b",
+          "text": "Users can get lower latency from resources that are close to them.",
+          "explanation": "A shorter distance between the user and the application reduces the delay."
+        },
+        {
+          "id": "c",
+          "text": "AWS translates each application into the language of the country.",
+          "explanation": "The infrastructure gives locations, not translations. The customer adapts the application."
+        },
+        {
+          "id": "d",
+          "text": "Resources in one Region are copied to every other Region by default.",
+          "explanation": "Regions are isolated. A copy exists only if the customer sets it up."
+        },
+        {
+          "id": "e",
+          "text": "Local laws about data no longer apply to the customer's workload.",
+          "explanation": "Laws still apply. The customer selects a Region that fits them."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Look for what ready-made locations can give: speed and closeness."
+    },
+    {
+      "id": "Q-1.1.2-02",
+      "objectiveIds": [
+        "1.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "What does an Availability Zone consist of?",
+      "options": [
+        {
+          "id": "a",
+          "text": "One or more discrete data centers with redundant power and networking",
+          "explanation": "This is the AWS definition. The zones of a Region are separate from each other."
+        },
+        {
+          "id": "b",
+          "text": "One rack of servers inside a data center that several customers share",
+          "explanation": "A rack is far too small. A zone has at least one complete data center."
+        },
+        {
+          "id": "c",
+          "text": "All data centers that AWS runs on the same continent, seen as one unit",
+          "explanation": "That is larger than a Region. A zone is a part of one Region."
+        },
+        {
+          "id": "d",
+          "text": "A set of edge locations that store copies of popular files for users",
+          "explanation": "Edge locations are separate from Availability Zones and serve content delivery."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Consist of\" asks for the building blocks of a zone."
+    },
+    {
+      "id": "Q-1.1.2-03",
+      "objectiveIds": [
+        "1.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
+        "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A furniture shop runs in Europe on AWS. It signs a partner in Australia and must be live there in two weeks. It already describes its setup in a CloudFormation template. Which benefit of the AWS Cloud does the shop use MOST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Speed of deployment in a new part of the world",
+          "explanation": "It can create the same resources in an Australian Region without building or buying anything."
+        },
+        {
+          "id": "b",
+          "text": "Lower software license fees in the new country",
+          "explanation": "The scenario does not mention licenses, and a new Region does not remove them."
+        },
+        {
+          "id": "c",
+          "text": "Automatic copies of all its data in each Region",
+          "explanation": "AWS does not copy data between Regions by default. The shop must set this up."
+        },
+        {
+          "id": "d",
+          "text": "A higher number of Availability Zones in Europe",
+          "explanation": "This would help the European site to survive a failure. It does not open Australia."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Live there in two weeks\" combines a new place with a short time."
+    },
+    {
+      "id": "Q-1.1.2-04",
+      "objectiveIds": [
+        "1.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A news site keeps its application in one Region. Readers in 60 countries wait too long for photos and style files. The site wants to improve this with the LEAST change. What should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon CloudFront with its edge locations",
+          "explanation": "CloudFront delivers the files from the edge location with the lowest latency for each reader."
+        },
+        {
+          "id": "b",
+          "text": "A full copy of the application in 60 Regions",
+          "explanation": "AWS does not have 60 Regions for this, and so many copies would be a very large change."
+        },
+        {
+          "id": "c",
+          "text": "More Availability Zones in the same Region",
+          "explanation": "This improves availability. The readers stay just as far away from the files."
+        },
+        {
+          "id": "d",
+          "text": "Larger EC2 instances in the current Region",
+          "explanation": "Faster servers do not shorten the distance to readers in other countries."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Readers in many countries need photos and style files: this is content delivery."
+    },
+    {
+      "id": "Q-1.1.2-05",
+      "objectiveIds": [
+        "1.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A hospital app must keep working when one data center loses power. All users are in one city. The app must stay in the country, which has one Region. Which design fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Run it in several Availability Zones of the Region",
+          "explanation": "The zones do not share common points of failure such as generators, and the app stays in the country."
+        },
+        {
+          "id": "b",
+          "text": "Run it in a second Region in a neighboring country",
+          "explanation": "This would survive the failure too, but it breaks the rule that the app stays in the country."
+        },
+        {
+          "id": "c",
+          "text": "Run it in one zone and add an edge location in the city",
+          "explanation": "An edge location delivers content. It does not run the app when the data center has no power."
+        },
+        {
+          "id": "d",
+          "text": "Run it in one zone on the largest instance type available",
+          "explanation": "A larger server in the same data center loses power at the same time."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Two limits decide: survive the loss of a data center, and stay in a country with one Region."
+    },
+    {
+      "id": "Q-1.1.3-01",
+      "objectiveIds": [
+        "1.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which term describes the ability of a system to grow when demand increases?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Scalability",
+          "explanation": "This is the AWS definition: a system can grow to handle an increase in demand."
+        },
+        {
+          "id": "b",
+          "text": "Durability",
+          "explanation": "This is the ability to keep working, or to keep data, over a long time."
+        },
+        {
+          "id": "c",
+          "text": "Agility",
+          "explanation": "This is the speed at which an organization gets resources and changes."
+        },
+        {
+          "id": "d",
+          "text": "Availability",
+          "explanation": "This is the share of time in which the system can be used."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Grow\" is the key word, and nothing is said about shrinking."
+    },
+    {
+      "id": "Q-1.1.3-02",
+      "objectiveIds": [
+        "1.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html",
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A food delivery app needs 30 servers from 6 pm to 9 pm and 4 servers at other times. It wants to pay only for what it needs at each hour. Which cloud advantage meets this need BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Elasticity",
+          "explanation": "Capacity goes up for the evening and comes down again, so the app does not pay for idle servers."
+        },
+        {
+          "id": "b",
+          "text": "High availability",
+          "explanation": "This keeps the app usable when something fails. The scenario describes a change in demand."
+        },
+        {
+          "id": "c",
+          "text": "Fault tolerance",
+          "explanation": "This needs spare capacity all the time, which is the opposite of the goal."
+        },
+        {
+          "id": "d",
+          "text": "Global reach",
+          "explanation": "This is about users in other places. The pattern here is about the time of day."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The number of servers goes up in the evening and down again after 9 pm."
+    },
+    {
+      "id": "Q-1.1.3-03",
+      "objectiveIds": [
+        "1.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A ticket office runs its website on one EC2 instance. When the instance fails, the site is down. Which TWO changes improve availability MOST? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Run instances in more than one Availability Zone.",
+          "explanation": "A problem in one zone then no longer stops the whole website."
+        },
+        {
+          "id": "b",
+          "text": "Put a load balancer in front that uses healthy instances only.",
+          "explanation": "Elastic Load Balancing checks the health of its targets and avoids the ones that fail."
+        },
+        {
+          "id": "c",
+          "text": "Replace the instance with a larger one in the same zone.",
+          "explanation": "One larger server is still a single point of failure."
+        },
+        {
+          "id": "d",
+          "text": "Stop the instance every night to lower the monthly cost.",
+          "explanation": "This saves money, but the site is then down every night."
+        },
+        {
+          "id": "e",
+          "text": "Estimate next year's cost with AWS Pricing Calculator.",
+          "explanation": "This is useful for planning. It does not change how the website runs."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "One instance is a single point of failure, so look for a second one and for a way to share traffic."
+    },
+    {
+      "id": "Q-1.1.3-04",
+      "objectiveIds": [
+        "1.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/availability-and-beyond-improving-resilience/fault-tolerance-and-fault-isolation.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/concepts.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A stock exchange requires that trading continues without a visible interruption, even at the moment a server fails. The budget is not a concern. Which property does it ask for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fault tolerance",
+          "explanation": "A redundant server takes over the work almost without a visible effect. This needs spare capacity, which costs money."
+        },
+        {
+          "id": "b",
+          "text": "High availability",
+          "explanation": "This allows a short interruption while the system recovers. The exchange does not accept one."
+        },
+        {
+          "id": "c",
+          "text": "Elasticity",
+          "explanation": "This follows demand up and down. It does not say what happens when a server fails."
+        },
+        {
+          "id": "d",
+          "text": "Agility",
+          "explanation": "This is about the speed of the organization, not about the failure of a server."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Without a visible interruption\" at the moment of failure is stricter than \"almost always up\"."
+    },
+    {
+      "id": "Q-1.1.3-05",
+      "objectiveIds": [
+        "1.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A tax office doubles its servers every January and never removes any. After five years most of them are idle. Which advantage of the cloud does it miss?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Elasticity",
+          "explanation": "It adds resources but never releases them, so it pays for capacity that nobody uses."
+        },
+        {
+          "id": "b",
+          "text": "Scalability",
+          "explanation": "The system can grow, and it does so every year. This part works."
+        },
+        {
+          "id": "c",
+          "text": "High availability",
+          "explanation": "Nothing in the scenario says that the system goes down."
+        },
+        {
+          "id": "d",
+          "text": "Global reach",
+          "explanation": "The scenario does not mention users in other places."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Growing works well here. Look for what happens after January."
     }
   ]
 }
