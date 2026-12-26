@@ -1092,7 +1092,7 @@
           "type": "multiple-choice",
           "style": "scenario",
           "difficulty": "medium",
-          "stem": "A company wants recommendations for better EC2 instance types, based on the usage of its running instances. Which service fits BEST?",
+          "stem": "A game studio moved to AWS a year ago and never changed its EC2 instance types. It wants to know which instances are too large or too small. Which service fits BEST?",
           "options": [
             {
               "id": "a",
@@ -1118,7 +1118,7 @@
           "correct": [
             "a"
           ],
-          "clue": "\"Recommendations\" and \"usage of running instances\"."
+          "clue": "\"Too large or too small\" is a question about rightsizing."
         },
         {
           "id": "C-1.4.4-03",
