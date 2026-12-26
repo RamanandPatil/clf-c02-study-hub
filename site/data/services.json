@@ -254,6 +254,149 @@
       ]
     },
     {
+      "id": "S-eventbridge",
+      "objectiveIds": [
+        "3.8.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon EventBridge",
+      "category": "Application Integration",
+      "listStatus": "in-scope",
+      "purpose": "Sends events from AWS services, your applications and other companies' software to the right targets. It can also start work on a schedule.",
+      "whenToUse": [
+        "Something happens in one system and another system must react, with no direct link between them.",
+        "A task must start at a fixed time."
+      ],
+      "whenNotToUse": [
+        "Messages must wait until a worker has time. Use Amazon SQS.",
+        "People must get an email or a text message. Use Amazon SNS."
+      ],
+      "similar": [
+        "S-sns",
+        "S-sqs",
+        "S-step-functions"
+      ],
+      "clues": [
+        "\"event-driven\"",
+        "\"event bus\"",
+        "\"events from SaaS applications\"",
+        "\"schedule\""
+      ]
+    },
+    {
+      "id": "S-sns",
+      "objectiveIds": [
+        "3.8.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sns/latest/dg/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Simple Notification Service (Amazon SNS)",
+      "category": "Application Integration",
+      "listStatus": "in-scope",
+      "purpose": "Sends one message to many receivers at once, such as email, text message, mobile push, Lambda or SQS. This is called publish and subscribe.",
+      "whenToUse": [
+        "An alarm must reach people by email or text message.",
+        "One message must reach several systems at the same time."
+      ],
+      "whenNotToUse": [
+        "A message must wait until one worker takes it. Use Amazon SQS.",
+        "You send newsletters or order confirmations to customers by email. Use Amazon SES."
+      ],
+      "similar": [
+        "S-sqs",
+        "S-eventbridge",
+        "S-ses"
+      ],
+      "clues": [
+        "\"publish/subscribe\"",
+        "\"topic\"",
+        "\"notifications\"",
+        "\"fan out\"",
+        "\"push\""
+      ]
+    },
+    {
+      "id": "S-sqs",
+      "objectiveIds": [
+        "3.8.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Simple Queue Service (Amazon SQS)",
+      "category": "Application Integration",
+      "listStatus": "in-scope",
+      "purpose": "A message queue. It keeps messages until the receiver has time to process them, so that parts of a system do not depend on each other.",
+      "whenToUse": [
+        "One part of an application is faster than the next, and no request may get lost.",
+        "You want to decouple the parts, so that a failure in one does not stop the other."
+      ],
+      "whenNotToUse": [
+        "One message must go to many receivers at once. Use Amazon SNS.",
+        "You must control the order of many steps. Use AWS Step Functions."
+      ],
+      "similar": [
+        "S-sns",
+        "S-eventbridge",
+        "S-step-functions",
+        "S-kinesis"
+      ],
+      "clues": [
+        "\"decouple\"",
+        "\"queue\"",
+        "\"messages wait to be processed\"",
+        "\"buffer\""
+      ]
+    },
+    {
+      "id": "S-step-functions",
+      "objectiveIds": [
+        "3.8.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Step Functions",
+      "category": "Application Integration",
+      "listStatus": "in-scope",
+      "purpose": "Connects several steps to one visual workflow and controls their order, branches, retries and errors.",
+      "whenToUse": [
+        "A process has many steps, for example check, pay, ship, and each step depends on the one before.",
+        "You want to see in which step a process stopped."
+      ],
+      "whenNotToUse": [
+        "You only need to hand over messages. Use Amazon SQS.",
+        "You release software through stages. Use AWS CodePipeline."
+      ],
+      "similar": [
+        "S-sqs",
+        "S-eventbridge",
+        "S-lambda",
+        "S-codepipeline"
+      ],
+      "clues": [
+        "\"workflow\"",
+        "\"orchestrate\"",
+        "\"state machine\"",
+        "\"coordinate multiple steps\""
+      ]
+    },
+    {
       "id": "S-elastic-load-balancing",
       "objectiveIds": [
         "3.3.5"
