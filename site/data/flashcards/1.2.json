@@ -1,6 +1,239 @@
 {
   "schemaVersion": 1,
   "taskId": "1.2",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "F-1.2.1-01",
+      "objectiveIds": [
+        "1.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is the AWS Well-Architected Framework?",
+      "back": "AWS best practices and questions, in six pillars, to evaluate and improve a workload."
+    },
+    {
+      "id": "F-1.2.1-02",
+      "objectiveIds": [
+        "1.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/userguide/tool.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which service guides you through a review of a workload against AWS best practices?",
+      "back": "AWS Well-Architected Tool. It lists risks and gives an improvement plan, at no charge."
+    },
+    {
+      "id": "F-1.2.1-03",
+      "objectiveIds": [
+        "1.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/userguide/tool.html",
+        "https://docs.aws.amazon.com/awssupport/latest/user/cost-optimization-checks.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Well-Architected Tool or Trusted Advisor: which one asks you questions?",
+      "back": "The Well-Architected Tool. Trusted Advisor checks your account automatically."
+    },
+    {
+      "id": "F-1.2.1-04",
+      "objectiveIds": [
+        "1.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/design-principles.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A team builds a full-size copy of production for one day, tests it, and deletes it. Which design principle is this?",
+      "back": "Test systems at production scale. It pays only while the test environment runs."
+    },
+    {
+      "id": "F-1.2.1-05",
+      "objectiveIds": [
+        "1.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/design-principles.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/concepts.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is a game day?",
+      "back": "A planned exercise that simulates a failure or event, so the team can practice its response."
+    },
+    {
+      "id": "F-1.2.2-01",
+      "objectiveIds": [
+        "1.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "Name the six pillars of the Well-Architected Framework.",
+      "back": "Operational excellence, security, reliability, performance efficiency, cost optimization, sustainability."
+    },
+    {
+      "id": "F-1.2.2-02",
+      "objectiveIds": [
+        "1.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/sustainability.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What does the sustainability pillar aim for?",
+      "back": "Less energy use and fewer total resources for the same result, to reduce the environmental impact."
+    },
+    {
+      "id": "F-1.2.2-03",
+      "objectiveIds": [
+        "1.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A team adds backups and tests how it restores data. Which pillar is this?",
+      "back": "Reliability. Backups help a workload to recover."
+    },
+    {
+      "id": "F-1.2.2-04",
+      "objectiveIds": [
+        "1.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/performance-efficiency.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A team compares instance types to meet a response time goal. Which pillar is this?",
+      "back": "Performance efficiency. It selects the resources that fit the work best."
+    },
+    {
+      "id": "F-1.2.2-05",
+      "objectiveIds": [
+        "1.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-optimization.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Is cost optimization the same as choosing the cheapest option?",
+      "back": "No. It is the lowest price that still meets the needs of the business."
+    },
+    {
+      "id": "F-1.2.3-01",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/performance-efficiency.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "A site is up but slow. Reliability or performance efficiency?",
+      "back": "Performance efficiency. Reliability is about failures and correct operation."
+    },
+    {
+      "id": "F-1.2.3-02",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-optimization.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/sustainability.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "A change saves money and energy. How do you choose between cost optimization and sustainability?",
+      "back": "Read the stated goal. Money means cost optimization. Energy or carbon means sustainability."
+    },
+    {
+      "id": "F-1.2.3-03",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-understanding-tradeoffs.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A company pays more to run its payment system in several Availability Zones. Which pillar comes first?",
+      "back": "Reliability. The company accepts a higher cost to keep working after a failure."
+    },
+    {
+      "id": "F-1.2.3-04",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is a tradeoff between pillars?",
+      "back": "Accepting less of one goal to get more of another, for a business reason."
+    },
+    {
+      "id": "F-1.2.3-05",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/operational-excellence.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/security.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "Logs are watched to find attackers. Security or operational excellence?",
+      "back": "Security. The goal is to detect a threat."
+    }
+  ]
 }

@@ -106,7 +106,7 @@ function sourceItem(source) {
     h('div', {},
       h('p', {}, external(source.page ?? source.url, source.title ?? source.id)),
       h('p', {}, ok ? 'Read in the last run'
-        : `Could not be read in the last ${plural(source.failedRuns, 'run')}. ${source.lastSuccess ? `Last read ${showTime(source.lastSuccess)}.` : 'Never read so far.'}`)));
+        : `Could not be read in the last ${source.failedRuns === 1 ? 'run' : plural(source.failedRuns, 'run')}. ${source.lastSuccess ? `Last read ${showTime(source.lastSuccess)}.` : 'Never read so far.'}`)));
 }
 
 export async function render(root, { page }) {

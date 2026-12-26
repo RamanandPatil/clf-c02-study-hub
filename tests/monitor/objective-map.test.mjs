@@ -1,22 +1,35 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { idsOfTask } from '../../monitor/lib/compare.mjs';
-import { objectiveMap, syllabus } from './pages.mjs';
+import { realFiles } from '../helpers.mjs';
+import { objectiveMap as sampleMap, syllabus } from './pages.mjs';
+import { samplePoints } from './sample-points.mjs';
 
-// Number of AWS points ("Knowledge of" and "Skills in") for each task, counted on the guide pages of version 1.3.
-const POINTS = { '1.1': 3, '1.2': 3, '1.3': 4, '1.4': 8, '2.1': 6, '2.2': 9, '2.3': 10, '2.4': 6, '3.1': 6, '3.2': 8, '3.3': 6, '3.4': 7, '3.5': 5, '3.6': 8, '3.7': 4, '3.8': 14, '4.1': 7, '4.2': 8, '4.3': 13 };
+const realMap = JSON.parse(readFileSync(new URL('../../monitor/objective-map.json', import.meta.url), 'utf8'));
+const flagged = realFiles()['review-flags.json'].flags.map((flag) => flag.objectiveId);
+const tasks = syllabus.domains.flatMap((domain) => domain.tasks);
 
-test('every AWS point has one objective, and every objective has at least one AWS point', () => {
-  const tasks = syllabus.domains.flatMap((domain) => domain.tasks);
-  assert.deepEqual(Object.keys(objectiveMap).sort(), tasks.map((task) => task.id).sort());
+// Deploy runs the tests. So this test must also pass right after the monitor saved a change
+// of AWS, or the warning about that change would never reach the site. Then a new point has
+// null until check-updates fills it, and an objective without a point has a Verify flag.
+test('every AWS point has an objective of its own task, and every objective has an AWS point', () => {
   for (const task of tasks) {
     const ids = task.objectives.map((objective) => objective.id);
-    assert.equal(objectiveMap[task.id].length, POINTS[task.id], `points of task ${task.id}`);
-    for (const id of objectiveMap[task.id]) assert.ok(ids.includes(id), `${id} is in task ${task.id}`);
-    for (const id of ids) assert.ok(objectiveMap[task.id].includes(id), `${id} has an AWS point`);
+    for (const id of realMap[task.id]) assert.ok(id === null || ids.includes(id), `${id} is in task ${task.id}`);
+    for (const { id, retired } of task.objectives) assert.ok(retired || realMap[task.id].includes(id) || flagged.includes(id), `${id} has an AWS point`);
+  }
+  for (const id of Object.keys(realMap).filter((key) => !tasks.some((task) => task.id === key))) {
+    assert.ok(realMap[id].every((entry) => entry === null), `task ${id} is not in the syllabus`);
+  }
+});
+
+test('the sample map has one objective for each point of the sample pages', () => {
+  for (const task of tasks) {
+    assert.equal(sampleMap[task.id].length, samplePoints[task.id].knowledge.length + samplePoints[task.id].skills.length, `points of task ${task.id}`);
   }
 });
 
 test('the monitor uses the map when AWS lists more points than the site has objectives', () => {
-  assert.deepEqual(idsOfTask({ syllabus, objectiveMap }, '1.4', objectiveMap['1.4'].length), objectiveMap['1.4']);
+  assert.deepEqual(idsOfTask({ syllabus, objectiveMap: sampleMap }, '1.4', sampleMap['1.4'].length), sampleMap['1.4']);
 });

@@ -1,6 +1,956 @@
 {
   "schemaVersion": 1,
   "taskId": "1.3",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "L-1.3.1",
+      "objectiveIds": [
+        "1.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/welcome.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/accelerating-business-outcomes.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/foundational-capabilities.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/your-cloud-transformation-journey.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "The AWS Cloud Adoption Framework",
+      "minutes": 12,
+      "oneSentence": "The AWS Cloud Adoption Framework (AWS CAF) helps a **whole organization** prepare for the cloud, with guidance in **six perspectives**.",
+      "whyItMatters": "Many cloud projects fail for reasons that are not technical. Nobody trained the staff. Finance does not understand the new bill. No one decided who may approve a risk.\n\nEngineers often see only the platform. AWS CAF also looks at people, money and rules. In the exam you must match a task or a job title to its **perspective**, and know the four business benefits that AWS names.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Envision",
+            "text": "Find out how the cloud can help the business, and choose the best opportunities."
+          },
+          {
+            "title": "Align",
+            "text": "Look at all six perspectives, find the gaps, and get the important people to agree."
+          },
+          {
+            "title": "Launch",
+            "text": "Run pilot projects in production and show their value."
+          },
+          {
+            "title": "Scale",
+            "text": "Grow the successful pilots, and make sure that the benefits last."
+          },
+          {
+            "title": "Use the perspectives all the time",
+            "text": "Each **perspective** is a group of capabilities that the same kind of people own: Business, People, Governance, Platform, Security, Operations."
+          }
+        ],
+        "diagram": {
+          "alt": "Six perspectives: Business, People and Governance are about the organization. Platform, Security and Operations are closer to technology. The journey has four phases: Envision, Align, Launch, Scale.",
+          "lines": [
+            "ORGANIZATION       TECHNOLOGY",
+            "Business           Platform",
+            "People             Security",
+            "Governance         Operations",
+            "--------------------------------",
+            "Envision > Align > Launch > Scale"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "AWS CAF",
+          "meaning": "AWS guidance and best practices that help an organization change with the cloud and improve its readiness."
+        },
+        {
+          "term": "Perspectives",
+          "meaning": "The six groups of capabilities in AWS CAF. The next six terms are that list."
+        },
+        {
+          "term": "Business perspective",
+          "meaning": "Makes sure that cloud investments support the business goals. Typical people: CEO, CFO."
+        },
+        {
+          "term": "People perspective",
+          "meaning": "Culture, organization, leadership and skills. It connects technology and business."
+        },
+        {
+          "term": "Governance perspective",
+          "meaning": "Directs the cloud program, to get the most benefit and the least risk from the change. It includes planning and controlling cloud spending."
+        },
+        {
+          "term": "Platform perspective",
+          "meaning": "Builds the cloud platform, modernizes workloads and creates new solutions. Typical people: architects and engineers."
+        },
+        {
+          "term": "Security perspective",
+          "meaning": "Confidentiality, integrity and availability of data and workloads. Typical person: CISO."
+        },
+        {
+          "term": "Operations perspective",
+          "meaning": "Delivers cloud services at the level that the business needs. Typical people: operations leaders and site reliability engineers."
+        },
+        {
+          "term": "Reduced business risk",
+          "meaning": "A CAF benefit: fewer and smaller problems, for example less downtime and fewer security events."
+        },
+        {
+          "term": "Improved ESG performance",
+          "meaning": "A CAF benefit: better environmental, social and governance results."
+        },
+        {
+          "term": "Increased revenue",
+          "meaning": "A CAF benefit: new products and new customers bring more income."
+        },
+        {
+          "term": "Increased operational efficiency",
+          "meaning": "A CAF benefit: the same work with less cost and effort."
+        }
+      ],
+      "analogy": "Think of a move from one large application to microservices. The code is only one part. You also need new teams, new on-call rules, a budget and a security model. If you change only the code, the project gets stuck. AWS CAF is the checklist for everything around the code.",
+      "onAws": [],
+      "tradeoffs": [
+        {
+          "aspect": "speed",
+          "text": "Preparation takes time. AWS recommends small steps with pilots, not one very large plan."
+        },
+        {
+          "aspect": "risk",
+          "text": "If you leave out one perspective, such as People, a good technical platform may stay unused."
+        },
+        {
+          "aspect": "cost",
+          "text": "Training and change management cost money, and they appear before the savings do."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"train staff\", \"culture\", \"leadership\"",
+            "pointsTo": "People perspective"
+          },
+          {
+            "clue": "\"business outcomes\", \"investment\", \"CFO\"",
+            "pointsTo": "Business perspective"
+          },
+          {
+            "clue": "\"manage the program and its risks\", \"chief risk officer\", \"plan and control cloud spend\"",
+            "pointsTo": "Governance perspective"
+          },
+          {
+            "clue": "\"build a scalable hybrid platform\", \"architects\"",
+            "pointsTo": "Platform perspective"
+          },
+          {
+            "clue": "\"service levels that the business needs\"",
+            "pointsTo": "Operations perspective"
+          },
+          {
+            "clue": "\"prepare the organization for the cloud\"",
+            "pointsTo": "AWS CAF, not Well-Architected"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Mixing up AWS CAF and the Well-Architected Framework.",
+            "truth": "CAF has six **perspectives** for an **organization**. Well-Architected has six **pillars** for a **workload**."
+          },
+          {
+            "trap": "Seeing \"security\" and \"operations\" and thinking of pillars.",
+            "truth": "CAF has perspectives with similar names. Check whether the question is about a company or about a system."
+          },
+          {
+            "trap": "Putting risk only under Security.",
+            "truth": "Risk **of the cloud program** belongs to **Governance**. Protection of data and workloads belongs to **Security**."
+          },
+          {
+            "trap": "As an engineer, choosing Platform for everything.",
+            "truth": "Training is People. The reason to invest is Business. Control of the cloud spend is **Governance**."
+          }
+        ]
+      },
+      "memoryHook": "Six perspectives: **\"Big People Govern Platforms Safely Overnight\"**. **B**usiness, **P**eople, **G**overnance, **P**latform, **S**ecurity, **O**perations.",
+      "rememberThis": [
+        "AWS CAF prepares the organization. Well-Architected reviews a workload.",
+        "Perspectives: Business, People, Governance, Platform, Security, Operations.",
+        "Benefits: less business risk, better ESG, more revenue, more operational efficiency.",
+        "Phases: Envision, Align, Launch, Scale.",
+        "Skills and culture = People. Program and its risks = Governance."
+      ],
+      "altExplanation": "Think of a family that moves to another country.\n\nWhy do we move, and can we pay for it? That is **Business**. Does everyone learn the language? **People**. Who makes decisions, what can go wrong, and who watches the budget? **Governance**. Which house do we need, with which rooms? **Platform**. Are the doors locked and the papers safe? **Security**. Who repairs things and keeps the heating on each week? **Operations**.\n\nA family that only chooses a house is not ready to move. A company that only builds a platform is not ready for the cloud.",
+      "check": [
+        {
+          "id": "C-1.3.1-01",
+          "objectiveIds": [
+            "1.3.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/foundational-capabilities.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "How many perspectives does the AWS Cloud Adoption Framework have, and which one covers culture and skills?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Six perspectives, and the People perspective covers culture and skills",
+              "explanation": "People connects technology and business, with a focus on culture, leadership and workforce."
+            },
+            {
+              "id": "b",
+              "text": "Six perspectives, and the Platform perspective covers culture and skills",
+              "explanation": "Platform is about building and modernizing the technology."
+            },
+            {
+              "id": "c",
+              "text": "Four perspectives, and the Business perspective covers culture and skills",
+              "explanation": "CAF has four phases, but six perspectives. Business is about investments and outcomes."
+            },
+            {
+              "id": "d",
+              "text": "Five perspectives, and the Operations perspective covers culture and skills",
+              "explanation": "CAF has six perspectives. Operations is about delivering services at the needed level."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Do not mix the number of perspectives with the number of phases."
+        },
+        {
+          "id": "C-1.3.1-02",
+          "objectiveIds": [
+            "1.3.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/welcome.html",
+            "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A hospital group wants guidance on skills, governance and business goals before it moves to AWS. Which resource fits BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "AWS Cloud Adoption Framework",
+              "explanation": "It covers the whole organization, including people, governance and business."
+            },
+            {
+              "id": "b",
+              "text": "AWS Well-Architected Framework",
+              "explanation": "It helps to evaluate a workload. It does not prepare the whole organization."
+            },
+            {
+              "id": "c",
+              "text": "AWS Application Migration Service",
+              "explanation": "It moves servers to AWS. It gives no guidance on skills or governance."
+            },
+            {
+              "id": "d",
+              "text": "AWS Pricing Calculator",
+              "explanation": "It estimates the cost of AWS services only."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Skills and governance belong to an organization, not to one system."
+        },
+        {
+          "id": "C-1.3.1-03",
+          "objectiveIds": [
+            "1.3.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/accelerating-business-outcomes.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "After its move to the cloud, a retailer has fewer outages and fewer security events. Which business outcome of AWS CAF is this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Reduced business risk",
+              "explanation": "Outages and security events are risks for the business, and both went down."
+            },
+            {
+              "id": "b",
+              "text": "Increased revenue",
+              "explanation": "The scenario does not mention more sales or new customers."
+            },
+            {
+              "id": "c",
+              "text": "Improved ESG performance",
+              "explanation": "This is about environmental, social and governance results."
+            },
+            {
+              "id": "d",
+              "text": "Faster product design",
+              "explanation": "This is not one of the four outcomes that AWS CAF names."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Fewer bad events mean less risk."
+        }
+      ]
+    },
+    {
+      "id": "L-1.3.2",
+      "objectiveIds": [
+        "1.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html",
+        "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html",
+        "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html",
+        "https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Migration strategies",
+      "minutes": 14,
+      "oneSentence": "AWS names **seven migration strategies, the 7 Rs**. Each one is a different answer to: how much do we change when we move?",
+      "whyItMatters": "A large company can have hundreds of applications. Some are worth a new design. Some should only move. Some should be switched off. One plan for all of them would waste money.\n\nSo you choose a strategy **for each application**. The exam describes what happens to an application, and you name the \"R\".",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Do not move it",
+            "text": "**Retire:** switch it off, because nobody needs it. **Retain:** keep it where it is, for now."
+          },
+          {
+            "title": "Move it without changes",
+            "text": "**Rehost** (lift and shift): move the servers as they are. **Relocate:** move many servers to a cloud version of the same platform, or move resources to another VPC, Region or account."
+          },
+          {
+            "title": "Move it with small improvements",
+            "text": "**Replatform** (lift, tinker and shift): change some parts, for example use a managed database. The core of the application stays."
+          },
+          {
+            "title": "Buy something else",
+            "text": "**Repurchase** (drop and shop): replace it with another product, often software as a service (SaaS)."
+          },
+          {
+            "title": "Design it again",
+            "text": "**Refactor** (re-architect): change the architecture to use cloud features. It is the most complex and costly way."
+          },
+          {
+            "title": "Move the data",
+            "text": "A database can be copied with **replication**. The old one stays in use while changes flow to the new one. Then you switch."
+          }
+        ],
+        "diagram": {
+          "alt": "From no change to most change: retire and retain do not move the application, relocate and rehost move it unchanged, replatform changes a little, repurchase buys another product, refactor designs it again.",
+          "lines": [
+            "NOT MOVED   Retire, Retain",
+            "NO CHANGE   Relocate, Rehost",
+            "SOME CHANGE Replatform",
+            "NEW PRODUCT Repurchase",
+            "NEW DESIGN  Refactor",
+            "--------------------------------",
+            "more change = more effort"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Cloud adoption strategies",
+          "meaning": "The ways to bring applications to the cloud. For migration, AWS names the 7 Rs. The next seven terms are that list."
+        },
+        {
+          "term": "Rehost",
+          "meaning": "Move the application to AWS without changes. Also called lift and shift."
+        },
+        {
+          "term": "Relocate",
+          "meaning": "Move servers to a cloud version of the same platform, or move resources to another VPC, Region or account. No new hardware and no code changes."
+        },
+        {
+          "term": "Replatform",
+          "meaning": "Move the application and improve some parts on the way, such as a managed database."
+        },
+        {
+          "term": "Refactor",
+          "meaning": "Move the application and change its architecture to use cloud features. Also called re-architect."
+        },
+        {
+          "term": "Repurchase",
+          "meaning": "Replace the application with a different product, often SaaS. Also called drop and shop."
+        },
+        {
+          "term": "Retire",
+          "meaning": "Switch the application off and archive or remove it."
+        },
+        {
+          "term": "Retain",
+          "meaning": "Keep the application in its current place, maybe for a later migration."
+        },
+        {
+          "term": "Database replication",
+          "meaning": "Copying a database and then sending each new change to the copy, so that both stay almost in sync until you switch."
+        },
+        {
+          "term": "AWS Database Migration Service (AWS DMS)",
+          "meaning": "Moves databases to AWS, once or with ongoing replication."
+        }
+      ],
+      "analogy": "Database replication is a pattern you know. You load a full copy, then stream the changes from the log (change data capture), and cut over when the delay is small. The Rs are like choices for an old service: delete it, leave it, move the container as it is, swap its database for a managed one, buy a product, or write it again.",
+      "onAws": [
+        {
+          "service": "AWS Application Migration Service",
+          "listStatus": "in-scope",
+          "what": "Rehosts servers to AWS. AWS now calls it **AWS Transform MGN**. The exam guide uses the older name.",
+          "chooseWhen": "You want to lift and shift servers with little downtime."
+        },
+        {
+          "service": "AWS Database Migration Service (AWS DMS)",
+          "listStatus": "in-scope",
+          "what": "Migrates databases, once or with ongoing replication.",
+          "chooseWhen": "The database must stay in use during the migration."
+        },
+        {
+          "service": "AWS Schema Conversion Tool (AWS SCT)",
+          "listStatus": "in-scope",
+          "what": "Converts a database schema from one engine to another.",
+          "chooseWhen": "The source and the target use different database engines."
+        },
+        {
+          "service": "Amazon RDS",
+          "listStatus": "in-scope",
+          "what": "Managed relational databases.",
+          "chooseWhen": "You replatform a database that you ran yourself."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "speed",
+          "text": "Rehost and relocate are fast. Refactor is slow, because you design and test again."
+        },
+        {
+          "aspect": "cost",
+          "text": "Rehost is cheap to do, but you may miss savings from cloud features. Refactor costs more first and can save more later."
+        },
+        {
+          "aspect": "risk",
+          "text": "AWS does not recommend refactoring for **large** migrations. Move first, then modernize."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"without changes\", \"lift and shift\", \"as fast as possible\"",
+            "pointsTo": "Rehost"
+          },
+          {
+            "clue": "\"move to a managed database\", \"small optimization\"",
+            "pointsTo": "Replatform"
+          },
+          {
+            "clue": "\"monolith to microservices\", \"cloud-native\"",
+            "pointsTo": "Refactor"
+          },
+          {
+            "clue": "\"replace with a SaaS product\"",
+            "pointsTo": "Repurchase"
+          },
+          {
+            "clue": "\"no one uses it any more\"",
+            "pointsTo": "Retire"
+          },
+          {
+            "clue": "\"must stay on premises for now\"",
+            "pointsTo": "Retain"
+          },
+          {
+            "clue": "\"keep the database running during the move\"",
+            "pointsTo": "Database replication with AWS DMS"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Mixing up rehost and replatform.",
+            "truth": "Rehost changes **nothing** in the application. A managed database instead of your own is already **replatform**."
+          },
+          {
+            "trap": "Mixing up replatform and refactor.",
+            "truth": "Replatform keeps the core architecture. Refactor **changes the architecture**."
+          },
+          {
+            "trap": "Mixing up retire and retain.",
+            "truth": "Re**tire** = it is tired, switch it off. Re**tain** = keep it."
+          },
+          {
+            "trap": "Good engineering, wrong answer: \"refactor, because it is cleaner\".",
+            "truth": "If the question says fast, simple or little change, the exam wants rehost or replatform."
+          }
+        ]
+      },
+      "memoryHook": "Think of moving house. **Retire:** throw it away. **Retain:** leave it with your parents. **Rehost:** carry the sofa as it is. **Relocate:** move the whole mobile home. **Replatform:** put new legs on the sofa. **Repurchase:** buy a new one. **Refactor:** build your own.",
+      "rememberThis": [
+        "Rehost = no change. Replatform = small change. Refactor = new architecture.",
+        "Repurchase = another product, often SaaS.",
+        "Retire = switch off. Retain = keep for now.",
+        "Relocate = same platform in the cloud, or another VPC, Region or account.",
+        "AWS DMS keeps source and target in sync with ongoing replication."
+      ],
+      "altExplanation": "Ask three questions about the application, in this order.\n\n**1. Does it move?** No, and nobody needs it: **retire**. No, but we still need it: **retain**.\n\n**2. Do we keep the product?** No, we buy another one: **repurchase**.\n\n**3. How much do we change?** Nothing: **rehost**, or **relocate** when a whole platform moves together. A few parts, such as the database service: **replatform**. The architecture: **refactor**.\n\nMost exam questions are solved after these three steps.",
+      "check": [
+        {
+          "id": "C-1.3.2-01",
+          "objectiveIds": [
+            "1.3.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which migration strategy is also called \"lift and shift\"?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Rehost",
+              "explanation": "The application moves to AWS without changes."
+            },
+            {
+              "id": "b",
+              "text": "Refactor",
+              "explanation": "This changes the architecture, which is the opposite of lifting it as it is."
+            },
+            {
+              "id": "c",
+              "text": "Repurchase",
+              "explanation": "This is called \"drop and shop\", because another product replaces the application."
+            },
+            {
+              "id": "d",
+              "text": "Retain",
+              "explanation": "This keeps the application where it is, so nothing is shifted."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "You lift something and put it down in another place, unchanged."
+        },
+        {
+          "id": "C-1.3.2-02",
+          "objectiveIds": [
+            "1.3.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A company runs Microsoft SQL Server on its own machines. During the move it switches to Amazon RDS for SQL Server. The application code stays almost the same. Which strategy is this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Replatform",
+              "explanation": "The company moves and improves one part by using a managed database."
+            },
+            {
+              "id": "b",
+              "text": "Rehost",
+              "explanation": "Rehosting makes no changes. Here the database moves to a managed service."
+            },
+            {
+              "id": "c",
+              "text": "Refactor",
+              "explanation": "The architecture of the application does not change."
+            },
+            {
+              "id": "d",
+              "text": "Repurchase",
+              "explanation": "The company keeps its application and does not buy a different product."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "One part is improved, and the core stays the same."
+        },
+        {
+          "id": "C-1.3.2-03",
+          "objectiveIds": [
+            "1.3.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html",
+            "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "An airline must move a booking database to AWS, and bookings must continue during the move. Which approach fits BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Replicate the database with AWS DMS, then switch to the new one",
+              "explanation": "Ongoing replication sends new changes to the target, so the source stays in use until the switch."
+            },
+            {
+              "id": "b",
+              "text": "Stop all bookings, export the data to files, and import them on AWS",
+              "explanation": "This works technically, but the bookings stop during the move."
+            },
+            {
+              "id": "c",
+              "text": "Convert the schema with AWS SCT, and delete the source at once",
+              "explanation": "AWS SCT converts the schema. It does not keep the data in sync."
+            },
+            {
+              "id": "d",
+              "text": "Retire the database, and start with an empty one in the cloud",
+              "explanation": "The airline would lose its bookings."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Must continue during the move\" asks for a copy that stays in sync."
+        }
+      ]
+    },
+    {
+      "id": "L-1.3.3",
+      "objectiveIds": [
+        "1.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/migration-evaluator/",
+        "https://aws.amazon.com/migration-evaluator/faqs/",
+        "https://aws.amazon.com/migration-evaluator/pricing/",
+        "https://docs.aws.amazon.com/application-discovery/latest/userguide/what-is-appdiscovery.html",
+        "https://docs.aws.amazon.com/migrationhub/latest/ug/whatishub.html",
+        "https://docs.aws.amazon.com/migrationhub/latest/ug/migrationhub-availability-change.html",
+        "https://docs.aws.amazon.com/mgn/latest/ug/what-is-application-migration-service.html",
+        "https://docs.aws.amazon.com/transform/latest/userguide/what-is-service.html",
+        "https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html",
+        "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Resources for the migration journey",
+      "minutes": 11,
+      "oneSentence": "AWS has a tool for each step of a migration: **build the business case, discover, track, and move**.",
+      "whyItMatters": "Before a company moves 500 servers, it has simple questions. Is it worth it? What do we have? Who is finished? How do we move the machines?\n\nFour names in the exam guide answer these four questions. The names are similar, so learn the **question** that each one answers. Two of them are also at the end of their life, and the exam guide still lists them.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Is it worth it? Migration Evaluator",
+            "text": "It looks at your current servers and creates a **business case** with expected costs on AWS. AWS offers it at no charge."
+          },
+          {
+            "title": "What do we have? Application Discovery Service",
+            "text": "It collects configuration, usage and connections of your own servers."
+          },
+          {
+            "title": "Where are we? Migration Hub",
+            "text": "It shows the status of all migrations in **one place**."
+          },
+          {
+            "title": "Move the servers: Application Migration Service",
+            "text": "It copies servers to AWS block by block and starts them there. It is the lift-and-shift tool. AWS now calls it **AWS Transform MGN**."
+          },
+          {
+            "title": "What is new? AWS Transform",
+            "text": "A service with AI agents for discovery, planning and migration. AWS recommends it instead of Migration Hub and Application Discovery Service."
+          }
+        ],
+        "diagram": {
+          "alt": "The path of a migration: Migration Evaluator for the business case, Application Discovery Service for the inventory, Application Migration Service to move the servers, and Migration Hub to track everything.",
+          "lines": [
+            "1 WHY?   Migration Evaluator",
+            "2 WHAT?  Application Discovery",
+            "3 MOVE   Application Migration",
+            "--------------------------------",
+            "ALL THE TIME: Migration Hub",
+            "              tracks the status"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Migration Evaluator",
+          "meaning": "A free AWS service that builds a data-driven business case for a move to AWS. It also compares license options."
+        },
+        {
+          "term": "AWS Application Discovery Service",
+          "meaning": "Collects data about on-premises servers and databases to plan a migration. Closed to new customers. It retires on 31 March 2027."
+        },
+        {
+          "term": "AWS Migration Hub",
+          "meaning": "One place to see servers, plan, and track migrations. Closed to new customers. It retires on 31 March 2027."
+        },
+        {
+          "term": "AWS Application Migration Service",
+          "meaning": "Copies servers to AWS with little downtime. The current name is AWS Transform MGN."
+        },
+        {
+          "term": "AWS Transform",
+          "meaning": "The service that AWS recommends for new migration projects. It is not in the exam's in-scope list."
+        },
+        {
+          "term": "Business case",
+          "meaning": "A document that shows if a project is worth its cost."
+        }
+      ],
+      "analogy": "Think of a large service migration at work. First somebody makes a slide for the CFO: Migration Evaluator. Then you scan the network and draw the dependency graph: Application Discovery Service. You replicate the disks and cut over: Application Migration Service. And one dashboard shows which services are done: Migration Hub.",
+      "onAws": [
+        {
+          "service": "Migration Evaluator",
+          "listStatus": "in-scope",
+          "what": "Creates a business case with projected AWS costs.",
+          "chooseWhen": "You need numbers before the decision to migrate."
+        },
+        {
+          "service": "AWS Application Discovery Service",
+          "listStatus": "in-scope",
+          "what": "Collects server inventory, usage and network connections. **Closed to new customers.**",
+          "chooseWhen": "Exam: you must find out what runs in the data center, and what depends on what."
+        },
+        {
+          "service": "AWS Migration Hub",
+          "listStatus": "in-scope",
+          "what": "Tracks migrations across tools. **Closed to new customers.**",
+          "chooseWhen": "Exam: you want one place for the status of many migrations."
+        },
+        {
+          "service": "AWS Application Migration Service",
+          "listStatus": "in-scope",
+          "what": "Rehosts servers. New name: **AWS Transform MGN**.",
+          "chooseWhen": "You want to lift and shift physical, virtual or cloud servers."
+        },
+        {
+          "service": "AWS Transform",
+          "listStatus": "legacy-or-unlisted",
+          "what": "Discovery, planning and migration with AI agents.",
+          "chooseWhen": "Real life: you start a new migration project today."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "accuracy",
+          "text": "A business case is only as good as its data. Measured usage is better than a guess."
+        },
+        {
+          "aspect": "speed",
+          "text": "Discovery takes time, but moving a server without knowing its dependencies can break other systems."
+        },
+        {
+          "aspect": "risk",
+          "text": "Do not start a new project on a service that retires. For the exam, still know what it does."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"business case\", \"projected costs before migration\"",
+            "pointsTo": "Migration Evaluator"
+          },
+          {
+            "clue": "\"collect data about on-premises servers\", \"dependencies\"",
+            "pointsTo": "AWS Application Discovery Service"
+          },
+          {
+            "clue": "\"single place to track the progress\"",
+            "pointsTo": "AWS Migration Hub"
+          },
+          {
+            "clue": "\"lift and shift servers with minimal downtime\"",
+            "pointsTo": "AWS Application Migration Service"
+          },
+          {
+            "clue": "\"migrate a database\"",
+            "pointsTo": "AWS DMS, not one of these four"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Using Application **Discovery** Service to move servers.",
+            "truth": "It only **collects information**. Application **Migration** Service moves them."
+          },
+          {
+            "trap": "Thinking that Migration Hub moves anything.",
+            "truth": "It **tracks**. The tools behind it do the move."
+          },
+          {
+            "trap": "Mixing up Migration Evaluator and Pricing Calculator.",
+            "truth": "The calculator estimates a setup that **you describe**. The evaluator starts from **your current servers**."
+          },
+          {
+            "trap": "Learning the Snow Family from older courses.",
+            "truth": "AWS has shut down Snowball Edge, Snowblade and Snowmobile, and they are not on the exam list. **[Legacy or unlisted]**"
+          }
+        ]
+      },
+      "memoryHook": "**\"Every Detective Moves Home\"**: **E**valuator (is it worth it?), **D**iscovery (what is there?), **M**igration Service (move it), **H**ub (see it all).",
+      "rememberThis": [
+        "Migration Evaluator = business case, at no charge.",
+        "Application Discovery Service = information about your servers.",
+        "Application Migration Service = lift and shift. New name: AWS Transform MGN.",
+        "Migration Hub = one place to track.",
+        "Discovery Service and Migration Hub are closed to new customers and retire on 31 March 2027."
+      ],
+      "altExplanation": "Imagine a museum that moves to a new building.\n\nA consultant calculates if the move is worth the money: **Migration Evaluator**. A team walks through all rooms and lists each object, with the notes \"this lamp belongs to that table\": **Application Discovery Service**. A truck company moves the objects without changing them: **Application Migration Service**. In the office, one board shows \"packed\", \"on the road\" and \"arrived\": **Migration Hub**.\n\nThe board does not carry anything. The list does not carry anything. Only the truck moves things.",
+      "check": [
+        {
+          "id": "C-1.3.3-01",
+          "objectiveIds": [
+            "1.3.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/migration-evaluator/",
+            "https://aws.amazon.com/migration-evaluator/pricing/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which AWS offer helps a company create a business case for moving to AWS?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Migration Evaluator",
+              "explanation": "It analyzes the current servers and shows projected costs on AWS."
+            },
+            {
+              "id": "b",
+              "text": "AWS Migration Hub",
+              "explanation": "It tracks migrations. The business case comes before that."
+            },
+            {
+              "id": "c",
+              "text": "AWS Application Migration Service",
+              "explanation": "It moves servers after the decision is made."
+            },
+            {
+              "id": "d",
+              "text": "AWS Health Dashboard",
+              "explanation": "It shows events that affect AWS services and your resources."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Business case\" comes before the first server moves."
+        },
+        {
+          "id": "C-1.3.3-02",
+          "objectiveIds": [
+            "1.3.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/mgn/latest/ug/what-is-application-migration-service.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A company wants to move 80 virtual servers to AWS without changing the applications and with very little downtime. Which service fits BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "AWS Application Migration Service",
+              "explanation": "It copies servers to AWS and starts them there. AWS now calls it AWS Transform MGN."
+            },
+            {
+              "id": "b",
+              "text": "AWS Application Discovery Service",
+              "explanation": "It collects data about the servers. It does not move them."
+            },
+            {
+              "id": "c",
+              "text": "AWS Database Migration Service",
+              "explanation": "It moves databases, not complete virtual servers."
+            },
+            {
+              "id": "d",
+              "text": "Migration Evaluator",
+              "explanation": "It creates a business case. It does not move servers."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Complete servers move, and nothing changes in the applications."
+        },
+        {
+          "id": "C-1.3.3-03",
+          "objectiveIds": [
+            "1.3.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/application-discovery/latest/userguide/what-is-appdiscovery.html",
+            "https://docs.aws.amazon.com/migrationhub/latest/ug/whatishub.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "Which statement describes AWS Application Discovery Service and AWS Migration Hub correctly?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The first collects data about servers. The second shows the migration status in one place.",
+              "explanation": "Discovery gives information for the plan. The hub gives the overview."
+            },
+            {
+              "id": "b",
+              "text": "The first moves servers to AWS. The second moves databases with ongoing replication.",
+              "explanation": "Application Migration Service moves servers, and AWS DMS moves databases."
+            },
+            {
+              "id": "c",
+              "text": "The first calculates a monthly bill. The second gives a discount for large migrations.",
+              "explanation": "Neither service estimates bills or gives discounts."
+            },
+            {
+              "id": "d",
+              "text": "Both do the same work. The second name is the new name of the first service.",
+              "explanation": "They are two services that work together."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "One word is \"discovery\", the other is \"hub\"."
+        }
+      ]
+    }
+  ]
 }

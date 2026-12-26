@@ -1,6 +1,1326 @@
 {
   "schemaVersion": 1,
   "taskId": "1.4",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "Q-1.4.1-01",
+      "objectiveIds": [
+        "1.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
+        "https://aws.amazon.com/blogs/enterprise-strategy/the-digital-cfo/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which of these is a fixed cost for a company with its own data center?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The servers that it bought last year",
+          "explanation": "The company paid for them, and the cost is the same if they are busy or idle."
+        },
+        {
+          "id": "b",
+          "text": "The hours that it uses an EC2 instance",
+          "explanation": "This cost follows the number of hours, so it is variable."
+        },
+        {
+          "id": "c",
+          "text": "The gigabytes that it stores in Amazon S3",
+          "explanation": "This cost follows the amount of data, so it is variable."
+        },
+        {
+          "id": "d",
+          "text": "The requests that it sends to AWS Lambda",
+          "explanation": "This cost follows the number of requests, so it is variable."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Three of the costs would be zero without any usage."
+    },
+    {
+      "id": "Q-1.4.1-02",
+      "objectiveIds": [
+        "1.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/enterprise-strategy/the-digital-cfo/",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Which TWO statements about capital expense and operating expense are correct? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Buying servers for a data center is usually a capital expense.",
+          "explanation": "The company buys equipment that it keeps for years."
+        },
+        {
+          "id": "b",
+          "text": "A monthly bill for cloud usage is usually an operating expense.",
+          "explanation": "The company pays for a service while it uses it."
+        },
+        {
+          "id": "c",
+          "text": "An operating expense must always be paid before the usage.",
+          "explanation": "Pay-as-you-go is paid for real usage, and it is an operating expense."
+        },
+        {
+          "id": "d",
+          "text": "A capital expense goes up and down with the traffic each day.",
+          "explanation": "The purchase price does not change with the traffic."
+        },
+        {
+          "id": "e",
+          "text": "Moving to the cloud turns all operating expenses into capital expenses.",
+          "explanation": "It usually goes in the other direction."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Ask for each sentence: do I buy something, or do I pay for running it?"
+    },
+    {
+      "id": "Q-1.4.1-03",
+      "objectiveIds": [
+        "1.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A theater app has almost no users in summer and very many in winter. The owner does not want to pay for unused capacity in summer. Which cost model fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Variable costs with pay-as-you-go",
+          "explanation": "The bill is small in summer and grows in winter, together with the usage."
+        },
+        {
+          "id": "b",
+          "text": "Fixed costs with servers bought for winter",
+          "explanation": "The owner would pay for idle servers during the whole summer."
+        },
+        {
+          "id": "c",
+          "text": "Fixed costs with servers bought for summer",
+          "explanation": "The app would have too little capacity in winter."
+        },
+        {
+          "id": "d",
+          "text": "A three-year commitment for the winter peak",
+          "explanation": "The owner would also pay for the peak level in summer."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The usage changes a lot during the year."
+    },
+    {
+      "id": "Q-1.4.1-04",
+      "objectiveIds": [
+        "1.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
+        "https://aws.amazon.com/blogs/enterprise-strategy/the-digital-cfo/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A director must decide about a risky product idea. It needs 60 servers for a test of three weeks. If the test fails, the idea is dropped. Why does the cloud lower the financial risk?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The company pays for three weeks of usage and buys no hardware.",
+          "explanation": "After the test it stops the servers, and no large investment is lost."
+        },
+        {
+          "id": "b",
+          "text": "AWS pays the costs of the test if the product idea fails.",
+          "explanation": "AWS does not share the business risk of a customer."
+        },
+        {
+          "id": "c",
+          "text": "The servers become the property of the company after the test.",
+          "explanation": "AWS owns the hardware. The company only uses it."
+        },
+        {
+          "id": "d",
+          "text": "The cost of the test is the same if it runs for days or years.",
+          "explanation": "This would be a fixed cost. With pay-as-you-go, a shorter test costs less."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Compare what the company loses when the idea is dropped after three weeks."
+    },
+    {
+      "id": "Q-1.4.1-05",
+      "objectiveIds": [
+        "1.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
+        "https://aws.amazon.com/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A company says: \"Our cost for each order stayed at 2 cents, but the total bill doubled, because we had twice as many orders.\" What does this describe?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A variable cost that grows with the business",
+          "explanation": "The total follows the usage, and the unit cost stays the same."
+        },
+        {
+          "id": "b",
+          "text": "A fixed cost that was planned too low",
+          "explanation": "A fixed cost would not double when the orders double."
+        },
+        {
+          "id": "c",
+          "text": "Economies of scale that lower the unit cost",
+          "explanation": "The cost for each order did not fall, so no such effect is visible."
+        },
+        {
+          "id": "d",
+          "text": "A capital expense that is paid in two parts",
+          "explanation": "Nothing was bought. The bill follows the number of orders."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The total doubled together with the orders, and the unit cost did not change."
+    },
+    {
+      "id": "Q-1.4.2-01",
+      "objectiveIds": [
+        "1.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/migration-and-modernization/unleashing-the-power-of-the-cloud-with-the-aws-cloud-value-framework-cvf-cost-savings-2-7/",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which TWO costs are typical for an on-premises data center and are NOT paid directly by a customer that uses only the AWS Cloud? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replacing old physical servers",
+          "explanation": "AWS buys and replaces the hardware in its data centers."
+        },
+        {
+          "id": "b",
+          "text": "Rent for the building with the server racks",
+          "explanation": "AWS provides the buildings. The customer needs no server room."
+        },
+        {
+          "id": "c",
+          "text": "Paying developers to improve the application",
+          "explanation": "The application is still the work of the customer."
+        },
+        {
+          "id": "d",
+          "text": "Training users of the company software",
+          "explanation": "The customer still trains its own users."
+        },
+        {
+          "id": "e",
+          "text": "Estimating and checking the yearly IT budget",
+          "explanation": "The customer still plans and controls its spending."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Look for costs that are connected to physical things."
+    },
+    {
+      "id": "Q-1.4.2-02",
+      "objectiveIds": [
+        "1.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/migration-and-modernization/unleashing-the-power-of-the-cloud-with-the-aws-cloud-value-framework-cvf-cost-savings-2-7/",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/application-portfolio-assessment-guide/directional-business-case.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Why does a TCO comparison often use a period of several years?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hardware is used for years and then has to be replaced",
+          "explanation": "A period that includes one replacement shows the real cost of owning hardware."
+        },
+        {
+          "id": "b",
+          "text": "AWS customers must sign a contract for at least five years",
+          "explanation": "Most AWS services need no long-term contract."
+        },
+        {
+          "id": "c",
+          "text": "Servers in a data center cost nothing after the first year",
+          "explanation": "They still need power, space, repairs and staff."
+        },
+        {
+          "id": "d",
+          "text": "AWS changes the price of its services only every five years",
+          "explanation": "AWS can change prices at other times. This is not the reason."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Think about what happens to hardware over time."
+    },
+    {
+      "id": "Q-1.4.2-03",
+      "objectiveIds": [
+        "1.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/migration-and-modernization/unleashing-the-power-of-the-cloud-with-the-aws-cloud-value-framework-cvf-cost-savings-2-7/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A publisher built its data center for the busiest week of the year. In all other weeks, most servers are idle. Which on-premises cost can the publisher reduce MOST by moving to AWS and scaling with demand?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The cost of unused capacity",
+          "explanation": "It pays for the busy week only when it happens, and releases the capacity afterwards."
+        },
+        {
+          "id": "b",
+          "text": "The cost of writing its articles",
+          "explanation": "The work of the authors does not depend on the servers."
+        },
+        {
+          "id": "c",
+          "text": "The cost of managing user accounts",
+          "explanation": "The publisher still manages its users in the cloud."
+        },
+        {
+          "id": "d",
+          "text": "The cost of its office buildings",
+          "explanation": "The offices are still needed for the staff. The question is about idle servers."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The servers are idle for most of the year."
+    },
+    {
+      "id": "Q-1.4.2-04",
+      "objectiveIds": [
+        "1.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/migration-evaluator/",
+        "https://aws.amazon.com/blogs/migration-and-modernization/unleashing-the-power-of-the-cloud-with-the-aws-cloud-value-framework-cvf-cost-savings-2-7/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A hotel group must show its board the full cost of its 150 servers compared with AWS, based on real usage. It has not used AWS yet. What should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Migration Evaluator",
+          "explanation": "It analyzes the current servers and builds a data-driven business case."
+        },
+        {
+          "id": "b",
+          "text": "AWS Cost Explorer",
+          "explanation": "It shows costs that already exist in an AWS account."
+        },
+        {
+          "id": "c",
+          "text": "AWS Budgets",
+          "explanation": "It warns about AWS spending, which the group does not have yet."
+        },
+        {
+          "id": "d",
+          "text": "AWS Compute Optimizer",
+          "explanation": "It analyzes resources that already run on AWS."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The servers are not on AWS yet, so tools for existing AWS usage cannot help."
+    },
+    {
+      "id": "Q-1.4.2-05",
+      "objectiveIds": [
+        "1.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/migration-and-modernization/unleashing-the-power-of-the-cloud-with-the-aws-cloud-value-framework-cvf-cost-savings-2-7/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost06.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/application-portfolio-assessment-guide/directional-business-case.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A factory moves 100 servers to EC2 and selects instances with exactly the same size as the old machines. The old machines used 12% of their processors on average. After a year, the savings are small. What is the MOST likely reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It copied the unused capacity to AWS and pays for it there",
+          "explanation": "The new instances are as oversized as the old servers. Rightsizing would reduce the cost."
+        },
+        {
+          "id": "b",
+          "text": "It forgot to buy the hardware of the new servers from AWS",
+          "explanation": "Customers do not buy the hardware of EC2."
+        },
+        {
+          "id": "c",
+          "text": "It pays AWS a separate fee for power and cooling",
+          "explanation": "These costs are included in the price of the service."
+        },
+        {
+          "id": "d",
+          "text": "It has to replace the EC2 hardware by itself every year",
+          "explanation": "AWS maintains and replaces the hardware."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Compare the size of the machines with the 12% that they really used."
+    },
+    {
+      "id": "Q-1.4.3-01",
+      "objectiveIds": [
+        "1.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/license-manager/latest/userguide/license-manager.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What does AWS License Manager do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It tracks software licenses and can enforce limits on their use",
+          "explanation": "It helps customers to follow the rules of vendors such as Microsoft and Oracle."
+        },
+        {
+          "id": "b",
+          "text": "It sells commercial software from many vendors in one catalog",
+          "explanation": "AWS Marketplace is the catalog for software from other companies."
+        },
+        {
+          "id": "c",
+          "text": "It writes license agreements between AWS and software vendors",
+          "explanation": "AWS License Manager manages the use of licenses, not legal contracts."
+        },
+        {
+          "id": "d",
+          "text": "It gives each employee a permission to use the AWS console",
+          "explanation": "AWS Identity and Access Management (IAM) controls access."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Manager\" points to control and tracking, not to selling."
+    },
+    {
+      "id": "Q-1.4.3-02",
+      "objectiveIds": [
+        "1.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-BYOL.html",
+        "https://aws.amazon.com/windows/faq/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "With the BYOL model, who is responsible for following the license rules of the software vendor?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The customer who brings the license",
+          "explanation": "The customer manages the licenses. Tools such as AWS License Manager help."
+        },
+        {
+          "id": "b",
+          "text": "AWS, because the software runs on its servers",
+          "explanation": "AWS provides the infrastructure. It does not own the license in this model."
+        },
+        {
+          "id": "c",
+          "text": "The software vendor, because it made the rules",
+          "explanation": "The vendor writes the rules. The user of the license must follow them."
+        },
+        {
+          "id": "d",
+          "text": "The AWS Partner that did the migration",
+          "explanation": "A partner can give advice, but the owner of the license stays responsible."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Look at who owns the license."
+    },
+    {
+      "id": "Q-1.4.3-03",
+      "objectiveIds": [
+        "1.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/windows/faq/",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Oracle.Concepts.Licensing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A small team needs a Windows server for a project of three weeks. It owns no Windows licenses, and does not want to buy or manage any. Which option fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An EC2 instance with the Windows license included",
+          "explanation": "The team pays for the license as part of the hourly price and stops after three weeks."
+        },
+        {
+          "id": "b",
+          "text": "An EC2 Dedicated Host with its own Windows license",
+          "explanation": "The team owns no license, and a complete physical server is too much for a short project."
+        },
+        {
+          "id": "c",
+          "text": "A new multi-year Windows license, used with BYOL",
+          "explanation": "The team does not want to buy a license, and it needs only three weeks."
+        },
+        {
+          "id": "d",
+          "text": "AWS License Manager with a limit of one license",
+          "explanation": "The service tracks licenses. It does not provide a Windows license."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Three weeks, no licenses, and no wish to manage any."
+    },
+    {
+      "id": "Q-1.4.3-04",
+      "objectiveIds": [
+        "1.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/license-manager/latest/userguide/license-manager.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "An energy company brings its own database licenses to AWS. They are counted per physical core. The company also fears that teams will start more servers than it has licenses for. Which TWO should it use? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon EC2 Dedicated Hosts",
+          "explanation": "They show the physical cores, which the company needs to count its licenses."
+        },
+        {
+          "id": "b",
+          "text": "AWS License Manager",
+          "explanation": "It tracks the licenses in use and can stop use above the limit."
+        },
+        {
+          "id": "c",
+          "text": "Amazon EC2 Spot Instances",
+          "explanation": "They lower the price for flexible work. They do not help with licenses per core."
+        },
+        {
+          "id": "d",
+          "text": "AWS Cost Explorer",
+          "explanation": "It shows costs and usage, not the number of licenses."
+        },
+        {
+          "id": "e",
+          "text": "AWS Pricing Calculator",
+          "explanation": "It estimates costs before the start. It does not control licenses."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "There are two needs: see the cores, and control the number."
+    },
+    {
+      "id": "Q-1.4.3-05",
+      "objectiveIds": [
+        "1.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Oracle.Concepts.Licensing.html",
+        "https://aws.amazon.com/windows/faq/",
+        "https://aws.amazon.com/migration-evaluator/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A retailer compares two options for the same database. Option one has a lower AWS price, and the retailer uses licenses it already owns. Option two has a higher AWS price and needs no separate license. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Option one is BYOL, and option two is license included.",
+          "explanation": "With BYOL the software is not in the AWS price. With license included it is."
+        },
+        {
+          "id": "b",
+          "text": "Option one is license included, and option two is BYOL.",
+          "explanation": "It is the other way round: own licenses mean BYOL."
+        },
+        {
+          "id": "c",
+          "text": "Both are BYOL, because the database is the same product.",
+          "explanation": "The product does not decide the model. The source of the license does."
+        },
+        {
+          "id": "d",
+          "text": "Both are license included, because both run on AWS.",
+          "explanation": "Running on AWS does not mean that the license is in the price."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Ask for each option where the license comes from."
+    },
+    {
+      "id": "Q-1.4.4-01",
+      "objectiveIds": [
+        "1.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What does AWS Compute Optimizer use to create its recommendations?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The settings and the usage metrics of your resources",
+          "explanation": "It looks at the specifications and at metrics from Amazon CloudWatch."
+        },
+        {
+          "id": "b",
+          "text": "The number of employees who work in your company",
+          "explanation": "The size of the company says nothing about the load on a server."
+        },
+        {
+          "id": "c",
+          "text": "The prices that other cloud providers publish each week",
+          "explanation": "It compares AWS options for your own resources."
+        },
+        {
+          "id": "d",
+          "text": "The answers that you give in a yearly questionnaire",
+          "explanation": "A guided set of questions is part of the AWS Well-Architected Tool."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "A good recommendation needs measured facts."
+    },
+    {
+      "id": "Q-1.4.4-02",
+      "objectiveIds": [
+        "1.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost06.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "An accounting firm has run its application on a large EC2 instance for a year. The average processor use is 6%, the memory use is 9%, and there are no peaks. What should the firm do to lower the cost with the LEAST change?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Move to a smaller instance that still meets the need",
+          "explanation": "This is rightsizing: the same application, with less unused capacity."
+        },
+        {
+          "id": "b",
+          "text": "Add a second instance of the same large size",
+          "explanation": "This doubles the capacity, which is already far too high."
+        },
+        {
+          "id": "c",
+          "text": "Write the application again as serverless functions",
+          "explanation": "This may save money too, but it is a much larger change."
+        },
+        {
+          "id": "d",
+          "text": "Move the instance back to the firm's own data center",
+          "explanation": "The firm would have to buy and run hardware again."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Very low use, no peaks, and the least change."
+    },
+    {
+      "id": "Q-1.4.4-03",
+      "objectiveIds": [
+        "1.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost06.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A game company has 500 EC2 instances. It believes that many are too large, and some are not used at all. Which TWO actions fit BEST? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Opt in to AWS Compute Optimizer and read its recommendations",
+          "explanation": "It recommends better sizes and finds idle resources."
+        },
+        {
+          "id": "b",
+          "text": "Stop or delete the instances that are confirmed to be idle",
+          "explanation": "An instance without use costs money and brings no value."
+        },
+        {
+          "id": "c",
+          "text": "Buy a three-year commitment for all 500 instances first",
+          "explanation": "The company would commit to capacity that it may not need."
+        },
+        {
+          "id": "d",
+          "text": "Change all the instances to the smallest type today",
+          "explanation": "Without data, important applications could become slow."
+        },
+        {
+          "id": "e",
+          "text": "Move all the instances to another Region at once",
+          "explanation": "A different Region does not change the size of the instances."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "First use data, then act on what is proven."
+    },
+    {
+      "id": "Q-1.4.4-04",
+      "objectiveIds": [
+        "1.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost06.html",
+        "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "After a cost project, a team moved a busy database to a much smaller instance. Now the processor is at 99%, and customers wait. What does rightsizing recommend?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Choose a larger instance that fits the measured need",
+          "explanation": "The right size can also be larger. The resource is now too small."
+        },
+        {
+          "id": "b",
+          "text": "Keep the small instance, because it has the lowest price",
+          "explanation": "The cost is low, but the database does not meet its need any more."
+        },
+        {
+          "id": "c",
+          "text": "Stop the instance at night, so that it can recover",
+          "explanation": "A stop does not add capacity for the busy hours."
+        },
+        {
+          "id": "d",
+          "text": "Remove the metrics, so that the team sees no warning",
+          "explanation": "This hides the problem and does not solve it."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The resource is too small for the need that the team measured."
+    },
+    {
+      "id": "Q-1.4.4-05",
+      "objectiveIds": [
+        "1.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost06.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/application-portfolio-assessment-guide/directional-business-case.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A company plans to move 200 old servers to AWS. The average server uses 15% of its processors. Which plan gives the BEST cost result?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Measure the usage, and select AWS sizes that fit it",
+          "explanation": "Rightsizing before the move avoids paying for the old unused capacity."
+        },
+        {
+          "id": "b",
+          "text": "Copy the old sizes, and buy a three-year commitment at once",
+          "explanation": "The commitment lowers the hourly price, but fixes the waste for three years."
+        },
+        {
+          "id": "c",
+          "text": "Copy the old sizes, and double them to be safe during the move",
+          "explanation": "This increases the unused capacity even more."
+        },
+        {
+          "id": "d",
+          "text": "Select the cheapest instance type for all of the 200 servers",
+          "explanation": "The cheapest type may be too small for some of the servers."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Two plans keep the old size, and one plan ignores the need of each server."
+    },
+    {
+      "id": "Q-1.4.5-01",
+      "objectiveIds": [
+        "1.4.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/ops-operations-as-code.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What does \"infrastructure as code\" mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Servers and networks are described in files and created by a tool",
+          "explanation": "The files can be reviewed, tested, and used again."
+        },
+        {
+          "id": "b",
+          "text": "Developers write code directly on the production servers",
+          "explanation": "This is a manual change, which is hard to repeat."
+        },
+        {
+          "id": "c",
+          "text": "Each server shows its serial number as a code in the console",
+          "explanation": "A number on a server does not describe or create infrastructure."
+        },
+        {
+          "id": "d",
+          "text": "Code runs without any servers behind it in the data center",
+          "explanation": "Serverless code still runs on servers, which AWS manages."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The words say it: the infrastructure itself is written as code."
+    },
+    {
+      "id": "Q-1.4.5-02",
+      "objectiveIds": [
+        "1.4.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost10.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/ops-operations-as-code.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "Which TWO results can a company expect when it automates the setup of its servers? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "New servers have the same configuration each time.",
+          "explanation": "A template or script does the same steps in each run."
+        },
+        {
+          "id": "b",
+          "text": "Engineers spend less time on routine tasks.",
+          "explanation": "The time can go into work with more value."
+        },
+        {
+          "id": "c",
+          "text": "AWS takes over all responsibility for the applications.",
+          "explanation": "The customer stays responsible for its applications."
+        },
+        {
+          "id": "d",
+          "text": "The servers can never fail again.",
+          "explanation": "Hardware and software can still fail. Automation helps to react."
+        },
+        {
+          "id": "e",
+          "text": "All servers get exactly the same amount of user traffic.",
+          "explanation": "Setup does not decide the traffic. A load balancer can spread it."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Look for effects of repeated steps without manual work."
+    },
+    {
+      "id": "Q-1.4.5-03",
+      "objectiveIds": [
+        "1.4.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "An administrator logs in to 300 servers one after another, on AWS and on premises, to install updates. This takes a week and some servers are forgotten. Which AWS service helps BEST to manage and automate this work?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Systems Manager",
+          "explanation": "It manages servers centrally, on AWS and on premises, and automates common tasks."
+        },
+        {
+          "id": "b",
+          "text": "AWS Pricing Calculator",
+          "explanation": "It estimates costs. It cannot update a server."
+        },
+        {
+          "id": "c",
+          "text": "AWS Artifact",
+          "explanation": "It offers compliance reports for download."
+        },
+        {
+          "id": "d",
+          "text": "Migration Evaluator",
+          "explanation": "It creates a business case for a migration."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Many servers in two places, and one routine task."
+    },
+    {
+      "id": "Q-1.4.5-04",
+      "objectiveIds": [
+        "1.4.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A web shop has an employee who watches the traffic every evening. The employee starts more servers at 7 pm and stops them at 11 pm. Sometimes the employee is late. Which change saves work and avoids this problem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use automatic scaling, so that capacity follows demand",
+          "explanation": "No person has to watch the traffic, and the reaction does not depend on working hours."
+        },
+        {
+          "id": "b",
+          "text": "Keep all servers running all day, so nobody has to act",
+          "explanation": "This saves work, but the shop pays for idle servers for most of the day."
+        },
+        {
+          "id": "c",
+          "text": "Add a second employee who watches the first one",
+          "explanation": "This adds manual work and cost."
+        },
+        {
+          "id": "d",
+          "text": "Stop the evening sale, so that the traffic stays low",
+          "explanation": "This removes the business instead of the manual work."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "A person does the same steps every evening."
+    },
+    {
+      "id": "Q-1.4.5-05",
+      "objectiveIds": [
+        "1.4.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost10.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/ops-operations-as-code.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A team can automate only one task this month. Which one should it choose, following AWS advice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A manual release that happens daily and often fails with a high cost",
+          "explanation": "It repeats often, and errors are expensive. The benefit of automation is highest here."
+        },
+        {
+          "id": "b",
+          "text": "A report that one person creates once a year in ten minutes",
+          "explanation": "The task is rare and short, so the automation would cost more than it saves."
+        },
+        {
+          "id": "c",
+          "text": "A test that was needed once, and that nobody will run again",
+          "explanation": "Work that does not repeat brings no return."
+        },
+        {
+          "id": "d",
+          "text": "A simple task that takes one minute and never went wrong",
+          "explanation": "It is easy to automate, but there is little to gain."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Automation is an investment. Compare how often, how long, and how expensive."
+    },
+    {
+      "id": "Q-1.4.6-01",
+      "objectiveIds": [
+        "1.4.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "How do customers profit from the economies of scale of AWS?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They pay lower pay-as-you-go prices",
+          "explanation": "The large total usage lowers the cost of a unit, and AWS passes this on in its prices."
+        },
+        {
+          "id": "b",
+          "text": "They become owners of a part of the hardware",
+          "explanation": "AWS owns the hardware. Customers use it as a service."
+        },
+        {
+          "id": "c",
+          "text": "They no longer have to plan their own budget",
+          "explanation": "Customers still need to plan and to check their costs."
+        },
+        {
+          "id": "d",
+          "text": "They get each new service for free for one year",
+          "explanation": "The term describes unit costs, not free services."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The effect is about the price of a unit."
+    },
+    {
+      "id": "Q-1.4.6-02",
+      "objectiveIds": [
+        "1.4.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "With tiered pricing for storage, what happens when a customer stores much more data?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The price per gigabyte goes down above certain amounts",
+          "explanation": "This is a volume discount: the more you use, the less you pay per unit."
+        },
+        {
+          "id": "b",
+          "text": "The total bill goes down with each gigabyte added",
+          "explanation": "The unit price falls, but more data still means a higher total."
+        },
+        {
+          "id": "c",
+          "text": "The price per gigabyte goes up above certain amounts",
+          "explanation": "This is the opposite of a volume discount."
+        },
+        {
+          "id": "d",
+          "text": "The customer must sign a new contract for each level",
+          "explanation": "The levels are part of the published price. No new contract is needed."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Do not mix up the unit price and the total bill."
+    },
+    {
+      "id": "Q-1.4.6-03",
+      "objectiveIds": [
+        "1.4.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "The owner of three data centers says: \"Even with good negotiation, we pay more for each server than AWS does.\" Which TWO facts explain the advantage of AWS? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS buys and runs hardware for a very large number of customers.",
+          "explanation": "The large volume lowers the cost of each unit."
+        },
+        {
+          "id": "b",
+          "text": "AWS spreads the costs of its data centers over much more usage.",
+          "explanation": "Shared fixed costs make each unit cheaper."
+        },
+        {
+          "id": "c",
+          "text": "AWS does not have to pay for electricity in its data centers.",
+          "explanation": "AWS pays for power too. It uses it for much more usage."
+        },
+        {
+          "id": "d",
+          "text": "AWS customers bring their own servers to its data centers.",
+          "explanation": "AWS buys and owns the hardware."
+        },
+        {
+          "id": "e",
+          "text": "AWS uses each server only for one customer for its lifetime.",
+          "explanation": "By default, many customers share the hardware, which improves its use."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Both correct facts are about large volume."
+    },
+    {
+      "id": "Q-1.4.6-04",
+      "objectiveIds": [
+        "1.4.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
+        "https://aws.amazon.com/blogs/aws/category/price-reduction/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "AWS lowers the price of a service. A customer pays 10% less this month, with the same usage, the same settings and no new contract. Which advantage of the cloud does this show BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Benefit from massive economies of scale",
+          "explanation": "Lower costs for each unit allow AWS to lower its prices for all customers."
+        },
+        {
+          "id": "b",
+          "text": "Trade fixed expense for variable expense",
+          "explanation": "The customer already pays by usage. The way of paying did not change."
+        },
+        {
+          "id": "c",
+          "text": "Stop guessing capacity",
+          "explanation": "The customer uses the same amount as before."
+        },
+        {
+          "id": "d",
+          "text": "Increase speed and agility",
+          "explanation": "Nothing in the scenario became faster."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Only the unit price changed. The customer did nothing."
+    },
+    {
+      "id": "Q-1.4.6-05",
+      "objectiveIds": [
+        "1.4.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost06.html",
+        "https://aws.amazon.com/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A company lists four savings. Which one comes from the economies of scale of AWS?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The hourly price of a server is lower than the company's own cost for the same server.",
+          "explanation": "The unit price is low because AWS works with a very large volume."
+        },
+        {
+          "id": "b",
+          "text": "The company moved a server to a smaller type, because it was almost never busy.",
+          "explanation": "This is rightsizing, which is the work of the customer."
+        },
+        {
+          "id": "c",
+          "text": "The company stops its test servers at night, so that it pays for fewer hours.",
+          "explanation": "This saves money through less usage, which pay-as-you-go makes possible."
+        },
+        {
+          "id": "d",
+          "text": "The company uses licenses that it already owned before the move to the cloud.",
+          "explanation": "This is Bring Your Own License (BYOL)."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Three savings come from actions of the company. One comes from the size of AWS."
+    }
+  ]
 }
