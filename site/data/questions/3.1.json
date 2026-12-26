@@ -118,7 +118,7 @@
         },
         {
           "id": "c",
-          "text": "The console, with a second engineer who watches",
+          "text": "The console, with a second engineer who watches each step",
           "explanation": "This doubles the work and does not guarantee the same result. It also keeps no history of the setup."
         },
         {

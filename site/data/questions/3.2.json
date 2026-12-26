@@ -1,6 +1,905 @@
 {
   "schemaVersion": 1,
   "taskId": "3.2",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "Q-3.2.1-01",
+      "objectiveIds": [
+        "3.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html",
+        "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which term describes one or more separate data centers with their own power and network inside a Region?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Availability Zone",
+          "explanation": "This is the definition of an Availability Zone. A Region has at least three of them."
+        },
+        {
+          "id": "b",
+          "text": "Edge location",
+          "explanation": "This is a small site near users for delivering content. It is not a group of data centers in a Region."
+        },
+        {
+          "id": "c",
+          "text": "Regional edge cache",
+          "explanation": "This is a larger cache of CloudFront between the edge locations and the source."
+        },
+        {
+          "id": "d",
+          "text": "Virtual private cloud",
+          "explanation": "This is a virtual network in your account. It is not a building."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"One or more data centers\" is the key phrase."
+    },
+    {
+      "id": "Q-3.2.1-02",
+      "objectiveIds": [
+        "3.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/regions.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/points-of-presence.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Which TWO statements about the AWS global infrastructure are correct? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Every Region has several Availability Zones.",
+          "explanation": "AWS builds each Region with at least three zones."
+        },
+        {
+          "id": "b",
+          "text": "There are more edge locations than Regions.",
+          "explanation": "Edge locations are in hundreds of places, while there are only a few dozen Regions."
+        },
+        {
+          "id": "c",
+          "text": "Every Availability Zone has several Regions.",
+          "explanation": "It is the other way round. A Region contains zones."
+        },
+        {
+          "id": "d",
+          "text": "Every Region copies its data to all others.",
+          "explanation": "Regions are isolated. Data moves only if the customer sets up a copy."
+        },
+        {
+          "id": "e",
+          "text": "There is one edge location for each Region.",
+          "explanation": "Edge locations are independent of the number of Regions, and there are many more of them."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Think about which unit contains which, and which unit must be close to every user."
+    },
+    {
+      "id": "Q-3.2.1-03",
+      "objectiveIds": [
+        "3.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html",
+        "https://aws.amazon.com/blogs/architecture/what-to-consider-when-selecting-a-region-for-your-workloads/",
+        "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A wine importer creates its first EC2 instance. All of its customers live near Milan, and AWS has a Region there. Which choice decides MOST about the distance between the server and the customers?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The AWS Region",
+          "explanation": "The Region decides in which part of the world the server runs."
+        },
+        {
+          "id": "b",
+          "text": "The Availability Zone",
+          "explanation": "The zones of one Region are close together. The choice between them hardly changes the distance."
+        },
+        {
+          "id": "c",
+          "text": "The instance type",
+          "explanation": "It decides the processor and memory of the server, not its location."
+        },
+        {
+          "id": "d",
+          "text": "The edge location",
+          "explanation": "EC2 instances run in zones of a Region. You do not start one in an edge location."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Distance\" is about geography, and the largest geographic choice comes first."
+    },
+    {
+      "id": "Q-3.2.1-04",
+      "objectiveIds": [
+        "3.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/regions.html",
+        "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "What do the Availability Zones of one Region have in common, compared with two different Regions?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They are linked by a fast network and lie close together",
+          "explanation": "Zones of a Region are within 100 km of each other, with fast private fiber between them."
+        },
+        {
+          "id": "b",
+          "text": "They share one power supply and one cooling system",
+          "explanation": "Zones do not share power or cooling. This is what keeps them independent."
+        },
+        {
+          "id": "c",
+          "text": "They are always in the same building, on separate floors",
+          "explanation": "Zones are separate facilities, many kilometers apart."
+        },
+        {
+          "id": "d",
+          "text": "They deliver cached content to users in every country",
+          "explanation": "This is the task of edge locations."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Close enough for fast copies, but far enough to fail separately."
+    },
+    {
+      "id": "Q-3.2.1-05",
+      "objectiveIds": [
+        "3.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/points-of-presence.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/regions.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A museum stores its images in one S3 bucket in the Singapore Region and uses Amazon CloudFront. A visitor in Kenya opens the page for the first time. Which path does an image take that no cache has yet?",
+      "options": [
+        {
+          "id": "a",
+          "text": "From the bucket in Singapore to an edge location, then to the visitor",
+          "explanation": "The edge location has no copy yet, so CloudFront gets the image from the source and then keeps it for later visitors."
+        },
+        {
+          "id": "b",
+          "text": "From a copy of the bucket, which AWS makes in each Region by default",
+          "explanation": "AWS does not copy a bucket to other Regions by default. The customer has to set this up."
+        },
+        {
+          "id": "c",
+          "text": "From another Availability Zone in Kenya that also stores the bucket",
+          "explanation": "The bucket is in Singapore, and its data stays in that Region."
+        },
+        {
+          "id": "d",
+          "text": "From the bucket to the visitor directly, because CloudFront is skipped",
+          "explanation": "The request goes to an edge location first. CloudFront then fetches the missing image."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"For the first time\" means that the cache is empty."
+    },
+    {
+      "id": "Q-3.2.2-01",
+      "objectiveIds": [
+        "3.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Why can one Availability Zone continue when another zone in the same Region loses power?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The zones have independent power and cooling",
+          "explanation": "Zones do not share common points of failure such as generators and cooling equipment."
+        },
+        {
+          "id": "b",
+          "text": "The zones are in two different countries",
+          "explanation": "All zones of a Region are within 100 km of each other. The reason is their separate infrastructure."
+        },
+        {
+          "id": "c",
+          "text": "The zones share a single backup generator",
+          "explanation": "One shared generator would be a single point of failure. AWS avoids this."
+        },
+        {
+          "id": "d",
+          "text": "The zones are each reserved for one customer only",
+          "explanation": "Many customers use the same zone. This has nothing to do with power."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Ask what the zones do NOT have in common."
+    },
+    {
+      "id": "Q-3.2.2-02",
+      "objectiveIds": [
+        "3.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html",
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A theater sells tickets on a website that runs on one EC2 instance. The director wants the site to stay online when a zone fails. Which TWO steps are needed MOST? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Run instances in at least two Availability Zones",
+          "explanation": "A copy in a second zone can continue when the first zone fails."
+        },
+        {
+          "id": "b",
+          "text": "Send the traffic through a load balancer",
+          "explanation": "It checks the instances and sends visitors only to those that work."
+        },
+        {
+          "id": "c",
+          "text": "Move the instance to a larger instance type",
+          "explanation": "There is still only one instance, in one zone."
+        },
+        {
+          "id": "d",
+          "text": "Start a second instance in the same zone",
+          "explanation": "Both instances depend on the same zone."
+        },
+        {
+          "id": "e",
+          "text": "Store the ticket images in a second folder",
+          "explanation": "This does not keep the website running when the zone fails."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "You need a second place to run, and something that leads the visitors there."
+    },
+    {
+      "id": "Q-3.2.2-03",
+      "objectiveIds": [
+        "3.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/business-continuity-plan-bcp.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html",
+        "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A regional newspaper has readers in one province only. Its website must survive the failure of a data center. The budget is small, and no rule asks for a second country. Which design BEST meets the requirement?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Two Availability Zones in the nearest Region",
+          "explanation": "This survives the loss of a data center or a zone, close to the readers and without the cost of a second Region."
+        },
+        {
+          "id": "b",
+          "text": "One Availability Zone in two different Regions",
+          "explanation": "It survives the failure too, but it costs more and is harder to manage. Nothing in the text needs a second Region."
+        },
+        {
+          "id": "c",
+          "text": "Two instances in one zone of the nearest Region",
+          "explanation": "A problem that stops the zone also stops both instances."
+        },
+        {
+          "id": "d",
+          "text": "One very large instance in the nearest Region",
+          "explanation": "A single instance is a single point of failure, whatever its size."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Survive the failure of a data center\" and \"small budget\" point to the smallest design that works."
+    },
+    {
+      "id": "Q-3.2.2-04",
+      "objectiveIds": [
+        "3.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A payroll database in zone A keeps a second copy in zone B. Every payment must be in both copies before it is confirmed. Which fact about Availability Zones makes this practical?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fast, low-latency links connect the zones of a Region",
+          "explanation": "The network between zones is quick enough to save each change in both places."
+        },
+        {
+          "id": "b",
+          "text": "Each zone has a copy of all data of the customer",
+          "explanation": "AWS does not copy your data to every zone by itself. Here, the database makes the copy."
+        },
+        {
+          "id": "c",
+          "text": "All zones use one shared storage system in the middle",
+          "explanation": "Shared equipment would be a common point of failure."
+        },
+        {
+          "id": "d",
+          "text": "The zones are located in the same data center building",
+          "explanation": "Zones are separate facilities, many kilometers apart."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Before it is confirmed\" means that the copy must be made very quickly."
+    },
+    {
+      "id": "Q-3.2.2-05",
+      "objectiveIds": [
+        "3.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/high-availability-is-not-disaster-recovery.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "An architect compares two designs. Design 1 uses three zones in one Region. Design 2 uses two Regions with three zones each. Which event does ONLY design 2 survive?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A problem that makes the whole Region unusable",
+          "explanation": "Design 1 has all its copies in one Region. Design 2 can continue in the other one."
+        },
+        {
+          "id": "b",
+          "text": "A power failure in one of the Availability Zones",
+          "explanation": "Both designs survive this, because other zones continue."
+        },
+        {
+          "id": "c",
+          "text": "A hardware defect in one of the EC2 instances",
+          "explanation": "Both designs have more instances in other zones."
+        },
+        {
+          "id": "d",
+          "text": "A cooling failure in one of the data centers",
+          "explanation": "This affects one zone at most. Both designs have others."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Find the only event that is larger than a zone."
+    },
+    {
+      "id": "Q-3.2.3-01",
+      "objectiveIds": [
+        "3.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/business-continuity-plan-bcp.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "What does the Recovery Time Objective (RTO) describe?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The longest acceptable time until the service works again",
+          "explanation": "RTO is the acceptable delay between the interruption and the return of the service."
+        },
+        {
+          "id": "b",
+          "text": "The largest acceptable amount of recent data that is lost",
+          "explanation": "This is the Recovery Point Objective (RPO)."
+        },
+        {
+          "id": "c",
+          "text": "The number of Regions that a company must use by law",
+          "explanation": "No recovery objective defines a number of Regions."
+        },
+        {
+          "id": "d",
+          "text": "The time that AWS Support needs to answer a new case",
+          "explanation": "Response times belong to the AWS Support plans."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The T stands for Time, and the question is how long users wait."
+    },
+    {
+      "id": "Q-3.2.3-02",
+      "objectiveIds": [
+        "3.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html",
+        "https://aws.amazon.com/blogs/architecture/what-to-consider-when-selecting-a-region-for-your-workloads/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A chess platform in Ireland has 50,000 new players in Australia. Each move takes too long for them, because every move needs a new answer from the server. The players in Ireland are happy. What should the platform do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Also run the application in a Region in Australia",
+          "explanation": "The servers are then close to the new players, so each answer arrives faster."
+        },
+        {
+          "id": "b",
+          "text": "Add two more Availability Zones in Ireland",
+          "explanation": "Zones in Ireland are as far from Australia as before."
+        },
+        {
+          "id": "c",
+          "text": "Move all servers from Ireland to Australia",
+          "explanation": "Then the players in Ireland have the slow connection."
+        },
+        {
+          "id": "d",
+          "text": "Create a daily backup of the games in an Australian Region",
+          "explanation": "A backup stores data. It does not answer the moves of the players."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Two groups of users, far apart, and both need fast answers from the application."
+    },
+    {
+      "id": "Q-3.2.3-03",
+      "objectiveIds": [
+        "3.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/business-continuity-plan-bcp.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A bus company has a planning tool that is used once a week. After a disaster in the Region, it may be offline for two days. The company wants a recovery plan in a second Region at the LOWEST cost. Which strategy fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Backup and restore",
+          "explanation": "Copies in the second Region are cheap, and two days are enough to rebuild the tool."
+        },
+        {
+          "id": "b",
+          "text": "Warm standby",
+          "explanation": "A small copy runs all the time. This costs more than the company needs to spend."
+        },
+        {
+          "id": "c",
+          "text": "Pilot light",
+          "explanation": "The core parts are kept ready for a faster recovery, which the company did not ask for."
+        },
+        {
+          "id": "d",
+          "text": "Multi-site active/active",
+          "explanation": "It recovers almost at once, but it is the most expensive strategy."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Two days\" is a long acceptable downtime, so the cheapest strategy is good enough."
+    },
+    {
+      "id": "Q-3.2.3-04",
+      "objectiveIds": [
+        "3.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/business-continuity-plan-bcp.html",
+        "https://aws.amazon.com/compliance/data-privacy-faq/",
+        "https://aws.amazon.com/blogs/architecture/what-to-consider-when-selecting-a-region-for-your-workloads/",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "An online bank is allowed to store data anywhere in the European Union. It has two worries: a disaster could make its Region unusable, and slow answers for its many customers in Spain, far from its Region in Sweden. Which TWO actions solve these worries? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep a recovery copy of the workload in a second EU Region",
+          "explanation": "If the Region in Sweden is unusable, the bank can continue in another one."
+        },
+        {
+          "id": "b",
+          "text": "Serve the customers in Spain from the Region in Spain",
+          "explanation": "A shorter distance gives lower latency, and Spain is in the European Union."
+        },
+        {
+          "id": "c",
+          "text": "Add a third Availability Zone to the Region in Sweden",
+          "explanation": "All zones are in the same Region. It solves neither worry."
+        },
+        {
+          "id": "d",
+          "text": "Keep a recovery copy of the workload in a US Region",
+          "explanation": "This helps after a disaster, but the data would leave the European Union."
+        },
+        {
+          "id": "e",
+          "text": "Use larger EC2 instances in the Region in Sweden",
+          "explanation": "Larger instances do not shorten the distance and do not survive the loss of the Region."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Match one action to each worry, and check the rule about the European Union."
+    },
+    {
+      "id": "Q-3.2.3-05",
+      "objectiveIds": [
+        "3.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/high-availability-is-not-disaster-recovery.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/regions.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "Two teams describe their goals. Team 1: \"Our site must stay online when a data center fails.\" Team 2: \"Our site must return within an hour when a Region fails.\" Which solution fits each team with the LEAST effort?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Team 1: several zones. Team 2: a second Region.",
+          "explanation": "Zones protect against the loss of a data center. Only another Region helps when a full Region fails."
+        },
+        {
+          "id": "b",
+          "text": "Team 1: a second Region. Team 2: several zones.",
+          "explanation": "This is the wrong way round. All zones of a Region are affected when the Region fails."
+        },
+        {
+          "id": "c",
+          "text": "Team 1: an edge location. Team 2: several zones.",
+          "explanation": "Edge locations deliver content. They do not replace failed servers or Regions."
+        },
+        {
+          "id": "d",
+          "text": "Team 1: several zones. Team 2: a larger instance.",
+          "explanation": "A larger instance runs in the same Region and fails together with it."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Match the size of the solution to the size of the failure."
+    },
+    {
+      "id": "Q-3.2.4-01",
+      "objectiveIds": [
+        "3.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which TWO are benefits of delivering content from edge locations? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Users get files with a shorter delay.",
+          "explanation": "The files come from a place near the user."
+        },
+        {
+          "id": "b",
+          "text": "The origin has to answer fewer requests.",
+          "explanation": "Requests that are answered from the cache do not reach the origin."
+        },
+        {
+          "id": "c",
+          "text": "The content is translated for each user.",
+          "explanation": "CloudFront delivers content. Amazon Translate is the service for translation."
+        },
+        {
+          "id": "d",
+          "text": "The database is moved out of the Region.",
+          "explanation": "The database stays where it is. Edge locations hold copies of content."
+        },
+        {
+          "id": "e",
+          "text": "The source files no longer need a home.",
+          "explanation": "The original must still be stored at the origin."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Think of both sides: the person who waits, and the server that answers."
+    },
+    {
+      "id": "Q-3.2.4-02",
+      "objectiveIds": [
+        "3.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A band publishes a new music video through Amazon CloudFront. The first fan in Oslo waits a moment. A minute later, a hundred more fans in Oslo watch it with no delay. What is the reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The first request put a copy in the edge location near Oslo",
+          "explanation": "CloudFront fetched the video from the origin once and then answered from its cache."
+        },
+        {
+          "id": "b",
+          "text": "CloudFront created a new Region in Oslo for the second fan",
+          "explanation": "CloudFront uses existing edge locations. It does not create Regions."
+        },
+        {
+          "id": "c",
+          "text": "The origin server became faster after the first request",
+          "explanation": "The origin did not change. The later requests did not even reach it."
+        },
+        {
+          "id": "d",
+          "text": "The later fans got a smaller version of the same video",
+          "explanation": "Nothing in the text says that the quality changed. The copy was simply closer."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Compare the first request with the later ones in the same city."
+    },
+    {
+      "id": "Q-3.2.4-03",
+      "objectiveIds": [
+        "3.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/IntroductionUseCases.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/points-of-presence.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A software company offers a 2 GB installer on its website. On release day, thousands of people on five continents download the same file. The web server in Frankfurt almost stops. Which AWS service should the company put in front of it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon CloudFront",
+          "explanation": "The file is the same for everybody, so edge locations can keep it and take the load from the server."
+        },
+        {
+          "id": "b",
+          "text": "AWS Global Accelerator",
+          "explanation": "It improves the path, but each download would still come from the server in Frankfurt."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Route 53",
+          "explanation": "It answers DNS questions. It does not store or deliver the file."
+        },
+        {
+          "id": "d",
+          "text": "AWS Direct Connect",
+          "explanation": "It connects the network of a company to AWS. The people who download use the internet."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"The same file\" and \"five continents\" are signs for caching at the edge."
+    },
+    {
+      "id": "Q-3.2.4-04",
+      "objectiveIds": [
+        "3.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html",
+        "https://aws.amazon.com/blogs/architecture/what-to-consider-when-selecting-a-region-for-your-workloads/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A bank in Chile opens a branch business in Poland. The Polish customers use an application that calculates a personal loan with a new result for each request, and the data must be stored in the European Union. An engineer suggests that edge locations are enough. What is the BEST answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No. The application and its data need a Region in the EU.",
+          "explanation": "Edge locations deliver content. Storing the data in the EU and calculating near the customers needs a Region there."
+        },
+        {
+          "id": "b",
+          "text": "Yes. Edge locations store the database of the application.",
+          "explanation": "Edge locations keep copies of content. The database stays in a Region."
+        },
+        {
+          "id": "c",
+          "text": "Yes. Each edge location is a full Region with three zones.",
+          "explanation": "An edge location is a small separate site. It has no Availability Zones."
+        },
+        {
+          "id": "d",
+          "text": "No. The application needs more zones in the Region in Chile.",
+          "explanation": "More zones in Chile help availability, but the data would not be in the EU."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"New result for each request\" and \"must be stored in the EU\" are more than a cache can do."
+    },
+    {
+      "id": "Q-3.2.4-05",
+      "objectiveIds": [
+        "3.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+        "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html",
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "Three AWS services use the edge network. Which description is matched with the correct service?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon CloudFront: caches content close to users",
+          "explanation": "CloudFront is the content delivery network of AWS."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Route 53: caches videos close to users",
+          "explanation": "Route 53 is a DNS service. It leads names to addresses."
+        },
+        {
+          "id": "c",
+          "text": "AWS Global Accelerator: registers domain names",
+          "explanation": "Domain registration is a function of Route 53."
+        },
+        {
+          "id": "d",
+          "text": "Amazon CloudFront: gives two fixed IP addresses",
+          "explanation": "Static IP addresses as an entry point are a feature of Global Accelerator."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Connect \"cache\", \"DNS\" and \"static IP addresses\" to one service each."
+    }
+  ]
 }

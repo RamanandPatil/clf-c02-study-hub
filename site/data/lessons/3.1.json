@@ -262,7 +262,7 @@
             },
             {
               "id": "b",
-              "text": "Use the console after each measurement",
+              "text": "Use the AWS Management Console after each measurement",
               "explanation": "A person would have to upload each report by hand. The application must do it."
             },
             {
@@ -588,7 +588,7 @@
             },
             {
               "id": "b",
-              "text": "Write a template and store it in version control first",
+              "text": "Write a template and store it in a version control system first",
               "explanation": "A template is useful when a setup is repeated. For a 20-minute look, it is more work than the task."
             },
             {
