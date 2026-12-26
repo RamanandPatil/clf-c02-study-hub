@@ -40,6 +40,10 @@ export function siteDifferences({ guide, domains, inScope }, { syllabus, objecti
     const known = objectiveMap[task.id]?.length ?? 0;
     if (known !== task.objectives.length) found.push(`task ${task.id} has ${count(task.objectives.length, 'point')}, the map has ${known}`);
   }
+  const onAws = new Set(tasksOf(domains).map((task) => task.id));
+  domains.forEach((text, index) => {
+    if (text !== undefined) found.push(...(syllabus.domains[index]?.tasks ?? []).filter((task) => !onAws.has(task.id)).map((task) => `task ${task.id} is gone`));
+  });
   if (inScope !== undefined) {
     const [aws, site] = [parseLists(inScope).map((item) => item.name), syllabus.inScopeServices.map((service) => service.name)];
     found.push(...aws.filter((name) => !site.includes(name)).map((name) => `${name} is new in the in-scope list`));

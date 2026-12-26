@@ -1,6 +1,6 @@
 // The points of the sample domain pages, in our own words. The number of points under
 // "Knowledge of" and "Skills in" is the same as in version 1.3 of the AWS guide.
-// When AWS adds or removes a point, change this list and monitor/objective-map.json.
+// sample-map.json gives each point its objective. Change both files together.
 
 /** { task: { title, knowledge: [text], skills: [text] } } */
 export const samplePoints = {

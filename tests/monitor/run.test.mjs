@@ -37,7 +37,7 @@ async function setup(t) {
   t.after(() => rm(root, { recursive: true }));
   await cp(join(REPO, 'site/data'), join(root, 'site/data'), { recursive: true });
   await cp(join(REPO, 'monitor/sources.json'), join(root, 'monitor/sources.json'));
-  await cp(join(REPO, 'monitor/objective-map.json'), join(root, 'monitor/objective-map.json'));
+  await cp(join(REPO, 'tests/monitor/sample-map.json'), join(root, 'monitor/objective-map.json'));
   // Start from a clean state, whatever the real monitor saved in the repo.
   const put = (name, value) => writeFile(join(root, 'site/data', name), JSON.stringify({ schemaVersion: 1, ...value }));
   await put('monitor-status.json', { guideVersion: '1.3', guidePublished: '2026-10-29', lastRun: null, lastSuccess: null, sources: [] });
@@ -198,6 +198,16 @@ test('a first snapshot that differs from the site is reported, because it opens 
   change(world, 'cloud-practitioner-02-domain1', '+ What AWS offers a company\n', '+ What AWS offers a company\n+ Teapots\n');
   const { report } = await world.run();
   for (const text of ['different from the site', 'domain 1 has 26%, the site has 24%', 'Amazon Teapot is new', 'Amazon Athena is gone', 'task 1.1 has 4 points, the map has 3']) assert.ok(report.includes(text), text);
+});
+
+test('a task that is missing on AWS is reported, but not when its page could not be read', async (t) => {
+  const world = await setup(t);
+  const name = url('cloud-practitioner-02-domain3');
+  const full = world.pages[name];
+  world.pages[name] = full.slice(0, full.indexOf('## Task Statement 3.8'));
+  assert.match((await world.run({ dryRun: true })).report, /task 3\.8 is gone/);
+  world.pages[name] = '';
+  assert.doesNotMatch((await world.run({ dryRun: true })).report, /is gone/);
 });
 
 test('a second change is added to the open issue as a comment', async (t) => {

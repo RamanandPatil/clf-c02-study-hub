@@ -14,7 +14,14 @@ Status: built and tested on 26 December 2026. Not yet run on GitHub: the first r
 - New sample pages in our own words, in `tests/monitor/pages.mjs` and `tests/monitor/sample-points.mjs`.
 - `monitor/objective-map.json` compared point by point with the 4 live domain pages and the `K` and `S` codes in the spec: no mistakes.
 
+## Found in the review before the merge, and fixed
+
+- Deploy runs the tests, and some tests read the real map. After a change by AWS, the monitor saves a new map, those tests would fail, and the site would never show the change. The tests now use their own copy, `tests/monitor/sample-map.json`, and the test of the real map accepts a change that waits for `check-updates`.
+- The run report did not name a task that is missing on AWS. Now it does.
+
 ## Tested
+
+- A full copy of the repo after simulated runs: the first run, and a run with a new version, a point added and one removed, a task added and one removed, and a service replaced. Tests, validation and browser check pass after both.
 
 - All 12 source URLs opened from the cloud session. The dry run on the live pages read 4 weightings, 19 tasks with 135 points, and 111 in-scope services, and changed no file.
 - Copies of the live pages with one edit each: new version, 3rd point of task 1.4 (gives 1.4.1), CLF-C03, weighting, exam format, new service, new topic. Each got the right level.
@@ -23,10 +30,7 @@ Status: built and tested on 26 December 2026. Not yet run on GitHub: the first r
 
 ## The map does not always repair itself
 
-`monitor/objective-map.json` gives each AWS point its objective ID, in page order. When AWS adds a point to a task where several points share an objective, the map gets `null` for it. Adding the objective to the syllabus is not enough. During `check-updates`:
-
-1. Put the right ID in the place of `null`. The run report says which task and point.
-2. Update `tests/monitor/sample-points.mjs`, so it has the same number of points as AWS.
+`monitor/objective-map.json` gives each AWS point its objective ID, in page order. When AWS adds a point to a task where several points share an objective, the map gets `null` for it. Adding the objective to the syllabus is not enough. During `check-updates`, put the right ID in the place of `null`. The run report says which task and point.
 
 ## Decisions
 
@@ -35,7 +39,7 @@ Status: built and tested on 26 December 2026. Not yet run on GitHub: the first r
 
 ## Requests
 
-- `CLAUDE.md` (shared file, so not changed here). The spec asks for this note there. Text to add under "Content": "`monitor/objective-map.json` does not repair itself when AWS adds a point. During `check-updates`, replace each `null` with the right objective ID, and update `tests/monitor/sample-points.mjs`."
+- `CLAUDE.md` (shared file, so not changed here). The spec asks for this note there. Text to add under "Content": "`monitor/objective-map.json` does not repair itself when AWS adds a point. During `check-updates`, replace each `null` with the right objective ID."
 
 ## Facts not verified
 
