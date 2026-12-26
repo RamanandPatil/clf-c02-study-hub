@@ -14,7 +14,7 @@ Question mix: 20 recall, 32 scenario, 13 comparison. 52 multiple choice, 13 mult
 ## Checks
 
 - All 65 practice questions and 39 lesson check questions were solved again with shuffled options and hidden answers: 0 mismatches. The same author wrote and solved them, so the audit by another thread is still needed.
-- After that, weak wrong options in 9 questions were replaced. The correct answers did not change.
+- After that, weak wrong options in 9 questions were replaced. The correct answers did not change. These edits were read again with the answers visible, not solved blind.
 
 ## Facts marked needs-review
 
