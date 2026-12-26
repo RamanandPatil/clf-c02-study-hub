@@ -1,5 +1,295 @@
 {
   "schemaVersion": 1,
   "complete": false,
-  "items": []
+  "items": [
+    {
+      "id": "S-elastic-load-balancing",
+      "objectiveIds": [
+        "3.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Elastic Load Balancing",
+      "category": "Networking and Content Delivery",
+      "listStatus": "legacy-or-unlisted",
+      "purpose": "Spreads incoming traffic over healthy targets, such as EC2 instances and containers. It is not in the service list, but the exam guide asks for the purpose of load balancers.",
+      "whenToUse": [
+        "More than one server answers the same users, in one or more Availability Zones.",
+        "Users should not notice when one server fails. Health checks stop traffic to it."
+      ],
+      "whenNotToUse": [
+        "The number of servers must change with demand. That is Auto Scaling, and both work together.",
+        "Users must reach the right Region by name. Use Amazon Route 53."
+      ],
+      "similar": [
+        "S-auto-scaling",
+        "S-route-53",
+        "S-global-accelerator"
+      ],
+      "clues": [
+        "\"distribute incoming traffic\"",
+        "\"health checks\"",
+        "\"across multiple targets\""
+      ]
+    },
+    {
+      "id": "S-transform",
+      "objectiveIds": [
+        "1.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/transform/latest/userguide/what-is-service.html",
+        "https://docs.aws.amazon.com/migrationhub/latest/ug/migrationhub-availability-change.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Transform",
+      "category": "Migration and Transfer",
+      "listStatus": "legacy-or-unlisted",
+      "purpose": "AI agents that help to discover, plan, migrate and modernize servers and applications. AWS recommends it as the replacement for Migration Hub and Application Discovery Service.",
+      "whenToUse": [
+        "A real migration that starts today, for example from VMware or a mainframe."
+      ],
+      "whenNotToUse": [
+        "An exam question describes one place to track migrations. The exam guide still names AWS Migration Hub.",
+        "You move only a database. Use AWS DMS."
+      ],
+      "similar": [
+        "S-migration-hub",
+        "S-application-discovery-service",
+        "S-application-migration-service"
+      ],
+      "clues": [
+        "\"agentic AI for migration\"",
+        "\"modernize mainframe or .NET\""
+      ]
+    },
+    {
+      "id": "S-datasync",
+      "objectiveIds": [
+        "3.6.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS DataSync",
+      "category": "Migration and Transfer",
+      "listStatus": "legacy-or-unlisted",
+      "purpose": "Copies files and objects quickly over the network to, from and between AWS storage services.",
+      "whenToUse": [
+        "You move or copy file data from your data center to Amazon S3, Amazon EFS or Amazon FSx."
+      ],
+      "whenNotToUse": [
+        "On-premises applications must keep working with cloud storage every day. Use AWS Storage Gateway.",
+        "You move a database. Use AWS DMS."
+      ],
+      "similar": [
+        "S-storage-gateway",
+        "S-transfer-family",
+        "S-snow-family"
+      ],
+      "clues": [
+        "\"online data transfer\"",
+        "\"copy files to AWS storage\""
+      ]
+    },
+    {
+      "id": "S-transfer-family",
+      "objectiveIds": [
+        "3.6.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html",
+        "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-out-of-scope-services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Transfer Family",
+      "category": "Migration and Transfer",
+      "listStatus": "legacy-or-unlisted",
+      "purpose": "Managed file transfer into and out of Amazon S3 and Amazon EFS with protocols such as SFTP and FTPS. AWS lists it as out of scope for this exam.",
+      "whenToUse": [
+        "Business partners send you files by SFTP and cannot change their tools."
+      ],
+      "whenNotToUse": [
+        "You copy large amounts of your own data to AWS. Use AWS DataSync."
+      ],
+      "similar": [
+        "S-datasync",
+        "S-s3"
+      ],
+      "clues": [
+        "\"SFTP\"",
+        "\"FTPS\"",
+        "\"exchange files with partners\""
+      ]
+    },
+    {
+      "id": "S-snow-family",
+      "objectiveIds": [
+        "3.6.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html",
+        "https://docs.aws.amazon.com/snowball/latest/developer-guide/snowball-edge-availability-change.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Snow Family",
+      "category": "Migration and Transfer",
+      "listStatus": "legacy-or-unlisted",
+      "purpose": "Rugged devices that carried data to AWS by post: Snowball Edge, Snowblade and Snowmobile. AWS takes no new customers and lists all three as shut down.",
+      "whenToUse": [
+        "Never for new work. It is here because older courses teach it a lot, and you should recognise the name."
+      ],
+      "whenNotToUse": [
+        "You need to move data today. AWS points to AWS DataSync for online transfer and AWS Data Transfer Terminal for physical transfer.",
+        "You need AWS computing on your own site. AWS points to AWS Outposts."
+      ],
+      "similar": [
+        "S-datasync",
+        "S-outposts"
+      ],
+      "clues": [
+        "\"petabytes with a slow internet connection\"",
+        "\"ship a physical device\""
+      ]
+    },
+    {
+      "id": "S-codedeploy",
+      "objectiveIds": [
+        "3.8.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/codedeploy/latest/userguide/welcome.html",
+        "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-out-of-scope-services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS CodeDeploy",
+      "category": "Developer Tools",
+      "listStatus": "legacy-or-unlisted",
+      "purpose": "Automates the deployment of an application to EC2 instances, on-premises servers, Lambda or ECS. The service is current, but AWS lists it as out of scope for this exam.",
+      "whenToUse": [
+        "You must install a new version on many servers without downtime."
+      ],
+      "whenNotToUse": [
+        "You need to compile and test code. Use AWS CodeBuild.",
+        "You need to connect all steps of a release. Use AWS CodePipeline."
+      ],
+      "similar": [
+        "S-codebuild",
+        "S-codepipeline",
+        "S-elastic-beanstalk"
+      ],
+      "clues": [
+        "\"automate application deployments\""
+      ]
+    },
+    {
+      "id": "S-codecommit",
+      "objectiveIds": [
+        "3.8.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/codecommit/latest/userguide/welcome.html",
+        "https://aws.amazon.com/blogs/devops/aws-codecommit-returns-to-general-availability/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS CodeCommit",
+      "category": "Developer Tools",
+      "listStatus": "legacy-or-unlisted",
+      "purpose": "Private Git repositories, hosted by AWS. AWS stepped back from it in July 2024 and returned it to full availability in November 2025, so notes that call it closed are out of date.",
+      "whenToUse": [
+        "You want to keep source code in a private Git repository inside AWS."
+      ],
+      "whenNotToUse": [
+        "You need to build or release the code. Use AWS CodeBuild or AWS CodePipeline."
+      ],
+      "similar": [
+        "S-codebuild",
+        "S-codepipeline",
+        "S-codedeploy"
+      ],
+      "clues": [
+        "\"private Git repositories\"",
+        "\"version control\""
+      ]
+    },
+    {
+      "id": "S-opsworks",
+      "objectiveIds": [
+        "3.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS OpsWorks",
+      "category": "Management and Governance",
+      "listStatus": "legacy-or-unlisted",
+      "purpose": "Managed servers with the tools Chef and Puppet. AWS shut it down on 1 May 2024.",
+      "whenToUse": [
+        "Never for new work: the service no longer exists. Know the name only to rule it out."
+      ],
+      "whenNotToUse": [
+        "You want infrastructure as code. Use AWS CloudFormation.",
+        "You want to operate and patch many servers. Use AWS Systems Manager."
+      ],
+      "similar": [
+        "S-cloudformation",
+        "S-systems-manager"
+      ],
+      "clues": [
+        "\"Chef\"",
+        "\"Puppet\""
+      ]
+    },
+    {
+      "id": "S-cloudshell",
+      "objectiveIds": [
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cloudshell/latest/userguide/welcome.html",
+        "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-out-of-scope-services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS CloudShell",
+      "category": "Developer Tools",
+      "listStatus": "legacy-or-unlisted",
+      "purpose": "A command line in the browser, already signed in with your console identity. AWS lists it as out of scope for this exam.",
+      "whenToUse": [
+        "You want to run AWS CLI commands without installing anything."
+      ],
+      "whenNotToUse": [
+        "You run scripts on your own computer or server. Install the AWS CLI."
+      ],
+      "similar": [
+        "S-cli",
+        "S-management-console"
+      ],
+      "clues": [
+        "\"browser-based shell\"",
+        "\"pre-authenticated\""
+      ]
+    }
+  ]
 }
