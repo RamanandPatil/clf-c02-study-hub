@@ -426,13 +426,13 @@
         },
         {
           "id": "d",
-          "text": "Only the owner of the AWS account",
-          "explanation": "Questions are public and can be answered by others."
+          "text": "Only partners in the AWS Partner Network",
+          "explanation": "Partners take part, but they are not the only ones."
         },
         {
           "id": "e",
-          "text": "Nobody, because it is an archive without new answers",
-          "explanation": "It is active."
+          "text": "Only engineers of AWS Support, in private cases",
+          "explanation": "Private cases are in the AWS Support Center. re:Post is public."
         }
       ],
       "correct": [
@@ -946,13 +946,13 @@
         },
         {
           "id": "b",
-          "text": "Employee training",
-          "explanation": "Trusted Advisor checks resources, not people."
+          "text": "Compliance reports",
+          "explanation": "Reports of AWS are in AWS Artifact."
         },
         {
           "id": "c",
-          "text": "Tax consulting",
-          "explanation": "AWS does not do this in Trusted Advisor."
+          "text": "Support case history",
+          "explanation": "You find your cases in the AWS Support Center."
         },
         {
           "id": "d",
@@ -1443,8 +1443,8 @@
         },
         {
           "id": "e",
-          "text": "Their own AWS Region",
-          "explanation": "Regions are built and run by AWS."
+          "text": "The right to set the prices of AWS services",
+          "explanation": "AWS sets the prices of its services."
         }
       ],
       "correct": [
@@ -1692,8 +1692,8 @@
         },
         {
           "id": "c",
-          "text": "Paper books about AWS",
-          "explanation": "It is not a bookshop."
+          "text": "AWS Support plans for the own account",
+          "explanation": "You choose a support plan in the AWS Support Center."
         },
         {
           "id": "d",
@@ -1702,8 +1702,8 @@
         },
         {
           "id": "e",
-          "text": "Jobs at AWS",
-          "explanation": "Jobs are on another website."
+          "text": "Compliance reports of AWS",
+          "explanation": "AWS Artifact has these reports."
         }
       ],
       "correct": [

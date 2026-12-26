@@ -89,33 +89,33 @@
           "type": "multiple-choice",
           "style": "recall",
           "difficulty": "easy",
-          "stem": "Which statement describes an Availability Zone?",
+          "stem": "A manager wants to start an Amazon EC2 instance in a CloudFront edge location. Why is this not possible?",
           "options": [
             {
               "id": "a",
-              "text": "One or more separate data centers inside an AWS Region",
-              "explanation": "Each zone has its own power, cooling and network, so a problem in one zone does not stop the others."
+              "text": "EC2 instances run in Availability Zones, and edge locations deliver content",
+              "explanation": "You choose a Region and a zone for an instance. An edge location only serves users nearby."
             },
             {
               "id": "b",
-              "text": "A geographic area that contains several AWS Regions",
-              "explanation": "It is the other way round. A Region is the area, and it contains the zones."
+              "text": "Edge locations are only for customers with a paid AWS Support plan",
+              "explanation": "Support plans have nothing to do with edge locations."
             },
             {
               "id": "c",
-              "text": "A site where CloudFront keeps copies of web content",
-              "explanation": "This describes an edge location."
+              "text": "Edge locations have room for databases, but not for virtual servers",
+              "explanation": "Customers start neither databases nor EC2 instances there."
             },
             {
               "id": "d",
-              "text": "A rack of AWS hardware in the building of a customer",
-              "explanation": "This describes AWS Outposts."
+              "text": "EC2 instances need an edge location in each country of the company",
+              "explanation": "The instance does not need an edge location at all."
             }
           ],
           "correct": [
             "a"
           ],
-          "clue": "\"Data centers inside a Region\" is always the Availability Zone."
+          "clue": "Which place runs servers, and which place only passes content on?"
         },
         {
           "id": "CQ-region-az-edge-02",
@@ -721,33 +721,33 @@
           "type": "multiple-choice",
           "style": "recall",
           "difficulty": "easy",
-          "stem": "A project plan says \"lift and shift\" next to an application. Which migration strategy does it mean?",
+          "stem": "Which migration strategy changes the architecture of an application the MOST?",
           "options": [
             {
               "id": "a",
-              "text": "Rehost",
-              "explanation": "The application moves to AWS without changes."
+              "text": "Refactor",
+              "explanation": "The application is rebuilt to use cloud features, for example as microservices."
             },
             {
               "id": "b",
-              "text": "Refactor",
-              "explanation": "Refactoring changes the architecture. AWS also calls it re-architect."
+              "text": "Rehost",
+              "explanation": "The application moves as it is."
             },
             {
               "id": "c",
-              "text": "Repurchase",
-              "explanation": "This is \"drop and shop\": you replace the product."
+              "text": "Replatform",
+              "explanation": "A few parts change, for example the database becomes a managed one. The core stays the same."
             },
             {
               "id": "d",
-              "text": "Retain",
-              "explanation": "With retain, nothing moves."
+              "text": "Relocate",
+              "explanation": "The platform or resource moves to another place without changes to the application."
             }
           ],
           "correct": [
             "a"
           ],
-          "clue": "You lift the server and put it down again. Nothing is changed, so it is rehost."
+          "clue": "AWS also calls this strategy re-architect."
         },
         {
           "id": "CQ-migration-strategies-02",
@@ -763,33 +763,33 @@
           "type": "multiple-choice",
           "style": "scenario",
           "difficulty": "medium",
-          "stem": "A retailer moves its online shop to AWS. The code stays the same, but the team replaces the self-managed MySQL server with Amazon RDS for MySQL. Which strategy is this?",
+          "stem": "A company already runs an application on AWS. For legal reasons, it moves the servers to another AWS Region and changes nothing in the application. Which of the migration strategies describes this BEST?",
           "options": [
             {
               "id": "a",
-              "text": "Replatform",
-              "explanation": "One part becomes a managed service, and the core of the application stays the same."
+              "text": "Relocate",
+              "explanation": "It also covers moving resources to another VPC, Region or account without changes."
             },
             {
               "id": "b",
-              "text": "Rehost",
-              "explanation": "With rehost, the database would move as it is, on a server that the team manages."
+              "text": "Replatform",
+              "explanation": "No part of the application is improved during the move."
             },
             {
               "id": "c",
-              "text": "Refactor",
-              "explanation": "The architecture of the shop does not change."
+              "text": "Repurchase",
+              "explanation": "The company keeps its application. It does not buy another product."
             },
             {
               "id": "d",
-              "text": "Relocate",
-              "explanation": "Relocate moves a platform or resource without changing parts of the application."
+              "text": "Retain",
+              "explanation": "Retain means that nothing moves. Here the servers do move."
             }
           ],
           "correct": [
             "a"
           ],
-          "clue": "\"The code stays the same, but\" one component becomes managed. That small change is replatform."
+          "clue": "The same thing in a new location."
         },
         {
           "id": "CQ-migration-strategies-03",
@@ -1047,7 +1047,7 @@
         "https://aws.amazon.com/compliance/shared-responsibility-model/",
         "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html",
         "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html",
-        "https://aws.amazon.com/compliance/data-center/controls/",
+        "https://aws.amazon.com/trust-center/data-center/our-controls/",
         "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
         "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html",
         "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"
@@ -1211,33 +1211,33 @@
           "type": "multiple-choice",
           "style": "comparison",
           "difficulty": "medium",
-          "stem": "What is the difference between a shared control and an inherited control?",
+          "stem": "Which answer names a shared control FIRST and an inherited control SECOND?",
           "options": [
             {
               "id": "a",
-              "text": "With a shared control both sides do their own part, and an inherited control comes fully from AWS",
-              "explanation": "Patch management is shared. The physical controls of a data center are inherited."
+              "text": "Configuration management, and protection of the data center building",
+              "explanation": "Both sides configure their own systems. The building is the work of AWS alone."
             },
             {
               "id": "b",
-              "text": "With a shared control AWS does all the work, and an inherited control is done by the customer alone",
-              "explanation": "A shared control always has a customer part, and an inherited one has none."
+              "text": "Protection of the data center building, and configuration management",
+              "explanation": "The order is reversed."
             },
             {
               "id": "c",
-              "text": "A shared control applies only to Amazon EC2, and an inherited control only to serverless services",
-              "explanation": "Both kinds exist for all services."
+              "text": "Patch management, and training of the employees",
+              "explanation": "Both are shared controls. Each side does its own part."
             },
             {
               "id": "d",
-              "text": "A shared control costs an additional fee, and an inherited control is part of AWS Support",
-              "explanation": "The shared responsibility model has nothing to do with prices or support plans."
+              "text": "Fire protection in the data center, and guards at its doors",
+              "explanation": "Both are physical controls, and customers inherit them from AWS."
             }
           ],
           "correct": [
             "a"
           ],
-          "clue": "You inherit something without doing anything for it. A shared task needs your half."
+          "clue": "Shared: you also have work. Inherited: you have none."
         }
       ]
     },
@@ -1506,33 +1506,33 @@
           "type": "multiple-choice",
           "style": "recall",
           "difficulty": "easy",
-          "stem": "Which IAM element defines the actions that an identity is allowed to perform?",
+          "stem": "Which identities can be members of an IAM group?",
           "options": [
             {
               "id": "a",
-              "text": "A policy",
-              "explanation": "It lists allowed or denied actions, resources and conditions."
+              "text": "IAM users only",
+              "explanation": "A group is a collection of users. They all get the policies of the group."
             },
             {
               "id": "b",
-              "text": "A group",
-              "explanation": "A group collects users. It passes on the permissions of the policies that are attached to it."
+              "text": "IAM users and IAM roles",
+              "explanation": "A role cannot be in a group. It is assumed when it is needed."
             },
             {
               "id": "c",
-              "text": "A password",
-              "explanation": "A password proves who a user is. It says nothing about permissions."
+              "text": "IAM users and other IAM groups",
+              "explanation": "A group cannot contain another group."
             },
             {
               "id": "d",
-              "text": "An MFA device",
-              "explanation": "This is a second proof at sign-in, not a permission."
+              "text": "IAM roles and EC2 instances",
+              "explanation": "An instance gets its permissions from a role, not from a group."
             }
           ],
           "correct": [
             "a"
           ],
-          "clue": "Identities are \"who\". The policy is \"what\"."
+          "clue": "Think of a department: it has people in it."
         },
         {
           "id": "CQ-iam-identities-02",
@@ -1541,40 +1541,41 @@
           ],
           "status": "verified",
           "sourceUrls": [
-            "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"
+            "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_aws-accounts.html",
+            "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html"
           ],
           "lastVerified": "2026-12-26",
           "guideVersion": "1.3",
           "type": "multiple-choice",
           "style": "scenario",
           "difficulty": "easy",
-          "stem": "An application on an Amazon EC2 instance must read files from an S3 bucket. The security team forbids stored access keys. What should the company use?",
+          "stem": "An auditor of a partner company has a user in the AWS account of the partner. For two weeks, this person must read the logs in your account. What is the BEST way?",
           "options": [
             {
               "id": "a",
-              "text": "An IAM role that is attached to the instance",
-              "explanation": "The application gets temporary credentials from the role, and no key is stored."
+              "text": "A role in your account that the auditor can assume",
+              "explanation": "The auditor keeps the own user and gets temporary credentials for your account."
             },
             {
               "id": "b",
-              "text": "An IAM group that contains the instance",
-              "explanation": "Groups can contain IAM users only."
+              "text": "An IAM user in your account with keys that never expire",
+              "explanation": "These credentials stay valid until somebody deletes them."
             },
             {
               "id": "c",
-              "text": "An IAM user whose keys are in a file on the server",
-              "explanation": "These are stored long-term keys, which the rule forbids."
+              "text": "The password of your administrator for these two weeks",
+              "explanation": "Never share a sign-in. You could not see who did what."
             },
             {
               "id": "d",
-              "text": "The access keys of the root user",
-              "explanation": "The root user should have no access keys at all."
+              "text": "An IAM group in your account with the user of the partner",
+              "explanation": "A group can contain only users of its own account."
             }
           ],
           "correct": [
             "a"
           ],
-          "clue": "A service or application that needs access, without stored keys: always a role."
+          "clue": "A person from another account, for a short time."
         },
         {
           "id": "CQ-iam-identities-03",
@@ -1895,40 +1896,41 @@
           ],
           "status": "verified",
           "sourceUrls": [
-            "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html"
+            "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html",
+            "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-quotas.html"
           ],
           "lastVerified": "2026-12-26",
           "guideVersion": "1.3",
           "type": "multiple-choice",
           "style": "scenario",
           "difficulty": "easy",
-          "stem": "A start-up builds a mobile fitness app. Users should create an account in the app or sign in with their existing Google account. Which AWS service should the start-up use?",
+          "stem": "A start-up creates an IAM user for each customer of its mobile app. The app will soon have 50,000 customers. What is the BEST advice?",
           "options": [
             {
               "id": "a",
-              "text": "Amazon Cognito",
-              "explanation": "It adds sign-up and sign-in to apps, also with Google, Apple or Facebook."
+              "text": "Move the customers to an Amazon Cognito user pool",
+              "explanation": "Cognito is the user directory for apps and is made for very many users."
             },
             {
               "id": "b",
-              "text": "AWS IAM Identity Center",
-              "explanation": "It is for employees who need AWS accounts and business applications."
+              "text": "Keep the IAM users and put them into one IAM group",
+              "explanation": "IAM users are for people and programs that work in the account, and their number is limited."
             },
             {
               "id": "c",
-              "text": "AWS Directory Service",
-              "explanation": "It provides Microsoft Active Directory for workloads that need it."
+              "text": "Move the customers to AWS IAM Identity Center",
+              "explanation": "It is for employees who need AWS accounts and business applications."
             },
             {
               "id": "d",
-              "text": "AWS Identity and Access Management",
-              "explanation": "IAM users are for people and programs that work in an AWS account, not for app customers."
+              "text": "Create one IAM user and share it with all customers",
+              "explanation": "Then nobody can tell the customers apart, and one leak affects everybody."
             }
           ],
           "correct": [
             "a"
           ],
-          "clue": "The users are customers of an app. Customers start with C, like Cognito."
+          "clue": "Customers of an app do not work in your AWS account."
         },
         {
           "id": "CQ-identity-services-02",
@@ -2138,41 +2140,41 @@
           ],
           "status": "verified",
           "sourceUrls": [
-            "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html",
-            "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
+            "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
+            "https://docs.aws.amazon.com/vpc/latest/userguide/custom-network-acl.html"
           ],
           "lastVerified": "2026-12-26",
           "guideVersion": "1.3",
           "type": "multiple-choice",
           "style": "scenario",
           "difficulty": "medium",
-          "stem": "A company sees attacks from one IP address against all servers of a public subnet. The company wants to block this address for the whole subnet. What should it change?",
+          "stem": "An administrator creates a new custom network ACL, adds no rules and connects it to a subnet. Now nobody can reach the servers in it. The security groups did not change. Why?",
           "options": [
             {
               "id": "a",
-              "text": "Add a deny rule to the network ACL of the subnet",
-              "explanation": "The rule stops the address before the traffic reaches any server in the subnet."
+              "text": "A new custom network ACL denies all traffic until rules allow it",
+              "explanation": "Only the default network ACL of a VPC allows all traffic from the start."
             },
             {
               "id": "b",
-              "text": "Add a deny rule to the security group of each server",
-              "explanation": "Security groups have no deny rules."
+              "text": "A new custom network ACL deletes the security groups of the subnet",
+              "explanation": "The two firewalls work side by side. Neither deletes the other."
             },
             {
               "id": "c",
-              "text": "Remove the route table from the public subnet",
-              "explanation": "Routing decides the way of all traffic. It is not a filter for one address."
+              "text": "A new custom network ACL is active only after a restart of the servers",
+              "explanation": "It works at once for the subnet. No restart is needed."
             },
             {
               "id": "d",
-              "text": "Turn on VPC Flow Logs for the public subnet",
-              "explanation": "Flow logs record traffic. They block nothing."
+              "text": "A new custom network ACL allows traffic only from the same Region",
+              "explanation": "It has no such rule. Without rules of your own, everything is denied."
             }
           ],
           "correct": [
             "a"
           ],
-          "clue": "\"Block\" one address for a \"subnet\": two clues for the network ACL."
+          "clue": "Compare the default one of the VPC with one that you create."
         },
         {
           "id": "CQ-security-group-nacl-03",
@@ -2189,33 +2191,33 @@
           "type": "multiple-choice",
           "style": "scenario",
           "difficulty": "hard",
-          "stem": "An administrator allows incoming web traffic to an EC2 instance in its security group. There is no rule for the answers to these requests. The network ACL allows everything. What happens?",
+          "stem": "A custom network ACL allows incoming web requests to a subnet. It has no rule for outgoing traffic. The security group of the web server allows the requests. What happens to the answers of the server?",
           "options": [
             {
               "id": "a",
-              "text": "The answers leave the instance, because security groups are stateful",
-              "explanation": "A stateful firewall remembers the allowed request and lets its answer pass."
+              "text": "The network ACL blocks them, because it is stateless",
+              "explanation": "It does not remember the request. The answers need an outbound rule."
             },
             {
               "id": "b",
-              "text": "The answers are blocked, because every direction needs its own rule",
-              "explanation": "This is true for network ACLs, which are stateless. Here the network ACL allows everything."
+              "text": "They pass, because the security group is stateful",
+              "explanation": "The security group lets them out, but the traffic must also pass the network ACL."
             },
             {
               "id": "c",
-              "text": "The answers are blocked, until AWS Support opens the outbound port",
-              "explanation": "Customers control their own rules. AWS Support does not open ports."
+              "text": "They pass, because network ACLs check incoming traffic only",
+              "explanation": "Network ACLs have rules for both directions."
             },
             {
               "id": "d",
-              "text": "The answers leave the instance, because security groups check only one instance per hour",
-              "explanation": "Security groups check all traffic, all the time."
+              "text": "The security group blocks them, because it has no deny rules",
+              "explanation": "A security group lets answers to allowed requests out."
             }
           ],
           "correct": [
             "a"
           ],
-          "clue": "Stateful means that it remembers. The answer belongs to an allowed request."
+          "clue": "Two firewalls stand on the way out. Which one forgets?"
         }
       ]
     },
@@ -2304,33 +2306,33 @@
           "type": "multiple-choice",
           "style": "recall",
           "difficulty": "easy",
-          "stem": "Which AWS service uses machine learning to discover sensitive data in Amazon S3?",
+          "stem": "GuardDuty, Inspector and Macie are active in many accounts. Which AWS service shows their findings together in one place?",
           "options": [
             {
               "id": "a",
-              "text": "Amazon Macie",
-              "explanation": "It finds data such as names and card numbers in S3 buckets."
+              "text": "AWS Security Hub",
+              "explanation": "It collects the findings of several security services and accounts."
             },
             {
               "id": "b",
-              "text": "Amazon Inspector",
-              "explanation": "It looks for software flaws in workloads, not for sensitive data."
+              "text": "Amazon Detective",
+              "explanation": "It helps to study the cause of one finding in depth."
             },
             {
               "id": "c",
-              "text": "Amazon Detective",
-              "explanation": "It helps to investigate the cause of a security finding."
+              "text": "AWS Artifact",
+              "explanation": "It has compliance reports about AWS."
             },
             {
               "id": "d",
-              "text": "Amazon Comprehend",
-              "explanation": "It finds meaning in text for applications. The security service for S3 data is Macie."
+              "text": "Amazon Cognito",
+              "explanation": "It manages the sign-in of app users."
             }
           ],
           "correct": [
             "a"
           ],
-          "clue": "Sensitive data plus S3 is always Macie."
+          "clue": "A hub is the point where all lines meet."
         },
         {
           "id": "CQ-security-findings-02",
@@ -2495,40 +2497,41 @@
           ],
           "status": "verified",
           "sourceUrls": [
-            "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html"
+            "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-advanced-summary.html",
+            "https://aws.amazon.com/shield/"
           ],
           "lastVerified": "2026-12-26",
           "guideVersion": "1.3",
           "type": "multiple-choice",
           "style": "recall",
           "difficulty": "easy",
-          "stem": "Which DDoS protection does every AWS customer have automatically and at no additional charge?",
+          "stem": "What does a company get with AWS Shield Advanced that AWS Shield Standard does NOT include?",
           "options": [
             {
               "id": "a",
-              "text": "AWS Shield Standard",
-              "explanation": "It protects against common network attacks without any setup."
+              "text": "Help from the Shield Response Team during a DDoS attack",
+              "explanation": "The paid plan adds experts, reports and more protection."
             },
             {
               "id": "b",
-              "text": "AWS Shield Advanced",
-              "explanation": "This is a paid plan with more protection and expert help."
+              "text": "Automatic protection against common network attacks",
+              "explanation": "Shield Standard already gives this to every customer."
             },
             {
               "id": "c",
-              "text": "AWS WAF",
-              "explanation": "You must set it up, and you pay for rules and requests."
+              "text": "A filter that finds SQL code in web requests",
+              "explanation": "This is a task of AWS WAF."
             },
             {
               "id": "d",
-              "text": "AWS Firewall Manager",
-              "explanation": "It manages rules for many accounts. It is not automatic and not free."
+              "text": "A list of software flaws on its EC2 instances",
+              "explanation": "This comes from Amazon Inspector."
             }
           ],
           "correct": [
             "a"
           ],
-          "clue": "\"Automatically and at no charge\" is the word Standard."
+          "clue": "The paid plan adds people."
         },
         {
           "id": "CQ-waf-shield-firewall-manager-02",
@@ -2537,40 +2540,41 @@
           ],
           "status": "verified",
           "sourceUrls": [
-            "https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html"
+            "https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-rate-based.html",
+            "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html"
           ],
           "lastVerified": "2026-12-26",
           "guideVersion": "1.3",
           "type": "multiple-choice",
           "style": "scenario",
           "difficulty": "medium",
-          "stem": "A web shop finds harmful SQL code in the search field of its site. It wants to block such requests before they reach the application. Which service should it use?",
+          "stem": "A ticket shop is behind an Application Load Balancer. It wants to block visitors from a list of IP addresses and slow down clients that send too many requests to the login page. Which service should it use?",
           "options": [
             {
               "id": "a",
               "text": "AWS WAF",
-              "explanation": "It looks into web requests and blocks patterns such as SQL injection."
+              "explanation": "Its rules can match IP addresses and limit the rate of requests from one client."
             },
             {
               "id": "b",
-              "text": "AWS Shield Advanced",
-              "explanation": "It protects against floods of traffic, not against code in one request."
+              "text": "Amazon Macie",
+              "explanation": "It finds sensitive data in Amazon S3. It does not filter visitors."
             },
             {
               "id": "c",
-              "text": "Amazon GuardDuty",
-              "explanation": "It detects threats and reports them. It does not filter web requests."
+              "text": "Amazon Cognito",
+              "explanation": "It manages sign-in. A list of blocked addresses is a task for a web firewall."
             },
             {
               "id": "d",
-              "text": "Amazon Inspector",
-              "explanation": "It finds software flaws in workloads. It does not stop requests."
+              "text": "AWS Shield Standard",
+              "explanation": "It protects against common floods. It has no rules of your own for a login page."
             }
           ],
           "correct": [
             "a"
           ],
-          "clue": "The problem is inside the request, so you need a filter for web requests."
+          "clue": "Own rules for web requests."
         },
         {
           "id": "CQ-waf-shield-firewall-manager-03",
@@ -2579,41 +2583,40 @@
           ],
           "status": "verified",
           "sourceUrls": [
-            "https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html",
-            "https://docs.aws.amazon.com/waf/latest/developerguide/fms-chapter.html"
+            "https://docs.aws.amazon.com/waf/latest/developerguide/fms-prereq.html"
           ],
           "lastVerified": "2026-12-26",
           "guideVersion": "1.3",
           "type": "multiple-choice",
           "style": "scenario",
           "difficulty": "medium",
-          "stem": "A group with 80 AWS accounts wants the same AWS WAF rules on every public website, also on sites that teams create next month. What is the EASIEST way?",
+          "stem": "A company wants to manage the protection rules of 12 AWS accounts with AWS Firewall Manager. What must it have first?",
           "options": [
             {
               "id": "a",
-              "text": "Set a policy in AWS Firewall Manager",
-              "explanation": "It applies the rules to all accounts of the organization, and to new resources too."
+              "text": "All 12 accounts in one organization in AWS Organizations",
+              "explanation": "Firewall Manager works on the accounts of an organization."
             },
             {
               "id": "b",
-              "text": "Buy AWS Shield Advanced for each account",
-              "explanation": "Shield Advanced protects against DDoS attacks. It does not spread WAF rules by itself."
+              "text": "A Direct Connect line between the 12 accounts",
+              "explanation": "Firewall Manager needs no private network line."
             },
             {
               "id": "c",
-              "text": "Copy the rules by hand into all 80 accounts",
-              "explanation": "This is a lot of work, and next month's sites are not covered."
+              "text": "An IAM user with the same password in all 12 accounts",
+              "explanation": "Shared passwords are a risk and are not needed."
             },
             {
               "id": "d",
-              "text": "Enable Amazon Macie in the management account",
-              "explanation": "Macie finds sensitive data in Amazon S3."
+              "text": "AWS Unified Operations as the support plan of all 12 accounts",
+              "explanation": "No such support plan is necessary."
             }
           ],
           "correct": [
             "a"
           ],
-          "clue": "Many accounts, one rule set, also for the future: Firewall Manager."
+          "clue": "A central tool must first know which accounts belong together."
         }
       ]
     },
@@ -2739,33 +2742,33 @@
           "type": "multiple-choice",
           "style": "scenario",
           "difficulty": "medium",
-          "stem": "At night, somebody stopped a production server. The team wants to know which identity sent this command. Where should it look FIRST?",
+          "stem": "An auditor wants to see who used the AWS account during the last three years. Until now, the company only looks at the event history of AWS CloudTrail. What should it do for the future?",
           "options": [
             {
               "id": "a",
-              "text": "In the AWS CloudTrail event history",
-              "explanation": "It shows the identity, the time and the source address of each action in the last 90 days."
+              "text": "Create a trail that saves the events in an Amazon S3 bucket",
+              "explanation": "The event history covers 90 days. Files in S3 stay as long as the company wants."
             },
             {
               "id": "b",
-              "text": "In the Amazon CloudWatch CPU metrics",
-              "explanation": "They show that the server stopped working, but not who did it."
+              "text": "Create an Amazon CloudWatch alarm for each user of the account",
+              "explanation": "An alarm watches a value. It does not keep a history of actions."
             },
             {
               "id": "c",
-              "text": "In the AWS Config compliance rules",
-              "explanation": "Rules check if a resource follows a standard."
+              "text": "Record the resources with AWS Config, because it stores all sign-ins",
+              "explanation": "Config stores the settings of resources, not the actions of people."
             },
             {
               "id": "d",
-              "text": "In the VPC Flow Logs of the subnet",
-              "explanation": "They show IP traffic, not API commands."
+              "text": "Nothing, because the event history already keeps three years",
+              "explanation": "It keeps management events of the last 90 days only."
             }
           ],
           "correct": [
             "a"
           ],
-          "clue": "\"Which identity\" is a question about a person, so follow the trail."
+          "clue": "The right service is already in use. Its free part is too short."
         },
         {
           "id": "CQ-cloudtrail-cloudwatch-config-03",
@@ -2834,7 +2837,7 @@
         "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html",
         "https://docs.aws.amazon.com/awssupport/latest/user/cost-optimization-checks.html",
         "https://aws.amazon.com/premiumsupport/technology/trusted-advisor/",
-        "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/framework/design-principles.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/userguide/tool.html"
       ],
@@ -2936,40 +2939,41 @@
           ],
           "status": "verified",
           "sourceUrls": [
-            "https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html"
+            "https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html",
+            "https://docs.aws.amazon.com/health/latest/ug/cloudwatch-events-health.html"
           ],
           "lastVerified": "2026-12-26",
           "guideVersion": "1.3",
           "type": "multiple-choice",
           "style": "scenario",
           "difficulty": "medium",
-          "stem": "AWS plans maintenance on the hardware under one of a company's EC2 instances. Where can the company see the date and the affected instance?",
+          "stem": "A company with Basic Support wants an automatic message to its team when AWS Health reports an event for its resources. Which way works without a higher support plan?",
           "options": [
             {
               "id": "a",
-              "text": "In the AWS Health Dashboard",
-              "explanation": "It shows planned changes that affect the resources of your own account."
+              "text": "A rule in Amazon EventBridge for AWS Health events",
+              "explanation": "All customers can receive AWS Health events through EventBridge."
             },
             {
               "id": "b",
-              "text": "In AWS Trusted Advisor",
-              "explanation": "It checks your settings. It does not announce AWS maintenance."
+              "text": "A program that calls the AWS Health API",
+              "explanation": "The API needs AWS Business Support+ or a higher plan."
             },
             {
               "id": "c",
-              "text": "In the AWS Well-Architected Tool",
-              "explanation": "It is for the review of a workload, based on your answers."
+              "text": "A subscription to reports in AWS Artifact",
+              "explanation": "Artifact has compliance documents, not events."
             },
             {
               "id": "d",
-              "text": "In AWS Compute Optimizer",
-              "explanation": "It recommends sizes and types from usage data."
+              "text": "A cost optimization check in AWS Trusted Advisor",
+              "explanation": "These checks need a paid plan and look at your resources, not at events of AWS."
             }
           ],
           "correct": [
             "a"
           ],
-          "clue": "AWS does something, and your account is affected: Health."
+          "clue": "Two ways bring the events to your tools. One of them needs a paid plan."
         },
         {
           "id": "CQ-artifact-trusted-advisor-health-03",
@@ -3137,33 +3141,33 @@
           "type": "multiple-choice",
           "style": "scenario",
           "difficulty": "medium",
-          "stem": "A developer finds the password of a production database in the source code. The company wants a safe place for it and a new password every 30 days, without manual work. Which service should it use?",
+          "stem": "A developer wants to encrypt a database password with an AWS KMS key and leave the encrypted text in the source code. What is the better design?",
           "options": [
             {
               "id": "a",
-              "text": "AWS Secrets Manager",
-              "explanation": "It stores secrets and can rotate them automatically on a schedule."
+              "text": "Keep the password in AWS Secrets Manager and read it when the program starts",
+              "explanation": "The password is outside the code and can change without a new version of the program."
             },
             {
               "id": "b",
-              "text": "AWS Key Management Service",
-              "explanation": "It manages encryption keys. It does not store or rotate database passwords."
+              "text": "Keep the password in the code and encrypt it with two different KMS keys",
+              "explanation": "More keys do not help. The password would still be part of the code."
             },
             {
               "id": "c",
-              "text": "AWS Certificate Manager",
-              "explanation": "It handles certificates for encrypted connections."
+              "text": "Keep the password in AWS Certificate Manager next to the TLS certificate",
+              "explanation": "ACM stores certificates, not passwords."
             },
             {
               "id": "d",
-              "text": "Parameter Store in AWS Systems Manager",
-              "explanation": "It can store the value, but it has no automatic rotation."
+              "text": "Keep the password in the name of the server, so that nobody looks for it",
+              "explanation": "Hiding is not protection, and names are visible to many people."
             }
           ],
           "correct": [
             "a"
           ],
-          "clue": "\"New password every 30 days\" is rotation, and rotation points to Secrets Manager."
+          "clue": "A key protects data. Where should the secret itself live?"
         },
         {
           "id": "CQ-keys-certificates-secrets-03",
@@ -3540,40 +3544,41 @@
           ],
           "status": "verified",
           "sourceUrls": [
-            "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"
+            "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html",
+            "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"
           ],
           "lastVerified": "2026-12-26",
           "guideVersion": "1.3",
           "type": "multiple-choice",
           "style": "scenario",
           "difficulty": "medium",
-          "stem": "A photo site must create a small preview each time a user uploads a picture. The job takes four seconds, and some days there are no uploads. Which compute choice is MOST cost-effective?",
+          "stem": "A program converts one film in about four hours, without a break. A developer wants to run it as one normal AWS Lambda function. What is the BEST advice?",
           "options": [
             {
               "id": "a",
-              "text": "An AWS Lambda function that starts with each upload",
-              "explanation": "You pay per request and for the seconds that it runs. Days without uploads cost nothing for compute."
+              "text": "Run it as a container on AWS Fargate, because one Lambda run is too short",
+              "explanation": "A normal function runs for 30 minutes at most. A Fargate task has no such limit and needs no servers of your own."
             },
             {
               "id": "b",
-              "text": "An Amazon EC2 instance that waits for uploads",
-              "explanation": "You pay for the hours of waiting, too."
+              "text": "Run it on Lambda, because a function runs as long as the code needs",
+              "explanation": "The time of one run is limited."
             },
             {
               "id": "c",
-              "text": "An Amazon EKS cluster with two servers",
-              "explanation": "The cluster fee and the servers cost money all day."
+              "text": "Run it on Amazon ECR, because the registry can start long programs",
+              "explanation": "ECR stores container images. It does not run them."
             },
             {
               "id": "d",
-              "text": "A Dedicated Host with several instances",
-              "explanation": "This is the most expensive way, made for license and hardware rules."
+              "text": "Run it on Lambda, and buy a Savings Plan to extend the time limit",
+              "explanation": "A Savings Plan lowers the price. It does not change limits."
             }
           ],
           "correct": [
             "a"
           ],
-          "clue": "An event, a short job and quiet days: Lambda."
+          "clue": "Compare four hours with the longest run of a function."
         },
         {
           "id": "CQ-compute-services-03",
@@ -3591,33 +3596,33 @@
           "type": "multiple-choice",
           "style": "comparison",
           "difficulty": "hard",
-          "stem": "A team uses Amazon ECS together with AWS Fargate. What is the job of each service?",
+          "stem": "A team runs containers with Amazon ECS on its own EC2 instances. It moves them to AWS Fargate and keeps Amazon ECS. What changes for the team?",
           "options": [
             {
               "id": "a",
-              "text": "ECS decides how containers run, and Fargate provides the compute without servers to manage",
-              "explanation": "ECS is the manager. Fargate is one place where the containers can run."
+              "text": "It no longer patches and scales the servers under the containers",
+              "explanation": "Fargate takes over the servers. Amazon ECS still manages the containers."
             },
             {
               "id": "b",
-              "text": "ECS stores the container images, and Fargate checks them for vulnerabilities",
-              "explanation": "Images are stored in Amazon ECR, and Amazon Inspector can scan them."
+              "text": "It must now describe its containers with Kubernetes tools",
+              "explanation": "Fargate also works with Amazon ECS. Kubernetes is not needed."
             },
             {
               "id": "c",
-              "text": "ECS is only for Kubernetes, and Fargate is only for containers without Kubernetes",
-              "explanation": "ECS does not use Kubernetes. Fargate works with ECS and with EKS."
+              "text": "It no longer needs container images for its application",
+              "explanation": "Fargate runs containers, and containers still start from images."
             },
             {
               "id": "d",
-              "text": "ECS runs functions after an event, and Fargate starts the virtual servers for them",
-              "explanation": "Functions after an event are AWS Lambda."
+              "text": "It must rewrite the application as a set of short functions",
+              "explanation": "This would be a step to AWS Lambda, not to Fargate."
             }
           ],
           "correct": [
             "a"
           ],
-          "clue": "Manager and place: ECS or EKS manage, EC2 or Fargate run."
+          "clue": "ECS stays. Only the place where the containers run is new."
         }
       ]
     },
@@ -3893,40 +3898,40 @@
           ],
           "status": "verified",
           "sourceUrls": [
-            "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+            "https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/what-is-fsx-ontap.html"
           ],
           "lastVerified": "2026-12-26",
           "guideVersion": "1.3",
           "type": "multiple-choice",
           "style": "scenario",
           "difficulty": "easy",
-          "stem": "Twenty Linux servers in different Availability Zones must read and write the same folder at the same time. Which AWS storage service should they use?",
+          "stem": "An engineering company stores its files on NetApp systems in its own building. It wants a managed file system on AWS with the same NetApp features. Which service should it use?",
           "options": [
             {
               "id": "a",
-              "text": "Amazon EFS",
-              "explanation": "It is a shared file system for Linux that many servers use together."
+              "text": "Amazon FSx",
+              "explanation": "The FSx family includes a managed file system with NetApp ONTAP."
             },
             {
               "id": "b",
-              "text": "Amazon EBS",
-              "explanation": "A volume belongs to one zone and is normally used by one instance."
+              "text": "Amazon EFS",
+              "explanation": "It is a simple shared file system for Linux, without the NetApp features."
             },
             {
               "id": "c",
-              "text": "Instance store",
-              "explanation": "The disk belongs to one machine and loses its data at a stop."
+              "text": "Amazon EBS",
+              "explanation": "It offers disks for single EC2 instances."
             },
             {
               "id": "d",
-              "text": "Amazon S3 Glacier",
-              "explanation": "It is for archives and is not a shared folder."
+              "text": "Amazon S3",
+              "explanation": "It is object storage and not a NetApp file system."
             }
           ],
           "correct": [
             "a"
           ],
-          "clue": "\"Same folder\", \"many servers\", \"Linux\": EFS."
+          "clue": "A well-known file system from another maker, managed by AWS."
         },
         {
           "id": "CQ-storage-types-02",
@@ -4172,33 +4177,33 @@
           "type": "multiple-choice",
           "style": "scenario",
           "difficulty": "medium",
-          "stem": "A TV station must keep raw recordings for ten years to follow a law. If somebody asks for one, a delivery within two days is fine. Which storage class has the LOWEST storage cost for this?",
+          "stem": "A film archive opens each old recording about once in three months. When an editor needs one, it must open at once. Which storage class has the LOWEST storage price for this?",
           "options": [
             {
               "id": "a",
-              "text": "S3 Glacier Deep Archive",
-              "explanation": "It is the cheapest class, and a retrieval takes up to 48 hours."
+              "text": "S3 Glacier Instant Retrieval",
+              "explanation": "It has an archive price and still answers in milliseconds."
             },
             {
               "id": "b",
               "text": "S3 Glacier Flexible Retrieval",
-              "explanation": "It is faster, with minutes to 12 hours, and costs more to store."
+              "explanation": "It costs less, but the editor would wait for minutes or hours."
             },
             {
               "id": "c",
-              "text": "S3 Glacier Instant Retrieval",
-              "explanation": "It answers in milliseconds, which nobody needs here."
+              "text": "S3 Standard-Infrequent Access",
+              "explanation": "It also answers at once, but it costs more to store."
             },
             {
               "id": "d",
-              "text": "S3 Standard-Infrequent Access",
-              "explanation": "It is for data that is rarely read but needed at once."
+              "text": "S3 Standard",
+              "explanation": "It is made for data that is read often and costs the most of these four."
             }
           ],
           "correct": [
             "a"
           ],
-          "clue": "Two days of waiting are allowed, so use the deepest and cheapest class."
+          "clue": "An archive, but without waiting."
         },
         {
           "id": "CQ-s3-storage-classes-03",
@@ -4315,42 +4320,40 @@
           ],
           "status": "verified",
           "sourceUrls": [
-            "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html",
-            "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html",
-            "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
+            "https://docs.aws.amazon.com/aws-backup/latest/devguide/about-backup-plans.html"
           ],
           "lastVerified": "2026-12-26",
           "guideVersion": "1.3",
           "type": "multiple-choice",
           "style": "scenario",
           "difficulty": "easy",
-          "stem": "A company uses Amazon EBS, Amazon RDS and Amazon DynamoDB. It wants one backup plan with the same retention time for all three. Which service should it use?",
+          "stem": "A company creates a backup plan in AWS Backup. What does it define in this plan?",
           "options": [
             {
               "id": "a",
-              "text": "AWS Backup",
-              "explanation": "It plans and controls backups of many AWS services in one place."
+              "text": "When backups are made and how long they are kept",
+              "explanation": "AWS Backup then does the work by these rules for the selected resources."
             },
             {
               "id": "b",
-              "text": "AWS Storage Gateway",
-              "explanation": "It connects on-premises applications to cloud storage."
+              "text": "Which physical tapes are sent to an AWS data center",
+              "explanation": "AWS Backup works without physical tapes."
             },
             {
               "id": "c",
-              "text": "AWS Elastic Disaster Recovery",
-              "explanation": "It copies servers, so that they can start in AWS after a disaster."
+              "text": "Which servers start in AWS after a disaster",
+              "explanation": "Starting replicated servers is the task of AWS Elastic Disaster Recovery."
             },
             {
               "id": "d",
-              "text": "Amazon S3 Lifecycle rules",
-              "explanation": "They move or delete objects in S3 only."
+              "text": "Which files stay in the local cache of the office",
+              "explanation": "A local cache belongs to AWS Storage Gateway."
             }
           ],
           "correct": [
             "a"
           ],
-          "clue": "One plan for many services is a central backup."
+          "clue": "A plan has a schedule and a storage time."
         },
         {
           "id": "CQ-gateway-backup-recovery-02",
@@ -4359,40 +4362,41 @@
           ],
           "status": "verified",
           "sourceUrls": [
-            "https://docs.aws.amazon.com/drs/latest/userguide/what-is-drs.html"
+            "https://docs.aws.amazon.com/drs/latest/userguide/what-is-drs.html",
+            "https://docs.aws.amazon.com/drs/latest/userguide/failback-preparing-drill.html"
           ],
           "lastVerified": "2026-12-26",
           "guideVersion": "1.3",
           "type": "multiple-choice",
           "style": "scenario",
           "difficulty": "medium",
-          "stem": "A company runs its order system on servers in its own building. After a fire, the servers must run on AWS within minutes, with almost no lost data. Which service is made for this?",
+          "stem": "A company protects its servers with AWS Elastic Disaster Recovery. An auditor asks for proof that the recovery really works. What should the company do?",
           "options": [
             {
               "id": "a",
-              "text": "AWS Elastic Disaster Recovery",
-              "explanation": "It copies the servers to AWS all the time and starts them there when needed."
+              "text": "Start a recovery drill in AWS while the real servers keep running",
+              "explanation": "A drill launches test copies of the servers. The daily work continues."
             },
             {
               "id": "b",
-              "text": "AWS Backup",
-              "explanation": "It restores data from an earlier time. This takes longer and does not keep servers ready."
+              "text": "Switch off the real servers and wait until the next working day",
+              "explanation": "A test does not need a stop of the business."
             },
             {
               "id": "c",
-              "text": "AWS Storage Gateway",
-              "explanation": "It gives local applications cloud storage. It does not start servers."
+              "text": "Show the auditor the last invoice for the replication",
+              "explanation": "An invoice proves that something was paid, not that it works."
             },
             {
               "id": "d",
-              "text": "AWS DataSync",
-              "explanation": "It moves files between storage systems."
+              "text": "Restore one file from the local cache of a Storage Gateway",
+              "explanation": "This tests another service and only one file."
             }
           ],
           "correct": [
             "a"
           ],
-          "clue": "Whole servers, running again in minutes: disaster recovery, not backup."
+          "clue": "Practice the emergency without causing one."
         },
         {
           "id": "CQ-gateway-backup-recovery-03",
@@ -4740,33 +4744,33 @@
           "type": "multiple-choice",
           "style": "recall",
           "difficulty": "easy",
-          "stem": "What is the purpose of the AWS Schema Conversion Tool?",
+          "stem": "A company moves a database with AWS Database Migration Service (AWS DMS). What happens to the source database during the migration?",
           "options": [
             {
               "id": "a",
-              "text": "Changing the structure and code of a database to fit another database engine",
-              "explanation": "For example, it converts Oracle objects for PostgreSQL."
+              "text": "It stays in use, and later changes can be copied to the target",
+              "explanation": "This keeps the interruption for users short."
             },
             {
               "id": "b",
-              "text": "Copying each new change from a source database to a target database",
-              "explanation": "This ongoing replication is a job of AWS DMS."
+              "text": "It is locked, and users wait until the last table is copied",
+              "explanation": "DMS is made to avoid such a long stop."
             },
             {
               "id": "c",
-              "text": "Moving complete servers to AWS without a change to the application",
-              "explanation": "This is the job of AWS Application Migration Service."
+              "text": "It is deleted table by table, as soon as a table is copied",
+              "explanation": "DMS copies the data. It does not delete the source."
             },
             {
               "id": "d",
-              "text": "Finding out which on-premises servers talk to each other every day",
-              "explanation": "This is information for planning, from AWS Application Discovery Service."
+              "text": "It is converted to a new engine, before the first copy starts",
+              "explanation": "A conversion of the structure is a separate step, for example with AWS SCT."
             }
           ],
           "correct": [
             "a"
           ],
-          "clue": "Schema means structure. The tool converts it and moves no data."
+          "clue": "The purpose of DMS is a move with little downtime."
         },
         {
           "id": "CQ-migration-tools-02",
@@ -4783,33 +4787,33 @@
           "type": "multiple-choice",
           "style": "scenario",
           "difficulty": "medium",
-          "stem": "A company moves a MySQL database to Amazon RDS for MySQL. The shop on top of it must stay open during the migration. What does the company need?",
+          "stem": "A company moves from Microsoft SQL Server to Amazon Aurora PostgreSQL. It copied the data with AWS DMS only. The tables are there, but the stored procedures, which are programs inside the database, are missing. What did it forget?",
           "options": [
             {
               "id": "a",
-              "text": "AWS DMS only",
-              "explanation": "The engine stays the same, so no conversion is needed, and DMS keeps the target in sync."
+              "text": "To convert the schema and the code, for example with AWS SCT",
+              "explanation": "The engines are different, so the structure and the code need a conversion."
             },
             {
               "id": "b",
-              "text": "AWS SCT only",
-              "explanation": "SCT converts a structure. It does not copy the data."
+              "text": "To discover the servers first with AWS Application Discovery Service",
+              "explanation": "This collects data for planning. It does not convert database code."
             },
             {
               "id": "c",
-              "text": "AWS SCT first, and then AWS DMS",
-              "explanation": "This order is for a change of the engine, for example Oracle to MySQL."
+              "text": "To copy the complete server with AWS Application Migration Service",
+              "explanation": "This would move the old engine to AWS, not the code to PostgreSQL."
             },
             {
               "id": "d",
-              "text": "AWS Migration Evaluator only",
-              "explanation": "It builds a business case and moves nothing."
+              "text": "To repeat the same copy with AWS DMS until the programs arrive",
+              "explanation": "DMS moves data. A repetition does not translate programs."
             }
           ],
           "correct": [
             "a"
           ],
-          "clue": "Same engine on both sides: only D, no S."
+          "clue": "Source and target speak different languages."
         },
         {
           "id": "CQ-migration-tools-03",
@@ -4980,33 +4984,33 @@
           "type": "multiple-choice",
           "style": "scenario",
           "difficulty": "medium",
-          "stem": "A bank sends large amounts of data to AWS every day. The transfer over the internet is sometimes slow and sometimes fast. The bank needs steady speed on a private line. What should it choose?",
+          "stem": "A company has ordered an AWS Direct Connect line for its data center. It will be ready in several weeks. The company needs a secure connection between the data center and its VPC this week. What should it use until then?",
           "options": [
             {
               "id": "a",
-              "text": "AWS Direct Connect",
-              "explanation": "It is a dedicated line that does not use the public internet, so the performance is consistent."
+              "text": "AWS Site-to-Site VPN",
+              "explanation": "It uses the existing internet connection, is encrypted and is ready quickly."
             },
             {
               "id": "b",
-              "text": "AWS Site-to-Site VPN",
-              "explanation": "It is encrypted, but it uses the same internet with changing speed."
+              "text": "AWS Client VPN",
+              "explanation": "It connects single people with their computers, not a complete data center."
             },
             {
               "id": "c",
               "text": "AWS PrivateLink",
-              "explanation": "It gives a VPC private access to one service. It is not a line from a data center."
+              "explanation": "It gives a VPC private access to one service. It does not replace the line."
             },
             {
               "id": "d",
-              "text": "Amazon CloudFront",
-              "explanation": "It delivers content from AWS to users."
+              "text": "A second Direct Connect line",
+              "explanation": "It would take as long as the first one."
             }
           ],
           "correct": [
             "a"
           ],
-          "clue": "\"Steady\" and \"private line\" are the two words for Direct Connect."
+          "clue": "Which connection needs no new physical line?"
         },
         {
           "id": "CQ-network-connections-03",
@@ -5123,40 +5127,40 @@
           ],
           "status": "verified",
           "sourceUrls": [
-            "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html"
+            "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/welcome-health-checks.html"
           ],
           "lastVerified": "2026-12-26",
           "guideVersion": "1.3",
           "type": "multiple-choice",
           "style": "recall",
           "difficulty": "easy",
-          "stem": "Which AWS service can register a domain name such as example.com?",
+          "stem": "What does a health check in Amazon Route 53 do?",
           "options": [
             {
               "id": "a",
-              "text": "Amazon Route 53",
-              "explanation": "It registers domains, answers DNS questions and checks the health of targets."
+              "text": "It tests if a website or server answers, so that users can be sent elsewhere",
+              "explanation": "Failover routing uses the result to choose a healthy target."
             },
             {
               "id": "b",
-              "text": "Amazon CloudFront",
-              "explanation": "It delivers content for a domain, but it does not register the name."
+              "text": "It measures the CPU of an instance, so that more servers can be started",
+              "explanation": "CPU metrics come from Amazon CloudWatch, and Auto Scaling starts servers."
             },
             {
               "id": "c",
-              "text": "AWS Global Accelerator",
-              "explanation": "It gives you fixed IP addresses, not names."
+              "text": "It scans the software of a server, so that missing patches are reported",
+              "explanation": "This is a task of Amazon Inspector."
             },
             {
               "id": "d",
-              "text": "AWS Certificate Manager",
-              "explanation": "It creates a certificate for a domain that you already own."
+              "text": "It copies a website to edge locations, so that pages load faster",
+              "explanation": "This describes Amazon CloudFront."
             }
           ],
           "correct": [
             "a"
           ],
-          "clue": "Names belong to DNS, and DNS belongs to Route 53."
+          "clue": "Route 53 decides which address users get. For this it must know who is healthy."
         },
         {
           "id": "CQ-cloudfront-accelerator-route53-02",
@@ -5330,33 +5334,33 @@
           "type": "multiple-choice",
           "style": "scenario",
           "difficulty": "easy",
-          "stem": "A ticket shop gets thousands of orders in one minute. The program that prints the tickets is much slower, and no order may get lost. What should the company put between the shop and the printing program?",
+          "stem": "After each order in a web shop, the stock system, the invoice system and the shipping system must all get the same message at once. What should the shop use?",
           "options": [
             {
               "id": "a",
-              "text": "An Amazon SQS queue",
-              "explanation": "The orders wait in the queue until the printing program is ready."
+              "text": "An Amazon SNS topic with three subscribers",
+              "explanation": "One message to the topic reaches all subscribers."
             },
             {
               "id": "b",
-              "text": "An Amazon SNS topic for emails",
-              "explanation": "It pushes messages to subscribers at once. It does not hold them for a slow worker."
+              "text": "One Amazon SQS queue that the three systems share",
+              "explanation": "One worker takes each message, so the other two systems would miss it."
             },
             {
               "id": "c",
-              "text": "An Amazon CloudFront distribution",
-              "explanation": "It delivers content to users faster."
+              "text": "An Amazon SES email to each of the three teams",
+              "explanation": "People would have to read the email and type the order again."
             },
             {
               "id": "d",
-              "text": "An AWS Step Functions workflow for each printer",
-              "explanation": "It controls steps in order. The need here is only a place to wait."
+              "text": "An AWS Glue job that copies the order three times",
+              "explanation": "Glue prepares data for analysis. It is not a messaging service."
             }
           ],
           "correct": [
             "a"
           ],
-          "clue": "Fast sender, slow receiver: put a queue between them."
+          "clue": "One sender, several receivers, all at the same time."
         },
         {
           "id": "CQ-messaging-services-02",
@@ -5365,40 +5369,41 @@
           ],
           "status": "verified",
           "sourceUrls": [
-            "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html"
+            "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html",
+            "https://docs.aws.amazon.com/scheduler/latest/UserGuide/what-is-scheduler.html"
           ],
           "lastVerified": "2026-12-26",
           "guideVersion": "1.3",
           "type": "multiple-choice",
           "style": "scenario",
           "difficulty": "medium",
-          "stem": "A loan request goes through four steps: check the identity, check the income, wait for an approval, and send a contract. A failed step must run again. Which service controls such a process?",
+          "stem": "Every night at 2:00, a small AWS Lambda function must delete old test files. The company has no server that could start it. Which service should start the function?",
           "options": [
             {
               "id": "a",
-              "text": "AWS Step Functions",
-              "explanation": "It runs steps in the right order, with waiting, branches and retries."
+              "text": "Amazon EventBridge",
+              "explanation": "It can start a target by a schedule, without a server."
             },
             {
               "id": "b",
-              "text": "Amazon SNS",
-              "explanation": "It sends one message to many receivers and does not follow a process."
+              "text": "Amazon SQS",
+              "explanation": "It keeps messages for a worker. It does not know the time of day."
             },
             {
               "id": "c",
-              "text": "Amazon SQS",
-              "explanation": "It holds messages. It does not know which step comes next."
+              "text": "Amazon SES",
+              "explanation": "It sends email."
             },
             {
               "id": "d",
-              "text": "Amazon SES",
-              "explanation": "It sends email. It could send the contract, but it does not control the steps."
+              "text": "AWS Step Functions",
+              "explanation": "It controls the order of steps, but something else must start a workflow at 2:00."
             }
           ],
           "correct": [
             "a"
           ],
-          "clue": "\"Four steps\", an order and retries: a workflow."
+          "clue": "The start signal is the clock."
         },
         {
           "id": "CQ-messaging-services-03",
@@ -5943,33 +5948,33 @@
           "type": "multiple-choice",
           "style": "recall",
           "difficulty": "easy",
-          "stem": "For which EC2 purchasing option do you commit to spending a certain amount of money per hour for one or three years?",
+          "stem": "Which EC2 purchasing option has NO long commitment and is also NOT taken back by AWS when it needs capacity?",
           "options": [
             {
               "id": "a",
-              "text": "Savings Plans",
-              "explanation": "The promise is an amount per hour, not a certain server."
+              "text": "On-Demand Instances",
+              "explanation": "You pay for the time that you use and decide yourself when to stop."
             },
             {
               "id": "b",
-              "text": "Reserved Instances",
-              "explanation": "Here you commit to a configuration, such as an instance type in a Region."
+              "text": "Spot Instances",
+              "explanation": "They have no commitment, but AWS can take them back with a two-minute notice."
             },
             {
               "id": "c",
-              "text": "Spot Instances",
-              "explanation": "There is no commitment. AWS can take the capacity back."
+              "text": "Reserved Instances",
+              "explanation": "They are not taken back, but you commit for 1 or 3 years."
             },
             {
               "id": "d",
-              "text": "On-Demand Instances",
-              "explanation": "You pay for what you use, without any promise."
+              "text": "Savings Plans",
+              "explanation": "You promise an amount per hour for 1 or 3 years."
             }
           ],
           "correct": [
             "a"
           ],
-          "clue": "A promise in money: Savings Plan. A promise in servers: Reserved Instance."
+          "clue": "Check two things for each option: the promise and the interruption."
         },
         {
           "id": "CQ-purchasing-options-02",
@@ -6170,45 +6175,45 @@
         {
           "id": "CQ-dedicated-capacity-02",
           "objectiveIds": [
-            "1.4.3",
             "4.1.1"
           ],
           "status": "verified",
           "sourceUrls": [
-            "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"
+            "https://aws.amazon.com/ec2/dedicated-hosts/pricing/",
+            "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html"
           ],
           "lastVerified": "2026-12-26",
           "guideVersion": "1.3",
           "type": "multiple-choice",
           "style": "scenario",
           "difficulty": "medium",
-          "stem": "A company owns database licenses that are counted per physical core. It wants to use them on AWS and must prove the number of cores. What should it choose?",
+          "stem": "A company rents one Dedicated Host with On-Demand pricing and runs two instances on it. It starts a third instance, which still fits on the same host. How does the price for the host change?",
           "options": [
             {
               "id": "a",
-              "text": "Amazon EC2 Dedicated Hosts",
-              "explanation": "The customer sees the sockets and cores of the server, so the licenses can be counted."
+              "text": "It stays the same, because the whole server is already paid",
+              "explanation": "A Dedicated Host is billed per host, not per instance."
             },
             {
               "id": "b",
-              "text": "Amazon EC2 Dedicated Instances",
-              "explanation": "The hardware is separate, but the customer cannot see its cores."
+              "text": "It rises by one third, because each instance has its own price",
+              "explanation": "This is the idea of Dedicated Instances: you pay per instance."
             },
             {
               "id": "c",
-              "text": "An On-Demand Capacity Reservation",
-              "explanation": "It guarantees capacity and has nothing to do with physical cores."
+              "text": "It falls, because a full host gets a volume discount",
+              "explanation": "There is no such discount for a full host."
             },
             {
               "id": "d",
-              "text": "A Convertible Reserved Instance",
-              "explanation": "It is a discount that can be exchanged. It gives no view of the hardware."
+              "text": "It doubles, because a third instance needs a second host",
+              "explanation": "The instance fits on the same host."
             }
           ],
           "correct": [
             "a"
           ],
-          "clue": "You can count cores only on a server that you can see."
+          "clue": "Did the company rent instances, or a server?"
         },
         {
           "id": "CQ-dedicated-capacity-03",
@@ -6217,41 +6222,41 @@
           ],
           "status": "verified",
           "sourceUrls": [
-            "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html",
-            "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html"
+            "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/capacity-reservations-pricing-billing.html",
+            "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html"
           ],
           "lastVerified": "2026-12-26",
           "guideVersion": "1.3",
           "type": "multiple-choice",
           "style": "scenario",
           "difficulty": "medium",
-          "stem": "A ticket company sells seats for a large concert on one Friday. It must be SURE that 40 more instances can start in its Availability Zone on that day. It does not want a contract for a year. What should it use?",
+          "stem": "A company holds an On-Demand Capacity Reservation all year for an important system. The capacity is always in use. How can it keep the guarantee and pay less?",
           "options": [
             {
               "id": "a",
-              "text": "An On-Demand Capacity Reservation",
-              "explanation": "It keeps the capacity free for the company and can be ended after the event."
+              "text": "Add a Savings Plan that covers the usage",
+              "explanation": "The reservation keeps the capacity, and the Savings Plan lowers the price."
             },
             {
               "id": "b",
-              "text": "A zonal Reserved Instance",
-              "explanation": "It also reserves capacity, but it needs a commitment of one or three years."
+              "text": "Replace the reservation with Spot Instances",
+              "explanation": "They cost less, but the guarantee would be lost."
             },
             {
               "id": "c",
-              "text": "Spot Instances with a high maximum price",
-              "explanation": "Spot capacity is never guaranteed."
+              "text": "Make the reservation larger to get a discount",
+              "explanation": "A larger reservation costs more. It has no volume discount."
             },
             {
               "id": "d",
-              "text": "A Compute Savings Plan",
-              "explanation": "It lowers the price and does not reserve any capacity."
+              "text": "Move the reservation to a Dedicated Host",
+              "explanation": "A host is for licenses or separate hardware. It is not a way to pay less here."
             }
           ],
           "correct": [
             "a"
           ],
-          "clue": "\"Must be sure\" plus \"no contract for a year\"."
+          "clue": "One product for the capacity, another one for the price."
         }
       ]
     },
@@ -6347,33 +6352,33 @@
           "type": "multiple-choice",
           "style": "scenario",
           "difficulty": "easy",
-          "stem": "A company has no AWS account. Its manager asks what two servers and a database would cost per month on AWS. Which tool should the company use?",
+          "stem": "An estimate in AWS Pricing Calculator says 300 USD per month. The first real bill is 420 USD. What is the MOST likely reason?",
           "options": [
             {
               "id": "a",
-              "text": "AWS Pricing Calculator",
-              "explanation": "It is a free public website that estimates planned solutions."
+              "text": "The real usage was higher than the values in the estimate",
+              "explanation": "The calculator only works with the numbers that you enter."
             },
             {
               "id": "b",
-              "text": "AWS Cost Explorer",
-              "explanation": "It shows costs of an existing account."
+              "text": "The calculator shows prices that are valid for one day only",
+              "explanation": "It uses the published prices. They do not change every day."
             },
             {
               "id": "c",
-              "text": "AWS Budgets",
-              "explanation": "It compares real costs with a limit in an existing account."
+              "text": "The calculator adds a fee to the bill for each estimate",
+              "explanation": "It is free, also when you make many estimates."
             },
             {
               "id": "d",
-              "text": "AWS Cost and Usage Report",
-              "explanation": "It lists real usage in detail, so there must be usage first."
+              "text": "The estimate works only for customers with a support plan",
+              "explanation": "The public calculator does not even need an account."
             }
           ],
           "correct": [
             "a"
           ],
-          "clue": "Nothing exists yet, so calculate."
+          "clue": "An estimate is only as good as its input."
         },
         {
           "id": "CQ-cost-tools-02",
@@ -6389,33 +6394,33 @@
           "type": "multiple-choice",
           "style": "scenario",
           "difficulty": "medium",
-          "stem": "A finance manager wants an email as soon as AWS expects that the costs of this month will be higher than 2,000 USD. What should the manager set up?",
+          "stem": "A company bought Savings Plans last year. It wants an automatic message when it uses less than 90% of them. Which tool can do this?",
           "options": [
             {
               "id": "a",
-              "text": "A cost budget in AWS Budgets with an alert on the forecasted amount",
-              "explanation": "Budgets can warn before the limit is really passed."
+              "text": "AWS Budgets",
+              "explanation": "A budget can watch how much of your Savings Plans you use and send an alert."
             },
             {
               "id": "b",
-              "text": "A saved report in AWS Cost Explorer with a monthly forecast",
-              "explanation": "It shows a forecast, but somebody must open it. It sends no alert at a limit."
+              "text": "AWS Cost Explorer",
+              "explanation": "Its report shows the use of Savings Plans, but somebody must open it."
             },
             {
               "id": "c",
-              "text": "An estimate in AWS Pricing Calculator with a limit of 2,000 USD",
-              "explanation": "It knows only your inputs and not the real use."
+              "text": "AWS Pricing Calculator",
+              "explanation": "It estimates planned costs and does not know the use of a plan."
             },
             {
               "id": "d",
-              "text": "A cost allocation tag with the value 2,000 USD on all resources",
-              "explanation": "Tags group costs. They cannot warn anybody."
+              "text": "AWS Cost and Usage Report",
+              "explanation": "It delivers detailed files. It sends no alert at a limit."
             }
           ],
           "correct": [
             "a"
           ],
-          "clue": "\"An email as soon as\" is an alert. Budgets beeps."
+          "clue": "A message at a limit. The limit does not have to be an amount of money."
         },
         {
           "id": "CQ-cost-tools-03",
@@ -6556,33 +6561,33 @@
           "type": "multiple-choice",
           "style": "recall",
           "difficulty": "easy",
-          "stem": "Which is the LEAST expensive AWS Support plan that includes a designated Technical Account Manager?",
+          "stem": "Which list has the AWS Support plans in the right order, from the lowest to the highest minimum price?",
           "options": [
             {
               "id": "a",
-              "text": "AWS Enterprise Support",
-              "explanation": "The designated Technical Account Manager starts with this plan."
+              "text": "Basic, Business Support+, Enterprise Support, Unified Operations",
+              "explanation": "The minimum prices per month are 0, 29, 5,000 and 50,000 USD."
             },
             {
               "id": "b",
-              "text": "AWS Business Support+",
-              "explanation": "It has technical help around the clock, but no designated Technical Account Manager."
+              "text": "Basic, Enterprise Support, Business Support+, Unified Operations",
+              "explanation": "Enterprise Support has a much higher minimum price than Business Support+."
             },
             {
               "id": "c",
-              "text": "AWS Unified Operations",
-              "explanation": "It has one too, but it costs more."
+              "text": "Basic, Business Support+, Unified Operations, Enterprise Support",
+              "explanation": "Unified Operations is the most expensive plan."
             },
             {
               "id": "d",
-              "text": "Basic Support",
-              "explanation": "It is free and has no technical support cases."
+              "text": "Business Support+, Basic, Enterprise Support, Unified Operations",
+              "explanation": "Basic is free, so it comes first."
             }
           ],
           "correct": [
             "a"
           ],
-          "clue": "The T in Enterprise is for TAM."
+          "clue": "\"Bring Better Experts Up\": B, B, E, U."
         },
         {
           "id": "CQ-support-plans-02",
@@ -6591,40 +6596,41 @@
           ],
           "status": "verified",
           "sourceUrls": [
-            "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html"
+            "https://aws.amazon.com/premiumsupport/pricing/",
+            "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidatedbilling-support.html"
           ],
           "lastVerified": "2026-12-26",
           "guideVersion": "1.3",
           "type": "multiple-choice",
           "style": "scenario",
           "difficulty": "medium",
-          "stem": "A young company starts its first production system. It wants to call AWS engineers at night when something fails, and it wants to pay as little as possible. Which plan should it choose?",
+          "stem": "A company has three AWS accounts. Only the production account has AWS Business Support+. The other two have Basic Support. An engineer needs technical help for a server in the test account. What is true?",
           "options": [
             {
               "id": "a",
-              "text": "AWS Business Support+",
-              "explanation": "It is the entry plan with technical help by phone at any hour."
+              "text": "The test account needs its own paid plan for a technical case",
+              "explanation": "The price and the plan of Business Support+ are for each account."
             },
             {
               "id": "b",
-              "text": "Basic Support",
-              "explanation": "It does not include help with technical problems."
+              "text": "The plan of the production account covers all accounts of the company",
+              "explanation": "A plan is not shared with other accounts automatically."
             },
             {
               "id": "c",
-              "text": "AWS Enterprise Support",
-              "explanation": "It includes this help, but its minimum price is much higher."
+              "text": "The test account can open one free technical case each month",
+              "explanation": "Basic Support has no technical cases."
             },
             {
               "id": "d",
-              "text": "AWS Unified Operations",
-              "explanation": "It is made for mission-critical systems and has the highest price."
+              "text": "The test account must first be merged with the production account",
+              "explanation": "Accounts are not merged for this. The test account can get its own plan."
             }
           ],
           "correct": [
             "a"
           ],
-          "clue": "Technical help at night, lowest price: the first paid plan."
+          "clue": "Read the price again: from 29 USD per month for each ..."
         },
         {
           "id": "CQ-support-plans-03",
@@ -6795,41 +6801,41 @@
           ],
           "status": "verified",
           "sourceUrls": [
-            "https://aws.amazon.com/prescriptive-guidance/",
-            "https://aws.amazon.com/about-aws/whats-new/2023/03/aws-re-post-includes-knowledge-center-articles/"
+            "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html",
+            "https://aws.amazon.com/prescriptive-guidance/"
           ],
           "lastVerified": "2026-12-26",
           "guideVersion": "1.3",
           "type": "multiple-choice",
           "style": "scenario",
           "difficulty": "medium",
-          "stem": "An architect plans to split a large old application into microservices. The architect wants free documents from AWS with proven strategies and step-by-step patterns. Where should the architect look FIRST?",
+          "stem": "A team reads a guide in AWS Prescriptive Guidance. It expects that the site also finds idle servers in its AWS account. Which tool does this instead?",
           "options": [
             {
               "id": "a",
-              "text": "AWS Prescriptive Guidance",
-              "explanation": "It has strategies, guides and patterns for migration and modernization."
+              "text": "AWS Trusted Advisor",
+              "explanation": "It checks the account and recommends actions, for example for idle resources."
             },
             {
               "id": "b",
-              "text": "AWS Knowledge Center",
-              "explanation": "It answers common single questions and is not a plan for a large project."
+              "text": "AWS re:Post",
+              "explanation": "People answer questions there. The site does not look into an account."
             },
             {
               "id": "c",
-              "text": "AWS Professional Services",
-              "explanation": "These consultants can help, but as a paid service."
+              "text": "AWS Knowledge Center",
+              "explanation": "It has articles about common questions. It checks nothing."
             },
             {
               "id": "d",
-              "text": "AWS Health Dashboard",
-              "explanation": "It shows events at AWS that affect an account."
+              "text": "AWS Professional Services",
+              "explanation": "This is a paid team of consultants, not a tool that checks accounts."
             }
           ],
           "correct": [
             "a"
           ],
-          "clue": "\"Patterns\" and \"strategies\" are the words of Prescriptive Guidance."
+          "clue": "Three of these explain or help. One looks at your account."
         },
         {
           "id": "CQ-technical-resources-03",
