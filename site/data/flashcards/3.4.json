@@ -1,6 +1,345 @@
 {
   "schemaVersion": 1,
   "taskId": "3.4",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "F-3.4.1-01",
+      "objectiveIds": [
+        "3.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is a managed database on AWS?",
+      "back": "A database service where AWS runs the servers, installs and patches the software, and automates backups."
+    },
+    {
+      "id": "F-3.4.1-02",
+      "objectiveIds": [
+        "3.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Database on EC2 or on Amazon RDS: who patches the database software?",
+      "back": "On EC2, you do. On RDS, AWS does."
+    },
+    {
+      "id": "F-3.4.1-03",
+      "objectiveIds": [
+        "3.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-custom.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A team needs root access to the server of its database. EC2 or RDS?",
+      "back": "Amazon EC2. Standard Amazon RDS gives no access to the operating system."
+    },
+    {
+      "id": "F-3.4.1-04",
+      "objectiveIds": [
+        "3.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "Which database task stays with you, also on Amazon RDS?",
+      "back": "Tuning your queries. You also decide who can access the data."
+    },
+    {
+      "id": "F-3.4.2-01",
+      "objectiveIds": [
+        "3.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/rds/what-is-a-relational-database/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What does a relational database use to store and query data?",
+      "back": "Tables with rows and columns that refer to each other. You query them with SQL."
+    },
+    {
+      "id": "F-3.4.2-02",
+      "objectiveIds": [
+        "3.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Multi-AZ or read replica: which one is for high availability?",
+      "back": "Multi-AZ. A read replica is mainly for read performance."
+    },
+    {
+      "id": "F-3.4.2-03",
+      "objectiveIds": [
+        "3.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "A company needs a managed Oracle database. Which AWS service fits?",
+      "back": "Amazon RDS. Aurora is compatible with MySQL and PostgreSQL only."
+    },
+    {
+      "id": "F-3.4.2-04",
+      "objectiveIds": [
+        "3.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A PostgreSQL application has sudden, unpredictable peaks. Which configuration of Aurora fits?",
+      "back": "Aurora serverless. It adjusts the database capacity automatically."
+    },
+    {
+      "id": "F-3.4.2-05",
+      "objectiveIds": [
+        "3.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "Over how many Availability Zones does Aurora keep copies of your data?",
+      "back": "Three, in one AWS Region."
+    },
+    {
+      "id": "F-3.4.3-01",
+      "objectiveIds": [
+        "3.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is Amazon DynamoDB?",
+      "back": "A serverless, fully managed NoSQL database for key-value and document data, with single-digit millisecond performance."
+    },
+    {
+      "id": "F-3.4.3-02",
+      "objectiveIds": [
+        "3.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/documentdb/latest/devguide/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which AWS database is compatible with MongoDB?",
+      "back": "Amazon DocumentDB."
+    },
+    {
+      "id": "F-3.4.3-03",
+      "objectiveIds": [
+        "3.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/neptune/latest/userguide/intro.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which AWS database is built for highly connected data, such as a social network?",
+      "back": "Amazon Neptune, a graph database."
+    },
+    {
+      "id": "F-3.4.3-04",
+      "objectiveIds": [
+        "3.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html",
+        "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "DAX or ElastiCache: which one works only with DynamoDB?",
+      "back": "DynamoDB Accelerator (DAX). ElastiCache is a general in-memory cache."
+    },
+    {
+      "id": "F-3.4.3-05",
+      "objectiveIds": [
+        "3.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "Users on three continents must read and write the same DynamoDB table with low delay. Which feature fits?",
+      "back": "DynamoDB global tables. Every copy accepts reads and writes."
+    },
+    {
+      "id": "F-3.4.4-01",
+      "objectiveIds": [
+        "3.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is Amazon ElastiCache?",
+      "back": "A managed in-memory cache service. Its engines are Valkey, Memcached and Redis OSS."
+    },
+    {
+      "id": "F-3.4.4-02",
+      "objectiveIds": [
+        "3.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/elasticache-use-cases.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "The same database queries repeat all day and overload the database. Which service helps?",
+      "back": "Amazon ElastiCache. It answers repeated reads from memory."
+    },
+    {
+      "id": "F-3.4.4-03",
+      "objectiveIds": [
+        "3.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Cache hit or cache miss: when must the application ask the database?",
+      "back": "After a cache miss, because the data is not in the cache."
+    },
+    {
+      "id": "F-3.4.4-04",
+      "objectiveIds": [
+        "3.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html",
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "ElastiCache or CloudFront: which one caches content at edge locations?",
+      "back": "CloudFront. ElastiCache keeps data in memory near your application."
+    },
+    {
+      "id": "F-3.4.5-01",
+      "objectiveIds": [
+        "3.4.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What does AWS DMS do?",
+      "back": "It moves data between databases, once or continuously, while the source database stays in use."
+    },
+    {
+      "id": "F-3.4.5-02",
+      "objectiveIds": [
+        "3.4.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html",
+        "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "AWS SCT or AWS DMS: which one converts the database structure?",
+      "back": "AWS SCT. DMS moves the data."
+    },
+    {
+      "id": "F-3.4.5-03",
+      "objectiveIds": [
+        "3.4.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html",
+        "https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "You move MySQL to Amazon RDS for MySQL. Do you need AWS SCT?",
+      "back": "No. The engine is the same, so AWS DMS is enough."
+    },
+    {
+      "id": "F-3.4.5-04",
+      "objectiveIds": [
+        "3.4.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html",
+        "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "You move Microsoft SQL Server to Aurora MySQL. Which two tools fit?",
+      "back": "AWS SCT for the schema, then AWS DMS for the data."
+    }
+  ]
 }
