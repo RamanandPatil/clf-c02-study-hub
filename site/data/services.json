@@ -3,6 +3,257 @@
   "complete": false,
   "items": [
     {
+      "id": "S-athena",
+      "objectiveIds": [
+        "3.7.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/athena/latest/ug/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Athena",
+      "category": "Analytics",
+      "listStatus": "in-scope",
+      "purpose": "Runs SQL queries directly on data in Amazon S3, with no servers to manage. You pay for the queries that you run.",
+      "whenToUse": [
+        "The data is already in Amazon S3 and you want answers now and then, without loading it anywhere.",
+        "You want to search log files in S3 with SQL."
+      ],
+      "whenNotToUse": [
+        "You run heavy reports all day on a central store of structured data. Use Amazon Redshift.",
+        "You must clean or convert the data first. Use AWS Glue."
+      ],
+      "similar": [
+        "S-redshift",
+        "S-glue",
+        "S-quick",
+        "S-emr"
+      ],
+      "clues": [
+        "\"SQL queries on data in Amazon S3\"",
+        "\"serverless query\"",
+        "\"ad hoc analysis\""
+      ]
+    },
+    {
+      "id": "S-emr",
+      "objectiveIds": [
+        "3.7.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon EMR",
+      "category": "Analytics",
+      "listStatus": "in-scope",
+      "purpose": "Managed clusters for big data frameworks such as Apache Spark and Apache Hadoop. The old name is Amazon Elastic MapReduce.",
+      "whenToUse": [
+        "Your team already uses Spark or Hadoop and wants to run it on AWS.",
+        "You process very large amounts of data and want to choose the framework."
+      ],
+      "whenNotToUse": [
+        "You only need to prepare data and want no cluster. Use AWS Glue.",
+        "You only need SQL queries on files in S3. Use Amazon Athena."
+      ],
+      "similar": [
+        "S-glue",
+        "S-athena",
+        "S-redshift"
+      ],
+      "clues": [
+        "\"Apache Spark\"",
+        "\"Hadoop\"",
+        "\"big data framework\""
+      ]
+    },
+    {
+      "id": "S-glue",
+      "objectiveIds": [
+        "3.7.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Glue",
+      "category": "Analytics",
+      "listStatus": "in-scope",
+      "purpose": "Finds, cleans, combines and moves data between sources, with no servers to manage. This work is called ETL: extract, transform, load.",
+      "whenToUse": [
+        "You prepare data from several sources for analysis.",
+        "You need a central catalog that says which data you have and where it is."
+      ],
+      "whenNotToUse": [
+        "You want to ask questions of data that is ready. Use Amazon Athena or Amazon Redshift.",
+        "You collect live data in real time. Use Amazon Kinesis."
+      ],
+      "similar": [
+        "S-emr",
+        "S-athena",
+        "S-kinesis",
+        "S-dms"
+      ],
+      "clues": [
+        "\"ETL\"",
+        "\"extract, transform, and load\"",
+        "\"data catalog\"",
+        "\"prepare data\""
+      ]
+    },
+    {
+      "id": "S-kinesis",
+      "objectiveIds": [
+        "3.7.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/streams/latest/dev/introduction.html",
+        "https://docs.aws.amazon.com/kinesisvideostreams/latest/dg/what-is-kinesis-video.html",
+        "https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Kinesis",
+      "category": "Analytics",
+      "listStatus": "in-scope",
+      "purpose": "Collects and processes streaming data in real time, such as clicks, logs, sensor values and video. The delivery service that courses call Kinesis Data Firehose is now Amazon Data Firehose.",
+      "whenToUse": [
+        "Data arrives all the time and you must react within seconds.",
+        "Several applications must read the same stream of records."
+      ],
+      "whenNotToUse": [
+        "One part of an application hands over single jobs to another part. Use Amazon SQS.",
+        "The data is already stored and nobody needs it in real time. Use AWS Glue or Amazon Athena."
+      ],
+      "similar": [
+        "S-sqs",
+        "S-glue",
+        "S-eventbridge",
+        "S-iot-core"
+      ],
+      "clues": [
+        "\"streaming data\"",
+        "\"real time\"",
+        "\"clickstream\"",
+        "\"live video stream\""
+      ]
+    },
+    {
+      "id": "S-opensearch-service",
+      "objectiveIds": [
+        "3.7.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html",
+        "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/rename.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon OpenSearch Service",
+      "category": "Analytics",
+      "listStatus": "in-scope",
+      "purpose": "Managed search and log analysis with the open-source engine OpenSearch. Until 2021 its name was Amazon Elasticsearch Service.",
+      "whenToUse": [
+        "Users need fast text search in an application or a product catalog.",
+        "You search and view large amounts of logs in near real time."
+      ],
+      "whenNotToUse": [
+        "You want business reports with SQL. Use Amazon Redshift or Amazon Athena.",
+        "You only need basic logs and alarms of AWS resources. Use Amazon CloudWatch."
+      ],
+      "similar": [
+        "S-athena",
+        "S-redshift",
+        "S-cloudwatch"
+      ],
+      "clues": [
+        "\"full-text search\"",
+        "\"log analytics\"",
+        "\"search engine\"",
+        "\"Elasticsearch\""
+      ]
+    },
+    {
+      "id": "S-quick",
+      "objectiveIds": [
+        "3.7.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Quick",
+      "category": "Analytics",
+      "listStatus": "in-scope",
+      "purpose": "Dashboards and business intelligence, plus AI agents for research and routine work. It grew out of Amazon QuickSight, whose dashboards continue inside it as Quick Sight. AWS now writes AWS Quick.",
+      "whenToUse": [
+        "Managers want charts and dashboards of business data.",
+        "Business users want to ask questions about company data in plain language."
+      ],
+      "whenNotToUse": [
+        "You need to store or query the data itself. Use Amazon Redshift or Amazon Athena.",
+        "You want a graph of the CPU use of a server. Use Amazon CloudWatch."
+      ],
+      "similar": [
+        "S-athena",
+        "S-redshift",
+        "S-q",
+        "S-cloudwatch"
+      ],
+      "clues": [
+        "\"dashboards\"",
+        "\"business intelligence (BI)\"",
+        "\"visualize data\"",
+        "\"QuickSight\""
+      ]
+    },
+    {
+      "id": "S-redshift",
+      "objectiveIds": [
+        "3.7.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Redshift",
+      "category": "Analytics",
+      "listStatus": "in-scope",
+      "purpose": "A data warehouse: a central database for reports and analysis of very large amounts of structured data with SQL.",
+      "whenToUse": [
+        "You analyze years of business data from several systems.",
+        "Many complex reports run on the same large data set."
+      ],
+      "whenNotToUse": [
+        "An application writes and reads single orders all day. Use Amazon RDS or Amazon Aurora.",
+        "You want a few queries on files in S3 without loading them. Use Amazon Athena."
+      ],
+      "similar": [
+        "S-athena",
+        "S-rds",
+        "S-quick",
+        "S-emr"
+      ],
+      "clues": [
+        "\"data warehouse\"",
+        "\"petabyte-scale\"",
+        "\"complex analytical queries\"",
+        "\"historical data\""
+      ]
+    },
+    {
       "id": "S-elastic-load-balancing",
       "objectiveIds": [
         "3.3.5"
