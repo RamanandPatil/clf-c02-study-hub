@@ -1,6 +1,671 @@
 {
   "schemaVersion": 1,
   "taskId": "3.1",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "Q-3.1.1-01",
+      "objectiveIds": [
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/accessing-aws-services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What is the AWS CLI?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A tool to control AWS services with typed commands",
+          "explanation": "The CLI runs in a terminal. It can manage many services, and the commands can be saved in scripts."
+        },
+        {
+          "id": "b",
+          "text": "A web page that shows all AWS services in one place",
+          "explanation": "This describes the AWS Management Console."
+        },
+        {
+          "id": "c",
+          "text": "A library that Java and Python programs can include",
+          "explanation": "This describes an AWS SDK."
+        },
+        {
+          "id": "d",
+          "text": "A file format that lists the resources of a system",
+          "explanation": "This describes a template for infrastructure as code."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "CLI stands for Command Line Interface."
+    },
+    {
+      "id": "Q-3.1.1-02",
+      "objectiveIds": [
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awsconsolehelpdocs/latest/gsg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "easy",
+      "stem": "The owner of a flower shop has one server on AWS. She has never used a command line. Once a month, she wants to check with her own eyes that the server is running. Which way of access is the BEST fit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Management Console",
+          "explanation": "She signs in with a browser and sees the state of the server. There is nothing to install or write."
+        },
+        {
+          "id": "b",
+          "text": "AWS SDK for JavaScript",
+          "explanation": "She would have to write and run a program for one simple look."
+        },
+        {
+          "id": "c",
+          "text": "AWS CLI on her laptop",
+          "explanation": "This works, but she would have to install a tool and learn commands. She has never used a command line."
+        },
+        {
+          "id": "d",
+          "text": "Direct AWS API requests",
+          "explanation": "She would have to build and sign technical requests. This is the most difficult way for her."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Never used a command line\" and \"with her own eyes\" point to the visual way."
+    },
+    {
+      "id": "Q-3.1.1-03",
+      "objectiveIds": [
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html",
+        "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html",
+        "https://aws.amazon.com/what-is/iac/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A training company builds the same classroom environment before every course: a network, 20 servers and a database. Today an engineer clicks through 60 steps, and something is different each time. The company wants identical environments and a history of every change. What should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Infrastructure as code with a versioned template",
+          "explanation": "The template describes the full environment, so each copy is the same. As a text file, it can be kept in version control."
+        },
+        {
+          "id": "b",
+          "text": "The console, with a checklist printed on paper",
+          "explanation": "A checklist helps, but a person still does 60 manual steps and can still make mistakes."
+        },
+        {
+          "id": "c",
+          "text": "The console, with a second engineer who watches",
+          "explanation": "This doubles the work and does not guarantee the same result. It also keeps no history of the setup."
+        },
+        {
+          "id": "d",
+          "text": "An AWS SDK inside the software of the students",
+          "explanation": "An SDK lets an application use AWS services. It is not the way to describe a complete environment."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Identical environments\" and \"history of every change\" both point to a definition in a file."
+    },
+    {
+      "id": "Q-3.1.1-04",
+      "objectiveIds": [
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/security-creds-programmatic-access.html",
+        "https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/accessing-aws-services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A software company must give its build server programmatic access to AWS. Which TWO ways of working with AWS count as programmatic access? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Running AWS CLI commands in a script",
+          "explanation": "The CLI sends signed API requests from outside the console. This is programmatic access."
+        },
+        {
+          "id": "b",
+          "text": "Calling AWS services with an SDK",
+          "explanation": "Code that uses an SDK sends API requests without a person or a browser."
+        },
+        {
+          "id": "c",
+          "text": "Signing in to the console with a browser",
+          "explanation": "The console is the interactive way for people. Programmatic access means access from outside it."
+        },
+        {
+          "id": "d",
+          "text": "Reading the AWS documentation online",
+          "explanation": "This is a public website with information. It gives no access to an account."
+        },
+        {
+          "id": "e",
+          "text": "Phoning AWS Support to create a server",
+          "explanation": "Support helps with questions and problems. It is not a way for a build server to use AWS."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Programmatic means that a program or script sends the requests, not a person in the console."
+    },
+    {
+      "id": "Q-3.1.1-05",
+      "objectiveIds": [
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/accessing-aws-services.html",
+        "https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html",
+        "https://docs.aws.amazon.com/awsconsolehelpdocs/latest/gsg/what-is.html",
+        "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A media agency has three requests. An editor wants to look at the monthly bill. An administrator wants to add a tag to 500 files with a shell script. A developer wants a mobile backend to read from a database. Which way of access fits each request, in this order?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Console, AWS CLI, AWS SDK",
+          "explanation": "The editor looks at a page, the administrator uses commands in a shell script, and the developer calls AWS from code."
+        },
+        {
+          "id": "b",
+          "text": "AWS SDK, console, AWS CLI",
+          "explanation": "An editor does not write code to see a bill, and a backend should not depend on shell commands."
+        },
+        {
+          "id": "c",
+          "text": "AWS CLI, AWS SDK, console",
+          "explanation": "The console cannot be part of a backend, because a person must use it."
+        },
+        {
+          "id": "d",
+          "text": "Console, AWS SDK, AWS CLI",
+          "explanation": "The last two are the wrong way round. Shell scripts use the CLI, and application code uses an SDK."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Match the words: \"look at\", \"shell script\" and \"backend\"."
+    },
+    {
+      "id": "Q-3.1.2-01",
+      "objectiveIds": [
+        "3.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/servicequotas/latest/userguide/intro.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What can a customer do with Service Quotas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "See account limits and request an increase",
+          "explanation": "Service Quotas lists the maximum values for resources and actions, and takes requests to raise the adjustable ones."
+        },
+        {
+          "id": "b",
+          "text": "See account costs and set a monthly budget",
+          "explanation": "Cost Explorer shows costs, and AWS Budgets sets budgets. Quotas are not about money."
+        },
+        {
+          "id": "c",
+          "text": "See approved products and start one of them",
+          "explanation": "This is the purpose of AWS Service Catalog."
+        },
+        {
+          "id": "d",
+          "text": "See user activity and find who made a change",
+          "explanation": "AWS CloudTrail records the activity in an account."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Quota\" is the AWS word for a limit."
+    },
+    {
+      "id": "Q-3.1.2-02",
+      "objectiveIds": [
+        "3.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html",
+        "https://aws.amazon.com/cloudformation/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "A company uses AWS CloudFormation only with AWS resources. What does it pay for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only for the resources that the stack creates",
+          "explanation": "CloudFormation has no additional charge for AWS resource types. Servers and databases cost the same as usual."
+        },
+        {
+          "id": "b",
+          "text": "A fixed monthly fee for each saved template",
+          "explanation": "There is no fee for keeping a template. It is a text file."
+        },
+        {
+          "id": "c",
+          "text": "A yearly license for each user of the service",
+          "explanation": "CloudFormation has no licenses for users."
+        },
+        {
+          "id": "d",
+          "text": "A percentage on top of each created resource",
+          "explanation": "The resources cost the same as when you create them by hand."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Think of CloudFormation as a free builder: you pay for the building, not for the builder."
+    },
+    {
+      "id": "Q-3.1.2-03",
+      "objectiveIds": [
+        "3.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html",
+        "https://aws.amazon.com/what-is/iac/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A software company sells a booking system to dentists. Each new customer gets a separate environment with the same 12 AWS resources. The company expects five new customers each week. Which approach has the LEAST manual work?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Define the environment once in a CloudFormation template",
+          "explanation": "The template creates the 12 resources for each customer in the same way. This is a repeatable process."
+        },
+        {
+          "id": "b",
+          "text": "Create the 12 resources in the console for each customer",
+          "explanation": "This means 60 manual resources each week, with a chance of a mistake in each of them."
+        },
+        {
+          "id": "c",
+          "text": "Copy the settings of an old customer into a document",
+          "explanation": "The document helps people remember, but they still have to create everything by hand."
+        },
+        {
+          "id": "d",
+          "text": "Ask each dentist to create the resources in an account",
+          "explanation": "The work moves to customers who do not know AWS. It does not become less."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Same 12 resources\" and \"five new customers each week\" describe a process that repeats."
+    },
+    {
+      "id": "Q-3.1.2-04",
+      "objectiveIds": [
+        "3.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html",
+        "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A radio company created its web environment with AWS CloudFormation. During a problem at night, someone changed a firewall rule directly in the Amazon EC2 console. Now nobody is sure what is different from the template. What should the company use to find the difference?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Drift detection in AWS CloudFormation",
+          "explanation": "It compares the real resources of the stack with the template and shows changes made outside CloudFormation."
+        },
+        {
+          "id": "b",
+          "text": "A quota request in Service Quotas",
+          "explanation": "This raises a maximum value. It does not compare settings."
+        },
+        {
+          "id": "c",
+          "text": "A new product in AWS Service Catalog",
+          "explanation": "A product lets users start an approved setup. It does not examine an existing stack."
+        },
+        {
+          "id": "d",
+          "text": "A cost report in AWS Cost Explorer",
+          "explanation": "It shows spending. A changed firewall rule is not visible there."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Changed directly\" and \"different from the template\" is the meaning of drift."
+    },
+    {
+      "id": "Q-3.1.2-05",
+      "objectiveIds": [
+        "3.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/servicecatalog/latest/adminguide/introduction.html",
+        "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html",
+        "https://docs.aws.amazon.com/servicequotas/latest/userguide/intro.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A government agency has two needs. First, departments must start standard web servers themselves, but only in approved versions. Second, before a large event, the agency must know if its account may run 400 instances. Which TWO services meet these needs? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Service Catalog",
+          "explanation": "It meets the first need: a list of approved products with rules, which departments can start on their own."
+        },
+        {
+          "id": "b",
+          "text": "Service Quotas",
+          "explanation": "It meets the second need: it shows the current maximum and takes a request if 400 is too many."
+        },
+        {
+          "id": "c",
+          "text": "AWS Cost Explorer",
+          "explanation": "It shows past and expected costs. It does not tell how many instances the account may run."
+        },
+        {
+          "id": "d",
+          "text": "AWS Artifact",
+          "explanation": "It provides compliance reports from AWS. It does not start servers or show limits."
+        },
+        {
+          "id": "e",
+          "text": "Amazon Inspector",
+          "explanation": "It looks for security weaknesses in workloads. It is not a catalog and not a list of limits."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Split the question: \"only in approved versions\" and \"may run 400 instances\"."
+    },
+    {
+      "id": "Q-3.1.3-01",
+      "objectiveIds": [
+        "3.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What does AWS mean by \"private cloud\"?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Resources on premises, run with virtualization tools",
+          "explanation": "AWS uses \"private cloud\" for the on-premises model. The company runs the hardware itself."
+        },
+        {
+          "id": "b",
+          "text": "An AWS Region that only one customer is able to use",
+          "explanation": "This is not the deployment model. On-premises resources are outside AWS."
+        },
+        {
+          "id": "c",
+          "text": "A virtual network inside an AWS account with subnets",
+          "explanation": "This describes Amazon VPC. It is a network in the cloud, not a deployment model."
+        },
+        {
+          "id": "d",
+          "text": "A cloud account that is protected by a strong password",
+          "explanation": "A password protects access. It does not change where the resources run."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The other name for private cloud is on-premises."
+    },
+    {
+      "id": "Q-3.1.3-02",
+      "objectiveIds": [
+        "3.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html",
+        "https://aws.amazon.com/outposts/rack/faqs/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Which TWO statements about AWS Outposts are correct? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS owns and maintains the hardware.",
+          "explanation": "An Outpost is a managed service. AWS operates, monitors and repairs the equipment."
+        },
+        {
+          "id": "b",
+          "text": "It is an extension of an AWS Region.",
+          "explanation": "An Outpost belongs to a Region and is connected to it."
+        },
+        {
+          "id": "c",
+          "text": "It is made for sites without a network.",
+          "explanation": "An Outpost relies on its connection to the Region. It is not made for disconnected sites."
+        },
+        {
+          "id": "d",
+          "text": "The customer builds it from own servers.",
+          "explanation": "Only AWS equipment is used. Customers cannot bring their own hardware."
+        },
+        {
+          "id": "e",
+          "text": "It is a tool that estimates cloud costs.",
+          "explanation": "AWS Pricing Calculator estimates costs. Outposts is hardware with AWS services."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Outposts brings AWS, with its management, into your building."
+    },
+    {
+      "id": "Q-3.1.3-03",
+      "objectiveIds": [
+        "3.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "easy",
+      "stem": "A pharmacy chain keeps its old stock system in its own data center. Its new web shop runs on AWS and reads the stock numbers over a private connection. Which deployment model is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hybrid deployment",
+          "explanation": "One part runs on premises, one part runs on AWS, and both are connected."
+        },
+        {
+          "id": "b",
+          "text": "Cloud deployment",
+          "explanation": "The stock system is still in the data center, so not all parts are in the cloud."
+        },
+        {
+          "id": "c",
+          "text": "On-premises deployment",
+          "explanation": "The web shop runs on AWS, so not all parts are in the own building."
+        },
+        {
+          "id": "d",
+          "text": "Serverless deployment",
+          "explanation": "Serverless describes who manages the servers. It is not one of the three deployment models."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Count the places: own data center and AWS, with a connection."
+    },
+    {
+      "id": "Q-3.1.3-04",
+      "objectiveIds": [
+        "3.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html",
+        "https://aws.amazon.com/outposts/rack/",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A hospital must process patient scans inside its building because of a local rule. Its developers want to use EC2, the AWS CLI and their existing CloudFormation knowledge for this. The hospital does not want to maintain the hardware. Which solution meets ALL these needs?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Run the application on AWS Outposts in the hospital",
+          "explanation": "The scans stay in the building, the developers use the same AWS tools, and AWS maintains the hardware."
+        },
+        {
+          "id": "b",
+          "text": "Buy servers and run the application on them on site",
+          "explanation": "The scans stay in the building, but the hospital must maintain the hardware and loses the AWS tools."
+        },
+        {
+          "id": "c",
+          "text": "Run the application on EC2 in the closest AWS Region",
+          "explanation": "The tools fit and AWS maintains the hardware, but the scans leave the building."
+        },
+        {
+          "id": "d",
+          "text": "Store the scans in Amazon S3 with strong encryption",
+          "explanation": "Encryption protects the scans, but they are no longer processed inside the building."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Three needs at once: inside the building, AWS tools, and no hardware maintenance."
+    },
+    {
+      "id": "Q-3.1.3-05",
+      "objectiveIds": [
+        "3.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A startup created its translation app two years ago with AWS services only. It owns no servers. An investor asks which deployment model the startup uses. What is the correct answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cloud, because all parts run on AWS",
+          "explanation": "A cloud-based application is fully deployed in the cloud. This one was created there."
+        },
+        {
+          "id": "b",
+          "text": "Hybrid, because users connect from outside",
+          "explanation": "Users are not part of the deployment model. Only the place of the application parts counts."
+        },
+        {
+          "id": "c",
+          "text": "Private cloud, because the app has a login",
+          "explanation": "A login controls access. Private cloud means that the resources are on premises."
+        },
+        {
+          "id": "d",
+          "text": "On-premises, because the app is its own product",
+          "explanation": "Owning the software is not the same as running it in your own building."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"With AWS services only\" and \"owns no servers\" leave one model."
+    }
+  ]
 }
