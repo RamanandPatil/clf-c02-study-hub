@@ -1,6 +1,459 @@
 {
   "schemaVersion": 1,
   "taskId": "3.3",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "F-3.3.1-01",
+      "objectiveIds": [
+        "3.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/ec2/latest/instancetypes/co.html",
+        "https://aws.amazon.com/ec2/instance-types/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A dedicated game server and a batch job both need strong processors. Which EC2 family fits?",
+      "back": "Compute optimized."
+    },
+    {
+      "id": "F-3.3.1-02",
+      "objectiveIds": [
+        "3.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/ec2/latest/instancetypes/so.html",
+        "https://aws.amazon.com/ec2/instance-types/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A program reads and writes huge data sets on local disks all day. Which EC2 family fits?",
+      "back": "Storage optimized. It is made for high read and write rates on local storage."
+    },
+    {
+      "id": "F-3.3.1-03",
+      "objectiveIds": [
+        "3.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Instance family or purchasing option: which one decides what the hardware is good at?",
+      "back": "The instance family. The purchasing option decides how you pay."
+    },
+    {
+      "id": "F-3.3.1-04",
+      "objectiveIds": [
+        "3.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which AWS service offers virtual servers with a choice of operating system?",
+      "back": "Amazon EC2. A virtual server is called an instance."
+    },
+    {
+      "id": "F-3.3.1-05",
+      "objectiveIds": [
+        "3.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html",
+        "https://aws.amazon.com/ec2/instance-types/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "When do you choose accelerated computing instances?",
+      "back": "When the workload needs special chips such as GPUs, for graphics, machine learning or heavy calculations."
+    },
+    {
+      "id": "F-3.3.2-01",
+      "objectiveIds": [
+        "3.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-container-service.html",
+        "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is a container?",
+      "back": "A package of an application with its code, libraries and settings. It runs the same way in every environment."
+    },
+    {
+      "id": "F-3.3.2-02",
+      "objectiveIds": [
+        "3.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-container-service.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "A team wants to run containers on AWS and does not know Kubernetes. Which orchestrator is the simple choice?",
+      "back": "Amazon ECS."
+    },
+    {
+      "id": "F-3.3.2-03",
+      "objectiveIds": [
+        "3.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which AWS service is managed Kubernetes?",
+      "back": "Amazon EKS."
+    },
+    {
+      "id": "F-3.3.2-04",
+      "objectiveIds": [
+        "3.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html",
+        "https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Amazon ECR or Amazon ECS: which one runs containers?",
+      "back": "Amazon ECS. Amazon ECR only stores the images."
+    },
+    {
+      "id": "F-3.3.2-05",
+      "objectiveIds": [
+        "3.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/ecs/pricing/",
+        "https://aws.amazon.com/eks/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Which container service has an hourly fee per cluster: ECS or EKS?",
+      "back": "EKS. ECS has no additional charge with EC2 or Fargate. You pay for the compute in both cases."
+    },
+    {
+      "id": "F-3.3.3-01",
+      "objectiveIds": [
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
+        "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "AWS Lambda or AWS Fargate: which one runs containers for ECS and EKS?",
+      "back": "AWS Fargate. In Lambda, you bring a function that an event starts."
+    },
+    {
+      "id": "F-3.3.3-02",
+      "objectiveIds": [
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/lambda/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "How are AWS Lambda functions billed?",
+      "back": "By the number of requests and the running time. No request means no compute charge."
+    },
+    {
+      "id": "F-3.3.3-03",
+      "objectiveIds": [
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html",
+        "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A report job needs 12 hours without a break. Is one run of a Lambda function a good fit?",
+      "back": "No. One run can take up to 30 minutes. Use Fargate, AWS Batch or EC2."
+    },
+    {
+      "id": "F-3.3.3-04",
+      "objectiveIds": [
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html",
+        "https://docs.aws.amazon.com/eks/latest/userguide/fargate.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "A team has a container and wants no servers to patch. Which compute option fits?",
+      "back": "AWS Fargate, together with Amazon ECS or Amazon EKS."
+    },
+    {
+      "id": "F-3.3.3-05",
+      "objectiveIds": [
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "Do servers exist in serverless computing?",
+      "back": "Yes, but AWS manages them. You do not choose, patch or scale them."
+    },
+    {
+      "id": "F-3.3.4-01",
+      "objectiveIds": [
+        "3.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Auto scaling or load balancing: which one changes the number of servers?",
+      "back": "Auto scaling. A load balancer spreads the traffic over the servers that exist."
+    },
+    {
+      "id": "F-3.3.4-02",
+      "objectiveIds": [
+        "3.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "Which three numbers does an Auto Scaling group have?",
+      "back": "Minimum, desired and maximum number of instances."
+    },
+    {
+      "id": "F-3.3.4-03",
+      "objectiveIds": [
+        "3.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/autoscaling/plans/userguide/what-is-a-scaling-plan.html",
+        "https://aws.amazon.com/autoscaling/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which service sets up scaling for EC2, ECS, DynamoDB and Aurora replicas in one place?",
+      "back": "AWS Auto Scaling."
+    },
+    {
+      "id": "F-3.3.4-04",
+      "objectiveIds": [
+        "3.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/scale-your-group.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A shop knows that traffic rises every Friday at 6 pm. How can auto scaling prepare for it?",
+      "back": "With scheduled scaling. More instances start before the rush."
+    },
+    {
+      "id": "F-3.3.4-05",
+      "objectiveIds": [
+        "3.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/scale-your-group.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Scale out or scale up: which one adds more servers?",
+      "back": "Scale out (horizontal). Scale up means a larger server (vertical)."
+    },
+    {
+      "id": "F-3.3.5-01",
+      "objectiveIds": [
+        "3.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which AWS service spreads incoming traffic over several targets?",
+      "back": "Elastic Load Balancing (ELB)."
+    },
+    {
+      "id": "F-3.3.5-02",
+      "objectiveIds": [
+        "3.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html",
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What does a health check of a load balancer do?",
+      "back": "It tests regularly if a target can answer. Targets that fail get no traffic."
+    },
+    {
+      "id": "F-3.3.5-03",
+      "objectiveIds": [
+        "3.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Which load balancer type fits web traffic (HTTP), and which fits very many TCP connections?",
+      "back": "HTTP: Application Load Balancer. TCP: Network Load Balancer."
+    },
+    {
+      "id": "F-3.3.5-04",
+      "objectiveIds": [
+        "3.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html",
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "New servers are added every evening. Why do users not need a new address?",
+      "back": "They use the address of the load balancer. It sends traffic to the new servers too."
+    },
+    {
+      "id": "F-3.3.6-01",
+      "objectiveIds": [
+        "3.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "A developer wants to upload web application code and get a running environment. Which service fits?",
+      "back": "AWS Elastic Beanstalk. It creates servers, load balancing and scaling."
+    },
+    {
+      "id": "F-3.3.6-02",
+      "objectiveIds": [
+        "3.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html",
+        "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Elastic Beanstalk or CloudFormation: which one starts from application code?",
+      "back": "Elastic Beanstalk. CloudFormation starts from a template of AWS resources."
+    },
+    {
+      "id": "F-3.3.6-03",
+      "objectiveIds": [
+        "3.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "A bank must run 100,000 risk calculations every night. Nobody waits for a single result. Which service fits?",
+      "back": "AWS Batch."
+    },
+    {
+      "id": "F-3.3.6-04",
+      "objectiveIds": [
+        "3.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/lightsail/latest/userguide/what-is-amazon-lightsail.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A photographer wants a small blog on AWS and one fixed price each month. Which service fits?",
+      "back": "Amazon Lightsail."
+    },
+    {
+      "id": "F-3.3.6-05",
+      "objectiveIds": [
+        "3.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/elasticbeanstalk/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "Do you pay extra for AWS Elastic Beanstalk itself?",
+      "back": "No. You pay only for the resources that it creates, such as EC2 instances."
+    }
+  ]
 }

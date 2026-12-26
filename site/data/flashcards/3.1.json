@@ -1,6 +1,221 @@
 {
   "schemaVersion": 1,
   "taskId": "3.1",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "F-3.1.1-01",
+      "objectiveIds": [
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/security-creds-programmatic-access.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What does \"programmatic access\" to AWS mean?",
+      "back": "Using AWS from outside the console, with the AWS CLI, an SDK or API requests, and with credentials that sign the requests."
+    },
+    {
+      "id": "F-3.1.1-02",
+      "objectiveIds": [
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/accessing-aws-services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "An administrator wants to start and stop instances with a Bash script. Which AWS tool fits?",
+      "back": "The AWS CLI. It runs AWS commands in a terminal and in scripts."
+    },
+    {
+      "id": "F-3.1.1-03",
+      "objectiveIds": [
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/accessing-aws-services.html",
+        "https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "AWS CLI or AWS SDK: which one goes inside application code?",
+      "back": "The SDK. It is a library for a programming language. The CLI is for terminals and shell scripts."
+    },
+    {
+      "id": "F-3.1.1-04",
+      "objectiveIds": [
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awsconsolehelpdocs/latest/gsg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A new employee wants to see which services an account uses, with no installation and no commands. Which way of access fits?",
+      "back": "The AWS Management Console. It needs only a browser and a sign-in."
+    },
+    {
+      "id": "F-3.1.1-05",
+      "objectiveIds": [
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/iac/",
+        "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is infrastructure as code (IaC)?",
+      "back": "You describe resources in a file, and a tool creates them. It replaces manual setup."
+    },
+    {
+      "id": "F-3.1.2-01",
+      "objectiveIds": [
+        "3.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "A company needs the same network and servers in three Regions. Which service creates them from one template?",
+      "back": "AWS CloudFormation. It creates the described resources in the same way each time."
+    },
+    {
+      "id": "F-3.1.2-02",
+      "objectiveIds": [
+        "3.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is a CloudFormation stack?",
+      "back": "The set of resources that CloudFormation creates from one template and manages as a single unit."
+    },
+    {
+      "id": "F-3.1.2-03",
+      "objectiveIds": [
+        "3.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/servicecatalog/latest/adminguide/introduction.html",
+        "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "CloudFormation or Service Catalog: which one lets users pick from approved products?",
+      "back": "Service Catalog. CloudFormation builds resources from a template."
+    },
+    {
+      "id": "F-3.1.2-04",
+      "objectiveIds": [
+        "3.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/servicequotas/latest/userguide/intro.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "An error says that the account has reached its maximum number of instances. Where do you request more?",
+      "back": "In Service Quotas. It shows the current quota and takes requests for an increase."
+    },
+    {
+      "id": "F-3.1.2-05",
+      "objectiveIds": [
+        "3.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What does \"drift\" mean in AWS CloudFormation?",
+      "back": "The real resources are no longer the same as the template, because somebody changed them outside CloudFormation."
+    },
+    {
+      "id": "F-3.1.3-01",
+      "objectiveIds": [
+        "3.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What is a hybrid deployment?",
+      "back": "Cloud resources and resources outside the cloud, usually on premises, that are connected and work together."
+    },
+    {
+      "id": "F-3.1.3-02",
+      "objectiveIds": [
+        "3.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "which-service",
+      "front": "Which service places AWS-managed hardware in your own data center?",
+      "back": "AWS Outposts. You use the same AWS APIs and tools on site."
+    },
+    {
+      "id": "F-3.1.3-03",
+      "objectiveIds": [
+        "3.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Cloud or hybrid: what is a system that uses two AWS Regions and nothing else?",
+      "back": "Cloud. Hybrid needs a part outside the cloud, such as your own data center."
+    },
+    {
+      "id": "F-3.1.3-04",
+      "objectiveIds": [
+        "3.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "A company runs all systems as virtual machines in its own building. Which deployment model is this?",
+      "back": "On-premises, also called private cloud."
+    }
+  ]
 }

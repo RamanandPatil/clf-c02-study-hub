@@ -1,6 +1,1242 @@
 {
   "schemaVersion": 1,
   "taskId": "3.2",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "L-3.2.1",
+      "objectiveIds": [
+        "3.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html",
+        "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/regions.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/points-of-presence.html",
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html",
+        "https://docs.aws.amazon.com/local-zones/latest/ug/what-is-aws-local-zones.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Regions, Availability Zones and edge locations",
+      "minutes": 10,
+      "oneSentence": "A **Region** is a geographic area, an **Availability Zone** is one or more data centers inside that Region, and an **edge location** is a separate small site that brings content close to users.",
+      "whyItMatters": "You choose a place each time you create something on AWS. Choose the wrong level, and your design does not do what you expect: two servers in one zone can fail together, and three zones in one Region do not help a user on another continent.\n\nThe exam checks if you know what each level is, and how the levels fit together. Many wrong answers simply swap two of the names.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Start with the Region",
+            "text": "A **Region** is a place in the world, such as Mumbai or Ireland. Each one is isolated from the others."
+          },
+          {
+            "title": "Look inside: Availability Zones",
+            "text": "Each Region has at least three **Availability Zones**. A zone is one or more data centers with their own power, cooling and network."
+          },
+          {
+            "title": "The zones are linked",
+            "text": "Fast private fiber connects the zones of one Region. They are far enough apart to avoid one shared disaster, but within 100 km (60 miles) of each other."
+          },
+          {
+            "title": "Look outside: edge locations",
+            "text": "**Edge locations** are not part of an Availability Zone. They sit in many more cities than Regions do."
+          },
+          {
+            "title": "Edge and Region work together",
+            "text": "A user reaches the nearest edge location first. If it does not have the content, it gets it from the source, for example in a Region."
+          }
+        ],
+        "diagram": {
+          "alt": "A Region contains three Availability Zones, and each zone contains data centers. Edge locations are outside the Region, close to users.",
+          "lines": [
+            "REGION",
+            "+----------+----------+----------+",
+            "| Zone A   | Zone B   | Zone C   |",
+            "| 1+ data  | 1+ data  | 1+ data  |",
+            "| centers  | centers  | centers  |",
+            "+----------+----------+----------+",
+            "              ^",
+            "              | AWS network",
+            "        edge location",
+            "              ^",
+            "              |",
+            "            users"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "AWS Region",
+          "meaning": "A physical location in the world where AWS groups data centers. It has at least three Availability Zones and is isolated from other Regions."
+        },
+        {
+          "term": "Availability Zone",
+          "meaning": "One or more separate data centers in a Region, with redundant power, networking and connectivity. Often written as AZ."
+        },
+        {
+          "term": "Edge location",
+          "meaning": "A site of the AWS edge network, also called a point of presence. Amazon CloudFront, Amazon Route 53 and AWS Global Accelerator work from there."
+        },
+        {
+          "term": "Regional edge cache",
+          "meaning": "A larger CloudFront cache between the edge locations and the source. It keeps content longer when it is less popular."
+        },
+        {
+          "term": "AWS Local Zone",
+          "meaning": "An extension of a Region that places compute and storage close to a large city. It is not on the exam service list."
+        }
+      ],
+      "analogy": "Compare it with a distributed system that you run yourself. A Region is one independent cluster. Availability Zones are its failure domains, linked by a fast network, so replicas can stay in sync. Edge locations are the caching proxies in front of it. The analogy stops here: you decide in which zone a server runs, but you do not start EC2 instances in an edge location.",
+      "onAws": [
+        {
+          "service": "Amazon EC2",
+          "listStatus": "in-scope",
+          "what": "Virtual servers. You choose the Region, and you can choose the zone.",
+          "chooseWhen": "You want to decide where a server runs."
+        },
+        {
+          "service": "Amazon CloudFront",
+          "listStatus": "in-scope",
+          "what": "Delivers content from edge locations.",
+          "chooseWhen": "Users in many places need fast content."
+        },
+        {
+          "service": "Amazon Route 53",
+          "listStatus": "in-scope",
+          "what": "DNS service that translates names to addresses, and runs at the edge.",
+          "chooseWhen": "You need a domain name that leads users to your application."
+        },
+        {
+          "service": "AWS Global Accelerator",
+          "listStatus": "in-scope",
+          "what": "Sends user traffic over the AWS network to a healthy endpoint, starting at the edge.",
+          "chooseWhen": "A global application needs a faster and steadier network path."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Prices are not the same in every Region. Using more Regions also means more resources to pay for."
+        },
+        {
+          "aspect": "speed",
+          "text": "Zones of one Region answer each other in single-digit milliseconds. Between distant Regions, data needs much longer."
+        },
+        {
+          "aspect": "risk",
+          "text": "Not every service is available in every Region. Check this before you choose one."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"geographic area\" or \"country\"",
+            "pointsTo": "Region"
+          },
+          {
+            "clue": "\"one or more data centers\" with separate power",
+            "pointsTo": "Availability Zone"
+          },
+          {
+            "clue": "\"cache\", \"close to users\" or \"point of presence\"",
+            "pointsTo": "Edge location"
+          },
+          {
+            "clue": "\"isolated from each other\"",
+            "pointsTo": "Regions, and also the zones inside a Region"
+          },
+          {
+            "clue": "\"at least three\" inside one Region",
+            "pointsTo": "Availability Zones"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Saying that a Region is one data center.",
+            "truth": "A Region has at least three Availability Zones, and each zone has one or more data centers."
+          },
+          {
+            "trap": "Putting edge locations inside an Availability Zone.",
+            "truth": "They are separate sites, in many more cities than Regions."
+          },
+          {
+            "trap": "Learning the exact number of Regions by heart.",
+            "truth": "The numbers grow every year. The exam idea is the **relationship**: many more edge locations than zones, and more zones than Regions."
+          },
+          {
+            "trap": "Reading \"Availability Zone\" as \"one building\".",
+            "truth": "It can be **one or more** data centers."
+          }
+        ]
+      },
+      "memoryHook": "Think of a **country, its power grids and its kiosks**. The Region is the country, the zones are separate power grids inside it, and the edge locations are kiosks on every street corner.",
+      "rememberThis": [
+        "Region = geographic area with at least three Availability Zones.",
+        "Availability Zone = one or more data centers with their own power, cooling and network.",
+        "Edge location = site near users, outside the zones, used by CloudFront, Route 53 and Global Accelerator.",
+        "Order by number: most edge locations, then zones, then Regions.",
+        "Regions are isolated from each other."
+      ],
+      "altExplanation": "Think of a supermarket company. It is active in several **countries**. Each country runs on its own: that is a Region.\n\nIn each country it has at least three **warehouses**, in different towns. Each has its own electricity and its own roads. If one warehouse burns, the others continue. Trucks drive between them quickly, so all have the same goods. Those are the Availability Zones. One warehouse can also have several halls, just as one zone can have several data centers.\n\nAnd in hundreds of cities it has small **pick-up points** with the most popular goods. Customers go there because it is close. When something is missing, the point orders it from a warehouse. Those are the edge locations.",
+      "check": [
+        {
+          "id": "C-3.2.1-01",
+          "objectiveIds": [
+            "3.2.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/",
+            "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "What is inside an AWS Region?",
+          "options": [
+            {
+              "id": "a",
+              "text": "At least three Availability Zones",
+              "explanation": "Each Region has three or more zones, which are separate from each other."
+            },
+            {
+              "id": "b",
+              "text": "Exactly one large data center",
+              "explanation": "AWS uses several separate zones in each Region, to avoid one shared point of failure."
+            },
+            {
+              "id": "c",
+              "text": "All AWS edge locations worldwide",
+              "explanation": "Edge locations are spread over many cities and countries. They are not inside one Region."
+            },
+            {
+              "id": "d",
+              "text": "The other Regions of a continent",
+              "explanation": "Regions are isolated from each other. One does not contain another."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "A Region is the larger unit. Ask what the next smaller unit is."
+        },
+        {
+          "id": "C-3.2.1-02",
+          "objectiveIds": [
+            "3.2.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/points-of-presence.html",
+            "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+            "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "How is an edge location different from an Availability Zone?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It delivers content near users, outside the zones of a Region",
+              "explanation": "Edge locations are separate sites that cache and deliver content. Zones hold the main resources."
+            },
+            {
+              "id": "b",
+              "text": "It is the largest data center in the Availability Zone of a Region",
+              "explanation": "An edge location is not part of a zone, and it is a small site."
+            },
+            {
+              "id": "c",
+              "text": "It is a backup copy that starts when an Availability Zone fails",
+              "explanation": "Edge locations work all the time. They do not replace a failed zone."
+            },
+            {
+              "id": "d",
+              "text": "It holds several Regions, while an Availability Zone holds only one",
+              "explanation": "Neither of them holds Regions. A Region holds zones."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "One is for running resources. The other is for being close to users."
+        },
+        {
+          "id": "C-3.2.1-03",
+          "objectiveIds": [
+            "3.2.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/",
+            "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html",
+            "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A new employee draws the AWS infrastructure for a presentation. Which drawing is correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A Region box that contains zones, and zones that contain data centers",
+              "explanation": "This is the right order: Region, then Availability Zones, then one or more data centers in each zone."
+            },
+            {
+              "id": "b",
+              "text": "A zone box that contains Regions, and Regions that contain data centers",
+              "explanation": "The first two levels are swapped. A Region is larger than a zone."
+            },
+            {
+              "id": "c",
+              "text": "An edge location box that contains zones, and zones that contain Regions",
+              "explanation": "Edge locations are separate small sites and contain neither zones nor Regions."
+            },
+            {
+              "id": "d",
+              "text": "A data center box that contains zones, and zones that contain edge locations",
+              "explanation": "A zone is made of data centers, not the other way round."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Order the three words by size."
+        }
+      ]
+    },
+    {
+      "id": "L-3.2.2",
+      "objectiveIds": [
+        "3.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html",
+        "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/",
+        "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/high-availability-is-not-disaster-recovery.html",
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html",
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/business-continuity-plan-bcp.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "High availability with several Availability Zones",
+      "minutes": 11,
+      "oneSentence": "Run your application in **at least two Availability Zones**, because zones do not share a single point of failure: when one zone has a problem, the other continues.",
+      "whyItMatters": "Hardware breaks, and power fails. If your only server is in one data center, every such event is an outage for your customers.\n\nAWS gives you separate zones, but it does not spread your application for you. You must use more than one. The exam asks how to reach high availability, and the most common correct answer is **multiple Availability Zones**, not multiple Regions.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Find the single points of failure",
+            "text": "Look for each part that exists only once: one server, one database, one zone."
+          },
+          {
+            "title": "Put a copy in a second zone",
+            "text": "Run the same application on servers in two or more Availability Zones of the Region."
+          },
+          {
+            "title": "Add a load balancer",
+            "text": "It sends users to healthy servers in all zones."
+          },
+          {
+            "title": "Copy the data between zones",
+            "text": "The database keeps a second copy in another zone. The fast network between zones makes this possible."
+          },
+          {
+            "title": "Let AWS replace what fails",
+            "text": "Auto Scaling starts new servers when old ones fail, also in another zone."
+          },
+          {
+            "title": "One zone fails",
+            "text": "The load balancer sends all users to the remaining zone. The application stays available."
+          }
+        ],
+        "diagram": {
+          "alt": "Users reach a load balancer. It sends them to servers in zone A and zone B. When zone A fails, all users go to zone B.",
+          "lines": [
+            "           users",
+            "             |",
+            "       load balancer",
+            "        |         |",
+            "   +--------+ +--------+",
+            "   | Zone A | | Zone B |",
+            "   | server | | server |",
+            "   +--------+ +--------+",
+            "--------------------------------",
+            "Zone A fails -> all users to Zone B"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "High availability",
+          "meaning": "The system is up and usable almost all the time, and recovers quickly when a part fails."
+        },
+        {
+          "term": "Multiple Availability Zones",
+          "meaning": "A design with the same workload in two or more zones of one Region. Often called Multi-AZ."
+        },
+        {
+          "term": "Single point of failure",
+          "meaning": "One part that stops the whole system when it fails, because there is no second one."
+        },
+        {
+          "term": "Failover",
+          "meaning": "Moving the work from a failed part to a healthy one."
+        },
+        {
+          "term": "Synchronous replication",
+          "meaning": "Each change is saved in both places before it counts as done. The short distance between zones makes this practical."
+        }
+      ],
+      "analogy": "You know this from Kubernetes: you spread the pods of a deployment over nodes in different zones, so that one bad node does not take them all. Availability Zones are the same idea at the level of data centers. The analogy stops here: Kubernetes can restart a pod for you, but a database also needs a copy of its data in the second zone.",
+      "onAws": [
+        {
+          "service": "Elastic Load Balancing",
+          "listStatus": "legacy-or-unlisted",
+          "what": "Spreads traffic over healthy targets in one or more zones.",
+          "chooseWhen": "Users should not notice when one server or zone fails."
+        },
+        {
+          "service": "AWS Auto Scaling",
+          "listStatus": "in-scope",
+          "what": "Adjusts capacity automatically. The EC2 part also replaces failed instances and balances them over zones.",
+          "chooseWhen": "The number of healthy servers should stay correct without manual work."
+        },
+        {
+          "service": "Amazon RDS",
+          "listStatus": "in-scope",
+          "what": "Managed relational databases, with an option for a standby copy in another zone.",
+          "chooseWhen": "The database must survive a problem in one zone."
+        },
+        {
+          "service": "Amazon EC2",
+          "listStatus": "in-scope",
+          "what": "Virtual servers. You decide in which zones they run.",
+          "chooseWhen": "You build the application servers yourself."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "A second set of servers costs money every hour. For a test system, one zone is often enough."
+        },
+        {
+          "aspect": "speed",
+          "text": "A copy in another zone adds a very small delay to each write. For most applications this is not visible."
+        },
+        {
+          "aspect": "risk",
+          "text": "Two zones protect against the loss of one zone. They do not protect against a deleted file or the loss of a whole Region."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"one data center fails\" or \"power outage in one zone\"",
+            "pointsTo": "Multiple Availability Zones"
+          },
+          {
+            "clue": "\"no single point of failure\"",
+            "pointsTo": "Copies in separate Availability Zones"
+          },
+          {
+            "clue": "\"highly available\" in one Region",
+            "pointsTo": "At least two Availability Zones and a load balancer"
+          },
+          {
+            "clue": "\"do not share power, cooling or network\"",
+            "pointsTo": "Availability Zones"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Choosing several Regions for each question about high availability.",
+            "truth": "AWS calls it a bad pattern to use several Regions when several zones meet the need. Look for a reason such as \"a whole Region fails\"."
+          },
+          {
+            "trap": "Putting two servers in the same zone.",
+            "truth": "Both can fail with that zone. Use **different** zones."
+          },
+          {
+            "trap": "Choosing a larger server for more availability.",
+            "truth": "A bigger server is still one server. It stays a single point of failure."
+          },
+          {
+            "trap": "Thinking that AWS spreads EC2 instances over zones by itself.",
+            "truth": "You choose the zones, or you set up Auto Scaling with several zones."
+          }
+        ]
+      },
+      "memoryHook": "**Two is one, and one is none.** If you have one server, you have none when it fails. Put the second one in another zone.",
+      "rememberThis": [
+        "High availability in a Region = at least two Availability Zones.",
+        "Zones do not share single points of failure, such as power and cooling.",
+        "A load balancer sends users to the healthy zone.",
+        "Bigger is not more available. More copies are.",
+        "Several Regions are for larger needs, not the first answer for high availability."
+      ],
+      "altExplanation": "Think of a hospital with one operating room. If the light fails, no operation can happen. A **stronger lamp** does not help: it is still one lamp.\n\nNow the hospital has two buildings, each with its own operating room, its own electricity and its own water. The reception desk sends each patient to a room that works. When building A loses power, everybody goes to building B, and the patients hardly notice. The two buildings are the **Availability Zones**, the reception desk is the **load balancer**, and the old lamp was the **single point of failure**.\n\nThe buildings are in the same city, so a doctor can walk from one to the other. A second hospital in another country would be a second **Region**. It helps when the whole city has a problem, but it costs much more.",
+      "check": [
+        {
+          "id": "C-3.2.2-01",
+          "objectiveIds": [
+            "3.2.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html",
+            "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "What is the usual way to make an application highly available inside one AWS Region?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Run it in two or more Availability Zones",
+              "explanation": "The zones are independent, so the application continues when one of them has a problem."
+            },
+            {
+              "id": "b",
+              "text": "Run it on one instance with more memory",
+              "explanation": "A larger instance is still a single point of failure."
+            },
+            {
+              "id": "c",
+              "text": "Run it on two instances in the same Availability Zone",
+              "explanation": "A problem in the zone can stop both of them."
+            },
+            {
+              "id": "d",
+              "text": "Run it in one zone with a daily backup",
+              "explanation": "A backup saves the data, but the application is down until somebody restores it."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Highly available\" needs copies that do not fail together."
+        },
+        {
+          "id": "C-3.2.2-02",
+          "objectiveIds": [
+            "3.2.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/high-availability-is-not-disaster-recovery.html",
+            "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A tax adviser runs one web server and one database, both in Availability Zone A. A flood stops zone A for four hours. Which change would have kept the website online?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A second copy of the server and the database in zone B",
+              "explanation": "Zone B does not share the failure, so the copy could have served the visitors."
+            },
+            {
+              "id": "b",
+              "text": "A second web server next to the first one in zone A",
+              "explanation": "It would have stopped together with the first one."
+            },
+            {
+              "id": "c",
+              "text": "A faster processor for the web server in zone A",
+              "explanation": "Speed does not help when the whole zone is offline."
+            },
+            {
+              "id": "d",
+              "text": "A nightly backup of the database in zone A",
+              "explanation": "A backup does not answer visitors, and this one is in the zone that failed."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The whole zone was offline, so the copy must be outside it."
+        },
+        {
+          "id": "C-3.2.2-03",
+          "objectiveIds": [
+            "3.2.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/high-availability-is-not-disaster-recovery.html",
+            "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html",
+            "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "Which design still contains a single point of failure?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Four web servers in two zones, and one database in one zone",
+              "explanation": "The web servers are safe, but the only database stops everything when it or its zone fails."
+            },
+            {
+              "id": "b",
+              "text": "Two web servers in two zones, and a database with a copy in each",
+              "explanation": "Each part exists in two zones, so one failure does not stop the system."
+            },
+            {
+              "id": "c",
+              "text": "Three web servers in three zones, and a database copied to two",
+              "explanation": "Every part has a copy in another zone."
+            },
+            {
+              "id": "d",
+              "text": "Six web servers in three zones, and a database copied to three",
+              "explanation": "This design has even more copies than it needs to survive one zone."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Check each part by itself, not only the web servers."
+        }
+      ]
+    },
+    {
+      "id": "L-3.2.3",
+      "objectiveIds": [
+        "3.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/business-continuity-plan-bcp.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/high-availability-is-not-disaster-recovery.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/regions.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html",
+        "https://aws.amazon.com/compliance/data-privacy-faq/",
+        "https://aws.amazon.com/blogs/architecture/what-to-consider-when-selecting-a-region-for-your-workloads/",
+        "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/",
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html",
+        "https://docs.aws.amazon.com/drs/latest/userguide/what-is-drs.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "When to use several Regions",
+      "minutes": 12,
+      "oneSentence": "Use a second Region when one Region is not enough: for **disaster recovery and business continuity, for low latency to distant users, or for data sovereignty rules**.",
+      "whyItMatters": "Several Availability Zones protect you from most failures. They do not help when a whole Region has a problem, when users live on another continent, or when a law says that data must stay in another country.\n\nA second Region solves these cases, but it costs more and needs more work. So the exam wants the **reason**. Look for one of four: disaster recovery, business continuity, low latency for end users, or data sovereignty.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Find the reason",
+            "text": "Disaster, distance or law? Without one of these, several zones in one Region are usually enough."
+          },
+          {
+            "title": "Choose the second Region",
+            "text": "For users: a Region near them. For a law: a Region in the right country. For recovery: a Region far away from the first."
+          },
+          {
+            "title": "Copy the data",
+            "text": "AWS does not copy your data between Regions unless you set it up. Many services have a copy or replication feature."
+          },
+          {
+            "title": "Prepare the application",
+            "text": "Keep a template, so that you can build the same setup in the second Region."
+          },
+          {
+            "title": "Decide how ready it must be",
+            "text": "Only backups are cheap and slow to recover. A full running copy is fast and expensive."
+          },
+          {
+            "title": "Test it",
+            "text": "Practice the switch to the second Region. An untested plan often fails."
+          }
+        ],
+        "diagram": {
+          "alt": "Four ways to recover in a second Region, from cheap and slow to expensive and fast: backup and restore, pilot light, warm standby, and multi-site active/active.",
+          "lines": [
+            "cheap, slow",
+            "  |  Backup and restore: only copies",
+            "  |  Pilot light: data runs, rest off",
+            "  |  Warm standby: small copy runs",
+            "  v  Multi-site: full copy runs",
+            "expensive, fast"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Disaster recovery",
+          "meaning": "The plan and the technology to bring a workload back after a large event, such as the loss of a Region."
+        },
+        {
+          "term": "Business continuity",
+          "meaning": "The wider plan to keep the whole business working during a disruption. Disaster recovery is one part of it."
+        },
+        {
+          "term": "Low latency for end users",
+          "meaning": "A short delay between a request and the answer. A Region near the users shortens the distance."
+        },
+        {
+          "term": "Data sovereignty",
+          "meaning": "Data must follow the laws of the country where it is stored, or must stay in that country."
+        },
+        {
+          "term": "Recovery Time Objective (RTO)",
+          "meaning": "The longest acceptable time until the service works again."
+        },
+        {
+          "term": "Recovery Point Objective (RPO)",
+          "meaning": "The largest acceptable age of the last saved data, so how much recent data you may lose."
+        }
+      ],
+      "analogy": "Think of a database cluster with a replica in another place. A replica in the same city keeps you online when one machine fails. A replica on another continent helps after a disaster and serves distant readers, but it is a little behind, because the data travels far. Zones are the first case and Regions the second. The analogy stops here: a second Region needs the whole application, not only the database.",
+      "onAws": [
+        {
+          "service": "AWS Elastic Disaster Recovery",
+          "listStatus": "in-scope",
+          "what": "Copies servers to AWS continuously and starts them there after a disaster.",
+          "chooseWhen": "You need a fast recovery of complete servers."
+        },
+        {
+          "service": "AWS Backup",
+          "listStatus": "in-scope",
+          "what": "Manages backups in one place and can copy them to another Region.",
+          "chooseWhen": "A cheap recovery from copies is good enough."
+        },
+        {
+          "service": "Amazon S3",
+          "listStatus": "in-scope",
+          "what": "Object storage. Cross-Region Replication copies new objects to another Region.",
+          "chooseWhen": "Files must also exist in a second Region."
+        },
+        {
+          "service": "Amazon Route 53",
+          "listStatus": "in-scope",
+          "what": "DNS with health checks and routing to different Regions.",
+          "chooseWhen": "Users should reach the nearest or the healthy Region."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "A full second environment can double the cost. Backups in a second Region cost much less."
+        },
+        {
+          "aspect": "speed",
+          "text": "Users get faster answers from a near Region. Copies between Regions take longer than between zones."
+        },
+        {
+          "aspect": "risk",
+          "text": "Data in a second Region is under other laws. Check if you are allowed to store it there."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"a whole Region is unavailable\"",
+            "pointsTo": "Disaster recovery in a second Region"
+          },
+          {
+            "clue": "\"the business must continue after a disaster\"",
+            "pointsTo": "Business continuity"
+          },
+          {
+            "clue": "\"users on another continent\" and \"slow\"",
+            "pointsTo": "Low latency: a Region near them"
+          },
+          {
+            "clue": "\"data must stay in the country\"",
+            "pointsTo": "Data sovereignty: choose a Region in that country"
+          },
+          {
+            "clue": "\"cheapest recovery\" and \"hours are acceptable\"",
+            "pointsTo": "Backup and restore"
+          },
+          {
+            "clue": "\"near zero downtime\" and \"cost is no problem\"",
+            "pointsTo": "Multi-site active/active"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Using a second Region because of one failed data center.",
+            "truth": "Several **Availability Zones** solve this for less money."
+          },
+          {
+            "trap": "Copying data to another country as a backup without checking the law.",
+            "truth": "Data sovereignty can **forbid** a second Region abroad. Then use zones, or another Region in the same country."
+          },
+          {
+            "trap": "Thinking that AWS copies data to a second Region automatically.",
+            "truth": "AWS says that it does not move or replicate your content outside your chosen Regions without your agreement."
+          },
+          {
+            "trap": "Mixing up RTO and RPO.",
+            "truth": "**T**ime is how long you wait. **P**oint is how far back in time your data goes."
+          }
+        ]
+      },
+      "memoryHook": "Four reasons for a second Region: **\"Don't Buy Lazy Sofas\"**. **D**isaster recovery, **B**usiness continuity, **L**ow latency, data **S**overeignty.",
+      "rememberThis": [
+        "Several zones for high availability. Several Regions for disaster, distance or law.",
+        "Disaster recovery is about the technology. Business continuity is about the whole business.",
+        "AWS does not copy your data between Regions by itself.",
+        "From cheap to fast: backup and restore, pilot light, warm standby, multi-site.",
+        "RTO = time until it works again. RPO = how much recent data you may lose."
+      ],
+      "altExplanation": "Think of a family bakery in one town. Two ovens in two rooms protect it when one oven breaks. Those are the Availability Zones.\n\nWhen does it need a shop in **another country**? First, when an earthquake could destroy the town: it wants to bake again elsewhere. That is **disaster recovery**, and the plan for staff, suppliers and customers around it is **business continuity**. Second, when it has customers far away who want fresh bread: **low latency**. Third, when a law says that bread for that country must be baked there: **data sovereignty**.\n\nHow ready should the second shop be? It can keep only the **recipes in a safe** (backup and restore). It can keep the **dough ready but the ovens off** (pilot light). It can run **one small oven** all day (warm standby). Or it can run **a full second bakery** (multi-site). Each step costs more and is faster in an emergency.",
+      "check": [
+        {
+          "id": "C-3.2.3-01",
+          "objectiveIds": [
+            "3.2.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html",
+            "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+            "https://aws.amazon.com/blogs/architecture/what-to-consider-when-selecting-a-region-for-your-workloads/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which of these is a typical reason to use more than one AWS Region?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Recovery from a disaster that affects a whole Region",
+              "explanation": "A second Region is outside the affected area, so the workload can continue there."
+            },
+            {
+              "id": "b",
+              "text": "Protection against the failure of a single EC2 instance",
+              "explanation": "A second instance in another zone of the same Region is enough."
+            },
+            {
+              "id": "c",
+              "text": "A lower number of resources that must be managed",
+              "explanation": "A second Region means more resources, not fewer."
+            },
+            {
+              "id": "d",
+              "text": "Automatic copies of all data at no extra charge",
+              "explanation": "AWS does not copy your data to other Regions by itself, and copies cost money."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Look for a problem that is larger than one Region can solve."
+        },
+        {
+          "id": "C-3.2.3-02",
+          "objectiveIds": [
+            "3.2.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/compliance/data-privacy-faq/",
+            "https://aws.amazon.com/blogs/architecture/what-to-consider-when-selecting-a-region-for-your-workloads/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A clinic in Switzerland is told by its regulator that patient files must stay in the country. AWS has a Region in Zurich. What should the clinic do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Store the files in the Region in Zurich",
+              "explanation": "The clinic chooses the Region, and AWS does not move the content elsewhere without agreement."
+            },
+            {
+              "id": "b",
+              "text": "Store the files in the Region with the lowest price",
+              "explanation": "A cheaper Region in another country would break the rule."
+            },
+            {
+              "id": "c",
+              "text": "Store the files in Zurich and copy them to the US",
+              "explanation": "The copy would leave the country, which the rule forbids."
+            },
+            {
+              "id": "d",
+              "text": "Store the files in each Region where doctors travel",
+              "explanation": "Every Region outside Switzerland breaks the rule."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Must stay in the country\" is data sovereignty, and it comes before price."
+        },
+        {
+          "id": "C-3.2.3-03",
+          "objectiveIds": [
+            "3.2.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+            "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/business-continuity-plan-bcp.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "Which recovery strategy costs the least, but takes the longest to bring a workload back?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Backup and restore",
+              "explanation": "Only copies are kept. After a disaster, everything must be built and loaded again."
+            },
+            {
+              "id": "b",
+              "text": "Pilot light",
+              "explanation": "The data and the core parts already run in the second Region, so it is faster and costs more."
+            },
+            {
+              "id": "c",
+              "text": "Warm standby",
+              "explanation": "A small working copy runs all the time. This costs more than keeping backups."
+            },
+            {
+              "id": "d",
+              "text": "Multi-site active/active",
+              "explanation": "A full copy serves users in each Region. This is the fastest and most expensive way."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The less you keep running, the less you pay and the longer you wait."
+        }
+      ]
+    },
+    {
+      "id": "L-3.2.4",
+      "objectiveIds": [
+        "3.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html",
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/IntroductionUseCases.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/points-of-presence.html",
+        "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html",
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html",
+        "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Benefits of edge locations",
+      "minutes": 9,
+      "oneSentence": "Edge locations keep copies of content **close to users**, so pages load faster, and your own servers get fewer requests.",
+      "whyItMatters": "A photo that travels from Virginia to Delhi needs time, and it makes the same long trip for each visitor. The server also has to answer each request.\n\nAn edge location keeps a copy near the visitors. This is called **caching**. The first visitor may wait a little, and the next ones get the copy at once. The exam asks which benefit edge locations bring, and when they are a better answer than another Region.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Tell CloudFront where your content is",
+            "text": "The source is called the **origin**. It can be an S3 bucket or a web server."
+          },
+          {
+            "title": "A user asks for a file",
+            "text": "The request goes to the edge location that can serve it best, usually the one with the lowest latency."
+          },
+          {
+            "title": "The file is in the cache",
+            "text": "The edge location answers at once. The origin does nothing."
+          },
+          {
+            "title": "The file is not in the cache",
+            "text": "CloudFront gets it from the origin, sends it to the user, and keeps a copy for the next request."
+          },
+          {
+            "title": "The copy gets old",
+            "text": "After a set time, CloudFront asks the origin for a new version."
+          }
+        ],
+        "diagram": {
+          "alt": "The first user waits until the edge location gets the file from the origin. The second user gets the copy from the edge location directly.",
+          "lines": [
+            "1st user -> edge -> origin (far)",
+            "            edge <- file",
+            "1st user <- edge    keeps a copy",
+            "--------------------------------",
+            "2nd user -> edge",
+            "2nd user <- edge    fast, no origin"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Edge location benefits",
+          "meaning": "Lower latency, higher transfer speed, less work for the origin, and more reliable delivery, because copies exist in several places."
+        },
+        {
+          "term": "Content caching",
+          "meaning": "Keeping a copy of content close to the users, so that it does not have to come from the source each time."
+        },
+        {
+          "term": "Origin",
+          "meaning": "The place where the original content is, such as an S3 bucket or a web server."
+        },
+        {
+          "term": "Content delivery network (CDN)",
+          "meaning": "A network of many sites that deliver content near the users. Amazon CloudFront is the CDN of AWS."
+        },
+        {
+          "term": "Static and dynamic content",
+          "meaning": "Static content is the same for everybody, such as an image. Dynamic content is created for each request, such as an account page. CloudFront can speed up both."
+        }
+      ],
+      "analogy": "It is the same idea as a cache in front of a slow service. A hit is answered at once, and a miss goes to the backend. You also know the hard part: how long may the copy live before it is out of date? The analogy stops here: your cache usually saves computing time. An edge location mainly saves **distance**.",
+      "onAws": [
+        {
+          "service": "Amazon CloudFront",
+          "listStatus": "in-scope",
+          "what": "Content delivery network. Caches and delivers web content from edge locations.",
+          "chooseWhen": "Users in many places load images, videos, files or web pages."
+        },
+        {
+          "service": "AWS Global Accelerator",
+          "listStatus": "in-scope",
+          "what": "Leads traffic over the AWS network to the best endpoint. It does not cache content.",
+          "chooseWhen": "An application, not a file, must be reached faster from all over the world."
+        },
+        {
+          "service": "Amazon Route 53",
+          "listStatus": "in-scope",
+          "what": "DNS service that answers from the edge network.",
+          "chooseWhen": "A domain name must lead to the right place."
+        },
+        {
+          "service": "AWS Shield",
+          "listStatus": "in-scope",
+          "what": "Protects against DDoS attacks, also for traffic that enters through CloudFront.",
+          "chooseWhen": "You want attack traffic to be stopped before it reaches your servers."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "speed",
+          "text": "Cached files arrive faster. The first request, or a request for personal data, still needs the origin."
+        },
+        {
+          "aspect": "cost",
+          "text": "You pay for CloudFront traffic and requests. In return, your servers have less work."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "A cached copy can be older than the original. Set a short lifetime for content that changes often."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"static content\", \"images\" or \"videos\" for users worldwide",
+            "pointsTo": "Amazon CloudFront at edge locations"
+          },
+          {
+            "clue": "\"reduce the load on the web server\"",
+            "pointsTo": "Content caching"
+          },
+          {
+            "clue": "\"lowest latency for content, with the least change\"",
+            "pointsTo": "Edge locations, not a new Region"
+          },
+          {
+            "clue": "\"no caching\", \"static IP addresses\" and \"global users\"",
+            "pointsTo": "AWS Global Accelerator"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Choosing a new Region to deliver the same images faster.",
+            "truth": "For content that can be cached, edge locations need much less work."
+          },
+          {
+            "trap": "Thinking that edge locations run your complete application.",
+            "truth": "They deliver and protect content. The servers and databases stay in a Region."
+          },
+          {
+            "trap": "Mixing up CloudFront and Global Accelerator.",
+            "truth": "CloudFront **caches content**. Global Accelerator improves the **network path** and caches nothing."
+          },
+          {
+            "trap": "Thinking that CloudFront is only for static files.",
+            "truth": "It also speeds up dynamic content, because requests use the AWS network."
+          }
+        ]
+      },
+      "memoryHook": "**The edge is the fridge in your room.** The supermarket is far away. The first trip takes long, and after that the drink is next to your bed.",
+      "rememberThis": [
+        "Edge location benefit number one: lower latency for users far from the Region.",
+        "Caching also takes work away from the origin.",
+        "CloudFront = the AWS content delivery network, with a cache at the edge.",
+        "Global Accelerator also uses the edge, but it does not cache.",
+        "Edge locations deliver content. Regions run the application."
+      ],
+      "altExplanation": "Think of a famous newspaper that is printed in one city. If each reader orders a copy by post from the printing house, everybody waits days, and the printing house drowns in letters.\n\nSo the newspaper sends a pile of copies to **kiosks in every city**. A reader walks to the nearest kiosk and has the paper in a minute: **low latency**. The printing house sends one pile instead of a thousand letters: **less load on the origin**. If one kiosk is closed, the next one is not far: **more reliable**. Yesterday's paper must be replaced each morning: that is the **lifetime of a cached copy**.\n\nBut a kiosk does not write articles. The journalists stay in the main office: that is the application in the Region.",
+      "check": [
+        {
+          "id": "C-3.2.4-01",
+          "objectiveIds": [
+            "3.2.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+            "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/points-of-presence.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "What is the main benefit of edge locations for users?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Lower latency, because content is delivered from nearby",
+              "explanation": "The content travels a shorter distance, so it arrives sooner."
+            },
+            {
+              "id": "b",
+              "text": "Higher availability of the database that a website uses",
+              "explanation": "The database runs in a Region. Several Availability Zones make it more available."
+            },
+            {
+              "id": "c",
+              "text": "More control over the country where personal data is stored",
+              "explanation": "You control this with the choice of the Region, not with edge locations."
+            },
+            {
+              "id": "d",
+              "text": "A guarantee that content is never out of date",
+              "explanation": "A cached copy can be older than the original. This is a tradeoff, not a benefit."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Edge\" means the outer border of the network, close to the user."
+        },
+        {
+          "id": "C-3.2.4-02",
+          "objectiveIds": [
+            "3.2.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+            "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/IntroductionUseCases.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A recipe website has one web server in Ohio. It shows the same 2,000 photos to visitors from 70 countries. The server is busy with sending photos, and distant visitors wait. Which solution needs the LEAST change?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Deliver the photos with Amazon CloudFront",
+              "explanation": "Edge locations keep copies of the photos. Visitors get them faster, and the server has less work."
+            },
+            {
+              "id": "b",
+              "text": "Run the web server in 70 countries",
+              "explanation": "This is far more work and cost, and AWS does not have a Region in each country."
+            },
+            {
+              "id": "c",
+              "text": "Move the photos to a larger web server",
+              "explanation": "The server is less busy, but the photos still travel the same distance."
+            },
+            {
+              "id": "d",
+              "text": "Start the server in two more zones in Ohio",
+              "explanation": "This helps availability. Visitors in other countries still wait."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"The same photos\" for many countries can be cached."
+        },
+        {
+          "id": "C-3.2.4-03",
+          "objectiveIds": [
+            "3.2.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html",
+            "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "hard",
+          "stem": "A multiplayer game sends live data that changes every moment and cannot be cached. Players all over the world need a fast and steady path to the servers. Which edge service fits BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "AWS Global Accelerator",
+              "explanation": "It brings traffic onto the AWS network at the edge and leads it to the best endpoint, without caching."
+            },
+            {
+              "id": "b",
+              "text": "Amazon CloudFront",
+              "explanation": "Its main strength is content that can be cached. The game data is new at every moment."
+            },
+            {
+              "id": "c",
+              "text": "Amazon S3 with Cross-Region Replication",
+              "explanation": "It stores and copies files. It is not a service at the edge for live traffic."
+            },
+            {
+              "id": "d",
+              "text": "Amazon EBS",
+              "explanation": "It provides disks for EC2 instances and has nothing to do with network paths."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Cannot be cached\" removes the main reason for a content delivery network."
+        }
+      ]
+    }
+  ]
 }
