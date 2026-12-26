@@ -208,8 +208,8 @@
             },
             {
               "id": "d",
-              "text": "Nobody, because EC2 instances need no patches",
-              "explanation": "Every operating system needs patches. On EC2 it is easy to forget who must install them."
+              "text": "AWS Support, after the customer opens a case",
+              "explanation": "AWS Support answers questions and helps with problems. It does not administer your servers."
             }
           ],
           "correct": [
@@ -1146,8 +1146,8 @@
             },
             {
               "id": "b",
-              "text": "On magnetic tape",
-              "explanation": "Tape is for archives and is very slow."
+              "text": "On Amazon EBS disks",
+              "explanation": "EBS volumes are disks for EC2 instances. ElastiCache gets its speed from memory."
             },
             {
               "id": "c",
@@ -1156,8 +1156,8 @@
             },
             {
               "id": "d",
-              "text": "On the phone of the user",
-              "explanation": "ElastiCache runs in AWS. It does not store data on user devices."
+              "text": "At CloudFront edge locations",
+              "explanation": "CloudFront caches web content there. ElastiCache keeps data near the application, in your VPC."
             }
           ],
           "correct": [
