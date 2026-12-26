@@ -1,5 +1,422 @@
 {
   "schemaVersion": 1,
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "LAB-01",
+      "objectiveIds": [
+        "2.3.2",
+        "4.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/enable-mfa-for-root.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/budget-templates.html",
+        "https://aws.amazon.com/aws-cost-management/aws-budgets/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Protect the root user and set a budget alert",
+      "goal": "Lock the most powerful login in your account, and get an email before a bill surprises you. Do this lab before all the others.",
+      "minutes": 25,
+      "services": [
+        "AWS IAM",
+        "AWS Budgets",
+        "AWS Billing and Cost Management"
+      ],
+      "costWarning": "Free. IAM and MFA cost nothing. Budgets that only watch and send email are free too. AWS charges for two extras that this lab does not use: budget reports (USD 0.01 for each report sent) and more than two budgets with automatic actions.",
+      "steps": [
+        "Sign in to the AWS console as the **root user**, with the email address of the account.",
+        "Open the account menu at the top right and choose **Security credentials**.",
+        "In the multi-factor authentication (MFA) section, assign a device. AWS recommends a passkey or a security key. An authenticator app on your phone also works.",
+        "Assign a second MFA device if you have one. If you lose the first, you can still sign in. The root user can have up to eight.",
+        "On the same page, look at **Access keys**. The root user should have none. If you see one that nothing uses, delete it.",
+        "Open **Billing and Cost Management**, then **Budgets**, and choose **Create budget**.",
+        "Choose **Use a template (simplified)**, then **Zero spend budget**. Enter your email address and create it. It warns you as soon as you spend more than the Free Tier covers.",
+        "Create a second budget with the template **Monthly cost budget**. Pick a small amount that you can accept, such as USD 5.",
+        "If AWS sends you an email to verify the address, confirm it. Without that, no alert reaches you.",
+        "Sign out. Do your daily work as an administrator with fewer powers, not as root. AWS recommends IAM Identity Center for people.",
+        "Check yourself: does a budget stop your spending? No. It only warns you, unless you set up an action."
+      ],
+      "cleanUp": [
+        "Keep MFA on the root user. Do not remove it.",
+        "Keep both budgets while you study. They are free. If you do not want them later, open **Budgets**, select each one and delete it."
+      ]
+    },
+    {
+      "id": "LAB-02",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups_create.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-service.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_testing-policies.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Test permissions with a group, a role and the policy simulator",
+      "goal": "See the difference between a group, a role and a policy, and watch least privilege at work, without creating a password or an access key.",
+      "minutes": 25,
+      "services": [
+        "AWS IAM"
+      ],
+      "costWarning": "Free. IAM has no extra charge, and the policy simulator never sends a real request to a service.",
+      "steps": [
+        "Open the IAM console. Choose **User groups**, then **Create group**. Name it `study-readers`.",
+        "Attach one policy to the group: `AmazonS3ReadOnlyAccess`. Create the group. You do not need to add a user.",
+        "Open the policy and look at its JSON. Find the three parts: **Effect** (allow or deny), **Action** (what) and **Resource** (on which things).",
+        "Choose **Roles**, then **Create role**. For the trusted entity choose **AWS service**, and for the use case choose **EC2**.",
+        "Attach the same policy, name the role `study-ec2-role`, and create it. A role has no password: a server or a service uses it and gets temporary credentials.",
+        "Open the **policy simulator** from the IAM console. Choose to test an existing identity, and pick the group `study-readers`.",
+        "Test the S3 action `ListAllMyBuckets`. The result is allowed.",
+        "Test the S3 action `DeleteBucket`. The result is denied, although no policy says \"deny\". In IAM, everything that is not allowed is denied.",
+        "In the IAM menu, choose **Credential report** and download it. It lists each user, and shows who has MFA, a password and access keys."
+      ],
+      "cleanUp": [
+        "In **User groups**, delete `study-readers`.",
+        "In **Roles**, delete `study-ec2-role`.",
+        "Delete the downloaded credential report from your computer. It shows how your account is protected."
+      ]
+    },
+    {
+      "id": "LAB-03",
+      "objectiveIds": [
+        "4.2.2",
+        "4.2.1",
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/pricing-calculator/latest/userguide/getting-started.html",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-enable.html",
+        "https://aws.amazon.com/aws-cost-management/aws-cost-explorer/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Estimate a price, then read your real bill",
+      "goal": "Feel the difference between the tool for before you build (Pricing Calculator) and the tools for after (Bills and Cost Explorer).",
+      "minutes": 30,
+      "services": [
+        "AWS Pricing Calculator",
+        "AWS Cost Explorer",
+        "AWS Billing and Cost Management"
+      ],
+      "costWarning": "Free. The Pricing Calculator needs no AWS account. Cost Explorer is free in the console. AWS charges USD 0.01 for each request to the Cost Explorer API and also charges for hourly data. This lab uses neither.",
+      "steps": [
+        "Open [the AWS Pricing Calculator](https://calculator.aws/) and choose **Create estimate**. You do not need to sign in.",
+        "Pick a Region near you. Add **Amazon EC2**: one small Linux instance, On-Demand, running all month. Write down the monthly price.",
+        "Change the payment option to a one-year and then a three-year commitment. Compare the prices.",
+        "Change the Region. The same instance can have a different price in another Region.",
+        "Add **Amazon S3** with 100 GB in S3 Standard. Then look at the price for data that goes **out** to the internet, and for data that comes **in**.",
+        "Sign in to your account and open **Billing and Cost Management**. Open **Bills** and find the charges of this month by service.",
+        "Open **Cost Explorer**. Group the costs by service, then by Region. If you open it for the first time, AWS needs time to prepare the data, so come back tomorrow.",
+        "Open the **Free Tier** page, if your account shows it, and see how much you have used.",
+        "Say it in one line: the calculator is for the future, Cost Explorer is for the past plus a forecast, and Budgets is the alarm."
+      ],
+      "cleanUp": [
+        "There is nothing to delete. An estimate creates no resources.",
+        "If you shared an estimate with a link, remember that anyone with the link can open it. Do not put company names in it."
+      ]
+    },
+    {
+      "id": "LAB-04",
+      "objectiveIds": [
+        "3.6.1",
+        "3.6.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/GetStartedWithS3.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/manage-versioning-examples.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/how-to-set-lifecycle-configuration-intro.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/empty-bucket.html",
+        "https://aws.amazon.com/s3/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Store a file in S3, recover it, and move it to a cheaper class",
+      "goal": "Use versioning to undo a delete, and a lifecycle rule to save money.",
+      "minutes": 35,
+      "services": [
+        "Amazon S3"
+      ],
+      "costWarning": "Costs a fraction of a cent if you use small files and clean up. In US East (N. Virginia), S3 Standard costs USD 0.023 per GB each month, and 1,000 uploads or list requests cost USD 0.005. Other Regions differ. Creating a bucket is free.",
+      "steps": [
+        "Open the S3 console. Choose **General purpose buckets**, then **Create bucket**.",
+        "Give it a name that nobody else uses, such as your initials plus a random number. Do not use private information: the name is visible in web addresses.",
+        "Look at **Block Public Access**. All four settings are on by default. Leave them on.",
+        "Enable **Bucket Versioning**, look at the default encryption setting, and create the bucket.",
+        "Wait about 15 minutes. AWS recommends this after you turn on versioning for the first time.",
+        "Upload a small text file. Change the text on your computer and upload it again with the same name.",
+        "Turn on **Show versions**. You see both versions. You pay for the storage of both.",
+        "Turn **Show versions** off, and delete the file. It looks gone. Turn **Show versions** on: there is a **delete marker**, and your versions are still there.",
+        "Delete only the delete marker. The file is back.",
+        "Open the **Management** tab and choose **Create lifecycle rule**. Apply it to all objects. Move current versions to **S3 Standard-IA** after 30 days, and expire them after 365 days.",
+        "Check yourself: which class fits files with an unknown access pattern? S3 Intelligent-Tiering."
+      ],
+      "cleanUp": [
+        "Select the bucket and choose **Empty**. This removes all versions and delete markers, and you cannot undo it.",
+        "Select the bucket and choose **Delete**. The lifecycle rule goes with it.",
+        "Check the list of buckets. The bucket must be gone."
+      ]
+    },
+    {
+      "id": "LAB-05",
+      "objectiveIds": [
+        "3.3.1",
+        "3.5.2",
+        "3.6.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EC2_GetStarted.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-free-tier-usage.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/how-ec2-instance-stop-start-works.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
+        "https://aws.amazon.com/vpc/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Launch a server, stop it, and see what you still pay for",
+      "goal": "See the virtual server, its disk and its firewall as three separate things, each with its own part of the bill.",
+      "minutes": 40,
+      "services": [
+        "Amazon EC2",
+        "Amazon EBS",
+        "Security groups"
+      ],
+      "costWarning": "Can cost money, usually a few cents if you finish today. A new account can cover it with Free Tier credits when you pick options marked **Free Tier eligible**. Otherwise you pay for the running instance by the second (at least 60 seconds each time it starts), for the disk while it exists, and USD 0.005 per hour for the public IPv4 address. A forgotten server costs money every hour.",
+      "steps": [
+        "Open the EC2 console and choose **Launch instance**. Name it `study-server`.",
+        "Choose **Amazon Linux**, and a machine image and an instance type that are both marked **Free Tier eligible**.",
+        "For the key pair, choose **Create new key pair**, name it `study-key`, and save the file.",
+        "Under **Network settings**, look at the new security group. For SSH, change the source from **Anywhere** to **My IP**.",
+        "Under **Configure storage**, see the root volume. This is an EBS volume: a disk that lives apart from the instance.",
+        "Choose **Launch instance** and wait until the status checks pass. Write down the public IPv4 address.",
+        "Open the security group of the instance. It has only allow rules. There is no rule that denies: everything not on the list is blocked.",
+        "Optional: choose **Connect** and use the SSH command that the console shows.",
+        "Choose **Instance state**, then **Stop instance**. When it is stopped, open **Volumes**. The disk is still there, and you still pay for it.",
+        "Start the instance again. The public IPv4 address has changed. The data on the EBS volume has not.",
+        "Check yourself: who patches the operating system of this server? You do. On AWS Lambda, AWS does."
+      ],
+      "cleanUp": [
+        "Select the instance, choose **Instance state**, then **Terminate (delete) instance**. Stopping is not enough.",
+        "Open **Volumes**. The root volume is normally deleted with the instance. If a volume remains, delete it.",
+        "Open **Security Groups** and delete the group that you created. Keep the group with the name `default`.",
+        "Open **Key Pairs**, delete `study-key`, and delete the key file on your computer.",
+        "Open **Elastic IPs** and **Snapshots**. Both should be empty. You pay for an address or a snapshot that you leave behind.",
+        "Tomorrow, open **Bills** or **Cost Explorer** and check that no EC2 cost is growing."
+      ]
+    },
+    {
+      "id": "LAB-06",
+      "objectiveIds": [
+        "3.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-create-stack.html",
+        "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/detect-drift-stack.html",
+        "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html",
+        "https://aws.amazon.com/cloudformation/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Build with a template and find a manual change",
+      "goal": "See infrastructure as code: one text file creates the resource, and AWS can tell you when somebody changed it by hand.",
+      "minutes": 30,
+      "services": [
+        "AWS CloudFormation",
+        "Amazon S3"
+      ],
+      "costWarning": "Costs a fraction of a cent, or nothing. CloudFormation has no extra charge for AWS resources. You pay only for what the template creates, and here that is one empty S3 bucket. The console also stores your template file in a second bucket.",
+      "steps": [
+        "Create a text file with the name `study.json` on your computer.",
+        "Put this one line in it, with straight quotes: `{\"Resources\": {\"StudyBucket\": {\"Type\": \"AWS::S3::Bucket\", \"Properties\": {\"VersioningConfiguration\": {\"Status\": \"Enabled\"}}}}}`. This is a complete template: one bucket, with versioning on.",
+        "Open the CloudFormation console. Choose **Create stack**, then **With new resources (standard)**.",
+        "Choose **Choose an existing template**, then **Upload a template file**, and pick your file.",
+        "Name the stack `study-stack`, keep the default options, and submit.",
+        "Wait for the status `CREATE_COMPLETE`. Open the **Resources** tab. CloudFormation invented a unique name for the bucket.",
+        "Open the bucket in the S3 console and suspend **Bucket Versioning** by hand. This is what a colleague in a hurry does.",
+        "Go back to the stack. Choose **Stack actions**, then **Detect drift**. When it finishes, choose **View drift results**. The bucket should show as modified. **Drift** means that the real resource no longer matches the template.",
+        "Check yourself: what is better for ten equal environments, the console or a template? A template, because it repeats without mistakes."
+      ],
+      "cleanUp": [
+        "Check that the bucket of the stack is empty. CloudFormation cannot delete a bucket that has objects in it.",
+        "Select `study-stack` and choose **Delete**. The bucket is deleted with the stack.",
+        "In the S3 console, find the bucket with a name that starts with `cf-templates`. If you do not use CloudFormation for anything else, empty it and delete it.",
+        "Check that the list of stacks no longer shows `study-stack`."
+      ]
+    },
+    {
+      "id": "LAB-07",
+      "objectiveIds": [
+        "4.3.4",
+        "4.3.3",
+        "2.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awssupport/latest/user/get-started-with-aws-trusted-advisor.html",
+        "https://docs.aws.amazon.com/health/latest/ug/getting-started-health-dashboard.html",
+        "https://docs.aws.amazon.com/servicequotas/latest/userguide/gs-request-quota.html",
+        "https://docs.aws.amazon.com/artifact/latest/ug/downloading-documents.html",
+        "https://aws.amazon.com/premiumsupport/plans/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Tour the help and compliance pages of your account",
+      "goal": "Know which page answers which question. The exam likes to mix these five.",
+      "minutes": 25,
+      "services": [
+        "AWS Trusted Advisor",
+        "AWS Health",
+        "AWS Support",
+        "Service Quotas",
+        "AWS Artifact"
+      ],
+      "costWarning": "Free if you only look. Do not change your support plan in this lab. The paid plans have a monthly charge.",
+      "steps": [
+        "Open **Trusted Advisor**. Look at the check categories, such as cost optimization, security and service limits. It gives advice about **your** account.",
+        "See which checks are locked. The full set comes with a paid support plan.",
+        "Open the **AWS Health Dashboard**. Look at **Your account events**. It tells you about problems and planned changes at AWS that touch your resources.",
+        "Open the **Support Center** and find your current plan. Look at the page that compares the plans, but do not change yours.",
+        "Notice what Basic Support includes: account and billing help, documentation and AWS re:Post, but no technical support cases.",
+        "Open **Service Quotas**, then **AWS services**, and pick Amazon EC2. Find one limit. This is also the place to ask for a higher limit.",
+        "Open **AWS Artifact** and choose **View reports**. Search for a SOC or ISO report. Auditors ask for these documents.",
+        "Close the tabs. From memory, name the page for each need: advice, AWS events, limits, audit reports."
+      ],
+      "cleanUp": [
+        "You created nothing, so there is nothing to delete.",
+        "If you downloaded a report from AWS Artifact, read its terms before you share it. Delete the file if you do not need it.",
+        "Check in the Support Center that your plan has not changed."
+      ]
+    },
+    {
+      "id": "LAB-08",
+      "objectiveIds": [
+        "2.2.5",
+        "2.2.6",
+        "3.8.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events-console.html",
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/US_AlarmAtThresholdEC2.html",
+        "https://docs.aws.amazon.com/sns/latest/dg/sns-create-subscribe-endpoint-to-topic.html",
+        "https://aws.amazon.com/cloudwatch/pricing/",
+        "https://aws.amazon.com/sns/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "See who did what, and get an alarm by email",
+      "goal": "Learn the pair that the exam mixes most: CloudTrail records who called what, and CloudWatch watches numbers.",
+      "minutes": 35,
+      "services": [
+        "AWS CloudTrail",
+        "Amazon CloudWatch",
+        "Amazon SNS"
+      ],
+      "costWarning": "Free for most accounts. CloudTrail event history is free. The always-free amounts cover 10 standard CloudWatch alarms and 1,000 SNS emails each month. Above that, a standard alarm costs USD 0.10 per month in US East (N. Virginia). Do not create a trail in this lab: storing its files in S3 costs money.",
+      "steps": [
+        "Open the **CloudTrail** console and choose **Event history**. It shows the last 90 days of management events in this Region.",
+        "Filter by **Event name** and enter `ConsoleLogin`. If you see nothing, change the Region and try again. AWS records a sign-in in one Region only, often US East (N. Virginia).",
+        "Open one event. Find **who** did it, **when**, and from which **IP address**.",
+        "Open the **Amazon SNS** console. Create a **Standard** topic with the name `study-alerts`.",
+        "Create a subscription for the topic. Choose the protocol **Email** and enter your address. Open the email from AWS and confirm it.",
+        "Open the topic, choose **Publish message**, and send yourself a test. One message can go to many subscribers.",
+        "Open the **CloudWatch** console. Choose **Alarms**, then **All alarms**, then **Create alarm**.",
+        "Choose **Select metric** and pick any metric you have. After Lab 5, that can be **CPUUtilization** of an EC2 instance. If you have no metric, read the page and skip to the last step.",
+        "Set the condition **Greater** than 70, choose the topic `study-alerts`, and create the alarm.",
+        "Check yourself: \"Who deleted the bucket?\" is CloudTrail. \"Is the CPU too high?\" is CloudWatch."
+      ],
+      "cleanUp": [
+        "In CloudWatch, select the alarm, open **Actions**, and delete it.",
+        "In Amazon SNS, delete the subscription, then the topic `study-alerts`.",
+        "In CloudTrail, open **Trails**. If you created a trail by accident, delete it and its S3 bucket. The event history itself is free and stays."
+      ]
+    },
+    {
+      "id": "LAB-09",
+      "objectiveIds": [
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/lambda/latest/dg/getting-started.html",
+        "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html",
+        "https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html",
+        "https://aws.amazon.com/lambda/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Run code without a server",
+      "goal": "Run a function, and see that you manage no server and pay nothing while it waits.",
+      "minutes": 20,
+      "services": [
+        "AWS Lambda",
+        "Amazon CloudWatch"
+      ],
+      "costWarning": "Free for a few tests. Lambda gives every account 1 million requests and 400,000 GB-seconds each month for free. After that, 1 million requests cost USD 0.20, plus the run time.",
+      "steps": [
+        "Open the **Lambda** console and choose **Create Event Function**.",
+        "Choose **Author from scratch**. Name it `study-function`, and pick a current Python or Node.js version.",
+        "Create the function. You did not choose a server, an operating system or a disk.",
+        "Look at the code that Lambda wrote for you. You do not need to change it.",
+        "Open the **Test** tab, keep the sample event, and choose **Test**. The answer appears in the console.",
+        "In the result, find the **billed duration** and the **memory**. These two numbers and the number of requests make the price.",
+        "Open the **Monitor** tab and go to the logs in **CloudWatch**. Lambda wrote them for you.",
+        "Open the **Configuration** tab and find the **execution role**. This IAM role gives the function its permissions.",
+        "Check yourself: a job runs for three hours without a break. Is Lambda right? No, a standard function runs for 30 minutes at most. Older study material says 15 minutes."
+      ],
+      "cleanUp": [
+        "In the Lambda console, select `study-function`, open **Actions**, and delete it.",
+        "In CloudWatch, open **Log groups**, and delete `/aws/lambda/study-function`. Lambda does not delete it for you.",
+        "In IAM, open **Roles**, search for `study-function`, and delete the role that Lambda created."
+      ]
+    },
+    {
+      "id": "LAB-10",
+      "objectiveIds": [
+        "3.5.1",
+        "3.5.2",
+        "3.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/default-vpc-components.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
+        "https://aws.amazon.com/vpc/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Read the network that you already have",
+      "goal": "Find the parts of a VPC in your own account: subnets, route table, internet gateway, security group and network ACL.",
+      "minutes": 20,
+      "services": [
+        "Amazon VPC"
+      ],
+      "costWarning": "Free if you only look. A VPC, its subnets, route tables, security groups and network ACLs have no charge. Do not create a NAT gateway: you pay for each hour and each GB, also when nobody uses it.",
+      "steps": [
+        "Open the **VPC** console and choose **Your VPCs**. Find the one marked as **default**. If you have none in this Region, try another Region.",
+        "Open **Subnets**. There is one default subnet in each Availability Zone. A subnet lives in one zone, and the VPC spans the whole Region.",
+        "Open **Route tables** and select the main one. The route `0.0.0.0/0` points to an **internet gateway**. This route makes the subnets public.",
+        "Open **Internet gateways** and see that it is attached to the VPC.",
+        "Open **Network ACLs** and look at the inbound rules. They have numbers, and they can **allow or deny**. They protect a subnet.",
+        "Open **Security groups** and look at the default group. It has only **allow** rules. It protects a resource, such as a server.",
+        "Open **NAT gateways**. The list should be empty. Read the page, but do not create one.",
+        "Draw it on paper: Region, VPC, two zones, one subnet in each, internet gateway, ACL around the subnet, security group around the server."
+      ],
+      "cleanUp": [
+        "You created nothing, so there is nothing to delete.",
+        "Do not delete the default VPC. Many wizards use it.",
+        "Check that **NAT gateways** and **Elastic IPs** are empty. Both cost money while they exist."
+      ]
+    }
+  ]
 }

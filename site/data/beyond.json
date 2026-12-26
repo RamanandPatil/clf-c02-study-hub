@@ -1,5 +1,269 @@
 {
   "schemaVersion": 1,
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "BX-next-exam",
+      "objectiveIds": [],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "label": "[BEYOND EXAM]",
+      "title": "What comes next: Solutions Architect Associate",
+      "summary": "How SAA-C03 differs from the exam you are taking now.",
+      "body": "The **AWS Certified Solutions Architect - Associate** exam has the code SAA-C03. AWS suggests at least one year of hands-on experience in designing solutions on AWS.\n\nIt has 50 scored and 15 unscored questions, and the pass mark is 720 of 1,000. CLF-C02 also has 65 questions, but its pass mark is 700.\n\nThe domains are: secure architectures (30%), resilient architectures (26%), high-performing architectures (24%) and cost-optimized architectures (20%).\n\nThe big change is the type of question. CLF-C02 asks **what a service does**. SAA-C03 gives you a design with limits on cost, speed and effort, and asks **which combination fits best**. The other topics on this page are typical first steps."
+    },
+    {
+      "id": "BX-private-cloud",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "label": "[BEYOND EXAM]",
+      "title": "Private cloud",
+      "summary": "Why some companies run a \"cloud\" in their own building.",
+      "body": "A **private cloud** uses virtualization and management tools on hardware in your own data center. AWS also calls this an on-premises deployment.\n\nIt can give you dedicated resources. But you still buy the hardware, plan its size and replace it, so you miss most benefits of cloud computing.\n\nA **hybrid** deployment connects the two: some systems stay in your building, and others run in the cloud."
+    },
+    {
+      "id": "BX-disaster-recovery",
+      "objectiveIds": [
+        "1.2.1",
+        "3.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_disaster_recovery.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "label": "[BEYOND EXAM]",
+      "title": "Four disaster recovery strategies",
+      "summary": "From cheap and slow to expensive and almost instant.",
+      "body": "Two targets come first. **RPO** (recovery point objective) is how much data you can lose, measured in time. **RTO** (recovery time objective) is how long you can be down.\n\n**Backup and restore**: keep copies in another Region and rebuild after a disaster. This is the cheapest choice. AWS describes an RPO of hours and an RTO of up to 24 hours.\n\n**Pilot light**: data is copied all the time, but the servers are off. You must start them first. RPO in minutes, RTO in tens of minutes.\n\n**Warm standby**: a small but complete copy is always running. It can take traffic at once, and then it grows. RPO in seconds, RTO in minutes.\n\n**Multi-site active/active**: two or more Regions serve users at the same time. This is the fastest, the most complex and the most expensive.\n\n**How to tell pilot light from warm standby**: can the second Region answer a request right now? If yes, it is warm standby."
+    },
+    {
+      "id": "BX-policy-evaluation",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html",
+        "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "label": "[BEYOND EXAM]",
+      "title": "How IAM decides: allow or deny",
+      "summary": "What happens when several policies apply to one request.",
+      "body": "The start is always **deny**. A request needs an allow. An **explicit deny** in any policy wins over every allow.\n\nSome policies **give** permissions: identity policies (on a user, group or role) and resource policies (for example on an S3 bucket). Inside one account, an allow in either of them is normally enough.\n\nOther policies only set a **limit**: a permissions boundary for one user or role, and a service control policy (SCP) for accounts in AWS Organizations. They never give a permission. The action must be allowed by the limit **and** by a policy that gives it.\n\nAn SCP does not affect the management account of the organization. That is one more reason to run no workloads there."
+    },
+    {
+      "id": "BX-private-content",
+      "objectiveIds": [
+        "3.5.4",
+        "2.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html",
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "label": "[BEYOND EXAM]",
+      "title": "Keep an S3 bucket private behind CloudFront",
+      "summary": "Fast delivery to the world without a public bucket.",
+      "body": "You want users to get files from CloudFront, but nobody should open the bucket directly. **Origin access control (OAC)** does this: the bucket accepts requests only from your CloudFront distribution. All public access stays blocked.\n\nAn older method has the name **origin access identity (OAI)**. AWS recommends OAC.\n\nWhat if only paying customers may see a file? Then add **signed URLs** (good for one file) or **signed cookies** (good for many files). Your application gives them out after the user signs in, and they expire."
+    },
+    {
+      "id": "BX-vpc-endpoints",
+      "objectiveIds": [
+        "3.5.1",
+        "3.5.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html",
+        "https://aws.amazon.com/privatelink/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "label": "[BEYOND EXAM]",
+      "title": "Two kinds of VPC endpoint",
+      "summary": "Reach AWS services without the internet, and sometimes without a NAT gateway bill.",
+      "body": "A server in a private subnet often needs Amazon S3. A NAT gateway works, but you pay for each hour and each GB. A **VPC endpoint** is a private door to the service.\n\nA **gateway endpoint** exists only for **Amazon S3** and **Amazon DynamoDB**. It is an entry in the route table, and it has no extra charge.\n\nAn **interface endpoint** uses **AWS PrivateLink**. It puts a private IP address in your subnet, works for many services, and has a charge per hour and per GB.\n\n**Typical SAA question**: private servers send much data to S3, and the NAT bill is high. The cheapest fix is a gateway endpoint."
+    },
+    {
+      "id": "BX-connect-vpcs",
+      "objectiveIds": [
+        "3.5.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html",
+        "https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html",
+        "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "label": "[BEYOND EXAM]",
+      "title": "VPC peering or Transit Gateway",
+      "summary": "Two networks are easy. Twenty networks need a hub.",
+      "body": "**VPC peering** connects exactly two VPCs. Their address ranges must not overlap, and both sides must add a route. Creating it is free. You pay for data that crosses zones or Regions.\n\nPeering is **not transitive**. If A is connected to B, and A to C, then B still cannot reach C through A. You need another connection between B and C.\n\nDo the math: 5 networks that all talk to each other need 10 connections. 20 networks need 190. That is why **AWS Transit Gateway** exists: each network connects once, to the hub."
+    },
+    {
+      "id": "BX-load-balancers",
+      "objectiveIds": [
+        "3.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html",
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/introduction.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "label": "[BEYOND EXAM]",
+      "title": "Which load balancer",
+      "summary": "Web requests, raw speed, or a wall of security appliances.",
+      "body": "**Application Load Balancer (ALB)** understands web requests (HTTP and HTTPS, layer 7). It can send `/orders` to one group of servers and `/images` to another.\n\n**Network Load Balancer (NLB)** works with connections (layer 4). It handles millions of requests per second, and it can have a **static IP address**.\n\n**Gateway Load Balancer (GWLB)** sends traffic through virtual security appliances, such as a firewall of another company (layer 3).\n\n**Clue words**: path or host name means ALB. Static IP or extreme speed means NLB. Third-party firewall means GWLB."
+    },
+    {
+      "id": "BX-scaling-policies",
+      "objectiveIds": [
+        "3.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/scale-your-group.html",
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "label": "[BEYOND EXAM]",
+      "title": "Ways to scale a group of servers",
+      "summary": "Scaling can follow a target, a clock or a forecast.",
+      "body": "**Target tracking** works like a thermostat. You say \"keep the average CPU at 50%\", and AWS adds or removes servers. This is the usual first choice.\n\n**Scheduled scaling** follows the clock. Use it when you know the pattern, such as every Monday at 9:00.\n\n**Predictive scaling** learns from past traffic and adds servers **before** the load arrives. It helps when servers need a long time to start.\n\n**Manual scaling** means that you change the number yourself. You can also combine the methods."
+    },
+    {
+      "id": "BX-sqs-details",
+      "objectiveIds": [
+        "3.8.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-queue-types.html",
+        "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html",
+        "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "label": "[BEYOND EXAM]",
+      "title": "SQS: standard, FIFO and failed messages",
+      "summary": "What to do about order, duplicates and messages that always fail.",
+      "body": "A **standard queue** has almost no limit on speed. It delivers a message **at least once**, so a copy can arrive twice, and the order is best effort.\n\nA **FIFO queue** (first in, first out) keeps the order and processes each message exactly once. Its speed has a limit, which is higher with batches or with the high-throughput mode.\n\nWhen a worker takes a message, the queue hides it for a while. This is the **visibility timeout**. If the worker crashes, the message appears again, and another worker takes it. If the time is too short, two workers do the same job.\n\nA message that fails again and again goes to a **dead-letter queue**. There you can study it, and it no longer blocks the work."
+    },
+    {
+      "id": "BX-rds-copies",
+      "objectiveIds": [
+        "3.4.1",
+        "3.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "label": "[BEYOND EXAM]",
+      "title": "RDS: three kinds of copy",
+      "summary": "One is for failure, one is for reading, and one does both.",
+      "body": "**Multi-AZ instance deployment**: one standby in another zone. The copy is synchronous. The standby takes over after a failure, but it **serves no reads**.\n\n**Read replica**: a copy for read traffic. The copy is asynchronous, so it can be a little behind. You can promote it to its own database.\n\n**Multi-AZ DB cluster**: one writer and **two standbys that can also serve reads**, in three zones.\n\n**For CLF-C02, keep the simple rule**: Multi-AZ is for availability, and read replicas are for read performance."
+    },
+    {
+      "id": "BX-dynamodb-design",
+      "objectiveIds": [
+        "3.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html",
+        "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SecondaryIndexes.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "label": "[BEYOND EXAM]",
+      "title": "DynamoDB: capacity and indexes",
+      "summary": "How you pay for a table, and how you search it in a second way.",
+      "body": "**On-demand** mode charges for each request. You plan nothing. It is the default and the choice that AWS recommends for most tables.\n\n**Provisioned** mode makes you set reads and writes per second. It can be cheaper when the traffic is steady and easy to forecast.\n\nA table finds items fast only by its key. A **secondary index** gives you a second key, for example \"find orders by customer\". A **global** index can use a different partition key. A **local** index keeps the partition key and changes only the sort key.\n\nThis differs from a relational database: in DynamoDB you list the questions first, and then you design the table."
+    },
+    {
+      "id": "BX-s3-protect",
+      "objectiveIds": [
+        "3.6.1",
+        "2.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "label": "[BEYOND EXAM]",
+      "title": "S3 replication and Object Lock",
+      "summary": "Copy objects to another place, or make sure that nobody can delete them.",
+      "body": "**Replication** copies new objects to another bucket: in another Region (for distance, law or disaster) or in the same Region (for example, to collect logs). Objects that existed before the rule need **S3 Batch Replication**.\n\n**Object Lock** follows the idea \"write once, read many\" (WORM). A locked version cannot be overwritten or deleted until the time is over. It needs versioning.\n\nIn **governance** mode, a few people with a special permission can remove the lock. In **compliance** mode nobody can, not even the root user. A **legal hold** has no end date: it stays until someone removes it.\n\n**Clue words**: \"regulator\" and \"nobody may delete for seven years\" mean Object Lock in compliance mode."
+    },
+    {
+      "id": "BX-lambda-limits",
+      "objectiveIds": [
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html",
+        "https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html",
+        "https://docs.aws.amazon.com/lambda/latest/dg/snapstart.html",
+        "https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "label": "[BEYOND EXAM]",
+      "title": "Lambda: cold starts and concurrency",
+      "summary": "Why a function is sometimes slow, and why one function can starve another.",
+      "body": "When no environment is ready, Lambda must create one first. This delay is a **cold start**.\n\n**Concurrency** is the number of requests in progress at the same moment. The default limit is 1,000 for all functions in one Region of an account. You can ask for more.\n\n**Reserved concurrency** keeps a part of the limit for one function, and also caps that function. It has no extra charge.\n\n**Provisioned concurrency** keeps environments warm, so users do not wait. It costs extra. **SnapStart** starts some runtimes faster from a saved snapshot.\n\nThe longest run time of a standard function is now 30 minutes. Older books and videos say 15."
+    },
+    {
+      "id": "BX-savings-plans",
+      "objectiveIds": [
+        "4.1.1",
+        "4.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html",
+        "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "label": "[BEYOND EXAM]",
+      "title": "Choosing between the Savings Plans",
+      "summary": "More freedom means a smaller discount.",
+      "body": "**Compute Savings Plans** save up to 66%. They cover Amazon EC2, AWS Fargate and AWS Lambda, in any Region and any instance family.\n\n**EC2 Instance Savings Plans** save up to 72%, but you stay with one instance family in one Region.\n\nThere are also plans for **Amazon SageMaker AI** (up to 64%) and for **databases** (up to 35%).\n\nWith all of them you promise an amount of money per hour, not a number of servers. If you use less than you promised, you still pay. So first remove waste, then choose the right sizes, and commit last."
+    }
+  ]
 }
