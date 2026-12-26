@@ -2327,6 +2327,212 @@
       ]
     },
     {
+      "id": "S-application-discovery-service",
+      "objectiveIds": [
+        "1.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/application-discovery/latest/userguide/what-is-appdiscovery.html",
+        "https://docs.aws.amazon.com/migrationhub/latest/ug/migrationhub-availability-change.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Application Discovery Service",
+      "category": "Migration and Transfer",
+      "listStatus": "in-scope",
+      "purpose": "Collects data about your on-premises servers before a migration: configuration, use and connections. It is in the exam guide, but closed to new customers, and it retires on 31 March 2027.",
+      "whenToUse": [
+        "In a question: a company does not know which servers it has or how they depend on each other."
+      ],
+      "whenNotToUse": [
+        "You want to follow the progress of a migration. The exam answer is AWS Migration Hub.",
+        "You start a real project today. AWS recommends AWS Transform."
+      ],
+      "similar": [
+        "S-migration-hub",
+        "S-migration-evaluator",
+        "S-transform"
+      ],
+      "clues": [
+        "\"discover on-premises servers\"",
+        "\"dependencies\"",
+        "\"plan the migration\""
+      ]
+    },
+    {
+      "id": "S-application-migration-service",
+      "objectiveIds": [
+        "1.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/mgn/latest/ug/what-is-mgn.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Application Migration Service",
+      "category": "Migration and Transfer",
+      "listStatus": "in-scope",
+      "purpose": "Moves whole servers to AWS with little downtime and without changing the application. The current name is AWS Transform MGN, and the exam guide uses the old name.",
+      "whenToUse": [
+        "You want to rehost many physical or virtual servers. This is also called lift and shift."
+      ],
+      "whenNotToUse": [
+        "You move only a database. Use AWS DMS.",
+        "You want protection against a disaster, not a move. Use AWS Elastic Disaster Recovery."
+      ],
+      "similar": [
+        "S-dms",
+        "S-elastic-disaster-recovery",
+        "S-migration-hub"
+      ],
+      "clues": [
+        "\"rehost\"",
+        "\"lift and shift\"",
+        "\"migrate servers with minimal downtime\""
+      ]
+    },
+    {
+      "id": "S-dms",
+      "objectiveIds": [
+        "3.4.5",
+        "1.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html",
+        "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Database Migration Service (AWS DMS)",
+      "category": "Migration and Transfer",
+      "listStatus": "in-scope",
+      "purpose": "Moves databases to AWS, and can keep source and target in sync during the move. Its Fleet Advisor feature was shut down in May 2026.",
+      "whenToUse": [
+        "A database must move while users keep working.",
+        "You want to copy changes from one database to another all the time."
+      ],
+      "whenNotToUse": [
+        "The new database has a different engine. You also need schema conversion, for example with AWS SCT.",
+        "You move complete servers. Use AWS Application Migration Service."
+      ],
+      "similar": [
+        "S-sct",
+        "S-application-migration-service",
+        "S-glue"
+      ],
+      "clues": [
+        "\"migrate databases\"",
+        "\"minimal downtime\"",
+        "\"continuous replication\""
+      ]
+    },
+    {
+      "id": "S-migration-evaluator",
+      "objectiveIds": [
+        "1.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/migration-evaluator/",
+        "https://aws.amazon.com/migration-evaluator/faqs/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Migration Evaluator",
+      "category": "Migration and Transfer",
+      "listStatus": "in-scope",
+      "purpose": "Creates a business case for a move to AWS: it compares your present servers with the expected cost on AWS.",
+      "whenToUse": [
+        "Management wants numbers before it decides to migrate.",
+        "You want to compare your own licenses with included ones."
+      ],
+      "whenNotToUse": [
+        "You already decided and want to track the work. The exam answer is AWS Migration Hub.",
+        "You want the price of a new design. Use AWS Pricing Calculator."
+      ],
+      "similar": [
+        "S-application-discovery-service",
+        "S-migration-hub",
+        "S-cost-explorer"
+      ],
+      "clues": [
+        "\"business case for migration\"",
+        "\"projected cost on AWS\"",
+        "\"data-driven\""
+      ]
+    },
+    {
+      "id": "S-migration-hub",
+      "objectiveIds": [
+        "1.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/migrationhub/latest/ug/whatishub.html",
+        "https://docs.aws.amazon.com/migrationhub/latest/ug/migrationhub-availability-change.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Migration Hub",
+      "category": "Migration and Transfer",
+      "listStatus": "in-scope",
+      "purpose": "One place to plan migrations and follow their status across several tools. It is in the exam guide, but closed to new customers, and it retires on 31 March 2027.",
+      "whenToUse": [
+        "In a question: a company uses several migration tools and wants one view of the progress."
+      ],
+      "whenNotToUse": [
+        "You want to move the servers themselves. Use AWS Application Migration Service.",
+        "You start a real project today. AWS recommends AWS Transform."
+      ],
+      "similar": [
+        "S-application-discovery-service",
+        "S-application-migration-service",
+        "S-transform"
+      ],
+      "clues": [
+        "\"track migration progress\"",
+        "\"single place\"",
+        "\"central view of migrations\""
+      ]
+    },
+    {
+      "id": "S-sct",
+      "objectiveIds": [
+        "3.4.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html",
+        "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Schema Conversion Tool (AWS SCT)",
+      "category": "Migration and Transfer",
+      "listStatus": "in-scope",
+      "purpose": "Converts the structure and code of a database to a different engine, for example from Oracle to PostgreSQL. AWS DMS now also has this function built in, named DMS Schema Conversion.",
+      "whenToUse": [
+        "Source and target database use different engines."
+      ],
+      "whenNotToUse": [
+        "Source and target use the same engine. AWS DMS alone is enough.",
+        "You need to move the data itself. AWS SCT prepares the structure, and AWS DMS moves the data."
+      ],
+      "similar": [
+        "S-dms",
+        "S-aurora",
+        "S-rds"
+      ],
+      "clues": [
+        "\"convert the schema\"",
+        "\"different database engine\"",
+        "\"heterogeneous migration\""
+      ]
+    },
+    {
       "id": "S-elastic-load-balancing",
       "objectiveIds": [
         "3.3.5"
