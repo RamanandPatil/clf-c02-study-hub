@@ -1018,33 +1018,33 @@
       "type": "multiple-choice",
       "style": "recall",
       "difficulty": "easy",
-      "stem": "What does AWS IoT Core do?",
+      "stem": "Which need points to AWS IoT Core?",
       "options": [
         {
           "id": "a",
-          "text": "It connects devices to AWS securely and passes their messages on.",
-          "explanation": "Devices such as sensors send messages, and rules forward them to other AWS services."
+          "text": "Thousands of cooling boxes must report their temperature to AWS",
+          "explanation": "Boxes with sensors are connected devices. This is what the service is made for."
         },
         {
           "id": "b",
-          "text": "It delivers websites to mobile devices from edge locations.",
-          "explanation": "This is a task of Amazon CloudFront."
+          "text": "Thousands of customers must sign in to a new shopping app",
+          "explanation": "Sign-in for app users is the task of Amazon Cognito."
         },
         {
           "id": "c",
-          "text": "It tests mobile apps on many real phones and tablets.",
-          "explanation": "AWS IoT Core has no test function for apps. It connects devices."
+          "text": "Thousands of invoices on paper must be turned into data",
+          "explanation": "Reading scanned documents is the task of Amazon Textract."
         },
         {
           "id": "d",
-          "text": "It installs updates on the laptops of the employees.",
-          "explanation": "AWS IoT Core is made for connected things, such as sensors and machines."
+          "text": "Thousands of employees must open a virtual desktop at home",
+          "explanation": "Virtual desktops come from Amazon WorkSpaces."
         }
       ],
       "correct": [
         "a"
       ],
-      "clue": "IoT stands for Internet of Things: many connected devices."
+      "clue": "IoT means Internet of Things. Which option has things that send data?"
     },
     {
       "id": "M1-Q25",
@@ -1096,43 +1096,41 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html",
-        "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html",
         "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html",
-        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_passwords_account-policy.html"
+        "https://aws.amazon.com/systems-manager/pricing/"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
       "type": "multiple-choice",
       "style": "scenario",
       "difficulty": "medium",
-      "stem": "A bank must change the password of its Amazon RDS database every 30 days. The applications must always get the current password without a code change, and nobody should do this work by hand. Which AWS service fits BEST?",
+      "stem": "A travel agency has an application with simple settings, such as the web address of a partner. The settings are not secret and need no rotation. The agency wants one central place for them, outside the code and without an extra charge. What fits BEST?",
       "options": [
         {
           "id": "a",
-          "text": "AWS Secrets Manager",
-          "explanation": "It stores the database password, can rotate it on a schedule, and gives applications the current value when they ask."
+          "text": "Parameter Store in AWS Systems Manager",
+          "explanation": "It keeps configuration values. Standard parameters have no additional charge."
         },
         {
           "id": "b",
-          "text": "AWS Key Management Service (AWS KMS)",
-          "explanation": "It manages encryption keys. It does not store and change database passwords."
+          "text": "AWS Secrets Manager",
+          "explanation": "It would work, but it has a charge for each secret. Its strength is rotation, which nobody needs here."
         },
         {
           "id": "c",
-          "text": "The password policy of IAM",
-          "explanation": "It sets rules for the console passwords of IAM users, not for a database."
+          "text": "AWS Key Management Service (AWS KMS)",
+          "explanation": "It manages encryption keys, not settings of an application."
         },
         {
           "id": "d",
-          "text": "Parameter Store, a tool of AWS Systems Manager",
-          "explanation": "It can store passwords, but it has no automatic rotation of its own."
+          "text": "AWS Certificate Manager (ACM)",
+          "explanation": "It manages certificates for encrypted connections."
         }
       ],
       "correct": [
         "a"
       ],
-      "clue": "Automatic rotation of a database password is the typical clue."
+      "clue": "Settings, no rotation, no extra charge."
     },
     {
       "id": "M1-Q27",
@@ -1470,33 +1468,33 @@
       "type": "multiple-choice",
       "style": "scenario",
       "difficulty": "medium",
-      "stem": "An online shop creates small preview images from its original photos and keeps them for a year. A preview is rarely opened, but then it must appear immediately. If a preview is lost, the shop creates it again. Which Amazon S3 storage class is the MOST cost-effective?",
+      "stem": "A travel company keeps the only copy of its partner contracts in Amazon S3. An employee opens a contract about once a month and needs it immediately. The contracts must survive the loss of one Availability Zone. Which S3 storage class is the MOST cost-effective?",
       "options": [
         {
           "id": "a",
-          "text": "S3 One Zone-IA",
-          "explanation": "It costs less than S3 Standard-IA because it uses one Availability Zone. This is fine for data that can be created again."
+          "text": "S3 Standard-IA",
+          "explanation": "It is cheaper to store than S3 Standard, answers in milliseconds and uses several Availability Zones."
         },
         {
           "id": "b",
-          "text": "S3 Standard-IA",
-          "explanation": "It also gives immediate access, but the shop would pay more for protection in several zones that it does not need."
+          "text": "S3 One Zone-IA",
+          "explanation": "It costs less, but the only copy would be in a single Availability Zone."
         },
         {
           "id": "c",
           "text": "S3 Standard",
-          "explanation": "It is made for data that is used often, so its storage price is higher."
+          "explanation": "It would work, but it costs more for data that is rarely read."
         },
         {
           "id": "d",
-          "text": "S3 Glacier Flexible Retrieval",
-          "explanation": "Its price is low, but a file must be restored first, which takes minutes or hours."
+          "text": "S3 Glacier Deep Archive",
+          "explanation": "It has the lowest storage price, but a restore takes hours."
         }
       ],
       "correct": [
         "a"
       ],
-      "clue": "Three clues: rarely used, needed immediately, and easy to create again."
+      "clue": "Rarely read, needed at once, and no second copy anywhere."
     },
     {
       "id": "M1-Q35",
@@ -2136,8 +2134,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
-        "https://docs.aws.amazon.com/efs/latest/ug/how-it-works.html",
+        "https://aws.amazon.com/fsx/",
         "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html"
       ],
       "lastVerified": "2026-12-26",
@@ -2145,39 +2142,39 @@
       "type": "multiple-response",
       "style": "recall",
       "difficulty": "medium",
-      "stem": "Which TWO statements about Amazon EFS are correct? (Choose TWO.)",
+      "stem": "Which TWO file systems does the Amazon FSx family offer? (Choose TWO.)",
       "options": [
         {
           "id": "a",
-          "text": "Many Linux servers can use the same file system at the same time.",
-          "explanation": "EFS is shared file storage that clients access over the network with NFS."
+          "text": "A file system for Windows File Server",
+          "explanation": "It gives Windows applications a shared drive with the SMB protocol."
         },
         {
           "id": "b",
-          "text": "The file system grows and shrinks automatically with the files in it.",
-          "explanation": "The customer does not have to plan or change the size."
+          "text": "A file system for NetApp ONTAP",
+          "explanation": "Companies that know NetApp can use the same features on AWS."
         },
         {
           "id": "c",
-          "text": "It is the native choice for Windows file shares with SMB.",
-          "explanation": "EFS uses NFS. For SMB shares, AWS offers Amazon FSx for Windows File Server."
+          "text": "A file system for Amazon S3 Glacier",
+          "explanation": "S3 Glacier is object storage for archives."
         },
         {
           "id": "d",
-          "text": "It provides the boot disk of an Amazon EC2 instance.",
-          "explanation": "An instance boots from a block device, usually an Amazon EBS volume."
+          "text": "A file system for Amazon DynamoDB",
+          "explanation": "DynamoDB is a database and not a file system."
         },
         {
           "id": "e",
-          "text": "The customer must set the size before saving the first file.",
-          "explanation": "This is typical for a disk volume. EFS needs no size."
+          "text": "A file system for EC2 instance store",
+          "explanation": "Instance store is block storage on the host of an instance."
         }
       ],
       "correct": [
         "a",
         "b"
       ],
-      "clue": "EFS stands for elastic and shared: size and number of clients can grow."
+      "clue": "FSx offers well-known file systems of other makers and projects."
     },
     {
       "id": "M1-Q50",

@@ -279,41 +279,41 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html",
-        "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+        "https://docs.aws.amazon.com/artifact/latest/ug/managing-agreements.html",
+        "https://aws.amazon.com/artifact/"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
       "type": "multiple-choice",
       "style": "recall",
       "difficulty": "easy",
-      "stem": "An auditor asks a company for the System and Organization Controls (SOC) report of AWS. Where can the company download it?",
+      "stem": "A clinic must accept an agreement with AWS before it stores health data of patients in AWS. In which AWS service can it read and accept this agreement?",
       "options": [
         {
           "id": "a",
           "text": "AWS Artifact",
-          "explanation": "AWS Artifact gives free, on-demand downloads of AWS security and compliance documents, such as SOC, ISO and PCI reports."
+          "explanation": "It has agreements with AWS, such as the Business Associate Addendum, and also compliance reports."
         },
         {
           "id": "b",
-          "text": "AWS Config",
-          "explanation": "AWS Config records how the resources of the customer are set up. It does not hold audit reports about AWS."
+          "text": "AWS Trusted Advisor",
+          "explanation": "It gives recommendations about the account. It has no agreements."
         },
         {
           "id": "c",
           "text": "Amazon Inspector",
-          "explanation": "Amazon Inspector scans workloads for software vulnerabilities. It does not provide compliance documents of AWS."
+          "explanation": "It looks for software flaws in workloads."
         },
         {
           "id": "d",
-          "text": "AWS Trusted Advisor",
-          "explanation": "AWS Trusted Advisor checks the account of the customer and gives recommendations. It does not offer SOC reports."
+          "text": "AWS Marketplace",
+          "explanation": "Its contracts are about products of software sellers, not about health data in AWS."
         }
       ],
       "correct": [
         "a"
       ],
-      "clue": "The auditor wants a **report about AWS itself**, not about the resources of the company."
+      "clue": "A legal document between you and AWS."
     },
     {
       "id": "DG-08",
@@ -731,43 +731,41 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html",
-        "https://docs.aws.amazon.com/polly/latest/dg/what-is.html",
-        "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html",
-        "https://docs.aws.amazon.com/textract/latest/dg/what-is.html"
+        "https://aws.amazon.com/rekognition/",
+        "https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
       "type": "multiple-choice",
       "style": "recall",
       "difficulty": "easy",
-      "stem": "Which AWS service turns recorded speech into written text?",
+      "stem": "A photo agency wants its pictures to get labels automatically, such as \"beach\" or \"bicycle\". Which AWS service can do this without training a model?",
       "options": [
         {
           "id": "a",
-          "text": "Amazon Polly",
-          "explanation": "Amazon Polly does the opposite: it turns written text into speech."
+          "text": "Amazon Textract",
+          "explanation": "It reads text, forms and tables from scanned documents."
         },
         {
           "id": "b",
           "text": "Amazon Comprehend",
-          "explanation": "Amazon Comprehend finds meaning in text, such as key phrases and sentiment. It needs text as its input."
+          "explanation": "It finds meaning in text. A picture is not text."
         },
         {
           "id": "c",
-          "text": "Amazon Transcribe",
-          "explanation": "Amazon Transcribe is a speech recognition service that converts audio to text."
+          "text": "Amazon Rekognition",
+          "explanation": "It finds objects, scenes and faces in images and videos."
         },
         {
           "id": "d",
-          "text": "Amazon Textract",
-          "explanation": "Amazon Textract reads text from scanned documents and forms, not from audio."
+          "text": "Amazon Polly",
+          "explanation": "It turns text into speech."
         }
       ],
       "correct": [
         "c"
       ],
-      "clue": "The input is **speech** and the output is **text**."
+      "clue": "The input is a picture of a scene, not a document."
     },
     {
       "id": "DG-18",

@@ -1170,8 +1170,8 @@
             },
             {
               "id": "c",
-              "text": "The health data of patients in a hospital",
-              "explanation": "The name is about the health of AWS services."
+              "text": "The CPU and memory use of your EC2 instances",
+              "explanation": "Such numbers come from Amazon CloudWatch."
             },
             {
               "id": "d",
@@ -2083,8 +2083,8 @@
             },
             {
               "id": "c",
-              "text": "Access to the data centers of AWS",
-              "explanation": "Partners do not enter the data centers for this reason."
+              "text": "A free AWS Support plan for each customer",
+              "explanation": "Customers pay for their own support plans."
             },
             {
               "id": "d",
@@ -2510,7 +2510,8 @@
         "https://aws.amazon.com/professional-services/",
         "https://aws.amazon.com/blogs/training-and-certification/engaging-a-solutions-architect/",
         "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html",
-        "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html"
+        "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html",
+        "https://docs.aws.amazon.com/general/latest/gr/sunset_services.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -2581,7 +2582,7 @@
         },
         {
           "term": "AWS Managed Services",
-          "meaning": "A team of AWS that operates your infrastructure for you, for a fee. It is not in the list of the exam guide."
+          "meaning": "A team of AWS that operates your infrastructure for you, for a fee. It is not in the list of the exam guide. Its plan AMS Advanced ends on 30 June 2027."
         }
       ],
       "analogy": "You plan a kitchen. The **planner in the shop** draws it with you and gives ideas, for free: the solutions architect. The **installation team** builds it, and you pay for the work: Professional Services. When the oven stops working, you call the **repair hotline**: AWS Support. One difference: the planner of AWS also tells the factory which new functions customers want.",
@@ -2607,7 +2608,7 @@
         {
           "service": "AWS Managed Services",
           "listStatus": "legacy-or-unlisted",
-          "what": "AWS operates your infrastructure.",
+          "what": "AWS operates your infrastructure. The plan AMS Advanced ends on 30 June 2027.",
           "chooseWhen": "You do not want to run it yourself."
         }
       ],

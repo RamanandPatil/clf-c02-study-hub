@@ -1173,8 +1173,8 @@
         },
         {
           "id": "d",
-          "text": "The operating system of the bucket",
-          "explanation": "A bucket has no operating system."
+          "text": "The number of IAM users that can open the bucket",
+          "explanation": "IAM users have no charge, and S3 does not count them."
         },
         {
           "id": "e",

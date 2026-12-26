@@ -63,7 +63,7 @@
       "status": "verified",
       "sourceUrls": [
         "https://aws.amazon.com/compliance/shared-responsibility-model/",
-        "https://aws.amazon.com/compliance/data-center/controls/"
+        "https://aws.amazon.com/trust-center/data-center/our-controls/"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -112,47 +112,46 @@
       "status": "verified",
       "sourceUrls": [
         "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
-        "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html",
-        "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingObjects.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
       "type": "multiple-response",
       "style": "recall",
       "difficulty": "medium",
-      "stem": "Which TWO are typical uses of object storage such as Amazon S3? (Choose TWO.)",
+      "stem": "Which TWO statements about buckets and objects in Amazon S3 are correct? (Choose TWO.)",
       "options": [
         {
           "id": "a",
-          "text": "Working as the boot disk of an EC2 instance",
-          "explanation": "This needs block storage, such as Amazon EBS."
+          "text": "The size of a bucket must be set before the first upload",
+          "explanation": "A bucket has no size to order. It grows with its objects."
         },
         {
           "id": "b",
-          "text": "Giving Linux servers one mounted shared folder with file locks",
-          "explanation": "This is file storage, such as Amazon EFS."
+          "text": "A bucket is the boot disk of an Amazon EC2 instance",
+          "explanation": "Boot disks are block storage, normally Amazon EBS."
         },
         {
           "id": "c",
-          "text": "Holding the data files of a busy relational database",
-          "explanation": "A database changes small blocks all the time, which fits block storage."
+          "text": "An object can be changed at one place without a new upload",
+          "explanation": "S3 replaces the whole object. Changing small parts is typical for block storage."
         },
         {
           "id": "d",
-          "text": "Collecting data of many kinds for later analysis",
-          "explanation": "A data lake on Amazon S3 is a common use."
+          "text": "A bucket is created in one AWS Region that the customer chooses",
+          "explanation": "The data stays in this Region, unless the customer copies or moves it."
         },
         {
           "id": "e",
-          "text": "Storing the original files of a video archive",
-          "explanation": "Large files that are written once and read as a whole fit object storage."
+          "text": "An object consists of the data, a key and metadata",
+          "explanation": "The key is the name of the object in its bucket. Metadata describes it."
         }
       ],
       "correct": [
         "d",
         "e"
       ],
-      "clue": "Objects are complete files with a key. They are not disks or mounted folders."
+      "clue": "One statement is about the place, the other about the parts of an object."
     },
     {
       "id": "M4-Q04",
@@ -398,33 +397,33 @@
       "type": "multiple-choice",
       "style": "comparison",
       "difficulty": "hard",
-      "stem": "A dairy runs its production planning on servers in its own building. After a fire, these servers must run on AWS within minutes and with the newest data. Until then, the company wants to pay for only a few AWS resources. Which AWS service fits BEST?",
+      "stem": "On Monday, a faulty program damages files of a dairy. Nobody notices it until Friday. The system also has a standby copy in a second Availability Zone that receives every change at once. What helps the dairy to get the correct files back?",
       "options": [
         {
           "id": "a",
-          "text": "AWS Backup",
-          "explanation": "It creates copies on a schedule and restores data. It is not made to run complete servers with the newest data within minutes."
+          "text": "The standby copy in the second Availability Zone",
+          "explanation": "It received the damaged files on Monday, too."
         },
         {
           "id": "b",
-          "text": "AWS Elastic Disaster Recovery",
-          "explanation": "It copies the servers continuously to low-cost resources on AWS and starts them there after a disaster."
+          "text": "A backup from Sunday that AWS Backup still keeps",
+          "explanation": "A backup shows the state at an earlier time, before the damage."
         },
         {
           "id": "c",
-          "text": "AWS Storage Gateway",
-          "explanation": "It connects applications in a building with storage on AWS. It does not start servers after a disaster."
+          "text": "A larger instance in the first Availability Zone",
+          "explanation": "More power does not repair files."
         },
         {
           "id": "d",
-          "text": "AWS Application Migration Service",
-          "explanation": "It also copies servers continuously, but its purpose is a permanent move to AWS."
+          "text": "A load balancer in front of both Availability Zones",
+          "explanation": "It spreads traffic. It does not know older versions of files."
         }
       ],
       "correct": [
         "b"
       ],
-      "clue": "\"Must run within minutes\" is about whole servers after a disaster, not about files or a move."
+      "clue": "A copy that follows every change also follows the mistakes."
     },
     {
       "id": "M4-Q10",
@@ -433,42 +432,41 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html",
-        "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html",
-        "https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html"
+        "https://docs.aws.amazon.com/directconnect/latest/UserGuide/encryption-in-transit.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-vpc-connectivity-options/aws-direct-connect-site-to-site-vpn.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
       "type": "multiple-choice",
       "style": "scenario",
       "difficulty": "medium",
-      "stem": "A manufacturer has 30 VPCs and eight plants. Today, separate connections link many pairs of these networks, and nobody has an overview. The company wants ONE central point that connects all networks. Which AWS service fits BEST?",
+      "stem": "A manufacturer connects its plant to AWS with AWS Direct Connect. A new company rule says that all data must be encrypted on the way. What should the manufacturer do?",
       "options": [
         {
           "id": "a",
-          "text": "Amazon VPC peering",
-          "explanation": "It connects two VPCs directly, so 30 VPCs would again need many separate connections."
+          "text": "Nothing, because Direct Connect encrypts all data by default",
+          "explanation": "Direct Connect is private, but it does not encrypt the traffic by default."
         },
         {
           "id": "b",
-          "text": "AWS Client VPN",
-          "explanation": "It connects single people with their devices to a network."
+          "text": "Attach a second Direct Connect line to the same data center",
+          "explanation": "A second line helps when the first one fails. It adds no encryption."
         },
         {
           "id": "c",
-          "text": "AWS Transit Gateway",
-          "explanation": "It is a network hub that connects VPCs and on-premises networks."
+          "text": "Add an AWS VPN connection over the Direct Connect line",
+          "explanation": "The VPN encrypts the traffic, and the private line stays in use."
         },
         {
           "id": "d",
-          "text": "AWS PrivateLink",
-          "explanation": "It gives private access to single services. It does not connect complete networks with each other."
+          "text": "Put the plant behind an Amazon CloudFront distribution",
+          "explanation": "CloudFront delivers content to users. It does not protect this line."
         }
       ],
       "correct": [
         "c"
       ],
-      "clue": "\"One central point\" for many networks means a hub."
+      "clue": "Private is not the same as encrypted."
     },
     {
       "id": "M4-Q11",
@@ -1105,7 +1103,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://aws.amazon.com/compliance/pci-dss-level-1-faqs/",
+        "https://aws.amazon.com/compliance/pci-faqs/",
         "https://aws.amazon.com/compliance/shared-responsibility-model/"
       ],
       "lastVerified": "2026-12-26",
@@ -1382,41 +1380,41 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-lifetime.html",
-        "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html"
+        "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html",
+        "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
       "type": "multiple-choice",
       "style": "scenario",
       "difficulty": "medium",
-      "stem": "An insurance company stops an EC2 instance every evening to save money. The application saves its working files on the instance store, and every morning the files are gone. What should the company do?",
+      "stem": "A broadcaster has an Amazon EBS volume in Availability Zone A. It wants to use the same data with an Amazon EC2 instance in Availability Zone B of the same Region. What should it do?",
       "options": [
         {
           "id": "a",
-          "text": "Save the files on an Amazon EBS volume",
-          "explanation": "Data on an EBS volume stays when the instance is stopped."
+          "text": "Create a snapshot and make a new volume from it in zone B",
+          "explanation": "A snapshot can be used in the whole Region, so a new volume can start in any of its zones."
         },
         {
           "id": "b",
-          "text": "Choose an instance type with a larger instance store",
-          "explanation": "The size does not matter. The data is lost when the instance stops."
+          "text": "Attach the volume to the instance in zone B at once",
+          "explanation": "A volume and its instance must be in the same Availability Zone."
         },
         {
           "id": "c",
-          "text": "Turn on S3 Versioning for the instance store",
-          "explanation": "Versioning is a feature of Amazon S3 buckets, not of local disks."
+          "text": "Turn on EBS encryption, so that both zones can read it",
+          "explanation": "Encryption protects the data. It does not change the zone."
         },
         {
           "id": "d",
-          "text": "Restart the instance store before the instance starts",
-          "explanation": "The instance store belongs to the instance. It cannot be started separately."
+          "text": "Move the data to the instance store of the first instance",
+          "explanation": "Instance store belongs to one host in zone A, and its data can be lost."
         }
       ],
       "correct": [
         "a"
       ],
-      "clue": "The files are lost at each stop, so the type of storage is wrong."
+      "clue": "A volume lives in one zone. Which copy of it does not?"
     },
     {
       "id": "M4-Q32",
@@ -1690,33 +1688,33 @@
       "type": "multiple-choice",
       "style": "scenario",
       "difficulty": "hard",
-      "stem": "An editor of a publisher is in an IAM group that allows deleting objects in an Amazon S3 bucket. A second policy, attached directly to the editor's IAM user, denies deleting objects in the same bucket. What happens when the editor tries to delete an object?",
+      "stem": "An editor of a publisher is in two IAM groups. The first group allows reading files in one Amazon S3 bucket. The second group allows starting Amazon EC2 instances. No policy denies anything. What can the editor do?",
       "options": [
         {
           "id": "a",
-          "text": "The request waits until the root user makes a decision",
-          "explanation": "IAM decides at once. It does not ask a person."
+          "text": "Only read the files, because the first group counts",
+          "explanation": "The order of the groups has no meaning."
         },
         {
           "id": "b",
-          "text": "The request fails, because an explicit deny always wins",
-          "explanation": "If any policy that applies contains a deny, the action is not allowed."
+          "text": "Read the files and start instances",
+          "explanation": "A user gets the permissions of all groups together."
         },
         {
           "id": "c",
-          "text": "The request works, because permissions of a group come first",
-          "explanation": "There is no order between groups and users. All policies are looked at together."
+          "text": "Only the actions that both groups allow",
+          "explanation": "This would be nothing at all. Allowed actions of all groups are added up."
         },
         {
           "id": "d",
-          "text": "The request works, because one allow is enough",
-          "explanation": "One allow is enough only when no policy denies the action."
+          "text": "Nothing, until the user gets a policy of its own",
+          "explanation": "Permissions of a group are enough. A policy on the user is not needed."
         }
       ],
       "correct": [
         "b"
       ],
-      "clue": "One policy says yes, and another one says no."
+      "clue": "There is no deny. What happens to several allows?"
     },
     {
       "id": "M4-Q39",
@@ -2120,33 +2118,33 @@
       "type": "multiple-choice",
       "style": "scenario",
       "difficulty": "medium",
-      "stem": "A shopping channel sends two million order confirmations by email every month. Its shop application creates each email with the name and the products of the customer. Which AWS service should the application use to send them?",
+      "stem": "Every January, a health insurer gets five times more phone calls than usual. It wants to add agents who work from home, without buying telephone equipment, and pay for the use only. Which AWS service fits BEST?",
       "options": [
         {
           "id": "a",
-          "text": "Amazon Simple Email Service (Amazon SES)",
-          "explanation": "It is made for sending emails from applications to customers in large numbers."
+          "text": "Amazon Connect",
+          "explanation": "It is a contact center in the cloud. Agents need a browser and a headset, and the price follows the use."
         },
         {
           "id": "b",
-          "text": "Amazon Simple Notification Service (Amazon SNS)",
-          "explanation": "It can send short email notices to subscribers. It is not made for designed emails to each customer."
+          "text": "Amazon Simple Email Service (Amazon SES)",
+          "explanation": "It sends and receives email in large amounts. It does not handle phone calls."
         },
         {
           "id": "c",
-          "text": "Amazon Connect",
-          "explanation": "It is a contact center for conversations between customers and employees."
+          "text": "AWS Direct Connect",
+          "explanation": "The name is similar, but it is a private network line to AWS."
         },
         {
           "id": "d",
-          "text": "Amazon Simple Queue Service (Amazon SQS)",
-          "explanation": "It passes messages between applications. It does not send emails."
+          "text": "Amazon Simple Notification Service (Amazon SNS)",
+          "explanation": "It sends messages to subscribers. Nobody can talk to an agent with it."
         }
       ],
       "correct": [
         "a"
       ],
-      "clue": "Individual emails to customers, in large numbers."
+      "clue": "Phone calls and agents. Do not mix up two similar names."
     },
     {
       "id": "M4-Q49",
@@ -2545,7 +2543,7 @@
       "status": "verified",
       "sourceUrls": [
         "https://aws.amazon.com/migration-evaluator/",
-        "https://docs.aws.amazon.com/mgn/latest/ug/what-is-application-migration-service.html",
+        "https://docs.aws.amazon.com/mgn/latest/ug/what-is-mgn.html",
         "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html",
         "https://docs.aws.amazon.com/migrationhub/latest/ug/whatishub.html"
       ],
@@ -2870,33 +2868,33 @@
       "type": "multiple-choice",
       "style": "comparison",
       "difficulty": "hard",
-      "stem": "The number of users of a public health portal grows by about 20% each year. The load is the same at every hour and it never goes down. The operators add servers once a year. Which property does the portal need MOST?",
+      "stem": "A public health portal runs in two Availability Zones. When one zone fails, users see an error for about one minute, and then the second zone takes over. Which description fits BEST?",
       "options": [
         {
           "id": "a",
-          "text": "High availability",
-          "explanation": "This is about being usable almost all the time. The question is about growth."
+          "text": "It is fault tolerant, but not highly available",
+          "explanation": "Fault tolerance is the stronger property. A visible error speaks against it."
         },
         {
           "id": "b",
-          "text": "Elasticity",
-          "explanation": "Elasticity adds and also removes capacity when the demand changes. Here, the demand never goes down."
+          "text": "It is elastic, because a second zone takes over",
+          "explanation": "Elasticity is about capacity that follows demand. Here a zone failed."
         },
         {
           "id": "c",
-          "text": "Scalability",
-          "explanation": "The system must be able to grow with the demand. This is exactly the need."
+          "text": "It is highly available, but not fault tolerant",
+          "explanation": "It comes back quickly, but users notice the failure. Fault tolerance means that they notice nothing."
         },
         {
           "id": "d",
-          "text": "Fault tolerance",
-          "explanation": "This is about continuing without interruption when a part fails. No failure is described."
+          "text": "It is agile, because the change takes one minute",
+          "explanation": "Agility is about how fast an organization can act and try new things."
         }
       ],
       "correct": [
         "c"
       ],
-      "clue": "\"Never goes down\" removes the most tempting choice."
+      "clue": "One minute of errors is short, but it is not zero."
     }
   ]
 }

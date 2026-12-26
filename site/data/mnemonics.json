@@ -139,7 +139,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/mgn/latest/ug/what-is-application-migration-service.html",
+        "https://docs.aws.amazon.com/mgn/latest/ug/what-is-mgn.html",
         "https://docs.aws.amazon.com/transform/latest/userguide/what-is-service.html"
       ],
       "lastVerified": "2026-12-26",
@@ -219,7 +219,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://aws.amazon.com/compliance/data-center/controls/",
+        "https://aws.amazon.com/trust-center/data-center/our-controls/",
         "https://aws.amazon.com/compliance/shared-responsibility-model/"
       ],
       "lastVerified": "2026-12-26",
@@ -998,7 +998,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/framework/design-principles.html"
       ],
       "lastVerified": "2026-12-26",
@@ -1349,7 +1349,7 @@
       "status": "verified",
       "sourceUrls": [
         "https://aws.amazon.com/compliance/shared-responsibility-model/",
-        "https://aws.amazon.com/compliance/data-center/controls/"
+        "https://aws.amazon.com/trust-center/data-center/our-controls/"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -1380,7 +1380,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://aws.amazon.com/compliance/data-center/controls/",
+        "https://aws.amazon.com/trust-center/data-center/our-controls/",
         "https://aws.amazon.com/compliance/shared-responsibility-model/"
       ],
       "lastVerified": "2026-12-26",
@@ -1412,7 +1412,7 @@
       "status": "verified",
       "sourceUrls": [
         "https://aws.amazon.com/compliance/programs/",
-        "https://aws.amazon.com/compliance/pci-dss-level-1-faqs/"
+        "https://aws.amazon.com/compliance/pci-faqs/"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -2592,9 +2592,9 @@
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
-      "clue": "\"Read the article aloud\"",
+      "clue": "\"The app should speak the news to its users\"",
       "answer": "Amazon Polly",
-      "why": "Text goes in, speech comes out."
+      "why": "The input is text, and the output is a voice."
     },
     {
       "id": "CW-chatbot",
