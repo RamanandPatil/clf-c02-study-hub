@@ -1,6 +1,1580 @@
 {
   "schemaVersion": 1,
   "taskId": "3.6",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "Q-3.6.1-01",
+      "objectiveIds": [
+        "3.6.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+        "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which type of storage does Amazon S3 provide?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Object storage",
+          "explanation": "S3 stores files as objects in buckets."
+        },
+        {
+          "id": "b",
+          "text": "Block storage",
+          "explanation": "Amazon EBS provides block storage."
+        },
+        {
+          "id": "c",
+          "text": "In-memory storage",
+          "explanation": "Amazon ElastiCache keeps data in memory."
+        },
+        {
+          "id": "d",
+          "text": "Tape storage in your office",
+          "explanation": "S3 is a cloud service. Nobody handles tapes in your office."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "S3 calls each stored file an object."
+    },
+    {
+      "id": "Q-3.6.1-02",
+      "objectiveIds": [
+        "3.6.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "An S3 storage class is designed for 99.999999999% durability. What does this number describe?",
+      "options": [
+        {
+          "id": "a",
+          "text": "How unlikely it is that stored objects are lost",
+          "explanation": "Durability is about keeping data safe over time."
+        },
+        {
+          "id": "b",
+          "text": "How often users can reach the objects at any time",
+          "explanation": "This is availability, and its number is lower."
+        },
+        {
+          "id": "c",
+          "text": "How fast an object arrives at the user",
+          "explanation": "Speed is called latency or throughput."
+        },
+        {
+          "id": "d",
+          "text": "How much of the bucket is already full",
+          "explanation": "A bucket has no fixed size that could be full."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Durability and availability are two different promises."
+    },
+    {
+      "id": "Q-3.6.1-03",
+      "objectiveIds": [
+        "3.6.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A small museum has a website with only HTML files, images and style sheets. It has no application code on a server. The museum wants no servers to manage. Which solution fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Host the files as a static website in Amazon S3",
+          "explanation": "S3 can deliver static files without any server that the museum manages."
+        },
+        {
+          "id": "b",
+          "text": "Run a web server on Amazon EC2",
+          "explanation": "It works, but the museum must patch and manage the instance."
+        },
+        {
+          "id": "c",
+          "text": "Store the files in Amazon RDS",
+          "explanation": "RDS is a relational database. It does not deliver websites."
+        },
+        {
+          "id": "d",
+          "text": "Store the files on an EC2 instance store",
+          "explanation": "The data is temporary and needs a running server."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Only HTML files, images and style sheets\" means static content."
+    },
+    {
+      "id": "Q-3.6.1-04",
+      "objectiveIds": [
+        "3.6.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html",
+        "https://aws.amazon.com/s3/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A company stores contracts in an S3 bucket. An auditor asks how it prevents loss when an employee overwrites or deletes a contract by mistake. Which TWO measures help? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn on S3 Versioning for the bucket",
+          "explanation": "Earlier versions stay in the bucket and can be restored."
+        },
+        {
+          "id": "b",
+          "text": "Allow deletion only for a few people with IAM policies",
+          "explanation": "Fewer people who can delete means fewer mistakes."
+        },
+        {
+          "id": "c",
+          "text": "Trust the 11 nines of durability alone",
+          "explanation": "Durability protects against failures. It does not stop a valid delete command."
+        },
+        {
+          "id": "d",
+          "text": "Make the bucket public, so that everybody has a copy",
+          "explanation": "This would publish the contracts. It is a serious security problem."
+        },
+        {
+          "id": "e",
+          "text": "Give every contract a longer key",
+          "explanation": "The name of an object does not protect it."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "The danger here is a person, not a broken disk."
+    },
+    {
+      "id": "Q-3.6.1-05",
+      "objectiveIds": [
+        "3.6.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compare/the-difference-between-block-file-object-storage/",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+        "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "An engineer plans storage for two needs: disk space for a database that changes small pieces of data all the time, and an archive of finished video files. Which plan fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Block storage for the database, object storage for the videos",
+          "explanation": "Block storage suits small, frequent changes. Finished files are ideal objects."
+        },
+        {
+          "id": "b",
+          "text": "Object storage for the database, block storage for the videos",
+          "explanation": "An object is normally replaced as a whole, which is bad for small changes."
+        },
+        {
+          "id": "c",
+          "text": "Instance store for the database, instance store for the videos",
+          "explanation": "Instance store is temporary. Both would be lost when the instance stops."
+        },
+        {
+          "id": "d",
+          "text": "A security group for the database, a route table for the videos",
+          "explanation": "These are parts of a network. They do not store data."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Which data changes in small pieces, and which stays as it is?"
+    },
+    {
+      "id": "Q-3.6.2-01",
+      "objectiveIds": [
+        "3.6.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What does \"IA\" mean in the name S3 Standard-IA?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Infrequent Access",
+          "explanation": "The class is for data that you rarely read but need at once."
+        },
+        {
+          "id": "b",
+          "text": "Instant Archive",
+          "explanation": "There is no class with this name. The archive classes are called Glacier."
+        },
+        {
+          "id": "c",
+          "text": "Internal Account",
+          "explanation": "The class has nothing to do with the type of account."
+        },
+        {
+          "id": "d",
+          "text": "Intelligent Access",
+          "explanation": "The class that moves objects automatically is S3 Intelligent-Tiering."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The name describes how often you read the data."
+    },
+    {
+      "id": "Q-3.6.2-02",
+      "objectiveIds": [
+        "3.6.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+        "https://aws.amazon.com/s3/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "What does a customer pay for when reading data from S3 Standard-IA, but not when reading from S3 Standard?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A retrieval fee for each gigabyte",
+          "explanation": "Storage is cheaper in Standard-IA, but reading the data has an extra price."
+        },
+        {
+          "id": "b",
+          "text": "A yearly license for the class",
+          "explanation": "S3 classes have no licenses."
+        },
+        {
+          "id": "c",
+          "text": "A fee for a longer waiting time",
+          "explanation": "Both classes answer in milliseconds."
+        },
+        {
+          "id": "d",
+          "text": "A second bucket for the copies",
+          "explanation": "S3 keeps the copies itself. The customer needs one bucket."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Rarely read data is cheap to store and has a price for reading."
+    },
+    {
+      "id": "Q-3.6.2-03",
+      "objectiveIds": [
+        "3.6.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+        "https://aws.amazon.com/s3/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A hospital group must keep old billing records for ten years. Nobody has asked for one in the last three years. If a request comes, the answer may take two days. Which storage class has the LOWEST cost and fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "S3 Glacier Deep Archive",
+          "explanation": "It is the cheapest class, and a restore of up to 48 hours is acceptable here."
+        },
+        {
+          "id": "b",
+          "text": "S3 Glacier Instant Retrieval",
+          "explanation": "It gives access in milliseconds, which nobody needs. It costs more to store."
+        },
+        {
+          "id": "c",
+          "text": "S3 Standard-IA",
+          "explanation": "It is for rarely read data that is needed at once. For ten years, it costs much more."
+        },
+        {
+          "id": "d",
+          "text": "S3 Intelligent-Tiering",
+          "explanation": "It helps when the pattern is unknown. Here the pattern is clear: almost never."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Two days\" is the time limit."
+    },
+    {
+      "id": "Q-3.6.2-04",
+      "objectiveIds": [
+        "3.6.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A company keeps the ONLY copy of its signed contracts in Amazon S3. The contracts are read twice a year and must open immediately. The finance team wants to save money. Which TWO statements are correct? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "S3 Standard-IA is a good fit",
+          "explanation": "The data is rarely read, needed at once, and stored in at least three Availability Zones."
+        },
+        {
+          "id": "b",
+          "text": "S3 One Zone-IA is a bad fit",
+          "explanation": "It is cheaper, but the only copy would depend on one Availability Zone."
+        },
+        {
+          "id": "c",
+          "text": "S3 Glacier Deep Archive is a good fit",
+          "explanation": "A restore takes hours, but the contracts must open immediately."
+        },
+        {
+          "id": "d",
+          "text": "S3 Standard is the cheapest option for rarely read data",
+          "explanation": "It has the highest storage price of these classes."
+        },
+        {
+          "id": "e",
+          "text": "S3 One Zone-IA is the best option for the only copy",
+          "explanation": "A disaster in this zone could destroy all contracts."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "\"Only copy\" and \"immediately\" each exclude a class."
+    },
+    {
+      "id": "Q-3.6.2-05",
+      "objectiveIds": [
+        "3.6.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "Two teams use Amazon S3. Team A knows that its reports are read daily for 30 days and almost never after that. Team B cannot predict which of its files will be read. Which plan fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Team A: lifecycle policy. Team B: S3 Intelligent-Tiering",
+          "explanation": "A known age pattern fits a rule. An unknown pattern fits automatic tiers."
+        },
+        {
+          "id": "b",
+          "text": "Team A: S3 Intelligent-Tiering. Team B: lifecycle policy",
+          "explanation": "Team B has no known pattern, so nobody can write a good rule."
+        },
+        {
+          "id": "c",
+          "text": "Team A: S3 One Zone-IA from day one. Team B: Glacier Deep Archive",
+          "explanation": "Team A reads its reports daily at first. Team B may need any file at once."
+        },
+        {
+          "id": "d",
+          "text": "Both teams: S3 Standard forever",
+          "explanation": "It works, but both teams pay the full storage price for data that nobody reads."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "One team can predict the access. The other cannot."
+    },
+    {
+      "id": "Q-3.6.3-01",
+      "objectiveIds": [
+        "3.6.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+        "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
+        "https://aws.amazon.com/storagegateway/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which AWS service provides persistent block storage volumes for EC2 instances?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon EBS",
+          "explanation": "EBS volumes are virtual disks that keep their data independently of the instance."
+        },
+        {
+          "id": "b",
+          "text": "Amazon S3",
+          "explanation": "S3 is object storage."
+        },
+        {
+          "id": "c",
+          "text": "Amazon EFS",
+          "explanation": "EFS is a shared file system."
+        },
+        {
+          "id": "d",
+          "text": "AWS Storage Gateway",
+          "explanation": "It connects on-premises applications to cloud storage."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The B in the name stands for the type of storage."
+    },
+    {
+      "id": "Q-3.6.3-02",
+      "objectiveIds": [
+        "3.6.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "What does it mean that EBS snapshots are incremental?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only blocks that changed since the last snapshot are saved",
+          "explanation": "This saves time and storage cost."
+        },
+        {
+          "id": "b",
+          "text": "Each snapshot saves the complete volume again from the start",
+          "explanation": "This would be a full backup every time."
+        },
+        {
+          "id": "c",
+          "text": "Each snapshot makes the volume larger than it was before",
+          "explanation": "A snapshot does not change the size of the volume."
+        },
+        {
+          "id": "d",
+          "text": "Snapshots are created every hour without any setup",
+          "explanation": "You create snapshots yourself or with a schedule."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Incremental\" is about what is saved after the first snapshot."
+    },
+    {
+      "id": "Q-3.6.3-03",
+      "objectiveIds": [
+        "3.6.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-lifetime.html",
+        "https://aws.amazon.com/ebs/pricing/",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "An image tool on EC2 unpacks large files, works on them for a few minutes and saves the result in Amazon S3. The unpacked files can be created again at any time. The team wants very fast local disk space without an extra storage price. What fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "EC2 instance store",
+          "explanation": "It is fast and temporary, and it is included in the price of the instance."
+        },
+        {
+          "id": "b",
+          "text": "An EBS volume with daily snapshots",
+          "explanation": "It protects data that nobody needs, and it costs extra."
+        },
+        {
+          "id": "c",
+          "text": "Amazon S3 Glacier Flexible Retrieval",
+          "explanation": "It is an archive with a waiting time, not a local disk."
+        },
+        {
+          "id": "d",
+          "text": "AWS Backup",
+          "explanation": "It creates backups. It does not provide disk space for a tool."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Can be created again\" and \"fast local disk\"."
+    },
+    {
+      "id": "Q-3.6.3-04",
+      "objectiveIds": [
+        "3.6.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html",
+        "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-lifetime.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A company has an EBS volume with customer data in one AWS Region. It wants a backup and also a copy of the volume in a second Region. Which TWO actions are part of a correct solution? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Create a snapshot of the volume",
+          "explanation": "A snapshot is the backup of an EBS volume at one point in time."
+        },
+        {
+          "id": "b",
+          "text": "Copy the snapshot to the second Region",
+          "explanation": "A snapshot can be copied, and a new volume can be created from it there."
+        },
+        {
+          "id": "c",
+          "text": "Attach the volume to an instance in the second Region",
+          "explanation": "A volume cannot be attached to an instance in another Region."
+        },
+        {
+          "id": "d",
+          "text": "Move the data to the instance store of the same server",
+          "explanation": "Instance store is temporary, so it is not a backup."
+        },
+        {
+          "id": "e",
+          "text": "Stop the instance, so that AWS copies the volume",
+          "explanation": "Stopping an instance does not create a copy."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "First the backup, then its copy."
+    },
+    {
+      "id": "Q-3.6.3-05",
+      "objectiveIds": [
+        "3.6.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-lifetime.html",
+        "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html",
+        "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "An architect must choose storage for an EC2 instance. Which requirement is a reason for instance store and NOT for Amazon EBS?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fast space for a cache that the application can fill again",
+          "explanation": "The data may be lost, and the speed of local disks helps."
+        },
+        {
+          "id": "b",
+          "text": "A disk that can be moved to another instance after a failure",
+          "explanation": "EBS volumes can be detached and attached again. Instance store cannot."
+        },
+        {
+          "id": "c",
+          "text": "Snapshots of the data every night",
+          "explanation": "Snapshots are a feature of EBS."
+        },
+        {
+          "id": "d",
+          "text": "Data that must stay when the instance is stopped at the weekend",
+          "explanation": "Instance store loses its data at a stop."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Which data can the company lose without a problem?"
+    },
+    {
+      "id": "Q-3.6.4-01",
+      "objectiveIds": [
+        "3.6.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html",
+        "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which AWS service offers managed Windows file shares?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon FSx",
+          "explanation": "FSx for Windows File Server is one member of the FSx family."
+        },
+        {
+          "id": "b",
+          "text": "Amazon EFS",
+          "explanation": "EFS uses the NFS protocol and is made for Linux."
+        },
+        {
+          "id": "c",
+          "text": "Amazon S3",
+          "explanation": "S3 is object storage with an API, not a Windows file share."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Route 53",
+          "explanation": "Route 53 is a DNS service."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "One family of file systems has a member with \"Windows\" in its name."
+    },
+    {
+      "id": "Q-3.6.4-02",
+      "objectiveIds": [
+        "3.6.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
+        "https://docs.aws.amazon.com/efs/latest/ug/how-it-works.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-lifetime.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A blog platform runs on several Linux EC2 instances behind a load balancer. An image that is uploaded through one instance is missing on the others. The application can only work with normal folders. How can the team fix this with the LEAST management?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Put the uploads on a shared Amazon EFS file system",
+          "explanation": "All instances see the same folder, and AWS manages the file system."
+        },
+        {
+          "id": "b",
+          "text": "Copy the images by hand to each instance every evening",
+          "explanation": "This is much work, and images are missing until the evening."
+        },
+        {
+          "id": "c",
+          "text": "Put the uploads on the instance store of each instance",
+          "explanation": "Each instance still has its own files, and they are temporary."
+        },
+        {
+          "id": "d",
+          "text": "Run your own file server on one more EC2 instance",
+          "explanation": "It works, but the team must patch and protect this server."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Same folder for all instances, and nobody wants to run a server."
+    },
+    {
+      "id": "Q-3.6.4-03",
+      "objectiveIds": [
+        "3.6.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html",
+        "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html",
+        "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A research institute runs weather models on hundreds of Linux servers. The servers must read a huge data set from a shared file system at very high speed. The data set is stored in Amazon S3. Which service fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon FSx for Lustre",
+          "explanation": "It is made for high performance computing and can be linked to data in S3."
+        },
+        {
+          "id": "b",
+          "text": "Amazon FSx for Windows File Server",
+          "explanation": "It provides Windows shares. The servers here run Linux."
+        },
+        {
+          "id": "c",
+          "text": "AWS Backup",
+          "explanation": "It creates backups. It is not a fast file system."
+        },
+        {
+          "id": "d",
+          "text": "Amazon EBS",
+          "explanation": "It gives disks to instances, but not one fast file system for hundreds of servers."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Weather models\", \"hundreds of servers\", \"very high speed\"."
+    },
+    {
+      "id": "Q-3.6.4-04",
+      "objectiveIds": [
+        "3.6.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
+        "https://docs.aws.amazon.com/efs/latest/ug/how-it-works.html",
+        "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-lifetime.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A company runs 12 Linux containers and four Windows servers on AWS. The containers must share files with each other. The Windows servers need a shared drive with SMB. All storage must be managed by AWS. Which TWO services should the company choose? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon EFS for the containers",
+          "explanation": "Linux containers can share an EFS file system."
+        },
+        {
+          "id": "b",
+          "text": "Amazon FSx for Windows File Server for the Windows servers",
+          "explanation": "It provides managed shares with SMB."
+        },
+        {
+          "id": "c",
+          "text": "Amazon EFS with an NFS share for the Windows servers",
+          "explanation": "AWS does not support EFS on Windows instances."
+        },
+        {
+          "id": "d",
+          "text": "EC2 instance store for the containers",
+          "explanation": "It is temporary and belongs to one host."
+        },
+        {
+          "id": "e",
+          "text": "AWS Direct Connect for the Windows servers",
+          "explanation": "It is a network line and stores no files."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Choose by operating system."
+    },
+    {
+      "id": "Q-3.6.4-05",
+      "objectiveIds": [
+        "3.6.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compare/the-difference-between-block-file-object-storage/",
+        "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html",
+        "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A developer knows three AWS storage services and compares them. Which description is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "EBS is a disk for a server, EFS is a shared file system, S3 stores objects",
+          "explanation": "These are the three types: block, file and object."
+        },
+        {
+          "id": "b",
+          "text": "EBS stores objects, EFS is a disk for a server, S3 is a shared file system",
+          "explanation": "All three are mixed up."
+        },
+        {
+          "id": "c",
+          "text": "EBS is a shared file system, EFS stores objects, S3 is a disk for a server",
+          "explanation": "All three are mixed up."
+        },
+        {
+          "id": "d",
+          "text": "EBS, EFS and S3 are three different names for the same type of AWS storage",
+          "explanation": "They are different types with different uses."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Match each service with block, file or object."
+    },
+    {
+      "id": "Q-3.6.5-01",
+      "objectiveIds": [
+        "3.6.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html",
+        "https://docs.aws.amazon.com/storagegateway/latest/vgw/WhatIsStorageGateway.html",
+        "https://docs.aws.amazon.com/storagegateway/latest/tgw/WhatIsStorageGateway.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which AWS service offers a File Gateway, a Volume Gateway and a Tape Gateway?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Storage Gateway",
+          "explanation": "These are its types: for files, for disks and for virtual tapes."
+        },
+        {
+          "id": "b",
+          "text": "AWS Transit Gateway",
+          "explanation": "It connects VPCs and on-premises networks."
+        },
+        {
+          "id": "c",
+          "text": "Amazon API Gateway",
+          "explanation": "It manages APIs."
+        },
+        {
+          "id": "d",
+          "text": "Amazon VPC",
+          "explanation": "A VPC has internet and NAT gateways, but no gateways for files or tapes."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Files, volumes and tapes are all storage."
+    },
+    {
+      "id": "Q-3.6.5-02",
+      "objectiveIds": [
+        "3.6.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/storagegateway/latest/tgw/WhatIsStorageGateway.html",
+        "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html",
+        "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A bank writes backups to physical tapes and pays a company to store them. It wants to end this, but keep its backup software and its daily process. Which solution fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A Tape Gateway of AWS Storage Gateway",
+          "explanation": "The backup software sees a tape library, and the virtual tapes are stored in AWS."
+        },
+        {
+          "id": "b",
+          "text": "An internet gateway in a new VPC",
+          "explanation": "It connects a VPC to the internet. It has nothing to do with tapes."
+        },
+        {
+          "id": "c",
+          "text": "An Amazon EBS volume for each tape",
+          "explanation": "The backup software on-premises cannot use EBS volumes as a tape library."
+        },
+        {
+          "id": "d",
+          "text": "An Amazon EFS file system that runs on the physical tapes",
+          "explanation": "EFS is a file system in AWS. It does not run on tapes."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Tapes\" and \"keep its backup software\"."
+    },
+    {
+      "id": "Q-3.6.5-03",
+      "objectiveIds": [
+        "3.6.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A factory runs a measuring system on-premises. The system writes its results to a file share with SMB, and nobody can change its code. The company wants the results in Amazon S3 for analytics. What should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Storage Gateway",
+          "explanation": "An S3 File Gateway offers an SMB file share and stores the files as objects in S3."
+        },
+        {
+          "id": "b",
+          "text": "An AWS Lambda function",
+          "explanation": "A function runs code in AWS. It does not offer a file share in the factory."
+        },
+        {
+          "id": "c",
+          "text": "EC2 instance store",
+          "explanation": "It is temporary space for an instance in AWS."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Route 53",
+          "explanation": "It answers DNS questions and stores no measuring results."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The system can only write to a file share."
+    },
+    {
+      "id": "Q-3.6.5-04",
+      "objectiveIds": [
+        "3.6.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html",
+        "https://aws.amazon.com/storagegateway/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A company wants to keep its file application on-premises and store the data in AWS with AWS Storage Gateway. Which TWO statements should the team know? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Recently used files can be read from the local cache",
+          "explanation": "This gives low latency for data that is used often."
+        },
+        {
+          "id": "b",
+          "text": "Files that are not in the cache need the connection to AWS",
+          "explanation": "If the line fails, these files cannot be read."
+        },
+        {
+          "id": "c",
+          "text": "The application must be rewritten first, so that it uses the S3 API",
+          "explanation": "The gateway offers normal protocols, so the application stays as it is."
+        },
+        {
+          "id": "d",
+          "text": "All data must fit in the local cache",
+          "explanation": "The cache holds only a part of the data. The rest is in AWS."
+        },
+        {
+          "id": "e",
+          "text": "The application must move to Amazon EC2 first",
+          "explanation": "Storage Gateway is made for applications that stay on-premises."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Think of what is local and what is in the cloud."
+    },
+    {
+      "id": "Q-3.6.5-05",
+      "objectiveIds": [
+        "3.6.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html",
+        "https://aws.amazon.com/storagegateway/",
+        "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A company asks for help with two needs. Need 1: a private network line between its data center and AWS. Need 2: a file share in the data center with the data stored in AWS. Which pair fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Need 1: AWS Direct Connect. Need 2: AWS Storage Gateway",
+          "explanation": "One is the connection, the other is the storage that uses a connection."
+        },
+        {
+          "id": "b",
+          "text": "Need 1: AWS Storage Gateway. Need 2: AWS Direct Connect",
+          "explanation": "This is the wrong way around."
+        },
+        {
+          "id": "c",
+          "text": "Need 1: Amazon Route 53. Need 2: Amazon CloudFront",
+          "explanation": "Route 53 is DNS, and CloudFront delivers content to users."
+        },
+        {
+          "id": "d",
+          "text": "Need 1: Amazon EFS. Need 2: AWS Transit Gateway",
+          "explanation": "EFS is storage in AWS, and Transit Gateway connects networks."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Separate the line from the storage."
+    },
+    {
+      "id": "Q-3.6.6-01",
+      "objectiveIds": [
+        "3.6.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What does a transition action in an S3 Lifecycle policy do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It moves objects to another storage class",
+          "explanation": "For example, from S3 Standard to S3 Standard-IA after 30 days."
+        },
+        {
+          "id": "b",
+          "text": "It moves objects to another AWS account",
+          "explanation": "A lifecycle rule changes the storage class, not the owner."
+        },
+        {
+          "id": "c",
+          "text": "It deletes objects that are too old",
+          "explanation": "This is an expiration action."
+        },
+        {
+          "id": "d",
+          "text": "It changes the names of the objects",
+          "explanation": "A lifecycle rule never changes a key."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The word means \"change from one state to another\"."
+    },
+    {
+      "id": "Q-3.6.6-02",
+      "objectiveIds": [
+        "3.6.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "To which objects does a new S3 Lifecycle rule for a whole bucket apply?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To existing objects and to new objects",
+          "explanation": "S3 also applies the rule to objects that were in the bucket before."
+        },
+        {
+          "id": "b",
+          "text": "Only to objects that are uploaded later",
+          "explanation": "Existing objects are included too."
+        },
+        {
+          "id": "c",
+          "text": "Only to objects that have several versions",
+          "explanation": "A rule can manage versions, but it is not limited to them."
+        },
+        {
+          "id": "d",
+          "text": "Only to objects in other AWS Regions",
+          "explanation": "A rule belongs to a bucket and applies to the objects in it."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Would a rule save money if it ignored the old files?"
+    },
+    {
+      "id": "Q-3.6.6-03",
+      "objectiveIds": [
+        "3.6.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A game company saves replays in S3 Standard. The rules say: delete each replay after 14 days. The team has a script on an EC2 instance for this, but it often fails. What is the BEST way to replace it with the least work?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An S3 Lifecycle rule with an expiration after 14 days",
+          "explanation": "It is built into S3. There is no script and no server to manage."
+        },
+        {
+          "id": "b",
+          "text": "A larger and more reliable EC2 instance for the script",
+          "explanation": "The team would still have to run and repair the script."
+        },
+        {
+          "id": "c",
+          "text": "A Lambda function that runs a new script each day",
+          "explanation": "It works, but the team must write and maintain code for a built-in feature."
+        },
+        {
+          "id": "d",
+          "text": "S3 Intelligent-Tiering for all of the replays",
+          "explanation": "It changes tiers to save money. It does not delete replays after 14 days."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Delete after 14 days\" with \"the least work\"."
+    },
+    {
+      "id": "Q-3.6.6-04",
+      "objectiveIds": [
+        "3.6.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A company must keep audit files for five years and must delete them after that. In the first 60 days, auditors read them often. Later, a request comes about once a year and may take 12 hours. Which TWO lifecycle actions fit? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Transition to S3 Glacier Flexible Retrieval after 60 days",
+          "explanation": "It is a cheap archive, and a restore within 12 hours is possible."
+        },
+        {
+          "id": "b",
+          "text": "Expiration after five years",
+          "explanation": "The files must be deleted when the retention period ends."
+        },
+        {
+          "id": "c",
+          "text": "Expiration after 60 days",
+          "explanation": "This would delete the files almost five years too early."
+        },
+        {
+          "id": "d",
+          "text": "Transition to S3 Standard after 60 days",
+          "explanation": "New files are already in S3 Standard, and lifecycle moves objects only to colder classes."
+        },
+        {
+          "id": "e",
+          "text": "Transition to S3 One Zone-IA on the first day after the upload",
+          "explanation": "The files are read often at first, and important audit files should not depend on one zone."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "One action for the archive, one for the end of the five years."
+    },
+    {
+      "id": "Q-3.6.6-05",
+      "objectiveIds": [
+        "3.6.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html",
+        "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A software engineer wants to write a small program that moves old objects from S3 Standard to S3 Standard-IA every night. What is the exam answer to this idea?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use an S3 Lifecycle rule, because it does the same without code",
+          "explanation": "The exam prefers the built-in, managed feature with the least effort."
+        },
+        {
+          "id": "b",
+          "text": "Write the program, because S3 cannot move objects by itself",
+          "explanation": "S3 can do this with lifecycle transitions."
+        },
+        {
+          "id": "c",
+          "text": "Write the program, because lifecycle rules work only for deletion",
+          "explanation": "Lifecycle rules have transitions and expirations."
+        },
+        {
+          "id": "d",
+          "text": "Use an EBS snapshot, because it changes the storage class",
+          "explanation": "A snapshot is a backup of an EBS volume. It does not manage S3 objects."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Good engineering is not always what this exam asks. Look for the managed feature."
+    },
+    {
+      "id": "Q-3.6.7-01",
+      "objectiveIds": [
+        "3.6.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/drs/latest/userguide/what-is-drs.html",
+        "https://docs.aws.amazon.com/drs/latest/userguide/CloudEndure-Concepts.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What is the main purpose of AWS Elastic Disaster Recovery?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To start copies of servers in AWS quickly after a disaster",
+          "explanation": "It copies the servers continuously, so that little data is lost."
+        },
+        {
+          "id": "b",
+          "text": "To protect a website against DDoS attacks",
+          "explanation": "This is AWS Shield."
+        },
+        {
+          "id": "c",
+          "text": "To move old objects automatically to a cheaper storage class",
+          "explanation": "An S3 Lifecycle policy does this."
+        },
+        {
+          "id": "d",
+          "text": "To find and repair faults in the code of a Lambda function",
+          "explanation": "Disaster recovery is about running servers again, not about code."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The name says it: recovery after a disaster."
+    },
+    {
+      "id": "Q-3.6.7-02",
+      "objectiveIds": [
+        "3.6.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/disaster-recovery-dr-objectives.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "A company says: \"After a failure, we can accept losing at most 15 minutes of data.\" What does this sentence describe?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The recovery point objective (RPO)",
+          "explanation": "RPO is the amount of data loss, measured in time, that is acceptable."
+        },
+        {
+          "id": "b",
+          "text": "The recovery time objective (RTO)",
+          "explanation": "RTO is the time until the system works again."
+        },
+        {
+          "id": "c",
+          "text": "The durability of the storage",
+          "explanation": "Durability describes how unlikely it is that a service loses stored data."
+        },
+        {
+          "id": "d",
+          "text": "The retention period of a backup",
+          "explanation": "Retention is the time for which a backup is kept."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The sentence is about lost data, not about downtime."
+    },
+    {
+      "id": "Q-3.6.7-03",
+      "objectiveIds": [
+        "3.6.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html",
+        "https://docs.aws.amazon.com/aws-backup/latest/devguide/about-backup-plans.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html",
+        "https://docs.aws.amazon.com/drs/latest/userguide/what-is-drs.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A company uses Amazon EBS, Amazon RDS and Amazon EFS. Each team has its own backup script. An auditor asks for one backup policy for everything, with a daily schedule and 90 days of retention. Which solution fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A backup plan in AWS Backup for all three services",
+          "explanation": "One plan sets the schedule and the retention, and one place shows the result."
+        },
+        {
+          "id": "b",
+          "text": "An S3 Lifecycle policy that covers all three services",
+          "explanation": "It manages objects in S3, not backups of EBS, RDS and EFS."
+        },
+        {
+          "id": "c",
+          "text": "One more script that starts the scripts of all the teams",
+          "explanation": "The company would still manage many scripts and has no central policy."
+        },
+        {
+          "id": "d",
+          "text": "AWS Elastic Disaster Recovery for each of the services",
+          "explanation": "It copies whole servers. It is not a central backup policy for AWS services."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"One backup policy\" for several services."
+    },
+    {
+      "id": "Q-3.6.7-04",
+      "objectiveIds": [
+        "3.6.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html",
+        "https://docs.aws.amazon.com/drs/latest/userguide/what-is-drs.html",
+        "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-lifetime.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "An insurance company has two goals. First: restore single files and databases to their state of last week. Second: run its on-premises servers in AWS within minutes if its building burns down. Which TWO services should it combine? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Backup for the first goal",
+          "explanation": "Backups keep earlier states of the data for as long as the plan says."
+        },
+        {
+          "id": "b",
+          "text": "AWS Elastic Disaster Recovery for the second goal",
+          "explanation": "It keeps the servers ready to start in AWS."
+        },
+        {
+          "id": "c",
+          "text": "AWS Direct Connect for the first goal",
+          "explanation": "A network line does not keep earlier states of data."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Inspector for the second goal",
+          "explanation": "It finds vulnerabilities. It cannot start replacement servers."
+        },
+        {
+          "id": "e",
+          "text": "EC2 instance store for the first goal",
+          "explanation": "It is temporary and keeps no history."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "One goal is about data from the past, the other about running servers."
+    },
+    {
+      "id": "Q-3.6.7-05",
+      "objectiveIds": [
+        "3.6.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A manager says: \"Our files are in Amazon S3 with 11 nines of durability, and our servers run in two Availability Zones. So we do not need backups.\" What is the BEST answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Backups are still needed, because mistakes and attacks can delete live data",
+          "explanation": "Durability and several zones protect against failures, not against a valid delete command."
+        },
+        {
+          "id": "b",
+          "text": "The manager is right, because 11 nines of durability also undo every deletion by a user",
+          "explanation": "Durability does not undo a deletion. Versioning or a backup is needed for this."
+        },
+        {
+          "id": "c",
+          "text": "The manager is right, because a second Availability Zone always contains the data from last week",
+          "explanation": "The second zone has the current state, not an old one."
+        },
+        {
+          "id": "d",
+          "text": "Backups are only needed for companies that do not use AWS",
+          "explanation": "Protecting data stays a task of the customer in AWS as well."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Which problems remain when no hardware fails?"
+    }
+  ]
 }
