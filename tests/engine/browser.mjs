@@ -142,14 +142,67 @@ await step('the plan rebuilds when the date or the hours change, and warns', asy
   assert.equal((await saved(page)).plan.autoTarget, true, 'nothing is saved before Save');
   await look(page, 'plan-chosen-date');
   await hours.fill('5');
-  await page.locator('.notice-warning', { hasText: 'not realistic' }).waitFor();
+  const warning = page.locator('.goal .notice-warning');
+  await warning.filter({ hasText: /about \d+ hours short.* of 97 lessons .*do not fit/ }).waitFor();
+  const [, advised] = (await warning.innerText()).match(/Study ([\d.]+) hours a week/);
+  assert.equal(await page.locator('.verdict').count(), 0);
   await look(page, 'plan-warning');
+  await hours.fill(advised);
+  assert.equal(await warning.count(), 0, 'the advice in the warning works');
   await target.fill('2027-05-01');
   await hours.fill('8');
   await button(page, 'Save').click();
   await page.locator('.verdict', { hasText: 'This plan fits' }).waitFor();
   assert.deepEqual((await saved(page)).plan, { startDate: '2027-01-04', autoTarget: false, entered: { hours: 8, date: '2027-05-01', keepHours: true } });
   await look(page, 'plan');
+});
+
+await step('the form always starts today, and says when that changes the saved plan', async () => {
+  const later = await open();
+  const start = later.getByLabel('Start date');
+  const hours = later.getByLabel('Study hours per week');
+  const target = later.getByLabel('Target exam date');
+  const status = later.locator('.goal-status');
+  const warning = later.locator('.goal .notice-warning');
+  await go(later, '#/plan');
+  assert.equal(await status.innerText(), 'Target: ' + await target.evaluate((el) => new Date(`${el.value}T00:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })) + '.');
+  const first = await target.inputValue();
+  await button(later, 'Save').click();
+  await later.clock.setSystemTime(new Date('2027-01-24T09:00:00'));
+  await later.reload();
+  await later.locator('.weeks').waitFor();
+  assert.equal(await start.inputValue(), '2027-01-24');
+  assert.ok(await target.inputValue() > first, '20 days without study move the calculated target');
+  assert.match(await status.innerText(), /Not saved yet\. Your saved target is/);
+  assert.equal((await saved(later)).settings.examDate, first, 'nothing is saved before Save');
+  await look(later, 'plan-target-moved');
+
+  // My own date: the hours are filled in from today, and the warning is on Settings too.
+  await later.getByText('Calculate the target date for me').click();
+  await target.fill('2027-06-01');
+  const needed = Number(await hours.inputValue());
+  assert.match(await status.innerText(), new RegExp(`You need ${needed} hours a week from today to 1 June 2027`));
+  await button(later, 'Save').click();
+  await later.clock.setSystemTime(new Date('2027-03-24T09:00:00'));
+  await go(later, '#/settings');
+  await later.reload();
+  await start.waitFor();
+  assert.equal(await start.inputValue(), '2027-03-24');
+  assert.ok(Number(await hours.inputValue()) > needed, 'less time left needs more hours');
+  await hours.fill('3');
+  await warning.filter({ hasText: 'lessons' }).waitFor();
+  await look(later, 'settings-warning');
+  await button(later, 'Save').click();
+  await later.reload();
+  await warning.waitFor();
+  assert.equal(await hours.inputValue(), '3', 'hours that I chose stay, with the warning');
+
+  // A date that has passed.
+  await later.clock.setSystemTime(new Date('2027-06-02T09:00:00'));
+  await go(later, '#/plan');
+  await later.reload();
+  await later.getByText('Your target date is today or in the past').waitFor();
+  await later.context().close();
 });
 
 await step('switching the target calculation on and off keeps every value I entered', async () => {
