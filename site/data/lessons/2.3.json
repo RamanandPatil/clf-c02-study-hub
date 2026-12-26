@@ -329,6 +329,1585 @@
           "clue": "\"Exactly one bucket\" is narrower than the policy that AWS wrote for everybody."
         }
       ]
+    },
+    {
+      "id": "L-2.3.2",
+      "objectiveIds": [
+        "2.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/enable-mfa-for-root.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Protecting the root user",
+      "minutes": 9,
+      "oneSentence": "The root user is the first identity of an AWS account and can do everything in it, so you **lock it away with MFA**, give it no access keys, and work with other identities every day.",
+      "whyItMatters": "The root user has complete access to all services and resources in the account. In a standalone account, no IAM policy can make it smaller. If an attacker gets it, the attacker can read data, delete backups and close the account.\n\nMost people meet the root user on day one, because it is the email address and password that created the account. The easy mistake is to keep working with it. The exam asks what to do instead, and which steps protect it.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Turn on MFA",
+            "text": "Multi-factor authentication asks for a second proof, such as a passkey, a security key or a code from an app. AWS requires it for root users. You still have to register the device. Register more than one, in case one is lost."
+          },
+          {
+            "title": "Use a strong, unique password",
+            "text": "Keep it in a safe place that does not depend on this same AWS account."
+          },
+          {
+            "title": "Do not create access keys",
+            "text": "Access keys for the root user open the full account to anybody who finds them. If some exist, delete them."
+          },
+          {
+            "title": "Create an administrative user",
+            "text": "Use this identity for daily work, best through AWS IAM Identity Center."
+          },
+          {
+            "title": "Protect the way back in",
+            "text": "Use a group email address of the company, and keep the phone number current. Nobody should control both alone."
+          },
+          {
+            "title": "Watch for sign-ins",
+            "text": "Set an alert, so that you know when somebody uses the root user."
+          }
+        ],
+        "diagram": {
+          "alt": "The root user is locked away with MFA and is used only for the few root tasks. Daily work is done by an administrative user, and applications use roles.",
+          "lines": [
+            "ROOT USER  (locked away)",
+            "  MFA on | no access keys",
+            "  used only for root tasks",
+            "--------------------------------",
+            "DAILY WORK",
+            "  people       -> admin user, SSO",
+            "  applications -> IAM roles"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Root user",
+          "meaning": "The identity that is created with the AWS account. It signs in with the email address of the account and has complete access."
+        },
+        {
+          "term": "Root user protection",
+          "meaning": "The steps that keep this identity safe: MFA, a strong password, no access keys, no daily use, and alerts."
+        },
+        {
+          "term": "MFA",
+          "meaning": "Multi-factor authentication. You prove who you are with something you know (password) and something you have (a device or passkey)."
+        },
+        {
+          "term": "Administrative user",
+          "meaning": "A normal identity with administrator permissions. It does the daily work instead of the root user."
+        },
+        {
+          "term": "Centralized root access",
+          "meaning": "A feature for AWS Organizations. It lets you remove the root credentials of member accounts, so there is less to protect."
+        }
+      ],
+      "analogy": "Think of the superuser of a production database. The team does not put that login into the application or use it for daily queries. It stays in a safe place, and every use is visible to others. The AWS root user deserves the same care. The difference: you can create a database superuser again, while every standalone AWS account has exactly one root user.",
+      "onAws": [
+        {
+          "service": "AWS IAM",
+          "listStatus": "in-scope",
+          "what": "Lets you turn on MFA for the root user and create roles for other work.",
+          "chooseWhen": "You set up a new account."
+        },
+        {
+          "service": "AWS IAM Identity Center",
+          "listStatus": "in-scope",
+          "what": "Gives administrators a personal sign-in with temporary credentials.",
+          "chooseWhen": "You need an identity for daily work."
+        },
+        {
+          "service": "AWS Trusted Advisor",
+          "listStatus": "in-scope",
+          "what": "Checks if MFA is missing on the root user.",
+          "chooseWhen": "You want a quick check of the account."
+        },
+        {
+          "service": "AWS Organizations",
+          "listStatus": "in-scope",
+          "what": "Manages many accounts, and can remove the root credentials of member accounts.",
+          "chooseWhen": "You have more than one account."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "risk",
+          "text": "A lost MFA device can lock you out. Several registered devices, a current email address and a current phone number reduce this risk."
+        },
+        {
+          "aspect": "speed",
+          "text": "Splitting password and MFA device between two people makes a root sign-in slower. That is fine, because it is rarely needed."
+        },
+        {
+          "aspect": "cost",
+          "text": "MFA with an app or a passkey needs no purchase. Hardware security keys cost money, but resist phishing."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"new AWS account, first security step\"",
+            "pointsTo": "Turn on MFA for the root user"
+          },
+          {
+            "clue": "\"protect the root user\"",
+            "pointsTo": "MFA, strong password, no access keys"
+          },
+          {
+            "clue": "\"daily administrative tasks\"",
+            "pointsTo": "An administrative user, not the root user"
+          },
+          {
+            "clue": "\"root user has access keys\"",
+            "pointsTo": "Delete them"
+          },
+          {
+            "clue": "\"many member accounts, root credentials\"",
+            "pointsTo": "Remove them centrally with AWS Organizations and IAM"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Thinking that an administrator user and the root user are the same.",
+            "truth": "An administrator is a normal identity, and policies can limit it. The root user belongs to the account itself."
+          },
+          {
+            "trap": "Sharing the root password with the operations team \"for emergencies\".",
+            "truth": "Share it only with people who have a strict business need. Give the team its own identities."
+          },
+          {
+            "trap": "Trying to delete or disable the root user of a standalone account.",
+            "truth": "You cannot delete it there. You protect it. For member accounts of an organization, you can remove its credentials."
+          },
+          {
+            "trap": "Using access keys of the root user, because a script needs broad access.",
+            "truth": "Use an IAM role with the permissions that the script needs."
+          },
+          {
+            "trap": "Thinking that the IAM password policy covers the root user.",
+            "truth": "It covers IAM users only."
+          }
+        ]
+      },
+      "memoryHook": "The root user is the **master key of the building**. You do not carry it in your pocket. You put it in a safe with **two locks** (password and MFA), you make **no copies** (no access keys), and an **alarm** rings when the safe opens.",
+      "rememberThis": [
+        "The root user can do everything in the account. Do not use it for daily work.",
+        "Protect it with MFA first, and register more than one device.",
+        "No access keys for the root user. Delete existing ones.",
+        "Daily work: an administrative user, best with IAM Identity Center.",
+        "Use a group email address, and alert on every root sign-in."
+      ],
+      "altExplanation": "Imagine that you own a shop. You hold the ownership papers. With them, somebody could sell the shop. You do not leave the papers next to the cash desk, and you do not show them each morning to open the door. You have a normal **door key** for that.\n\nThe papers are the **root user**. The door key is your **administrative user**. The bank safe asks for a code and a card, which is **MFA**. You make no photocopies of the papers, because each copy is a new risk: that is **no access keys**.",
+      "check": [
+        {
+          "id": "C-2.3.2-01",
+          "objectiveIds": [
+            "2.3.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
+            "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which action protects the root user of an AWS account BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Turn on multi-factor authentication for its sign-in",
+              "explanation": "A stolen password alone is then not enough to sign in."
+            },
+            {
+              "id": "b",
+              "text": "Create access keys for it and store them in a safe",
+              "explanation": "AWS strongly recommends not to create access keys for the root user."
+            },
+            {
+              "id": "c",
+              "text": "Give its password to every administrator",
+              "explanation": "More people with the password means more ways to lose it."
+            },
+            {
+              "id": "d",
+              "text": "Sign in with it every day to notice changes quickly",
+              "explanation": "The root user is for the few tasks that need it. Alerts can show changes."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Look for a second proof at sign-in."
+        },
+        {
+          "id": "C-2.3.2-02",
+          "objectiveIds": [
+            "2.3.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html",
+            "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A photographer created an AWS account last week and does all the work with the root user. What should the photographer do for daily work?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Create an administrative user and sign in with that",
+              "explanation": "Daily tasks do not need the root user. A separate identity keeps it safe."
+            },
+            {
+              "id": "b",
+              "text": "Create a second root user with fewer permissions",
+              "explanation": "An account has only one root user, and you cannot reduce it this way."
+            },
+            {
+              "id": "c",
+              "text": "Create access keys for the root user and use the AWS CLI",
+              "explanation": "The root user would still do the daily work, now with keys that can leak."
+            },
+            {
+              "id": "d",
+              "text": "Change the root password once a day",
+              "explanation": "The identity with full access would still be in use all day."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Daily work\" and \"root user\" do not belong together."
+        },
+        {
+          "id": "C-2.3.2-03",
+          "objectiveIds": [
+            "2.3.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
+            "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "What is the difference between the root user and an IAM user with administrator permissions?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Only the root user can do certain account tasks",
+              "explanation": "Even an administrator cannot do every task. Some need the root user."
+            },
+            {
+              "id": "b",
+              "text": "Only the root user can create other IAM users",
+              "explanation": "An IAM user with administrator permissions can do this too."
+            },
+            {
+              "id": "c",
+              "text": "Only the IAM user can be protected with MFA",
+              "explanation": "Both can use MFA, and AWS requires it for root users."
+            },
+            {
+              "id": "d",
+              "text": "Only the IAM user can sign in to the console",
+              "explanation": "The root user also signs in to the AWS Management Console."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "One is created by you, the other comes with the account."
+        }
+      ]
+    },
+    {
+      "id": "L-2.3.3",
+      "objectiveIds": [
+        "2.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
+        "https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-closing.html",
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/control-access-billing.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Tasks only the root user can do",
+      "minutes": 8,
+      "oneSentence": "A short list of tasks needs the root user, and most of them are about **the account itself**, not about the resources inside it.",
+      "whyItMatters": "You learned to lock the root user away. The next question is when you have to take it out again. Many engineers guess \"for anything important\". That is wrong: an administrator can create users, delete databases and stop servers.\n\nThe exam gives you a list of tasks and asks which one needs the root user. Learn the pattern: root tasks change **the account**, **its billing access**, or **repair a lockout**.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Ask what the task changes",
+            "text": "A resource, such as a server or a bucket? An IAM identity with permission can do it."
+          },
+          {
+            "title": "Look for the account itself",
+            "text": "Closing a standalone account, or changing its root email address or root password, needs the root user."
+          },
+          {
+            "title": "Look for billing access",
+            "text": "IAM users cannot open the billing console until the root user activates **IAM access to billing** once."
+          },
+          {
+            "title": "Look for a lockout",
+            "text": "The only administrator removed their own permissions, or a bucket policy denies everybody. The root user can repair it."
+          },
+          {
+            "title": "Look for special cases",
+            "text": "Examples: turn on MFA delete for an S3 bucket, register as a seller in the Reserved Instance Marketplace, or sign up for AWS GovCloud (US)."
+          },
+          {
+            "title": "Sign out again",
+            "text": "Do the one task, then go back to your normal identity."
+          }
+        ],
+        "diagram": {
+          "alt": "If the task changes the account, the billing access or repairs a lockout, use the root user. If it changes a resource, use an IAM identity with permission.",
+          "lines": [
+            "What does the task change?",
+            "  |",
+            "  +- the account itself   -> ROOT",
+            "  +- IAM access to billing-> ROOT",
+            "  +- a full lockout       -> ROOT",
+            "  +- a few special cases  -> ROOT",
+            "  |",
+            "  +- users or resources   -> ADMIN"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Root user tasks",
+          "meaning": "The tasks that work only after you sign in as the root user of the account."
+        },
+        {
+          "term": "Standalone account",
+          "meaning": "An AWS account that is not part of AWS Organizations. Its own root user must do the account tasks."
+        },
+        {
+          "term": "Member account",
+          "meaning": "An account inside AWS Organizations. The organization can do some root tasks for it from a central place, for example close it."
+        },
+        {
+          "term": "Activate IAM access",
+          "meaning": "The setting that allows IAM users and roles to open the Billing and Cost Management console, if their policy allows it too."
+        },
+        {
+          "term": "MFA delete",
+          "meaning": "An S3 setting that asks for MFA before somebody deletes an object version. Only the root user can turn it on."
+        }
+      ],
+      "analogy": "Think of a rented office. The office manager gives out keys, orders furniture and moves walls between teams. But only the person who signed the contract can end the contract. The root user is the person on the contract. The analogy stops in one place: the root user can also do everything that the office manager does. It just should not.",
+      "onAws": [
+        {
+          "service": "AWS IAM",
+          "listStatus": "in-scope",
+          "what": "Gives administrators permission for almost every task.",
+          "chooseWhen": "The task is about users, roles or resources."
+        },
+        {
+          "service": "AWS Organizations",
+          "listStatus": "in-scope",
+          "what": "Can close member accounts and change their root email addresses from a central account.",
+          "chooseWhen": "You manage many accounts and want fewer root sign-ins."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "risk",
+          "text": "Each root sign-in is a moment with full power and little protection against mistakes. Do one task and sign out."
+        },
+        {
+          "aspect": "speed",
+          "text": "With AWS Organizations, a central team can do some of these tasks without a root sign-in in each account."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"close the AWS account\" (standalone)",
+            "pointsTo": "Root user"
+          },
+          {
+            "clue": "\"change the email address of the account\" (standalone)",
+            "pointsTo": "Root user"
+          },
+          {
+            "clue": "\"IAM users cannot see the billing console, although their policy allows it\"",
+            "pointsTo": "The root user must activate IAM access"
+          },
+          {
+            "clue": "\"the only administrator lost their permissions\"",
+            "pointsTo": "Root user"
+          },
+          {
+            "clue": "\"register as a seller in the Reserved Instance Marketplace\"",
+            "pointsTo": "Root user"
+          },
+          {
+            "clue": "\"create users\", \"launch instances\", \"delete a bucket\"",
+            "pointsTo": "An IAM identity with permission"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Choosing the root user because a task sounds dangerous, for example deleting a production database.",
+            "truth": "An IAM identity with permission can do it. Danger is not the rule."
+          },
+          {
+            "trap": "Thinking that only the root user can create IAM users.",
+            "truth": "An administrator can create users, groups, roles and policies."
+          },
+          {
+            "trap": "Thinking that an administrator can always open the billing console.",
+            "truth": "The root user must first activate IAM access, once per account."
+          },
+          {
+            "trap": "Learning old lists by heart. Older courses say that the support plan needs the root user.",
+            "truth": "The current AWS list does not have this task. Use the pattern and the current list."
+          },
+          {
+            "trap": "Forgetting AWS Organizations.",
+            "truth": "A central account can close member accounts. A standalone account needs its own root user."
+          }
+        ]
+      },
+      "memoryHook": "Remember **\"CLUB\"**: **C**lose the account, **L**ockout repair, **U**pdate the root email or password, **B**illing access for IAM. If the task is not in the CLUB, first think of an administrator.",
+      "rememberThis": [
+        "Root tasks are about the account, not about normal resources.",
+        "Close a standalone account or change its root email address: root user.",
+        "IAM access to the billing console: the root user activates it once.",
+        "The only administrator is locked out: the root user repairs it.",
+        "Creating IAM users or deleting resources: no root user needed."
+      ],
+      "altExplanation": "Think of a bank account of a sports club. The treasurer pays bills, orders cards for members and moves money. That is an **administrator** with wide permissions. But the bank asks for the **owner** in a few cases: to close the bank account, to change the owner's contact address, or to let the treasurer back in after the treasurer locked their own access.\n\nWhen you see a task in the exam, ask: \"Would the bank accept the treasurer, or does it want the owner?\" Paying a large bill sounds serious, but the treasurer can do it. Closing the account needs the owner.",
+      "check": [
+        {
+          "id": "C-2.3.3-01",
+          "objectiveIds": [
+            "2.3.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
+            "https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-closing.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which task needs the root user of a standalone AWS account?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Changing the email address of the root user",
+              "explanation": "This is a setting of the account itself, and a standalone account needs root credentials for it."
+            },
+            {
+              "id": "b",
+              "text": "Creating an IAM role for an application",
+              "explanation": "An administrator can create roles."
+            },
+            {
+              "id": "c",
+              "text": "Deleting an Amazon RDS database",
+              "explanation": "An IAM identity with the right permission can delete a database."
+            },
+            {
+              "id": "d",
+              "text": "Changing the size of an Amazon EC2 instance",
+              "explanation": "This is a normal task on a resource."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Three tasks change things inside the account. One changes the account itself."
+        },
+        {
+          "id": "C-2.3.3-02",
+          "objectiveIds": [
+            "2.3.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/control-access-billing.html",
+            "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "The accountant of a hotel has an IAM user with a policy that allows access to billing data. The Billing console still refuses access. No IAM user has ever opened it in this account. What is missing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The root user has not activated IAM access to billing",
+              "explanation": "Without this setting, IAM identities cannot open the console, even when their policy allows it."
+            },
+            {
+              "id": "b",
+              "text": "The accountant has no access keys",
+              "explanation": "Access keys are for programmatic access. The console uses a password."
+            },
+            {
+              "id": "c",
+              "text": "The accountant is not a member of an IAM group",
+              "explanation": "A policy can be attached to the user directly. A group is not required."
+            },
+            {
+              "id": "d",
+              "text": "The hotel has no paid AWS Support plan",
+              "explanation": "Billing data does not depend on the support plan."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"No IAM user has ever opened it\": something is off for the whole account."
+        },
+        {
+          "id": "C-2.3.3-03",
+          "objectiveIds": [
+            "2.3.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "Which of these tasks can an administrator do WITHOUT the root user?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Deleting an IAM user who left the company",
+              "explanation": "This is normal IAM work, and administrator permissions are enough."
+            },
+            {
+              "id": "b",
+              "text": "Closing a standalone AWS account",
+              "explanation": "A standalone account needs its root user for this."
+            },
+            {
+              "id": "c",
+              "text": "Registering as a seller in the Reserved Instance Marketplace",
+              "explanation": "AWS lists this as a root user task."
+            },
+            {
+              "id": "d",
+              "text": "Turning on MFA delete for an Amazon S3 bucket",
+              "explanation": "AWS lists this as a root user task."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Look for the task that is about an identity inside the account."
+        }
+      ]
+    },
+    {
+      "id": "L-2.3.4",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_passwords_account-policy.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html",
+        "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html",
+        "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html",
+        "https://aws.amazon.com/secrets-manager/pricing/",
+        "https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html",
+        "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Access keys, passwords and credential storage",
+      "minutes": 13,
+      "oneSentence": "Passwords are for people in the console, access keys are for programs, and secrets such as database passwords belong in **AWS Secrets Manager**, never in the code.",
+      "whyItMatters": "Many incidents start with a credential in the wrong place: a key in a public code repository, or a database password in a configuration file. Everybody who can read the file can use the credential.\n\nAWS gives you rules for passwords, better options than long-term keys, and safe places to store secrets. The exam asks which credential fits a situation and where to store it. The hard part is choosing between **Secrets Manager** and **Parameter Store**, a tool of AWS Systems Manager.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Decide who signs in",
+            "text": "A person in the AWS Management Console uses a **password**. A program that calls AWS uses **access keys** or, better, temporary credentials of a role."
+          },
+          {
+            "title": "Set a password policy",
+            "text": "It sets rules for all IAM users in the account: minimum length, character types, expiry and reuse."
+          },
+          {
+            "title": "Avoid long-term keys",
+            "text": "On AWS, give the application an IAM **role**. Create access keys only when a role is not possible."
+          },
+          {
+            "title": "Treat access keys with care",
+            "text": "AWS shows the secret part once, when you create the key. If you lose it, delete the key and create a new one."
+          },
+          {
+            "title": "Move secrets out of the code",
+            "text": "Store database passwords and API keys in **Secrets Manager**. The application asks for them when it runs."
+          },
+          {
+            "title": "Rotate",
+            "text": "Rotation means to replace a secret regularly. Secrets Manager can do this automatically."
+          }
+        ],
+        "diagram": {
+          "alt": "A person uses a password. A program on AWS uses a role. A program that cannot use a role uses access keys. A database password goes into Secrets Manager. Normal settings go into Parameter Store.",
+          "lines": [
+            "Person in the console -> password+MFA",
+            "Program on AWS        -> IAM role",
+            "Program, role not",
+            "  possible            -> access keys",
+            "--------------------------------",
+            "Database password     -> Secrets",
+            "                         Manager",
+            "Settings, URLs        -> Parameter",
+            "                         Store"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Access key",
+          "meaning": "A long-term credential for programmatic access. It has two parts: an access key ID and a secret access key. An IAM user can have two access keys at most."
+        },
+        {
+          "term": "Password policy",
+          "meaning": "Rules for the passwords of the IAM users in an account. It does not apply to the root user or to access keys."
+        },
+        {
+          "term": "Credential storage",
+          "meaning": "Where you keep passwords, keys and tokens. Code and shared files are the wrong place. A secret store with encryption and access control is the right one."
+        },
+        {
+          "term": "AWS Secrets Manager",
+          "meaning": "A service that stores, retrieves and rotates secrets, such as database passwords, API keys and OAuth tokens."
+        },
+        {
+          "term": "AWS Systems Manager",
+          "meaning": "A service to view, patch and operate servers at scale, on AWS and outside. **Parameter Store** is one of its tools."
+        },
+        {
+          "term": "Parameter Store",
+          "meaning": "Stores configuration values, such as URLs and settings. The type SecureString encrypts a value. Standard parameters have no additional charge."
+        },
+        {
+          "term": "Rotation",
+          "meaning": "Replacing a credential with a new one, on a schedule or after an incident."
+        },
+        {
+          "term": "Credential report",
+          "meaning": "A list of all users in the account with the state of their passwords, access keys and MFA devices."
+        }
+      ],
+      "analogy": "This is the same problem as in a Spring Boot or Kubernetes project. You do not commit the database password to Git. You put it in a secret store and read it when the application starts. Secrets Manager is the secret store, and Parameter Store is closer to a central configuration service. One difference to many setups: Secrets Manager can also change the password in the database for you.",
+      "onAws": [
+        {
+          "service": "AWS Secrets Manager",
+          "listStatus": "in-scope",
+          "what": "Stores secrets, encrypts them and can rotate them automatically.",
+          "chooseWhen": "You store database passwords or API keys, especially when they must rotate."
+        },
+        {
+          "service": "AWS Systems Manager",
+          "listStatus": "in-scope",
+          "what": "Operates servers at scale. Its Parameter Store holds configuration values.",
+          "chooseWhen": "You store settings and other values that need no automatic rotation."
+        },
+        {
+          "service": "AWS IAM",
+          "listStatus": "in-scope",
+          "what": "Sets the password policy, manages access keys and creates the credential report.",
+          "chooseWhen": "You manage how users and programs sign in."
+        },
+        {
+          "service": "AWS CloudTrail",
+          "listStatus": "in-scope",
+          "what": "Records API calls, also calls that were made with an access key.",
+          "chooseWhen": "You want to know who used a key, and when."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Secrets Manager costs 0.40 USD for each secret per month, plus 0.05 USD for 10,000 API calls, in the AWS pricing examples. Standard parameters in Parameter Store have no additional charge."
+        },
+        {
+          "aspect": "risk",
+          "text": "Long-term access keys work until somebody deactivates or deletes them. Temporary credentials expire without any action."
+        },
+        {
+          "aspect": "speed",
+          "text": "A key in the code is the fastest way today. It becomes slow on the day it leaks, because you must replace it everywhere."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"rotate database credentials automatically\"",
+            "pointsTo": "AWS Secrets Manager"
+          },
+          {
+            "clue": "\"store configuration values\" and \"no additional charge\"",
+            "pointsTo": "Parameter Store in AWS Systems Manager"
+          },
+          {
+            "clue": "\"minimum password length for IAM users\"",
+            "pointsTo": "IAM password policy"
+          },
+          {
+            "clue": "\"programmatic access with long-term credentials\"",
+            "pointsTo": "Access keys"
+          },
+          {
+            "clue": "\"application on Amazon EC2 needs access to AWS\"",
+            "pointsTo": "IAM role, not access keys"
+          },
+          {
+            "clue": "\"list of users with their password, key and MFA status\"",
+            "pointsTo": "IAM credential report"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Choosing Parameter Store when the question asks for **automatic rotation**.",
+            "truth": "Parameter Store has no rotation. Secrets Manager does."
+          },
+          {
+            "trap": "Choosing AWS KMS to store a password.",
+            "truth": "KMS manages **encryption keys**. Passwords and API keys go to Secrets Manager."
+          },
+          {
+            "trap": "Thinking that a password policy also controls access keys.",
+            "truth": "It controls the passwords of IAM users only."
+          },
+          {
+            "trap": "Expecting to look up a lost secret access key.",
+            "truth": "You can see it only when you create it. Delete the key and create a new one."
+          },
+          {
+            "trap": "Good engineering, wrong answer: \"We encrypt the access key in our own configuration file.\"",
+            "truth": "The exam prefers a role, because then there is no key to protect."
+          }
+        ]
+      },
+      "memoryHook": "Three places in a house. The **front door code** is a password. The **spare key under the mat** is an access key in the code: easy, and everybody looks there. The **safe that changes its own code** is Secrets Manager.",
+      "rememberThis": [
+        "Password = person in the console. Access key = program.",
+        "First choice for programs on AWS: a role, not an access key.",
+        "Secrets Manager = secrets with automatic rotation. It costs money per secret.",
+        "Parameter Store (Systems Manager) = configuration values, no rotation, standard tier without additional charge.",
+        "The password policy applies to IAM users, not to the root user."
+      ],
+      "altExplanation": "Think of a restaurant. The guests' menu, the opening hours and the supplier's phone number hang on the kitchen wall. They are useful and not very secret. That is **Parameter Store**: values that many people need.\n\nThe code of the cash box is different. It lies in a small safe, only two people may open it, and the code changes every month without anybody writing it on paper. That is **Secrets Manager**. A cook who writes the code on the wall next to the menu has put a **secret into the source code**.",
+      "check": [
+        {
+          "id": "C-2.3.4-01",
+          "objectiveIds": [
+            "2.3.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "What is an IAM access key used for?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Programmatic requests to AWS, for example with the AWS CLI",
+              "explanation": "An access key ID and a secret access key sign the requests of a program."
+            },
+            {
+              "id": "b",
+              "text": "Encryption of files in an Amazon S3 bucket",
+              "explanation": "Encryption keys are managed with AWS KMS."
+            },
+            {
+              "id": "c",
+              "text": "Sign-in of a person to the AWS Management Console",
+              "explanation": "A person uses a password there, best with MFA."
+            },
+            {
+              "id": "d",
+              "text": "Opening the operating system of an EC2 instance",
+              "explanation": "An access key signs requests to AWS. It does not log in to a server."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Think about who signs in: a person or a program."
+        },
+        {
+          "id": "C-2.3.4-02",
+          "objectiveIds": [
+            "2.3.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html",
+            "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A pharmacy has an application that uses the password of an Amazon RDS database. An auditor wants the password to change every 30 days without manual work. Which AWS service fits BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "AWS Secrets Manager",
+              "explanation": "It stores the password and rotates it on a schedule. The application always reads the current value."
+            },
+            {
+              "id": "b",
+              "text": "AWS Key Management Service (AWS KMS)",
+              "explanation": "It manages encryption keys, not database passwords."
+            },
+            {
+              "id": "c",
+              "text": "AWS Certificate Manager",
+              "explanation": "It manages SSL/TLS certificates, not passwords."
+            },
+            {
+              "id": "d",
+              "text": "Amazon Macie",
+              "explanation": "It finds sensitive data in Amazon S3. It does not store or change passwords."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Change every 30 days without manual work\" means automatic rotation."
+        },
+        {
+          "id": "C-2.3.4-03",
+          "objectiveIds": [
+            "2.3.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html",
+            "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "What is the MAIN reason to choose AWS Secrets Manager instead of Parameter Store?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The value is a credential that must rotate automatically",
+              "explanation": "Secrets Manager has automatic rotation. Parameter Store has none."
+            },
+            {
+              "id": "b",
+              "text": "The value must be stored outside the application code",
+              "explanation": "Both services do this."
+            },
+            {
+              "id": "c",
+              "text": "The value must be encrypted while it is stored",
+              "explanation": "Parameter Store can encrypt a value too, with the type SecureString."
+            },
+            {
+              "id": "d",
+              "text": "The value must be stored without any additional charge",
+              "explanation": "Secrets Manager charges per secret. Standard parameters have no additional charge."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Both can store an encrypted value. Look for what only one of them does."
+        }
+      ]
+    },
+    {
+      "id": "L-2.3.5",
+      "objectiveIds": [
+        "2.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_aws-accounts.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
+        "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "Authentication methods",
+      "minutes": 11,
+      "oneSentence": "Authentication proves **who you are**: MFA adds a second proof, IAM Identity Center gives one sign-in for many accounts, and a cross-account role lets you work in another account **without a second user**.",
+      "whyItMatters": "A password alone is a weak proof, because people reuse passwords and type them into fake pages. Companies also have several AWS accounts, and a separate user with a separate password in each account is hard to manage and easy to forget.\n\nAWS has a method for each problem. The exam describes the problem, and you choose the method: a **stronger** sign-in, **one** sign-in for everything, or access **across** accounts.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Name the problem",
+            "text": "Is the sign-in too weak, are there too many sign-ins, or is the resource in another account?"
+          },
+          {
+            "title": "Too weak: add MFA",
+            "text": "After the password, the user proves that they have a device: a passkey or security key, an authenticator app, or a hardware token with a code."
+          },
+          {
+            "title": "Too many sign-ins: use IAM Identity Center",
+            "text": "Employees sign in once in a web portal. They see all accounts and applications that they may use."
+          },
+          {
+            "title": "Another account: use a cross-account role",
+            "text": "The other account creates a role and trusts your account. You assume the role and get temporary credentials."
+          },
+          {
+            "title": "Combine them",
+            "text": "A role can require MFA. IAM Identity Center can require MFA too."
+          }
+        ],
+        "diagram": {
+          "alt": "In account A, a user assumes a role in account B. The role trusts account A. AWS gives the user temporary credentials for account B.",
+          "lines": [
+            "ACCOUNT A            ACCOUNT B",
+            "(development)        (production)",
+            "--------------------------------",
+            "user --assume role-->  ROLE",
+            "     <--temporary----  trusts A",
+            "        credentials    |",
+            "                       v",
+            "                       bucket"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Authentication",
+          "meaning": "The check of who you are. The check of what you may do comes after it and is called authorization."
+        },
+        {
+          "term": "Multi-factor authentication (MFA)",
+          "meaning": "A sign-in with a password and a second factor. IAM supports passkeys and security keys, authenticator apps and hardware tokens."
+        },
+        {
+          "term": "Passkey or security key",
+          "meaning": "The MFA type that AWS recommends, because it resists phishing: it does not work on a fake page."
+        },
+        {
+          "term": "IAM Identity Center",
+          "meaning": "The AWS service for employee sign-in. One sign-in gives access to several accounts and applications."
+        },
+        {
+          "term": "Single sign-on (SSO)",
+          "meaning": "You sign in once and then use many systems. The old name of IAM Identity Center was AWS Single Sign-On."
+        },
+        {
+          "term": "Cross-account IAM role",
+          "meaning": "A role in one account that trusts another account. Users of the trusted account can assume it if they have permission."
+        },
+        {
+          "term": "Temporary credentials",
+          "meaning": "Credentials that expire after minutes or hours. AWS Security Token Service (AWS STS) creates them."
+        },
+        {
+          "term": "Trust policy",
+          "meaning": "The part of a role that says who may assume it."
+        }
+      ],
+      "analogy": "A cross-account role works like calling a service of another team with a short-lived token. You do not get a user in their system. You prove who you are, and you receive a token that expires. The other team decides which callers it trusts and what the token allows.",
+      "onAws": [
+        {
+          "service": "AWS IAM",
+          "listStatus": "in-scope",
+          "what": "Provides MFA for users and the root user, and creates cross-account roles.",
+          "chooseWhen": "You need a stronger sign-in, or access to a resource in another account."
+        },
+        {
+          "service": "AWS IAM Identity Center",
+          "listStatus": "in-scope",
+          "what": "One portal and one sign-in for all assigned accounts and applications.",
+          "chooseWhen": "Employees work in several AWS accounts."
+        },
+        {
+          "service": "AWS STS",
+          "listStatus": "legacy-or-unlisted",
+          "what": "Creates temporary credentials when somebody assumes a role. It works in the background.",
+          "chooseWhen": "You rarely choose it directly at this level. Know the name."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "risk",
+          "text": "A second factor stops most attacks with a stolen password. Register two devices, so that a lost phone does not lock you out."
+        },
+        {
+          "aspect": "speed",
+          "text": "MFA adds a few seconds to each sign-in. Single sign-on saves much more time when people use many accounts."
+        },
+        {
+          "aspect": "cost",
+          "text": "IAM, IAM Identity Center and AWS STS have no additional charge. Hardware keys are bought from other companies."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"password and a code from a device\"",
+            "pointsTo": "MFA"
+          },
+          {
+            "clue": "\"stolen password must not be enough\"",
+            "pointsTo": "MFA"
+          },
+          {
+            "clue": "\"one sign-in for many AWS accounts\"",
+            "pointsTo": "IAM Identity Center"
+          },
+          {
+            "clue": "\"a user in account A needs a resource in account B\"",
+            "pointsTo": "Cross-account IAM role"
+          },
+          {
+            "clue": "\"an external auditor needs access for a short time from their own AWS account\"",
+            "pointsTo": "Cross-account IAM role"
+          },
+          {
+            "clue": "\"phishing-resistant\"",
+            "pointsTo": "Passkey or security key"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Creating an IAM user in every account for the same person.",
+            "truth": "This works, but the person gets many passwords. The exam prefers a role or IAM Identity Center."
+          },
+          {
+            "trap": "Counting a password and a security question as MFA.",
+            "truth": "Both are things that you **know**. MFA needs a second type of proof, for example a device that you **have**."
+          },
+          {
+            "trap": "Thinking that MFA decides what a user may do.",
+            "truth": "MFA is **authentication**. Policies decide what is allowed: **authorization**."
+          },
+          {
+            "trap": "Choosing text messages (SMS) as the MFA method for IAM users.",
+            "truth": "AWS ended support for turning on SMS MFA in IAM."
+          },
+          {
+            "trap": "Sharing access keys with a partner company.",
+            "truth": "Create a role that trusts the account of the partner."
+          }
+        ]
+      },
+      "memoryHook": "Three doors at an airport. **MFA**: passport **and** boarding pass. **Identity Center**: one check-in, and your boarding pass works for all flights of the trip. **Cross-account role**: a transit visa for a short stay in another country, while you stay a citizen of your own.",
+      "rememberThis": [
+        "MFA = something you know + something you have.",
+        "AWS recommends passkeys and security keys, because they resist phishing.",
+        "IAM Identity Center = one sign-in for many accounts and applications.",
+        "Cross-account role = temporary access to another account, no second user.",
+        "Authentication: who are you? Authorization: what may you do?"
+      ],
+      "altExplanation": "Think of a company with three office buildings. At the entrance, you show your badge **and** put your finger on a reader. A stolen badge alone does not open the door. That is **MFA**.\n\nYour badge works in all three buildings, because one office manages all badges. That is **IAM Identity Center**. One day you have to repair a machine at a partner company. They do not hire you. They write your company on a list, and at their desk you get a visitor badge that stops working in the evening. That is a **cross-account role**.",
+      "check": [
+        {
+          "id": "C-2.3.5-01",
+          "objectiveIds": [
+            "2.3.5"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which sign-in is an example of multi-factor authentication?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A password and a code from an authenticator app",
+              "explanation": "The password is something you know. The app runs on a device that you have."
+            },
+            {
+              "id": "b",
+              "text": "A password and the name of your first school",
+              "explanation": "Both are things that you know, so this is one type of proof."
+            },
+            {
+              "id": "c",
+              "text": "A long password with numbers and symbols",
+              "explanation": "It is stronger, but still only one factor."
+            },
+            {
+              "id": "d",
+              "text": "A user name and a password",
+              "explanation": "The user name says who you claim to be. The password is the only proof."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Two different types of proof are needed: something you know and something you have."
+        },
+        {
+          "id": "C-2.3.5-02",
+          "objectiveIds": [
+            "2.3.5"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_aws-accounts.html",
+            "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A developer works in the development account of a company. Twice a month, the developer must copy files to a bucket in the production account. What is the BEST way to give this access?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A role in the production account that the developer can assume",
+              "explanation": "The developer gets temporary credentials and needs no second user or password."
+            },
+            {
+              "id": "b",
+              "text": "A second IAM user for the developer in the production account",
+              "explanation": "The developer would have long-term credentials in both accounts."
+            },
+            {
+              "id": "c",
+              "text": "The root password of the production account",
+              "explanation": "The root user is not for this task and has full access."
+            },
+            {
+              "id": "d",
+              "text": "A public bucket in the production account",
+              "explanation": "Everybody on the internet could then reach the files."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Another account, and only twice a month: temporary access without a second identity."
+        },
+        {
+          "id": "C-2.3.5-03",
+          "objectiveIds": [
+            "2.3.5"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html",
+            "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "Employees of a company sign in to nine AWS accounts with nine different passwords. The company wants one sign-in for all accounts. What should it use?",
+          "options": [
+            {
+              "id": "a",
+              "text": "AWS IAM Identity Center",
+              "explanation": "Employees sign in once and open every account that is assigned to them."
+            },
+            {
+              "id": "b",
+              "text": "Multi-factor authentication for each IAM user",
+              "explanation": "Each sign-in gets stronger, but there are still nine of them."
+            },
+            {
+              "id": "c",
+              "text": "A stricter IAM password policy in each account",
+              "explanation": "This changes the rules for the nine passwords, not their number."
+            },
+            {
+              "id": "d",
+              "text": "AWS Secrets Manager",
+              "explanation": "It stores secrets for applications. It is not a sign-in portal for employees."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The problem is the number of sign-ins, not the strength of one sign-in."
+        }
+      ]
+    },
+    {
+      "id": "L-2.3.6",
+      "objectiveIds": [
+        "2.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html",
+        "https://docs.aws.amazon.com/singlesignon/latest/userguide/permissionsetsconcept.html",
+        "https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-identity-source.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers.html",
+        "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html",
+        "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/what_is.html",
+        "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/simple-ad-availability-change.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "title": "IAM Identity Center and federation",
+      "minutes": 12,
+      "oneSentence": "Federation means that AWS **trusts identities that already exist somewhere else**: use **IAM Identity Center** for employees, **Amazon Cognito** for the customers of your app, and **AWS Directory Service** when you need Microsoft Active Directory.",
+      "whyItMatters": "A company with 2,000 employees already has a user directory. Creating 2,000 IAM users would copy every person, every password and every change of job. When somebody leaves, one forgotten user stays open.\n\nWith **federation**, people keep their existing sign-in, and AWS gives them temporary access. The exam mostly asks one thing: **who are the users?** Employees, app customers, or Windows systems that need a directory.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Ask who the users are",
+            "text": "Employees who work in AWS, customers who use your app, or systems that need Active Directory?"
+          },
+          {
+            "title": "Find the identity source",
+            "text": "This is the place where users are managed: an external identity provider, Active Directory, or the built-in directory of IAM Identity Center."
+          },
+          {
+            "title": "Create the trust",
+            "text": "AWS trusts the provider. The provider checks the password. AWS never needs it."
+          },
+          {
+            "title": "Assign access",
+            "text": "In IAM Identity Center, a **permission set** says what a group may do in an account."
+          },
+          {
+            "title": "The user signs in once",
+            "text": "The user gets temporary credentials for the account or the application."
+          },
+          {
+            "title": "When somebody leaves",
+            "text": "You disable the person in the one directory. The person can then no longer sign in through it."
+          }
+        ],
+        "diagram": {
+          "alt": "Employees go through IAM Identity Center to AWS accounts. App customers go through Amazon Cognito to your app. Windows systems use AWS Directory Service for Active Directory.",
+          "lines": [
+            "WHO ARE THE USERS?",
+            "--------------------------------",
+            "employees      -> IAM Identity",
+            "                  Center",
+            "                  -> AWS accounts",
+            "--------------------------------",
+            "app customers  -> Amazon Cognito",
+            "                  -> your app",
+            "--------------------------------",
+            "Windows and AD -> AWS Directory",
+            "workloads         Service"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "AWS IAM Identity Center",
+          "meaning": "The service that connects employees to AWS accounts and applications with one sign-in. AWS recommends it for human access."
+        },
+        {
+          "term": "Federated identity",
+          "meaning": "An identity that is managed outside AWS and accepted by AWS. The user needs no IAM user."
+        },
+        {
+          "term": "Identity provider (IdP)",
+          "meaning": "The system that knows the users and checks their sign-in, for example Okta or Microsoft Entra ID."
+        },
+        {
+          "term": "Identity source",
+          "meaning": "The one place where IAM Identity Center gets its users and groups from."
+        },
+        {
+          "term": "Permission set",
+          "meaning": "A collection of policies in IAM Identity Center. You assign it to users or groups for one or more accounts."
+        },
+        {
+          "term": "Amazon Cognito",
+          "meaning": "Sign-up and sign-in for the users of web and mobile apps, also with Google, Apple or Facebook."
+        },
+        {
+          "term": "AWS Directory Service",
+          "meaning": "Microsoft Active Directory in AWS. **AWS Managed Microsoft AD** is a real Active Directory run by AWS. **AD Connector** forwards requests to your own directory."
+        },
+        {
+          "term": "SAML 2.0 and OpenID Connect",
+          "meaning": "Two open standards that identity providers and AWS use to exchange sign-in information. Know the names only."
+        }
+      ],
+      "analogy": "Federation is what you do when a backend accepts a signed token from an identity provider. Your service does not store the password. It trusts the issuer, checks the token and maps it to permissions. IAM Identity Center does the same for AWS accounts, and Amazon Cognito can be the token issuer for your own app.",
+      "onAws": [
+        {
+          "service": "AWS IAM Identity Center",
+          "listStatus": "in-scope",
+          "what": "One sign-in for employees to accounts and applications.",
+          "chooseWhen": "The users are your own workforce."
+        },
+        {
+          "service": "Amazon Cognito",
+          "listStatus": "in-scope",
+          "what": "A user directory and sign-in for web and mobile apps.",
+          "chooseWhen": "The users are customers of your app."
+        },
+        {
+          "service": "AWS Directory Service",
+          "listStatus": "in-scope",
+          "what": "Managed Microsoft Active Directory, or a connection to your own one.",
+          "chooseWhen": "Windows workloads or AWS applications need Active Directory."
+        },
+        {
+          "service": "AWS IAM",
+          "listStatus": "in-scope",
+          "what": "Can trust an external identity provider directly for one account.",
+          "chooseWhen": "You have a single account and do not use IAM Identity Center."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "IAM Identity Center has no additional charge. Amazon Cognito and AWS Directory Service are priced separately, so check their pricing pages."
+        },
+        {
+          "aspect": "risk",
+          "text": "One directory means one place to remove access. It also means that this directory must be well protected, with MFA."
+        },
+        {
+          "aspect": "speed",
+          "text": "The connection to an identity provider takes time to set up. After that, a new employee gets access with one change of group."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"employees\", \"multiple AWS accounts\", \"single sign-on\"",
+            "pointsTo": "IAM Identity Center"
+          },
+          {
+            "clue": "\"existing corporate credentials\"",
+            "pointsTo": "Federation, usually with IAM Identity Center"
+          },
+          {
+            "clue": "\"mobile app users\" or \"sign in with Google or Facebook\"",
+            "pointsTo": "Amazon Cognito"
+          },
+          {
+            "clue": "\"Microsoft Active Directory in AWS\"",
+            "pointsTo": "AWS Directory Service"
+          },
+          {
+            "clue": "\"users managed outside AWS\"",
+            "pointsTo": "Federated identity"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Choosing Cognito for employees who need the AWS Management Console.",
+            "truth": "Cognito is for users of **your app**. Employees use IAM Identity Center."
+          },
+          {
+            "trap": "Creating an IAM user for every customer of an app.",
+            "truth": "IAM users are for people and programs that work in your AWS account. Use Cognito for customers."
+          },
+          {
+            "trap": "Choosing Directory Service because the question says \"directory\" or \"Active Directory\".",
+            "truth": "If the goal is sign-in to AWS accounts, IAM Identity Center can use Active Directory as its source. Choose Directory Service when a **workload** needs Active Directory."
+          },
+          {
+            "trap": "Thinking that federation copies passwords to AWS.",
+            "truth": "The identity provider checks the sign-in. AWS receives a proof, not the password."
+          },
+          {
+            "trap": "Not knowing the old name.",
+            "truth": "AWS Single Sign-On (AWS SSO) was renamed to IAM Identity Center in July 2022."
+          }
+        ]
+      },
+      "memoryHook": "Say **\"Center for colleagues, Cognito for customers, Directory for domains\"**. The first letters match: **C**enter and **C**olleagues, **C**ognito and **C**ustomers, **D**irectory and Windows **D**omains.",
+      "rememberThis": [
+        "Federation: use an identity from outside AWS. No IAM user is needed.",
+        "Employees and several AWS accounts: IAM Identity Center.",
+        "Customers of a web or mobile app: Amazon Cognito.",
+        "Workloads that need Microsoft Active Directory: AWS Directory Service.",
+        "IAM Identity Center has no additional charge and was called AWS SSO."
+      ],
+      "altExplanation": "Think of a large university. **Staff** have one university card. It opens offices in every building, and the staff office blocks it when somebody leaves. That is **IAM Identity Center**, with the staff office as the identity source.\n\n**Visitors** of the public museum do not get a staff card. They register at the museum desk or show a card of a partner. That is **Amazon Cognito**. The old **laboratory machines** accept only one special type of card system, so the university runs that system for them. That is **AWS Directory Service**.\n\nA guest professor uses the card of the home university, and the doors accept it. That is **federation**.",
+      "check": [
+        {
+          "id": "C-2.3.6-01",
+          "objectiveIds": [
+            "2.3.6"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "What is a federated identity in AWS?",
+          "options": [
+            {
+              "id": "a",
+              "text": "An identity from outside AWS that AWS trusts",
+              "explanation": "The external provider checks the sign-in, and AWS gives temporary access."
+            },
+            {
+              "id": "b",
+              "text": "An IAM user that exists in every AWS Region",
+              "explanation": "IAM users are not created per Region, and this is not federation."
+            },
+            {
+              "id": "c",
+              "text": "An IAM user that is a member of several groups",
+              "explanation": "This is a normal IAM user with several sets of permissions."
+            },
+            {
+              "id": "d",
+              "text": "The root user of an AWS Organizations management account",
+              "explanation": "The root user is created with the AWS account."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Federated\" is about where the identity is managed."
+        },
+        {
+          "id": "C-2.3.6-02",
+          "objectiveIds": [
+            "2.3.6"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A pizza chain builds a mobile app. Customers should create an account or sign in with Google. Which AWS service should the developers use?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Amazon Cognito",
+              "explanation": "It gives web and mobile apps sign-up and sign-in, also with social providers."
+            },
+            {
+              "id": "b",
+              "text": "AWS IAM Identity Center",
+              "explanation": "It is for the workforce of a company, not for app customers."
+            },
+            {
+              "id": "c",
+              "text": "AWS IAM users",
+              "explanation": "IAM users are for people and programs that work in the AWS account."
+            },
+            {
+              "id": "d",
+              "text": "AWS Directory Service",
+              "explanation": "It provides Microsoft Active Directory, not a sign-in for a consumer app."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The users are customers of an app, and they may use Google."
+        },
+        {
+          "id": "C-2.3.6-03",
+          "objectiveIds": [
+            "2.3.6"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html",
+            "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/what_is.html",
+            "https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-identity-source.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.3",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A company manages its employees in Microsoft Entra ID. The employees should use the same sign-in for 15 AWS accounts. Which service fits BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "AWS IAM Identity Center",
+              "explanation": "It connects to the external identity provider and gives access to all assigned accounts."
+            },
+            {
+              "id": "b",
+              "text": "AWS Directory Service",
+              "explanation": "It is for workloads that need Active Directory. The company needs sign-in to accounts."
+            },
+            {
+              "id": "c",
+              "text": "Amazon Cognito",
+              "explanation": "It manages sign-in for the users of an app, not for employees in AWS accounts."
+            },
+            {
+              "id": "d",
+              "text": "AWS Resource Access Manager",
+              "explanation": "It shares resources between accounts. It does not sign in people."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The need is employee access to AWS accounts. The external provider already exists."
+        }
+      ]
     }
   ]
 }

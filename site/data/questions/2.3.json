@@ -220,6 +220,1104 @@
         "b"
       ],
       "clue": "Look at who writes a policy and how often it can be attached."
+    },
+    {
+      "id": "Q-2.3.2-01",
+      "objectiveIds": [
+        "2.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What does AWS recommend for access keys of the root user?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Do not create them",
+          "explanation": "A leaked key would open the whole account. Few tasks need the root user, and they can be done in the console."
+        },
+        {
+          "id": "b",
+          "text": "Create them, and change them every 90 days",
+          "explanation": "Rotation limits the time of a leak, but the keys would still have full access."
+        },
+        {
+          "id": "c",
+          "text": "Create them, and share them with the operations team",
+          "explanation": "Sharing makes a leak more likely."
+        },
+        {
+          "id": "d",
+          "text": "Create them only for production applications",
+          "explanation": "Applications should use IAM roles with limited permissions."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The root user has full access, and a key gives that access to whoever holds it."
+    },
+    {
+      "id": "Q-2.3.2-02",
+      "objectiveIds": [
+        "2.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A dentist opens an AWS account for a booking website. She has a strong password for the root user. A friend says that criminals often steal passwords with fake emails. Which step helps MOST against this risk?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Register a security key or passkey for the root user",
+          "explanation": "The attacker would also need the key. Passkeys and security keys resist phishing."
+        },
+        {
+          "id": "b",
+          "text": "Make the password of the root user twice as long",
+          "explanation": "A person who types it into a fake page still gives it away."
+        },
+        {
+          "id": "c",
+          "text": "Set an IAM password policy with an expiry of 30 days",
+          "explanation": "This policy does not apply to the root user."
+        },
+        {
+          "id": "d",
+          "text": "Rename the AWS account, so that it is hard to find",
+          "explanation": "The sign-in uses the email address and the password. The name does not protect it."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The password may be stolen, so something else must stop the attacker."
+    },
+    {
+      "id": "Q-2.3.2-03",
+      "objectiveIds": [
+        "2.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A transport company manages 60 member accounts with AWS Organizations. Nobody knows who holds the root passwords of these accounts. What does AWS recommend for the member accounts?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Remove their root credentials centrally",
+          "explanation": "With centralized root access, member accounts need no root password, so there is nothing to lose or steal."
+        },
+        {
+          "id": "b",
+          "text": "Use one shared root password for all 60 accounts",
+          "explanation": "One leak would then open every account."
+        },
+        {
+          "id": "c",
+          "text": "Create root access keys in each account as a backup",
+          "explanation": "This adds 60 new secrets with full access."
+        },
+        {
+          "id": "d",
+          "text": "Close all accounts and use one large account",
+          "explanation": "Separate accounts are useful. The problem is the credentials, not the number of accounts."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"60 member accounts\" and \"nobody knows\" point to a central solution."
+    },
+    {
+      "id": "Q-2.3.2-04",
+      "objectiveIds": [
+        "2.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A finance director wants to make sure that no single person can sign in as the root user. Which measure meets this goal?",
+      "options": [
+        {
+          "id": "a",
+          "text": "One person holds the password, and another holds the MFA device",
+          "explanation": "Both must come together, so nobody can sign in alone."
+        },
+        {
+          "id": "b",
+          "text": "One person holds the password and three registered MFA devices",
+          "explanation": "More devices help when one is lost, but this person can still sign in alone."
+        },
+        {
+          "id": "c",
+          "text": "All administrators know the password, and every sign-in sends an alert",
+          "explanation": "An alert reports the sign-in. It does not stop it."
+        },
+        {
+          "id": "d",
+          "text": "The root user gets a long password that is changed each month",
+          "explanation": "Whoever knows the password and has the device can still act alone."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"No single person\" means that two people must be needed."
+    },
+    {
+      "id": "Q-2.3.2-05",
+      "objectiveIds": [
+        "2.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "A startup creates its first AWS account. Which TWO steps protect the root user? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Register at least one MFA device for the root user",
+          "explanation": "A second factor protects the account when the password is known."
+        },
+        {
+          "id": "b",
+          "text": "Create a separate identity for daily administration",
+          "explanation": "The root user is then used only for the few tasks that need it."
+        },
+        {
+          "id": "c",
+          "text": "Store the root password in the code of the application",
+          "explanation": "Everybody who can read the code would get full access."
+        },
+        {
+          "id": "d",
+          "text": "Use the private email address of the first developer",
+          "explanation": "If this person leaves, the company can lose control. A group address is better."
+        },
+        {
+          "id": "e",
+          "text": "Turn off alerts for sign-ins, to reduce messages",
+          "explanation": "Alerts show misuse early, so they should stay on."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Look for steps that make a sign-in harder for a stranger and make the root user rarely needed."
+    },
+    {
+      "id": "Q-2.3.3-01",
+      "objectiveIds": [
+        "2.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which kind of task is typical for the root user?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Changing settings of the account itself, such as its root email address",
+          "explanation": "Most root tasks are about the account, not about the resources in it."
+        },
+        {
+          "id": "b",
+          "text": "Deleting resources that contain important customer data",
+          "explanation": "An IAM identity with permission can delete resources, also important ones."
+        },
+        {
+          "id": "c",
+          "text": "Creating policies that apply to more than one user",
+          "explanation": "An administrator can write and attach managed policies."
+        },
+        {
+          "id": "d",
+          "text": "Starting resources in more than one AWS Region",
+          "explanation": "Regions do not decide who may start resources."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Think about the pattern behind the AWS list, not about how dangerous a task sounds."
+    },
+    {
+      "id": "Q-2.3.3-02",
+      "objectiveIds": [
+        "2.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "At a small publisher, one person is the only IAM administrator. While cleaning up policies, this person removed the administrator policy from their own user. No other identity can change IAM. How can the publisher solve this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sign in as the root user and restore the permissions",
+          "explanation": "The root user can edit policies when no administrator is left."
+        },
+        {
+          "id": "b",
+          "text": "Wait 24 hours until AWS restores the last policy",
+          "explanation": "AWS does not undo policy changes automatically."
+        },
+        {
+          "id": "c",
+          "text": "Create a new administrator with the locked user",
+          "explanation": "The user has no permission to create or change identities any more."
+        },
+        {
+          "id": "d",
+          "text": "Reset the password of the locked user",
+          "explanation": "The password still works. The permissions are missing."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"The only administrator\" and \"no other identity\" describe a full lockout."
+    },
+    {
+      "id": "Q-2.3.3-03",
+      "objectiveIds": [
+        "2.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A shop has unused Amazon EC2 Reserved Instances and wants to sell them in the Reserved Instance Marketplace. An IAM administrator cannot complete the registration as a seller. What is the reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The registration needs the root user",
+          "explanation": "AWS lists the registration as a seller under the tasks that need root user credentials."
+        },
+        {
+          "id": "b",
+          "text": "The registration needs an AWS Partner contract",
+          "explanation": "The marketplace is for customers who want to sell their own Reserved Instances."
+        },
+        {
+          "id": "c",
+          "text": "The administrator needs access keys instead of a password",
+          "explanation": "The type of credential does not change what an IAM identity may do."
+        },
+        {
+          "id": "d",
+          "text": "Reserved Instances belong to AWS and can never be sold",
+          "explanation": "Customers can sell eligible Reserved Instances. That is why the marketplace exists."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The registration is one of the special cases in the AWS list."
+    },
+    {
+      "id": "Q-2.3.3-04",
+      "objectiveIds": [
+        "2.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
+        "https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-closing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "An administrator has full IAM permissions in a standalone account and gets four tasks. For which task must the root user sign in?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Close the AWS account",
+          "explanation": "You cannot close a standalone account while you are signed in as an IAM user or role."
+        },
+        {
+          "id": "b",
+          "text": "Delete all Amazon EC2 instances in production",
+          "explanation": "This is dangerous, but an administrator has the permission."
+        },
+        {
+          "id": "c",
+          "text": "Set a stricter password policy for all IAM users",
+          "explanation": "An IAM identity with the right permission can change the password policy."
+        },
+        {
+          "id": "d",
+          "text": "Create a role for another AWS account",
+          "explanation": "Creating roles is normal IAM work."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Three tasks are normal work in the account, even if one of them sounds dangerous."
+    },
+    {
+      "id": "Q-2.3.3-05",
+      "objectiveIds": [
+        "2.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Which TWO tasks need the root user of a standalone AWS account? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Changing the password of the root user",
+          "explanation": "The credentials of the root user belong to the account. Only the root user can change them there."
+        },
+        {
+          "id": "b",
+          "text": "Turning on MFA delete for an Amazon S3 bucket",
+          "explanation": "This is one of the few tasks with a resource that needs the root user."
+        },
+        {
+          "id": "c",
+          "text": "Adding an IAM user to an IAM group",
+          "explanation": "An administrator can manage users and groups."
+        },
+        {
+          "id": "d",
+          "text": "Creating a snapshot of an Amazon EBS volume",
+          "explanation": "An IAM identity with permission can do this."
+        },
+        {
+          "id": "e",
+          "text": "Setting a budget alert after IAM access to billing is active",
+          "explanation": "With this access and a fitting policy, an IAM identity can create a budget."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Look for the account itself and for a special setting in the AWS list."
+    },
+    {
+      "id": "Q-2.3.4-01",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_passwords_account-policy.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Who must follow the rules of a custom IAM password policy?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The IAM users of the account",
+          "explanation": "The policy sets rules for their passwords, for example a minimum length."
+        },
+        {
+          "id": "b",
+          "text": "The root user of the account",
+          "explanation": "The password policy does not apply to the root user."
+        },
+        {
+          "id": "c",
+          "text": "The IAM roles of the account",
+          "explanation": "Roles have no password."
+        },
+        {
+          "id": "d",
+          "text": "All customers of an online shop",
+          "explanation": "Customers of an app are not IAM users. Amazon Cognito manages such users."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"IAM\" in the name tells you which identities the policy covers."
+    },
+    {
+      "id": "Q-2.3.4-02",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "What is Parameter Store?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A tool of AWS Systems Manager for configuration values",
+          "explanation": "It keeps settings, URLs and similar values outside the code, and can encrypt them."
+        },
+        {
+          "id": "b",
+          "text": "A part of AWS Marketplace for software license keys",
+          "explanation": "AWS Marketplace sells software. It is not a store for your settings."
+        },
+        {
+          "id": "c",
+          "text": "A feature of Amazon S3 for large files",
+          "explanation": "A parameter is a small named value, not a file."
+        },
+        {
+          "id": "d",
+          "text": "A service that finds passwords in code",
+          "explanation": "It stores values. It does not search for them."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The name says it: a store for parameters, which are named values."
+    },
+    {
+      "id": "Q-2.3.4-03",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "An agency runs a reporting tool on Amazon EC2. The tool uses access keys that are saved in a file on the instance. Last month a copy of this file was found on a shared drive. Which change removes the problem BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace the access keys with an IAM role for the instance",
+          "explanation": "AWS delivers temporary credentials to the instance, so there is no file with keys."
+        },
+        {
+          "id": "b",
+          "text": "Create new access keys and save them in the same file",
+          "explanation": "The next copy of the file causes the same problem."
+        },
+        {
+          "id": "c",
+          "text": "Give the file a name that nobody expects",
+          "explanation": "A hidden name does not protect a credential."
+        },
+        {
+          "id": "d",
+          "text": "Use the access keys of a user with more permissions",
+          "explanation": "A leak would then do more damage."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The problem is the stored file. The best change leaves nothing to copy."
+    },
+    {
+      "id": "Q-2.3.4-04",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html",
+        "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A company has 300 configuration values, for example endpoint addresses and time limits. They are not secret and rarely change. It wants to keep them outside the code, at the LOWEST cost. What should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Standard parameters in Parameter Store",
+          "explanation": "They are made for configuration values and have no additional charge."
+        },
+        {
+          "id": "b",
+          "text": "Secrets in AWS Secrets Manager",
+          "explanation": "It would work, but each secret has a monthly price, and rotation is not needed."
+        },
+        {
+          "id": "c",
+          "text": "Encryption keys in AWS KMS",
+          "explanation": "KMS stores keys for encryption, not configuration values."
+        },
+        {
+          "id": "d",
+          "text": "Certificates in AWS Certificate Manager",
+          "explanation": "It manages SSL/TLS certificates, not settings."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Not secret\", \"rarely change\" and \"lowest cost\" all point to the simpler store."
+    },
+    {
+      "id": "Q-2.3.4-05",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+        "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A code review finds a database password and an active access key in a code repository. Which TWO actions are correct? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Move the database password to AWS Secrets Manager and change it",
+          "explanation": "The old value was visible, so it needs a new one, stored in a safe place."
+        },
+        {
+          "id": "b",
+          "text": "Deactivate the access key and use an IAM role where possible",
+          "explanation": "A key that others could read must stop working. A role needs no stored key."
+        },
+        {
+          "id": "c",
+          "text": "Delete the latest version of the file and keep both credentials",
+          "explanation": "Older versions of the repository still show them, so both must be replaced."
+        },
+        {
+          "id": "d",
+          "text": "Move both credentials into a comment in the same file",
+          "explanation": "A comment is as readable as the code."
+        },
+        {
+          "id": "e",
+          "text": "Set a longer minimum length in the IAM password policy",
+          "explanation": "This changes neither the database password nor the access key."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "There are two different credentials, and each one needs its own solution."
+    },
+    {
+      "id": "Q-2.3.5-01",
+      "objectiveIds": [
+        "2.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What does a user receive after assuming a cross-account IAM role?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Temporary credentials for the other account",
+          "explanation": "They expire, and they allow only what the role permits."
+        },
+        {
+          "id": "b",
+          "text": "A new IAM user in the other account",
+          "explanation": "No user is created. That is the advantage of a role."
+        },
+        {
+          "id": "c",
+          "text": "Permanent access keys for the other account",
+          "explanation": "A role has no long-term credentials."
+        },
+        {
+          "id": "d",
+          "text": "The root password of the other account",
+          "explanation": "The root user is not involved."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Roles never hand out permanent credentials."
+    },
+    {
+      "id": "Q-2.3.5-02",
+      "objectiveIds": [
+        "2.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A museum had an incident: a criminal guessed the password of an IAM user and signed in to the console. The museum wants to make sure that a known password alone is not enough. What should it do FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Require MFA for the users",
+          "explanation": "The criminal would also need the device of the user."
+        },
+        {
+          "id": "b",
+          "text": "Attach a policy with fewer permissions to the users",
+          "explanation": "This reduces the damage, but the password alone still opens the console."
+        },
+        {
+          "id": "c",
+          "text": "Move all users into one IAM group",
+          "explanation": "A group manages permissions. It does not change the sign-in."
+        },
+        {
+          "id": "d",
+          "text": "Let the passwords expire after 90 days",
+          "explanation": "A guessed password still works until it expires."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"A known password alone is not enough\" means that a second proof is needed."
+    },
+    {
+      "id": "Q-2.3.5-03",
+      "objectiveIds": [
+        "2.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_aws-accounts.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "An audit company has its own AWS account. For three weeks it must read log files in the AWS account of an insurance customer. What should the customer do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Create a role with read access that trusts the account of the auditors",
+          "explanation": "The auditors assume the role from their own account. The customer shares no password or key."
+        },
+        {
+          "id": "b",
+          "text": "Create one IAM user and send its access keys by email",
+          "explanation": "Keys in an email are long-term credentials that can be copied."
+        },
+        {
+          "id": "c",
+          "text": "Give the auditors the root password and change it after three weeks",
+          "explanation": "The auditors would have full access to everything."
+        },
+        {
+          "id": "d",
+          "text": "Copy the log files to a public website for three weeks",
+          "explanation": "Everybody could read the log files."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The auditors already have an AWS account, and the access ends after three weeks."
+    },
+    {
+      "id": "Q-2.3.5-04",
+      "objectiveIds": [
+        "2.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html",
+        "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_aws-accounts.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A company asks for two things. First: stolen passwords must not give access. Second: engineers with one identity must work in twelve accounts. Which combination fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "MFA for the first need, IAM Identity Center for the second",
+          "explanation": "A second factor stops a stolen password. One central sign-in covers all twelve accounts."
+        },
+        {
+          "id": "b",
+          "text": "IAM Identity Center for the first need, MFA for the second",
+          "explanation": "The order is wrong. A second factor does not connect accounts."
+        },
+        {
+          "id": "c",
+          "text": "A password policy for the first need, IAM groups for the second",
+          "explanation": "A strong password can still be stolen, and a group works only inside one account."
+        },
+        {
+          "id": "d",
+          "text": "Access keys for the first need, IAM users for the second",
+          "explanation": "Keys can be stolen too, and separate users would mean twelve identities."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Match one method to each sentence: a stronger sign-in, and one identity for many accounts."
+    },
+    {
+      "id": "Q-2.3.5-05",
+      "objectiveIds": [
+        "2.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which TWO are MFA types that IAM supports? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "A security key, such as a small USB device",
+          "explanation": "IAM supports passkeys and security keys, and AWS recommends them."
+        },
+        {
+          "id": "b",
+          "text": "An authenticator app on a phone",
+          "explanation": "The app shows a code that changes, and the user types it at sign-in."
+        },
+        {
+          "id": "c",
+          "text": "A second password of the same user",
+          "explanation": "Another password is again something you know, not a second type of proof."
+        },
+        {
+          "id": "d",
+          "text": "A security question about a pet",
+          "explanation": "An answer to a question is something you know, and others can find it out."
+        },
+        {
+          "id": "e",
+          "text": "A list of allowed IAM groups",
+          "explanation": "Groups are about permissions, not about the sign-in."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Look for a device or a key that the person has."
+    },
+    {
+      "id": "Q-2.3.6-01",
+      "objectiveIds": [
+        "2.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What is Amazon Cognito for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sign-up and sign-in for users of web and mobile apps",
+          "explanation": "It works as a user directory and also accepts providers such as Google."
+        },
+        {
+          "id": "b",
+          "text": "Access of employees to several AWS accounts",
+          "explanation": "IAM Identity Center does this."
+        },
+        {
+          "id": "c",
+          "text": "Storage and rotation of database passwords",
+          "explanation": "AWS Secrets Manager does this."
+        },
+        {
+          "id": "d",
+          "text": "A list of rules for IAM user passwords",
+          "explanation": "The IAM password policy does this."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Think about whose users it manages: yours as an employer, or those of your app."
+    },
+    {
+      "id": "Q-2.3.6-02",
+      "objectiveIds": [
+        "2.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html",
+        "https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-identity-source.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A media company has 700 employees in an external identity provider and 20 AWS accounts. When an employee leaves, all AWS access must end with one change. Which solution has the LEAST operational overhead?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Connect the provider to AWS IAM Identity Center",
+          "explanation": "People are managed in one place, and access to all accounts depends on it."
+        },
+        {
+          "id": "b",
+          "text": "Create an IAM user for each employee in each account",
+          "explanation": "One employee who leaves could mean up to 20 deletions."
+        },
+        {
+          "id": "c",
+          "text": "Create one shared IAM user for each department",
+          "explanation": "The password must change each time somebody leaves, and nobody sees who did what."
+        },
+        {
+          "id": "d",
+          "text": "Store a list of employees in AWS Secrets Manager",
+          "explanation": "It stores secrets. It does not manage who can sign in to an account."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"One change\" for 20 accounts needs one central place."
+    },
+    {
+      "id": "Q-2.3.6-03",
+      "objectiveIds": [
+        "2.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/what_is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "An architecture office moves its Windows file and print servers to Amazon EC2. The servers must join a Microsoft Active Directory domain. The office does not want to install or patch the directory servers. Which service should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Directory Service",
+          "explanation": "AWS Managed Microsoft AD is a real Active Directory, and AWS operates it."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Cognito",
+          "explanation": "It is a user directory for apps. Windows servers cannot join it as a domain."
+        },
+        {
+          "id": "c",
+          "text": "AWS IAM Identity Center",
+          "explanation": "It gives people access to accounts and applications. It is not a Windows domain."
+        },
+        {
+          "id": "d",
+          "text": "Active Directory on an Amazon EC2 instance",
+          "explanation": "It works, but the office would install and patch the directory servers itself."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The servers themselves need Active Directory, and AWS should run it."
+    },
+    {
+      "id": "Q-2.3.6-04",
+      "objectiveIds": [
+        "2.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html",
+        "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "An online school has 40 teachers who manage courses in three AWS accounts, and 90,000 students who use its web app. Which combination fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "IAM Identity Center for the teachers, Amazon Cognito for the students",
+          "explanation": "Teachers are the workforce with access to accounts. Students are app users."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Cognito for the teachers, IAM Identity Center for the students",
+          "explanation": "Each service is used for the wrong group."
+        },
+        {
+          "id": "c",
+          "text": "IAM users for the students, AWS Directory Service for the teachers",
+          "explanation": "IAM users are not meant for 90,000 app users, and nobody needs a Windows domain."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Cognito for both groups, with one user directory",
+          "explanation": "Cognito gives access to the app. It is not the service for workforce access to AWS accounts."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Separate the employees who work in AWS from the people who only use the app."
+    },
+    {
+      "id": "Q-2.3.6-05",
+      "objectiveIds": [
+        "2.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers.html",
+        "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Which TWO are advantages of federation compared with an IAM user for each employee? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Employees keep the sign-in that they already have",
+          "explanation": "No additional password for AWS is needed."
+        },
+        {
+          "id": "b",
+          "text": "Employees work with temporary credentials in AWS",
+          "explanation": "The credentials expire, so there is less to steal than with long-term keys."
+        },
+        {
+          "id": "c",
+          "text": "Employees get administrator access automatically",
+          "explanation": "Permissions are still assigned, and least privilege still applies."
+        },
+        {
+          "id": "d",
+          "text": "AWS stores a copy of all company passwords",
+          "explanation": "The identity provider checks the password. AWS does not need it."
+        },
+        {
+          "id": "e",
+          "text": "MFA is no longer useful for the employees",
+          "explanation": "MFA stays important, because one sign-in now opens many doors."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Think about passwords and about the place where people are managed."
     }
   ]
 }
