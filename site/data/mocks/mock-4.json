@@ -260,35 +260,35 @@
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
       "type": "multiple-choice",
-      "style": "comparison",
+      "style": "scenario",
       "difficulty": "hard",
-      "stem": "A public office sees attacks from one range of IP addresses. It wants to block this range for ALL resources in a subnet of its VPC. What should it use?",
+      "stem": "The web server of a public office is in a subnet with its own network ACL. The security group and the network ACL both allow incoming web requests. The network ACL has no rule that allows outgoing traffic. Visitors get no answer. What is the reason?",
       "options": [
         {
           "id": "a",
-          "text": "A deny rule in the security group of each server",
-          "explanation": "Security groups have allow rules only, so such a rule is not possible."
+          "text": "The security group is stateless, so it needs a deny rule for answers",
+          "explanation": "A security group is stateful and has allow rules only. It lets the answers out."
         },
         {
           "id": "b",
-          "text": "A new route in the route table of the subnet",
-          "explanation": "A route table decides where traffic goes. It does not filter the sources of attacks."
+          "text": "The network ACL works for one server only, so the subnet is not included",
+          "explanation": "A network ACL works for the whole subnet."
         },
         {
           "id": "c",
-          "text": "A finding in Amazon Inspector for the range",
-          "explanation": "Inspector reports vulnerabilities and open network paths. It does not block traffic."
+          "text": "The two controls cannot be used together, so each blocks the other one",
+          "explanation": "They are often used together as two layers of protection."
         },
         {
           "id": "d",
-          "text": "A deny rule in the network ACL of the subnet",
-          "explanation": "A network ACL works at the subnet level and can contain deny rules."
+          "text": "The network ACL is stateless, so the answers need an outbound rule",
+          "explanation": "A network ACL does not remember the request. It checks the answer against the outbound rules."
         }
       ],
       "correct": [
         "d"
       ],
-      "clue": "\"Block\" and \"subnet\" are both needed for the answer."
+      "clue": "Which of the two controls remembers a request?"
     },
     {
       "id": "M4-Q07",
@@ -298,47 +298,46 @@
       "status": "verified",
       "sourceUrls": [
         "https://aws.amazon.com/ec2/pricing/on-demand/",
-        "https://aws.amazon.com/s3/pricing/",
-        "https://aws.amazon.com/blogs/architecture/overview-of-data-transfer-costs-for-common-architectures/"
+        "https://aws.amazon.com/s3/pricing/"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
       "type": "multiple-response",
-      "style": "recall",
+      "style": "scenario",
       "difficulty": "hard",
-      "stem": "Which TWO data transfers normally cause a data transfer charge? (Choose TWO.)",
+      "stem": "A film studio has two EC2 instances in different Availability Zones that exchange 30 TB of data each month. They also read large files from an S3 bucket in another Region. The studio wants to pay less for data transfer. Which TWO changes help? (Choose TWO.)",
       "options": [
         {
           "id": "a",
-          "text": "From an EC2 instance to users on the internet",
-          "explanation": "Data out to the internet is charged per GB above a free amount."
+          "text": "Place both instances in the same Availability Zone",
+          "explanation": "Traffic over private IP addresses inside one zone is free. Between zones, it costs a small amount per GB. The price is a lower protection against the loss of a zone."
         },
         {
           "id": "b",
-          "text": "From an S3 bucket to Amazon CloudFront",
-          "explanation": "Data from an AWS origin to CloudFront is free of this charge."
+          "text": "Turn on encryption for the files in the bucket",
+          "explanation": "Encryption protects the data. It does not change the amount or the price of the transfer."
         },
         {
           "id": "c",
-          "text": "Between two EC2 instances in one Availability Zone, over private IP addresses",
-          "explanation": "This transfer is free."
+          "text": "Read the files at night and not during the day",
+          "explanation": "The price of data transfer does not depend on the time of the day."
         },
         {
           "id": "d",
-          "text": "From users on the internet to an S3 bucket",
-          "explanation": "Data into AWS from the internet is free of this charge."
+          "text": "Buy a Compute Savings Plan for both instances",
+          "explanation": "It lowers the price of compute, not the price of data transfer."
         },
         {
           "id": "e",
-          "text": "From an S3 bucket in one Region to a bucket in another Region",
-          "explanation": "Transfers between Regions are charged per GB."
+          "text": "Move the bucket to the Region of the instances",
+          "explanation": "Transfers between Regions are charged. Transfers between S3 and EC2 in the same Region are free."
         }
       ],
       "correct": [
         "a",
         "e"
       ],
-      "clue": "Data that leaves a Region usually costs money."
+      "clue": "Data that stays closer together is cheaper to move."
     },
     {
       "id": "M4-Q08",
@@ -1106,48 +1105,47 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://aws.amazon.com/compliance/gdpr-center/",
         "https://aws.amazon.com/compliance/pci-dss-level-1-faqs/",
-        "https://aws.amazon.com/compliance/programs/"
+        "https://aws.amazon.com/compliance/shared-responsibility-model/"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
       "type": "multiple-response",
       "style": "scenario",
       "difficulty": "medium",
-      "stem": "A publisher in Canada sells e-books to readers in the European Union. It stores their names and addresses, and its own system processes their credit card numbers. Which TWO compliance topics should it check FIRST? (Choose TWO.)",
+      "stem": "A public theater processes credit cards with its own application on AWS. It uses only AWS services that are in scope for PCI DSS. An auditor checks the theater. Which TWO statements are correct? (Choose TWO.)",
       "options": [
         {
           "id": "a",
-          "text": "PCI DSS",
-          "explanation": "It applies to organizations that store, process or transmit payment card data."
+          "text": "The theater can use the PCI DSS documents of AWS for the AWS part",
+          "explanation": "The documents are in AWS Artifact and show the controls that AWS operates."
         },
         {
           "id": "b",
-          "text": "HIPAA",
-          "explanation": "It is about health information in the United States."
+          "text": "The theater is compliant automatically, because AWS is compliant",
+          "explanation": "The compliance of AWS covers the infrastructure, not the application of a customer."
         },
         {
           "id": "c",
-          "text": "GDPR",
-          "explanation": "It protects personal data of people in the EU, also when the seller is in another country."
+          "text": "The theater must show that its own application meets PCI DSS",
+          "explanation": "Compliance is shared. The application, its settings and its access rules belong to the customer."
         },
         {
           "id": "d",
-          "text": "CJIS",
-          "explanation": "It is about information of the criminal justice system in the United States."
+          "text": "The theater must audit the data centers of AWS by itself",
+          "explanation": "Independent auditors check AWS. Customers use their reports."
         },
         {
           "id": "e",
-          "text": "FedRAMP",
-          "explanation": "It is about cloud services for federal agencies of the United States."
+          "text": "The theater needs no audit, because AWS stores the card data",
+          "explanation": "Storing the data on AWS does not move the responsibility for it."
         }
       ],
       "correct": [
         "a",
         "c"
       ],
-      "clue": "Two facts decide: where the customers are, and what kind of data is processed."
+      "clue": "Divide the audit into two parts: what AWS operates and what the theater operates."
     },
     {
       "id": "M4-Q26",
@@ -1200,48 +1198,47 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/points-of-presence.html",
-        "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html",
-        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html"
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+        "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
       "type": "multiple-response",
-      "style": "recall",
+      "style": "comparison",
       "difficulty": "medium",
-      "stem": "Which TWO AWS services work from edge locations of the AWS network? (Choose TWO.)",
+      "stem": "Amazon CloudFront and AWS Global Accelerator both use the AWS edge network. Which TWO statements are correct? (Choose TWO.)",
       "options": [
         {
           "id": "a",
-          "text": "AWS Batch",
-          "explanation": "It runs jobs on compute resources in a Region."
+          "text": "Both services need an EC2 instance in each edge location",
+          "explanation": "Customers do not run EC2 instances in edge locations to use these services."
         },
         {
           "id": "b",
-          "text": "Amazon Route 53",
-          "explanation": "It answers DNS queries from locations close to the users."
+          "text": "CloudFront can store copies of content near the users",
+          "explanation": "Caching at edge locations is the main idea of CloudFront."
         },
         {
           "id": "c",
-          "text": "AWS Global Accelerator",
-          "explanation": "Traffic enters the AWS network at an edge location close to the user."
+          "text": "Global Accelerator gives an application static IP addresses",
+          "explanation": "The addresses stay the same and lead the traffic to healthy endpoints."
         },
         {
           "id": "d",
-          "text": "Amazon RDS",
-          "explanation": "Its databases run in Availability Zones of a Region."
+          "text": "CloudFront translates domain names into IP addresses",
+          "explanation": "This is DNS, the task of Amazon Route 53."
         },
         {
           "id": "e",
-          "text": "Amazon EFS",
-          "explanation": "Its file systems store data in a Region."
+          "text": "Global Accelerator stores a copy of each file in every Region",
+          "explanation": "Global Accelerator does not store content. It improves the path of the traffic."
         }
       ],
       "correct": [
         "b",
         "c"
       ],
-      "clue": "Edge locations help services that receive users. Databases, files and jobs stay in a Region."
+      "clue": "One of the services keeps copies. The other one improves the path."
     },
     {
       "id": "M4-Q28",
@@ -1250,20 +1247,20 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-rate-based.html",
-        "https://docs.aws.amazon.com/waf/latest/developerguide/fms-chapter.html"
+        "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-advanced-summary-capabilities.html",
+        "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
       "type": "multiple-response",
       "style": "scenario",
       "difficulty": "medium",
-      "stem": "A TV group has 45 AWS accounts in one organization. It wants to block clients that send too many web requests in a short time. The same rules must apply in all accounts, also in accounts that are created later. Which TWO AWS services should it combine? (Choose TWO.)",
+      "stem": "A TV group expects two types of attacks during an election night. Very large DDoS attacks could make its website unavailable, and it wants help from AWS experts during such an attack. Harmful code in web requests could also reach its comment function. Which TWO AWS services should it use? (Choose TWO.)",
       "options": [
         {
           "id": "a",
-          "text": "AWS Firewall Manager",
-          "explanation": "It applies the rules to all accounts, also when new accounts are added."
+          "text": "AWS WAF",
+          "explanation": "Its rules can block web requests that contain harmful code, such as cross-site scripting."
         },
         {
           "id": "b",
@@ -1272,25 +1269,25 @@
         },
         {
           "id": "c",
-          "text": "Amazon Detective",
-          "explanation": "It helps to investigate findings. It does not block requests."
+          "text": "AWS Shield Standard",
+          "explanation": "It protects against common DDoS attacks at no extra charge, but it gives no access to the response team."
         },
         {
           "id": "d",
           "text": "Amazon Inspector",
-          "explanation": "It finds vulnerabilities. It does not filter web traffic."
+          "explanation": "It finds vulnerabilities in workloads. It does not stop requests."
         },
         {
           "id": "e",
-          "text": "AWS WAF",
-          "explanation": "A rate-based rule limits clients that send too many requests."
+          "text": "AWS Shield Advanced",
+          "explanation": "It gives extra protection against large DDoS attacks and access to a response team of AWS."
         }
       ],
       "correct": [
         "a",
         "e"
       ],
-      "clue": "One service contains the rule. The other one brings the rule to many accounts."
+      "clue": "One attack is about the amount of traffic, the other one about its content."
     },
     {
       "id": "M4-Q29",
@@ -1772,41 +1769,40 @@
       "status": "verified",
       "sourceUrls": [
         "https://aws.amazon.com/compliance/shared-responsibility-model/",
-        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html",
-        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/update-management.html"
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
       "type": "multiple-choice",
       "style": "comparison",
       "difficulty": "medium",
-      "stem": "A publisher runs one PostgreSQL database on an Amazon EC2 instance and another one on Amazon RDS. A security problem is found in the operating system below both databases. Who installs the patches?",
+      "stem": "A publisher stores its manuscripts on a file server that it runs on Amazon EC2. It moves the files to Amazon S3 and deletes the server. Which task does the publisher STILL have?",
       "options": [
         {
           "id": "a",
-          "text": "The publisher for the EC2 instance, and AWS for Amazon RDS",
-          "explanation": "On EC2, the guest operating system belongs to the customer. RDS is managed, so AWS patches it."
+          "text": "Deciding who can read the manuscripts",
+          "explanation": "Access to its own data is always a task of the customer."
         },
         {
           "id": "b",
-          "text": "AWS for both databases, because both run in the AWS Cloud",
-          "explanation": "The location does not decide. On EC2, the customer manages the guest operating system."
+          "text": "Installing patches for the operating system",
+          "explanation": "Amazon S3 has no operating system that the customer can see or patch."
         },
         {
           "id": "c",
-          "text": "AWS for the EC2 instance, and the publisher for Amazon RDS",
-          "explanation": "The order is wrong. The managed service is RDS."
+          "text": "Restarting the server after a failure",
+          "explanation": "AWS operates the servers behind Amazon S3."
         },
         {
           "id": "d",
-          "text": "The publisher for both databases, because it owns the data",
-          "explanation": "Owning the data does not mean managing the system. AWS manages the system of RDS."
+          "text": "Adding disks before the storage is full",
+          "explanation": "Amazon S3 grows with the data. There is no disk to add."
         }
       ],
       "correct": [
         "a"
       ],
-      "clue": "The same database engine, but two services with a different line of responsibility."
+      "clue": "With a more managed service, the tasks for servers go away, but not the tasks for data."
     },
     {
       "id": "M4-Q41",
@@ -1902,42 +1898,41 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html",
-        "https://docs.aws.amazon.com/marketplace/latest/buyerguide/buyer-paying-for-products.html",
-        "https://docs.aws.amazon.com/servicecatalog/latest/adminguide/introduction.html"
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
       "type": "multiple-choice",
       "style": "scenario",
       "difficulty": "medium",
-      "stem": "The IT team of a school district knows the firewall of one security vendor very well. It wants to run the same product in its VPC, pay for it by the hour, and see the charge on its AWS bill. Where should it look FIRST?",
+      "stem": "A school district buys a firewall product of a security vendor in AWS Marketplace. The product runs on an Amazon EC2 instance in the account of the district. Who must set the rules of this firewall?",
       "options": [
         {
           "id": "a",
-          "text": "AWS Marketplace",
-          "explanation": "It offers products of many vendors, often with hourly prices that appear on the AWS bill."
+          "text": "The school district, because it runs the product on its own instance",
+          "explanation": "What a customer installs on Amazon EC2 belongs to security in the cloud, also when it comes from AWS Marketplace."
         },
         {
           "id": "b",
-          "text": "AWS WAF",
-          "explanation": "This is a service of AWS for web requests. It is not the product of the vendor."
+          "text": "AWS, because the product was bought in AWS Marketplace",
+          "explanation": "AWS runs the catalog and the infrastructure. It does not configure the products of vendors for customers."
         },
         {
           "id": "c",
-          "text": "AWS Security Blog",
-          "explanation": "It publishes articles. Customers cannot buy products there."
+          "text": "The security vendor, because it has written the software",
+          "explanation": "The vendor makes the product and its updates. It does not know which traffic the district wants to allow."
         },
         {
           "id": "d",
-          "text": "AWS Service Catalog",
-          "explanation": "It gives employees approved resources of their own company. It is not a shop for vendors."
+          "text": "Nobody, because products in AWS Marketplace need no settings",
+          "explanation": "A firewall protects only when its rules fit the network of the customer."
         }
       ],
       "correct": [
         "a"
       ],
-      "clue": "A product that is not from AWS, but with a charge on the AWS bill."
+      "clue": "The place where the product was bought does not change who operates it."
     },
     {
       "id": "M4-Q44",
@@ -2075,42 +2070,40 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/workspaces-web/latest/adminguide/what-is-workspaces-secure-browser.html",
-        "https://docs.aws.amazon.com/workspaces-web/latest/adminguide/workspaces-secure-browser-maintenance-mode.html",
-        "https://docs.aws.amazon.com/appstream2/latest/developerguide/what-is-appstream.html"
+        "https://docs.aws.amazon.com/workspaces/latest/adminguide/amazon-workspaces.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
       "type": "multiple-choice",
       "style": "recall",
       "difficulty": "medium",
-      "stem": "Which AWS service gives employees access to internal websites in an isolated, managed browser, without a VPN and without a full virtual desktop?",
+      "stem": "An employee has a personal virtual desktop in Amazon WorkSpaces and opens it on a private laptop. The laptop is stolen. The files were saved on the virtual desktop only. Where are the files?",
       "options": [
         {
           "id": "a",
-          "text": "Amazon WorkSpaces Secure Browser",
-          "explanation": "It streams only a browser session to the device. It is in the exam guide, but it no longer accepts new customers."
+          "text": "In the AWS Cloud, because the laptop only shows the desktop",
+          "explanation": "The desktop and its storage are in AWS. The company can also block the access of the employee."
         },
         {
           "id": "b",
-          "text": "AWS Client VPN",
-          "explanation": "It connects a device to a network with a VPN. It provides no browser."
+          "text": "At the internet provider, because the traffic passes through it",
+          "explanation": "The encrypted traffic passes through the network of the provider. No files are stored there."
         },
         {
           "id": "c",
-          "text": "Amazon WorkSpaces",
-          "explanation": "It provides a complete virtual desktop, which is more than a browser."
+          "text": "On the laptop, because WorkSpaces copies the desktop to it",
+          "explanation": "WorkSpaces sends the picture of the desktop to the device, not the complete desktop."
         },
         {
           "id": "d",
-          "text": "Amazon AppStream 2.0",
-          "explanation": "It streams desktop applications. Its new name is Amazon WorkSpaces Applications."
+          "text": "Nowhere, because WorkSpaces deletes files after each session",
+          "explanation": "A personal WorkSpaces desktop keeps the files of its user between two sessions."
         }
       ],
       "correct": [
         "a"
       ],
-      "clue": "Desktop, application or only a browser?"
+      "clue": "A virtual desktop runs somewhere else than on the device in your hands."
     },
     {
       "id": "M4-Q48",
@@ -2596,41 +2589,41 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ri-behavior.html",
-        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ri-turn-off.html"
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ri-turn-off.html",
+        "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
       "type": "multiple-choice",
       "style": "scenario",
       "difficulty": "hard",
-      "stem": "Two accounts of a university are in one organization, and discount sharing is active for both. Account 1 owns a Reserved Instance that it does not use, so account 2 gets the discount. Now account 1 starts an instance that matches the reservation. What happens?",
+      "stem": "Two accounts of a university are in one organization, and discount sharing is active for both. Account 1 has a Compute Savings Plan and uses only 60% of its commitment. Account 2 has no plan and runs containers on AWS Fargate. What happens?",
       "options": [
         {
           "id": "a",
-          "text": "Both accounts get the full discount at the same time",
-          "explanation": "One reservation covers only the amount of use that it was bought for."
+          "text": "Account 2 pays the full price, because only Reserved Instances are shared",
+          "explanation": "Sharing works for Reserved Instances and for Savings Plans."
         },
         {
           "id": "b",
-          "text": "Account 2 keeps the discount for the rest of the term",
-          "explanation": "Sharing does not move the reservation. It gives away only what the owner does not use."
+          "text": "Account 2 pays the full price, because the plan covers only Amazon EC2",
+          "explanation": "A Compute Savings Plan covers Amazon EC2, AWS Fargate and AWS Lambda."
         },
         {
           "id": "c",
-          "text": "Account 1 gets the discount first",
-          "explanation": "The account that owns the reservation always comes first. Only the unused part goes to other accounts."
+          "text": "The unused part of the commitment lowers the Fargate cost of account 2",
+          "explanation": "Savings Plans are shared in an organization, and a Compute Savings Plan also covers AWS Fargate."
         },
         {
           "id": "d",
-          "text": "The discount ends, because two accounts want to use it",
-          "explanation": "The reservation stays valid until the end of its term."
+          "text": "The unused part of the commitment is kept for account 1 for the next month",
+          "explanation": "A commitment counts for each hour. An unused part cannot be saved for later."
         }
       ],
       "correct": [
         "c"
       ],
-      "clue": "Who owns the reservation?"
+      "clue": "Check two things: is the plan shared, and does it cover the service?"
     },
     {
       "id": "M4-Q60",

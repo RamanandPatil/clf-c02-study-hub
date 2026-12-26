@@ -447,41 +447,41 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html",
-        "https://docs.aws.amazon.com/securityhub/latest/userguide/standards-security-score.html"
+        "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
+        "https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_data-sources.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
       "type": "multiple-choice",
-      "style": "comparison",
+      "style": "scenario",
       "difficulty": "hard",
-      "stem": "A publishing group wants to check the settings of all its AWS accounts continuously against security standards, such as the CIS AWS Foundations Benchmark. It also wants a security score. Which AWS service fits BEST?",
+      "stem": "A publishing group turns on Amazon GuardDuty in its AWS account. It installs no software and changes no network settings. A manager asks what the service uses to find suspicious activity. What is the correct answer?",
       "options": [
         {
           "id": "a",
-          "text": "Amazon Inspector",
-          "explanation": "It finds software vulnerabilities and open network paths in workloads, not a score for a whole standard."
+          "text": "Answers of the team to questions about the workload",
+          "explanation": "This is how the AWS Well-Architected Tool works."
         },
         {
           "id": "b",
-          "text": "AWS Shield Standard",
-          "explanation": "It protects against common DDoS attacks. It does not check settings."
+          "text": "Tests that send harmful requests to the applications of the group",
+          "explanation": "GuardDuty watches activity. It does not attack the applications of a customer."
         },
         {
           "id": "c",
-          "text": "Amazon GuardDuty",
-          "explanation": "It detects threats and suspicious activity. It does not score settings against a standard."
+          "text": "Reports of independent auditors about the AWS data centers",
+          "explanation": "These reports are in AWS Artifact. They do not show the activity in an account."
         },
         {
           "id": "d",
-          "text": "AWS Security Hub CSPM",
-          "explanation": "It runs automatic checks against best practices and standards, and it calculates security scores."
+          "text": "Records of API calls, network traffic and DNS requests",
+          "explanation": "GuardDuty analyzes AWS CloudTrail events, VPC Flow Logs and DNS query logs without extra software."
         }
       ],
       "correct": [
         "d"
       ],
-      "clue": "\"Security standards\" and \"score\" describe checks of settings, not threat detection."
+      "clue": "Suspicious activity leaves traces in logs."
     },
     {
       "id": "M3-Q12",
@@ -1160,41 +1160,41 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
-        "https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html"
+        "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
+        "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
       "type": "multiple-choice",
-      "style": "comparison",
+      "style": "scenario",
       "difficulty": "medium",
-      "stem": "A health insurer has millions of documents in Amazon S3. It does not know which of them contain personal data, such as names and card numbers. Which AWS service can find this out?",
+      "stem": "The website of a health insurer is protected by AWS Shield Standard. An attacker sends a few normal-looking web requests that contain harmful SQL code, and they reach the application. Which AWS service can block such requests?",
       "options": [
         {
           "id": "a",
-          "text": "Amazon Inspector",
-          "explanation": "It looks for software vulnerabilities in workloads."
+          "text": "Amazon Macie",
+          "explanation": "It finds sensitive data in Amazon S3. It does not filter web requests."
         },
         {
           "id": "b",
-          "text": "Amazon Macie",
-          "explanation": "It uses machine learning and pattern matching to discover sensitive data in Amazon S3."
+          "text": "AWS WAF",
+          "explanation": "It inspects web requests and can block those that contain SQL injection."
         },
         {
           "id": "c",
-          "text": "Amazon GuardDuty",
-          "explanation": "It looks for threats and suspicious activity, not for personal data in documents."
+          "text": "AWS Shield Advanced",
+          "explanation": "It gives more protection against DDoS attacks. A few requests with harmful code are another type of attack."
         },
         {
           "id": "d",
           "text": "Amazon Detective",
-          "explanation": "It helps to find the cause of a security finding after an incident."
+          "explanation": "It helps to investigate a security finding later. It does not block anything."
         }
       ],
       "correct": [
         "b"
       ],
-      "clue": "\"Personal data\" and \"Amazon S3\" together point to one service."
+      "clue": "The danger is the content of the requests, not their number."
     },
     {
       "id": "M3-Q28",
@@ -1564,41 +1564,41 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html",
-        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/analytics-on-aws-how-to-choose.html"
+        "https://docs.aws.amazon.com/quicksuite/latest/userguide/what-is.html",
+        "https://aws.amazon.com/quick/"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
       "type": "multiple-choice",
       "style": "scenario",
       "difficulty": "medium",
-      "stem": "An insurance company wants to bring structured data about policies, claims and payments from many systems into one central store. Analysts will run complex SQL reports on several years of data all day. Which AWS service is designed for this?",
+      "stem": "An insurance company has all of its claims data in Amazon Redshift. Managers who do not know SQL want to see the data in interactive dashboards on their tablets. Which AWS service should the company add?",
       "options": [
         {
           "id": "a",
-          "text": "Amazon DynamoDB",
-          "explanation": "It is a NoSQL database for fast access to single items, not for complex SQL reports."
+          "text": "Amazon Athena",
+          "explanation": "It runs SQL queries on data in Amazon S3. It does not make dashboards for managers."
         },
         {
           "id": "b",
-          "text": "Amazon Redshift",
-          "explanation": "It is a managed data warehouse for complex queries on large amounts of data from many sources."
+          "text": "Amazon Quick",
+          "explanation": "It shows data from sources such as Amazon Redshift in dashboards. It evolved from Amazon QuickSight, the older name."
         },
         {
           "id": "c",
-          "text": "Amazon Quick",
-          "explanation": "It shows data in dashboards. It is not the central store for the data."
+          "text": "Amazon OpenSearch Service",
+          "explanation": "It is made for search and for the analysis of logs, not for business reports from a data warehouse."
         },
         {
           "id": "d",
-          "text": "Amazon ElastiCache",
-          "explanation": "It keeps data in memory for fast repeated reads by applications."
+          "text": "AWS Glue",
+          "explanation": "It finds, prepares and moves data. It does not show dashboards to managers."
         }
       ],
       "correct": [
         "b"
       ],
-      "clue": "Central store, many sources, complex SQL reports: this describes a data warehouse."
+      "clue": "The data store is already there. Only the view for people is missing."
     },
     {
       "id": "M3-Q37",
@@ -1822,41 +1822,41 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
-        "https://aws.amazon.com/s3/storage-classes/"
+        "https://aws.amazon.com/s3/storage-classes/",
+        "https://aws.amazon.com/s3/pricing/"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
       "type": "multiple-choice",
-      "style": "scenario",
+      "style": "comparison",
       "difficulty": "hard",
-      "stem": "A broadcaster keeps old film recordings for ten years. An editor needs a recording about once in three months, and then it must open in milliseconds. Which Amazon S3 storage class is the MOST cost-effective of these four?",
+      "stem": "What do the Amazon S3 storage classes S3 Standard, S3 Standard-IA and S3 Glacier Instant Retrieval have in common?",
       "options": [
         {
           "id": "a",
-          "text": "S3 Glacier Instant Retrieval",
-          "explanation": "It is made for data that is rarely used and needs access in milliseconds."
+          "text": "An object can be opened within milliseconds",
+          "explanation": "All three give immediate access. They differ in the prices for storage and for reading."
         },
         {
           "id": "b",
-          "text": "S3 Glacier Flexible Retrieval",
-          "explanation": "It is an archive class. A recording needs minutes or hours before it can be opened."
+          "text": "The price for one gigabyte of storage is the same",
+          "explanation": "The storage price goes down from the first class to the last one."
         },
         {
           "id": "c",
-          "text": "S3 Standard",
-          "explanation": "It opens in milliseconds, but it is made for data that is used often, so storage costs more."
+          "text": "The data is stored in a single Availability Zone",
+          "explanation": "All three store the data in at least three zones. S3 One Zone-IA uses one zone."
         },
         {
           "id": "d",
-          "text": "S3 Glacier Deep Archive",
-          "explanation": "It has the lowest storage price, but a retrieval takes many hours."
+          "text": "Reading data costs no fee for each gigabyte",
+          "explanation": "Only S3 Standard has no such fee. The other two charge for each retrieved gigabyte."
         }
       ],
       "correct": [
         "a"
       ],
-      "clue": "Two facts together decide: used once per quarter, and access in milliseconds."
+      "clue": "The word \"Instant\" in one of the names helps."
     },
     {
       "id": "M3-Q43",
@@ -1865,7 +1865,6 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html",
         "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/"
       ],
       "lastVerified": "2026-12-26",
@@ -1873,33 +1872,33 @@
       "type": "multiple-choice",
       "style": "recall",
       "difficulty": "easy",
-      "stem": "Which list goes from the LARGEST to the SMALLEST unit of the AWS global infrastructure?",
+      "stem": "Why are the Availability Zones of an AWS Region built with some distance between them?",
       "options": [
         {
           "id": "a",
-          "text": "Availability Zone, AWS Region, data center",
-          "explanation": "A zone is a part of a Region, so the Region is larger."
+          "text": "Each country in the world should have a zone of its own",
+          "explanation": "Zones belong to a Region. Many countries have no Region and no zone."
         },
         {
           "id": "b",
-          "text": "AWS Region, Availability Zone, data center",
-          "explanation": "A Region contains several zones, and a zone contains one or more data centers."
+          "text": "One local event, such as a flood, should not hit all of them",
+          "explanation": "Each zone has its own buildings, power and network, so a problem in one place does not stop the others."
         },
         {
           "id": "c",
-          "text": "AWS Region, data center, Availability Zone",
-          "explanation": "A zone can have several data centers, so it is larger than one data center."
+          "text": "Web content should be close to visitors on every continent",
+          "explanation": "This is the task of edge locations and of the choice of a Region."
         },
         {
           "id": "d",
-          "text": "Data center, Availability Zone, AWS Region",
-          "explanation": "This is the order from the smallest to the largest unit."
+          "text": "The customers of one zone should not see the customers of another zone",
+          "explanation": "AWS separates customers with security controls, not with distance."
         }
       ],
       "correct": [
         "b"
       ],
-      "clue": "Think of what contains what."
+      "clue": "Think of what a storm or a power cut can reach."
     },
     {
       "id": "M3-Q44",
@@ -2044,48 +2043,48 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
-        "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/",
-        "https://aws.amazon.com/compliance/data-privacy-faq/"
+        "https://aws.amazon.com/ec2/pricing/on-demand/",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html",
+        "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
       "type": "multiple-response",
       "style": "scenario",
       "difficulty": "medium",
-      "stem": "An education ministry runs an exam system in several Availability Zones of one AWS Region. Which TWO new requirements are a good reason to use a second Region? (Choose TWO.)",
+      "stem": "An education ministry runs an exam system in one AWS Region. It plans to run a copy of the system in a second Region. Which TWO facts must it include in its plan? (Choose TWO.)",
       "options": [
         {
           "id": "a",
-          "text": "The ministry wants one bill for all of its departments",
-          "explanation": "Consolidated billing in AWS Organizations solves this."
+          "text": "IAM users must be created again for the second Region",
+          "explanation": "IAM is a global service, so the same users work in all Regions."
         },
         {
           "id": "b",
-          "text": "The data of students from a partner country must stay in that country",
-          "explanation": "A Region in the partner country can meet this data residency rule."
+          "text": "Copying data from one Region to the other causes a transfer charge",
+          "explanation": "Data transfer between Regions is billed per GB."
         },
         {
           "id": "c",
-          "text": "The exam system must continue when the complete Region is not usable",
-          "explanation": "Several zones do not help when the whole Region has a problem."
+          "text": "The servers must also be created in the second Region",
+          "explanation": "Resources such as EC2 instances exist in one Region. A copy must be created and paid for."
         },
         {
           "id": "d",
-          "text": "The exam system must continue when one data center loses power",
-          "explanation": "The current zones already have independent power."
+          "text": "A second AWS account is necessary for the second Region",
+          "explanation": "One account can use many Regions."
         },
         {
           "id": "e",
-          "text": "The exam system must continue when one server fails",
-          "explanation": "More servers in the current zones solve this."
+          "text": "All data is copied to the second Region automatically by AWS",
+          "explanation": "Data stays in its Region unless the customer copies it or turns on a copy function."
         }
       ],
       "correct": [
         "b",
         "c"
       ],
-      "clue": "Look for needs that several zones of one Region cannot meet: another country, or a problem of the whole Region."
+      "clue": "Ask for each statement: does it belong to one Region, or to the whole account?"
     },
     {
       "id": "M3-Q48",
@@ -2712,40 +2711,40 @@
       "status": "verified",
       "sourceUrls": [
         "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html",
-        "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html"
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
       "type": "multiple-choice",
       "style": "recall",
       "difficulty": "medium",
-      "stem": "A target of an Elastic Load Balancing load balancer fails its health checks. The other targets are healthy. What does the load balancer do?",
+      "stem": "Which task does an Elastic Load Balancing load balancer NOT do?",
       "options": [
         {
           "id": "a",
-          "text": "It sends new requests only to the healthy targets",
-          "explanation": "The failed target gets traffic again when it passes its health checks."
+          "text": "Start more EC2 instances when the traffic grows",
+          "explanation": "This is the task of Amazon EC2 Auto Scaling. The two services are often used together."
         },
         {
           "id": "b",
-          "text": "It stops all traffic until the failed target is repaired",
-          "explanation": "This would create an outage. Avoiding this is a purpose of the load balancer."
+          "text": "Give visitors one address for a group of servers",
+          "explanation": "Visitors use the address of the load balancer and do not need to know the servers."
         },
         {
           "id": "c",
-          "text": "It deletes the failed target together with its data",
-          "explanation": "A load balancer does not delete servers or data."
+          "text": "Check regularly if the servers behind it are healthy",
+          "explanation": "The load balancer uses health checks to decide where requests can go."
         },
         {
           "id": "d",
-          "text": "It replaces the failed target with a larger server",
-          "explanation": "Replacing instances is a task of Amazon EC2 Auto Scaling, and it does not make them larger."
+          "text": "Spread requests over several Availability Zones",
+          "explanation": "One load balancer can send traffic to targets in more than one zone."
         }
       ],
       "correct": [
         "a"
       ],
-      "clue": "A load balancer decides where requests go. It does not repair or create servers."
+      "clue": "A load balancer shares the traffic. It does not change the number of servers."
     },
     {
       "id": "M3-Q63",
