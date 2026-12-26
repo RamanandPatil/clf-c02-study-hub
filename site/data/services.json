@@ -1757,6 +1757,576 @@
       ]
     },
     {
+      "id": "S-auto-scaling",
+      "objectiveIds": [
+        "3.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/autoscaling/plans/userguide/what-is-a-scaling-plan.html",
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Auto Scaling",
+      "category": "Management and Governance",
+      "listStatus": "in-scope",
+      "purpose": "Adds and removes capacity automatically when demand changes. It covers EC2, ECS, DynamoDB and Aurora, and has no extra charge.",
+      "whenToUse": [
+        "Traffic goes up and down, and you want to pay only for what you need.",
+        "Failed EC2 instances must be replaced without manual work."
+      ],
+      "whenNotToUse": [
+        "Traffic must be spread over the servers. That is Elastic Load Balancing, and both work together.",
+        "Your servers have the wrong size all the time. Use AWS Compute Optimizer."
+      ],
+      "similar": [
+        "S-elastic-load-balancing",
+        "S-compute-optimizer",
+        "S-ec2",
+        "S-cloudwatch"
+      ],
+      "clues": [
+        "\"elasticity\"",
+        "\"adjust capacity automatically\"",
+        "\"match demand\""
+      ]
+    },
+    {
+      "id": "S-cloudformation",
+      "objectiveIds": [
+        "3.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS CloudFormation",
+      "category": "Management and Governance",
+      "listStatus": "in-scope",
+      "purpose": "Creates AWS resources from a template file. This is called infrastructure as code.",
+      "whenToUse": [
+        "You need the same environment again and again, for example for test and production.",
+        "Changes to infrastructure must be written down and repeatable."
+      ],
+      "whenNotToUse": [
+        "Developers only want to deploy their application code. Use AWS Elastic Beanstalk.",
+        "End users should pick approved products from a list. Use AWS Service Catalog. It uses such templates."
+      ],
+      "similar": [
+        "S-elastic-beanstalk",
+        "S-service-catalog",
+        "S-cli"
+      ],
+      "clues": [
+        "\"infrastructure as code\"",
+        "\"template\"",
+        "\"repeatable deployments\"",
+        "\"stack\""
+      ]
+    },
+    {
+      "id": "S-cloudtrail",
+      "objectiveIds": [
+        "2.2.5",
+        "2.2.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+        "https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS CloudTrail",
+      "category": "Management and Governance",
+      "listStatus": "in-scope",
+      "purpose": "Records the actions in your account: who did what, when and from where. One feature, CloudTrail Lake, is closed to new customers.",
+      "whenToUse": [
+        "Somebody deleted a resource, and you must find out who.",
+        "An auditor wants a record of API calls."
+      ],
+      "whenNotToUse": [
+        "You want performance numbers and alarms. Use Amazon CloudWatch.",
+        "You want to know how a resource was configured last month. Use AWS Config."
+      ],
+      "similar": [
+        "S-cloudwatch",
+        "S-config",
+        "S-guardduty"
+      ],
+      "clues": [
+        "\"who did what\"",
+        "\"API calls\"",
+        "\"audit log\"",
+        "\"user activity\""
+      ]
+    },
+    {
+      "id": "S-cloudwatch",
+      "objectiveIds": [
+        "2.2.5",
+        "2.2.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon CloudWatch",
+      "category": "Management and Governance",
+      "listStatus": "in-scope",
+      "purpose": "Monitors resources and applications with metrics, logs, dashboards and alarms.",
+      "whenToUse": [
+        "You want an alarm when the CPU use of a server is too high.",
+        "You want to collect and search log files in one place."
+      ],
+      "whenNotToUse": [
+        "You want to know who made a change. Use AWS CloudTrail.",
+        "You want to know if a setting follows your rules. Use AWS Config."
+      ],
+      "similar": [
+        "S-cloudtrail",
+        "S-config",
+        "S-x-ray",
+        "S-health-dashboard"
+      ],
+      "clues": [
+        "\"metrics\"",
+        "\"alarms\"",
+        "\"monitor performance\"",
+        "\"CPU utilization\"",
+        "\"logs\""
+      ]
+    },
+    {
+      "id": "S-compute-optimizer",
+      "objectiveIds": [
+        "1.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Compute Optimizer",
+      "category": "Management and Governance",
+      "listStatus": "in-scope",
+      "purpose": "Looks at the real use of your resources and recommends a better type or size. It also finds idle resources.",
+      "whenToUse": [
+        "You think that your EC2 instances are too large and cost too much.",
+        "You want rightsizing advice based on real use, not guesses."
+      ],
+      "whenNotToUse": [
+        "Capacity must follow the demand during the day. Use AWS Auto Scaling.",
+        "You want advice on security and service limits too. Use AWS Trusted Advisor."
+      ],
+      "similar": [
+        "S-trusted-advisor",
+        "S-auto-scaling",
+        "S-cost-explorer"
+      ],
+      "clues": [
+        "\"rightsizing\"",
+        "\"over-provisioned\"",
+        "\"optimal instance type\"",
+        "\"idle resources\""
+      ]
+    },
+    {
+      "id": "S-config",
+      "objectiveIds": [
+        "2.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Config",
+      "category": "Management and Governance",
+      "listStatus": "in-scope",
+      "purpose": "Records how your resources are configured, keeps the history and checks it against rules.",
+      "whenToUse": [
+        "You must prove that all disks are encrypted, now and in the past.",
+        "You want to know when a security group was changed, and what it was before."
+      ],
+      "whenNotToUse": [
+        "You want to know which person made the change. Use AWS CloudTrail.",
+        "You want performance data. Use Amazon CloudWatch."
+      ],
+      "similar": [
+        "S-cloudtrail",
+        "S-cloudwatch",
+        "S-security-hub",
+        "S-control-tower"
+      ],
+      "clues": [
+        "\"configuration history\"",
+        "\"compliance rules\"",
+        "\"resource changes over time\"",
+        "\"noncompliant\""
+      ]
+    },
+    {
+      "id": "S-control-tower",
+      "objectiveIds": [
+        "2.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Control Tower",
+      "category": "Management and Governance",
+      "listStatus": "in-scope",
+      "purpose": "Sets up and governs many AWS accounts with best-practice rules. The ready environment is called a landing zone, and its rules are called controls or guardrails.",
+      "whenToUse": [
+        "A company starts with many accounts and wants a safe setup quickly.",
+        "Teams should get new accounts that already follow the company rules."
+      ],
+      "whenNotToUse": [
+        "You only want one bill and basic rules for your accounts. Use AWS Organizations. Control Tower works on top of it.",
+        "You only want to share one resource with other accounts. Use AWS Resource Access Manager."
+      ],
+      "similar": [
+        "S-organizations",
+        "S-service-catalog",
+        "S-ram",
+        "S-config"
+      ],
+      "clues": [
+        "\"landing zone\"",
+        "\"guardrails\"",
+        "\"multi-account environment\"",
+        "\"account factory\""
+      ]
+    },
+    {
+      "id": "S-health-dashboard",
+      "objectiveIds": [
+        "4.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Health Dashboard",
+      "category": "Management and Governance",
+      "listStatus": "in-scope",
+      "purpose": "Shows AWS events and planned changes that affect your own resources, and the health of AWS services. All customers can use it at no extra cost.",
+      "whenToUse": [
+        "You want to know if AWS has a problem that affects you.",
+        "You want to see planned maintenance for your resources."
+      ],
+      "whenNotToUse": [
+        "You want alarms about your own application. Use Amazon CloudWatch.",
+        "You want advice on cost and security. Use AWS Trusted Advisor.",
+        "Your tools should read the events by API. The AWS Health API needs Business Support+ or a higher plan."
+      ],
+      "similar": [
+        "S-trusted-advisor",
+        "S-cloudwatch",
+        "S-support"
+      ],
+      "clues": [
+        "\"AWS service events\"",
+        "\"planned maintenance\"",
+        "\"personalized view of service health\""
+      ]
+    },
+    {
+      "id": "S-license-manager",
+      "objectiveIds": [
+        "1.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/license-manager/latest/userguide/license-manager.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS License Manager",
+      "category": "Management and Governance",
+      "listStatus": "in-scope",
+      "purpose": "Counts and controls software licenses from vendors such as Microsoft, Oracle and SAP, on AWS and on-premises.",
+      "whenToUse": [
+        "You bring your own licenses and must not use more than you bought.",
+        "A software vendor announces a license audit."
+      ],
+      "whenNotToUse": [
+        "You want to buy software. Use AWS Marketplace.",
+        "Your license needs a physical server only for you. Use an EC2 Dedicated Host."
+      ],
+      "similar": [
+        "S-marketplace",
+        "S-ec2",
+        "S-compute-optimizer"
+      ],
+      "clues": [
+        "\"software licenses\"",
+        "\"Bring Your Own License (BYOL)\"",
+        "\"avoid license overage\""
+      ]
+    },
+    {
+      "id": "S-management-console",
+      "objectiveIds": [
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awsconsolehelpdocs/latest/gsg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Management Console",
+      "category": "Management and Governance",
+      "listStatus": "in-scope",
+      "purpose": "The website where you view and manage AWS services by hand.",
+      "whenToUse": [
+        "You learn a service or do a task once.",
+        "You want to see your resources and your bill in a browser."
+      ],
+      "whenNotToUse": [
+        "You repeat the same task often. Use the AWS CLI or AWS CloudFormation.",
+        "An application calls AWS. Use an AWS SDK."
+      ],
+      "similar": [
+        "S-cli",
+        "S-cloudformation",
+        "S-cloudshell"
+      ],
+      "clues": [
+        "\"web-based interface\"",
+        "\"graphical\"",
+        "\"one-time task\""
+      ]
+    },
+    {
+      "id": "S-organizations",
+      "objectiveIds": [
+        "4.2.3",
+        "4.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Organizations",
+      "category": "Management and Governance",
+      "listStatus": "in-scope",
+      "purpose": "Manages many AWS accounts together: one bill for all, groups of accounts, and policies that limit what accounts can do.",
+      "whenToUse": [
+        "A company has several accounts and wants one bill (consolidated billing).",
+        "A whole account must never use certain services. Service control policies (SCPs) do this."
+      ],
+      "whenNotToUse": [
+        "You want a ready, best-practice setup of accounts. Use AWS Control Tower.",
+        "You give permissions to single people. Use IAM or IAM Identity Center. An SCP only sets the limit."
+      ],
+      "similar": [
+        "S-control-tower",
+        "S-ram",
+        "S-iam",
+        "S-budgets"
+      ],
+      "clues": [
+        "\"consolidated billing\"",
+        "\"multiple accounts\"",
+        "\"service control policies (SCPs)\"",
+        "\"organizational units\""
+      ]
+    },
+    {
+      "id": "S-service-catalog",
+      "objectiveIds": [
+        "3.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/servicecatalog/latest/adminguide/introduction.html",
+        "https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Service Catalog",
+      "category": "Management and Governance",
+      "listStatus": "in-scope",
+      "purpose": "A catalog of approved products that your teams can start themselves. Its feature AppRegistry is closed to new customers, but the catalog is not.",
+      "whenToUse": [
+        "Teams should create resources alone, but only in versions that the company approved."
+      ],
+      "whenNotToUse": [
+        "You want software from other companies. Use AWS Marketplace.",
+        "You write the template yourself and run it directly. Use AWS CloudFormation."
+      ],
+      "similar": [
+        "S-cloudformation",
+        "S-marketplace",
+        "S-control-tower"
+      ],
+      "clues": [
+        "\"approved products\"",
+        "\"self-service\"",
+        "\"standardized\"",
+        "\"portfolio\""
+      ]
+    },
+    {
+      "id": "S-service-quotas",
+      "objectiveIds": [
+        "3.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/servicequotas/latest/userguide/intro.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Service Quotas",
+      "category": "Management and Governance",
+      "listStatus": "in-scope",
+      "purpose": "Shows the limits of AWS services in your account and takes requests to raise them. AWS calls these limits quotas.",
+      "whenToUse": [
+        "You plan a large launch and must know how many instances you may start.",
+        "You want to ask for a higher limit."
+      ],
+      "whenNotToUse": [
+        "You want a warning together with other best-practice checks. AWS Trusted Advisor also checks limits.",
+        "You want a limit on cost. Use AWS Budgets."
+      ],
+      "similar": [
+        "S-trusted-advisor",
+        "S-budgets",
+        "S-support"
+      ],
+      "clues": [
+        "\"service limits\"",
+        "\"request a quota increase\""
+      ]
+    },
+    {
+      "id": "S-systems-manager",
+      "objectiveIds": [
+        "2.3.4",
+        "3.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html",
+        "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html",
+        "https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Systems Manager",
+      "category": "Management and Governance",
+      "listStatus": "in-scope",
+      "purpose": "Operates many servers from one place, on AWS and on-premises: patches, commands and inventory. Its Parameter Store keeps configuration values. Three features, Change Manager, Incident Manager and Application Manager, are closed to new customers.",
+      "whenToUse": [
+        "You must patch hundreds of servers or run a command on all of them.",
+        "An application needs settings that are not in the code (Parameter Store)."
+      ],
+      "whenNotToUse": [
+        "A database password must change automatically. Use AWS Secrets Manager.",
+        "You want to create the servers from a template. Use AWS CloudFormation."
+      ],
+      "similar": [
+        "S-secrets-manager",
+        "S-cloudformation",
+        "S-config",
+        "S-inspector"
+      ],
+      "clues": [
+        "\"patch many servers\"",
+        "\"run commands at scale\"",
+        "\"Parameter Store\"",
+        "\"hybrid servers\""
+      ]
+    },
+    {
+      "id": "S-trusted-advisor",
+      "objectiveIds": [
+        "4.3.4",
+        "2.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html",
+        "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Trusted Advisor",
+      "category": "Management and Governance",
+      "listStatus": "in-scope",
+      "purpose": "Checks your account against best practices and gives advice on cost, performance, security, fault tolerance, service limits and operations. Basic Support has only some of the checks. Business Support+ and higher plans have all.",
+      "whenToUse": [
+        "You want a list of unused resources that cost money.",
+        "You want quick hints on open ports, missing root MFA or limits that are nearly reached."
+      ],
+      "whenNotToUse": [
+        "You want to review the design of one workload with questions. Use the AWS Well-Architected Tool.",
+        "You want to know about AWS outages. Use the AWS Health Dashboard."
+      ],
+      "similar": [
+        "S-compute-optimizer",
+        "S-well-architected-tool",
+        "S-health-dashboard",
+        "S-inspector"
+      ],
+      "clues": [
+        "\"best-practice recommendations\"",
+        "\"service limits\"",
+        "\"cost, security, and performance checks\""
+      ]
+    },
+    {
+      "id": "S-well-architected-tool",
+      "objectiveIds": [
+        "1.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/userguide/tool.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Well-Architected Tool",
+      "category": "Management and Governance",
+      "listStatus": "in-scope",
+      "purpose": "Reviews a workload with questions from the AWS Well-Architected Framework and lists the risks.",
+      "whenToUse": [
+        "An architect wants to compare a design with the six pillars.",
+        "You want to record decisions and follow improvements over time."
+      ],
+      "whenNotToUse": [
+        "You want automatic checks of the whole account. Use AWS Trusted Advisor.",
+        "You need compliance reports about AWS. Use AWS Artifact."
+      ],
+      "similar": [
+        "S-trusted-advisor",
+        "S-artifact"
+      ],
+      "clues": [
+        "\"review the architecture\"",
+        "\"workload review\"",
+        "\"six pillars\""
+      ]
+    },
+    {
       "id": "S-elastic-load-balancing",
       "objectiveIds": [
         "3.3.5"
