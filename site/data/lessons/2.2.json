@@ -1712,7 +1712,7 @@
           "service": "Amazon Security Lake",
           "listStatus": "legacy-or-unlisted",
           "what": "Collects security logs from many sources in one data lake.",
-          "chooseWhen": "It is not in the list of services for this exam. One line is enough."
+          "chooseWhen": "It is not in the list of services for this exam. Knowing the name is enough."
         }
       ],
       "tradeoffs": [
