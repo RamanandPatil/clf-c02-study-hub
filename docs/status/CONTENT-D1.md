@@ -1,6 +1,6 @@
 # CONTENT-D1
 
-Status: content complete. The merge waits for the request below. Tasks 1.1 to 1.4, 15 objectives. Facts checked on 2026-12-26 against exam guide version 1.3.
+Status: complete. Tasks 1.1 to 1.4, 15 objectives. Facts checked on 2026-12-26 against exam guide version 1.3.
 
 | Task | Lessons | Cards | Questions | Complete |
 |---|---|---|---|---|
@@ -14,7 +14,7 @@ Status: content complete. The merge waits for the request below. Tasks 1.1 to 1.
 
 - All 75 practice questions and 45 lesson check questions were solved again with shuffled options and hidden answers: 0 mismatches. The same author wrote and solved them, so an `audit` by another thread is still useful.
 - One content error was found in the review and fixed: planning cloud spend belongs to the Governance perspective of AWS CAF, not to Business.
-- `npm run validate`: 0 errors. `npm run smoke`: 87 checks, 0 problems.
+- `npm test`: 247 of 247 passed. `npm run validate`: 0 errors. `npm run smoke`: 87 checks, 0 problems.
 - All source links answered with HTTP 200.
 
 ## Facts marked needs-review
@@ -39,7 +39,7 @@ None.
 
 ## Requests
 
-- `tests/extras/extras.test.mjs`, line 37, not owned by this package: the test expects lesson 1.1.1 as the best search result for "economies of scale". Lesson 1.4.6 now has exactly this title and comes first, which is correct. Please change `'1.1.1'` to `'1.4.6'`. Until then `npm test` shows 237 of 238 passed.
+None open. With Ramanand's approval, this package changed one line in `tests/extras/extras.test.mjs`: the best search result for "economies of scale" is now lesson 1.4.6, not 1.1.1.
 
 ## Next
 
