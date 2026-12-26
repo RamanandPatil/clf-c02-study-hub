@@ -2915,6 +2915,640 @@
       ]
     },
     {
+      "id": "S-artifact",
+      "objectiveIds": [
+        "2.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Artifact",
+      "category": "Security, Identity, and Compliance",
+      "listStatus": "in-scope",
+      "purpose": "Free downloads of AWS compliance reports, such as ISO, PCI and SOC. You can also accept agreements with AWS there.",
+      "whenToUse": [
+        "An auditor asks for proof of the security of AWS data centers.",
+        "You need an agreement with AWS, for example for health data."
+      ],
+      "whenNotToUse": [
+        "You must check your own resources. Use AWS Config or AWS Security Hub.",
+        "You want advice for your account. Use AWS Trusted Advisor."
+      ],
+      "similar": [
+        "S-config",
+        "S-trusted-advisor",
+        "S-security-hub"
+      ],
+      "clues": [
+        "\"compliance reports\"",
+        "\"SOC reports\"",
+        "\"PCI\"",
+        "\"on-demand download\"",
+        "\"agreements\""
+      ]
+    },
+    {
+      "id": "S-acm",
+      "objectiveIds": [
+        "2.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Certificate Manager (ACM)",
+      "category": "Security, Identity, and Compliance",
+      "listStatus": "in-scope",
+      "purpose": "Creates, stores and renews the SSL/TLS certificates that websites need for HTTPS. Public certificates have no extra charge.",
+      "whenToUse": [
+        "A website behind CloudFront or a load balancer needs HTTPS.",
+        "You do not want to renew certificates by hand."
+      ],
+      "whenNotToUse": [
+        "You need keys to encrypt stored data. Use AWS KMS.",
+        "You store passwords. Use AWS Secrets Manager."
+      ],
+      "similar": [
+        "S-kms",
+        "S-secrets-manager",
+        "S-cloudhsm"
+      ],
+      "clues": [
+        "\"SSL/TLS certificates\"",
+        "\"HTTPS\"",
+        "\"encryption in transit\"",
+        "\"renew automatically\""
+      ]
+    },
+    {
+      "id": "S-cloudhsm",
+      "objectiveIds": [
+        "2.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS CloudHSM",
+      "category": "Security, Identity, and Compliance",
+      "listStatus": "in-scope",
+      "purpose": "Hardware for encryption keys that only you use and control. HSM means hardware security module.",
+      "whenToUse": [
+        "A rule says that your keys must be on hardware that no other customer shares.",
+        "Only you, and not AWS, may control the keys."
+      ],
+      "whenNotToUse": [
+        "You want simple encryption that works with most AWS services. Use AWS KMS."
+      ],
+      "similar": [
+        "S-kms",
+        "S-acm",
+        "S-secrets-manager"
+      ],
+      "clues": [
+        "\"dedicated hardware\"",
+        "\"single-tenant HSM\"",
+        "\"full control of the keys\""
+      ]
+    },
+    {
+      "id": "S-cognito",
+      "objectiveIds": [
+        "2.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Cognito",
+      "category": "Security, Identity, and Compliance",
+      "listStatus": "in-scope",
+      "purpose": "Sign-up and sign-in for the users of your web and mobile apps, also with Google, Facebook or Apple.",
+      "whenToUse": [
+        "Customers of your app need user accounts.",
+        "Users should sign in with an account that they already have."
+      ],
+      "whenNotToUse": [
+        "Your employees need access to AWS accounts. Use AWS IAM Identity Center.",
+        "You control what an AWS administrator may do. Use IAM."
+      ],
+      "similar": [
+        "S-iam-identity-center",
+        "S-iam",
+        "S-directory-service"
+      ],
+      "clues": [
+        "\"sign-in for a mobile app\"",
+        "\"social login\"",
+        "\"user directory for customers\""
+      ]
+    },
+    {
+      "id": "S-detective",
+      "objectiveIds": [
+        "2.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Detective",
+      "category": "Security, Identity, and Compliance",
+      "listStatus": "in-scope",
+      "purpose": "Helps you to find the cause of a security problem. It connects log data and shows it as charts over time.",
+      "whenToUse": [
+        "GuardDuty reported something, and you want to know how it started and what else is affected."
+      ],
+      "whenNotToUse": [
+        "You want to discover threats in the first place. Use Amazon GuardDuty.",
+        "You want to find weak software. Use Amazon Inspector."
+      ],
+      "similar": [
+        "S-guardduty",
+        "S-security-hub",
+        "S-inspector",
+        "S-macie"
+      ],
+      "clues": [
+        "\"root cause\"",
+        "\"investigate\"",
+        "\"analyze security findings\""
+      ]
+    },
+    {
+      "id": "S-directory-service",
+      "objectiveIds": [
+        "2.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/what_is.html",
+        "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/simple-ad-availability-change.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Directory Service",
+      "category": "Security, Identity, and Compliance",
+      "listStatus": "in-scope",
+      "purpose": "Managed Microsoft Active Directory in AWS, or a connection to your own one. Active Directory is the user directory of many Windows companies. The small type Simple AD is closed to new customers.",
+      "whenToUse": [
+        "Windows servers on AWS must join an Active Directory.",
+        "Employees should use their existing company sign-in for services such as WorkSpaces."
+      ],
+      "whenNotToUse": [
+        "App customers need to sign in. Use Amazon Cognito.",
+        "Employees need one sign-in to several AWS accounts. Use AWS IAM Identity Center. It can use your directory."
+      ],
+      "similar": [
+        "S-iam-identity-center",
+        "S-cognito",
+        "S-iam"
+      ],
+      "clues": [
+        "\"Microsoft Active Directory\"",
+        "\"join a domain\"",
+        "\"LDAP\""
+      ]
+    },
+    {
+      "id": "S-firewall-manager",
+      "objectiveIds": [
+        "2.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/waf/latest/developerguide/fms-chapter.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Firewall Manager",
+      "category": "Security, Identity, and Compliance",
+      "listStatus": "in-scope",
+      "purpose": "Sets firewall and protection rules once for all accounts of an organization, for example WAF, Shield Advanced and security groups.",
+      "whenToUse": [
+        "A company has many accounts, and all must have the same WAF rules.",
+        "New resources must get the protection automatically."
+      ],
+      "whenNotToUse": [
+        "You protect only one website. Use AWS WAF directly.",
+        "You want to see security findings of all accounts. Use AWS Security Hub."
+      ],
+      "similar": [
+        "S-waf",
+        "S-shield",
+        "S-organizations",
+        "S-security-hub"
+      ],
+      "clues": [
+        "\"centrally manage firewall rules\"",
+        "\"across multiple accounts\"",
+        "\"AWS Organizations\""
+      ]
+    },
+    {
+      "id": "S-guardduty",
+      "objectiveIds": [
+        "2.4.1",
+        "2.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon GuardDuty",
+      "category": "Security, Identity, and Compliance",
+      "listStatus": "in-scope",
+      "purpose": "Watches your account all the time and reports threats, such as stolen credentials, crypto mining and malware.",
+      "whenToUse": [
+        "You want to know if somebody attacks or misuses your account.",
+        "You want detection without installing and running your own tools."
+      ],
+      "whenNotToUse": [
+        "You look for known weak points in software. Use Amazon Inspector.",
+        "You look for personal data in S3. Use Amazon Macie.",
+        "You want to block web attacks. Use AWS WAF. GuardDuty detects, it is not a firewall."
+      ],
+      "similar": [
+        "S-inspector",
+        "S-macie",
+        "S-detective",
+        "S-security-hub"
+      ],
+      "clues": [
+        "\"threat detection\"",
+        "\"malicious activity\"",
+        "\"unusual behavior\"",
+        "\"continuously monitors\""
+      ]
+    },
+    {
+      "id": "S-iam",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Identity and Access Management (IAM)",
+      "category": "Security, Identity, and Compliance",
+      "listStatus": "in-scope",
+      "purpose": "Controls who can sign in to an AWS account and what they may do, with users, groups, roles and policies. It has no extra charge.",
+      "whenToUse": [
+        "An application on EC2 needs access to S3. Give it a role.",
+        "Each person should have only the permissions that the job needs (least privilege)."
+      ],
+      "whenNotToUse": [
+        "Many employees need access to several accounts. Use AWS IAM Identity Center.",
+        "Customers sign in to your app. Use Amazon Cognito."
+      ],
+      "similar": [
+        "S-iam-identity-center",
+        "S-cognito",
+        "S-organizations"
+      ],
+      "clues": [
+        "\"users, groups, roles, and policies\"",
+        "\"least privilege\"",
+        "\"permissions\"",
+        "\"MFA\""
+      ]
+    },
+    {
+      "id": "S-iam-identity-center",
+      "objectiveIds": [
+        "2.3.6",
+        "2.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS IAM Identity Center",
+      "category": "Security, Identity, and Compliance",
+      "listStatus": "in-scope",
+      "purpose": "One sign-in for employees to several AWS accounts and applications. The old name is AWS Single Sign-On.",
+      "whenToUse": [
+        "Employees work in many AWS accounts and want one login.",
+        "You already have a company directory and want to use it for AWS."
+      ],
+      "whenNotToUse": [
+        "The users are customers of your app. Use Amazon Cognito.",
+        "An AWS service needs permissions. Use an IAM role."
+      ],
+      "similar": [
+        "S-iam",
+        "S-cognito",
+        "S-directory-service"
+      ],
+      "clues": [
+        "\"single sign-on (SSO)\"",
+        "\"workforce users\"",
+        "\"multiple AWS accounts\"",
+        "\"identity provider\""
+      ]
+    },
+    {
+      "id": "S-inspector",
+      "objectiveIds": [
+        "2.2.3",
+        "3.5.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Inspector",
+      "category": "Security, Identity, and Compliance",
+      "listStatus": "in-scope",
+      "purpose": "Scans EC2 instances, container images and Lambda functions for known software flaws and for unintended network access.",
+      "whenToUse": [
+        "You want to know which servers miss a security patch.",
+        "New container images must be checked for vulnerabilities."
+      ],
+      "whenNotToUse": [
+        "You want to detect an attack that is happening. Use Amazon GuardDuty.",
+        "You want to install the patches. Use AWS Systems Manager."
+      ],
+      "similar": [
+        "S-guardduty",
+        "S-macie",
+        "S-security-hub",
+        "S-systems-manager"
+      ],
+      "clues": [
+        "\"software vulnerabilities\"",
+        "\"unintended network exposure\"",
+        "\"scan EC2 instances\""
+      ]
+    },
+    {
+      "id": "S-kms",
+      "objectiveIds": [
+        "2.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Key Management Service (AWS KMS)",
+      "category": "Security, Identity, and Compliance",
+      "listStatus": "in-scope",
+      "purpose": "Creates and controls encryption keys. Many AWS services use it to encrypt stored data.",
+      "whenToUse": [
+        "You want to encrypt data in S3, EBS or RDS and control who may use the key.",
+        "You want little work with keys."
+      ],
+      "whenNotToUse": [
+        "A rule demands hardware that only you use. Use AWS CloudHSM.",
+        "You need a certificate for HTTPS. Use AWS Certificate Manager.",
+        "You store a password. Use AWS Secrets Manager."
+      ],
+      "similar": [
+        "S-cloudhsm",
+        "S-acm",
+        "S-secrets-manager"
+      ],
+      "clues": [
+        "\"encryption keys\"",
+        "\"encryption at rest\"",
+        "\"managed keys\""
+      ]
+    },
+    {
+      "id": "S-macie",
+      "objectiveIds": [
+        "2.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "Amazon Macie",
+      "category": "Security, Identity, and Compliance",
+      "listStatus": "in-scope",
+      "purpose": "Finds sensitive data, such as names and card numbers, in Amazon S3 with machine learning. It also warns about buckets that are open to the public.",
+      "whenToUse": [
+        "You must know which S3 buckets contain personal data."
+      ],
+      "whenNotToUse": [
+        "You look for attacks. Use Amazon GuardDuty.",
+        "You look for weak software. Use Amazon Inspector."
+      ],
+      "similar": [
+        "S-guardduty",
+        "S-inspector",
+        "S-detective",
+        "S-s3"
+      ],
+      "clues": [
+        "\"sensitive data in Amazon S3\"",
+        "\"personally identifiable information (PII)\"",
+        "\"discover and protect data\""
+      ]
+    },
+    {
+      "id": "S-ram",
+      "objectiveIds": [
+        "2.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/ram/latest/userguide/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Resource Access Manager (AWS RAM)",
+      "category": "Security, Identity, and Compliance",
+      "listStatus": "in-scope",
+      "purpose": "Shares a resource, for example a subnet or a transit gateway, with other AWS accounts, so that you create it only once. It has no extra charge.",
+      "whenToUse": [
+        "Several accounts must use the same resource, and you do not want copies."
+      ],
+      "whenNotToUse": [
+        "You give people permissions in an account. Use IAM.",
+        "You want to group accounts and pay one bill. Use AWS Organizations."
+      ],
+      "similar": [
+        "S-organizations",
+        "S-iam",
+        "S-control-tower",
+        "S-service-catalog"
+      ],
+      "clues": [
+        "\"share resources across accounts\"",
+        "\"create a resource once\""
+      ]
+    },
+    {
+      "id": "S-secrets-manager",
+      "objectiveIds": [
+        "2.3.4",
+        "2.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Secrets Manager",
+      "category": "Security, Identity, and Compliance",
+      "listStatus": "in-scope",
+      "purpose": "Stores passwords, API keys and other secrets, and can change them automatically. This change is called rotation.",
+      "whenToUse": [
+        "A database password must change regularly without changing the code.",
+        "Passwords must not be written in the source code."
+      ],
+      "whenNotToUse": [
+        "You store simple settings without rotation. Systems Manager Parameter Store has standard parameters at no extra charge.",
+        "You need encryption keys. Use AWS KMS."
+      ],
+      "similar": [
+        "S-systems-manager",
+        "S-kms",
+        "S-acm"
+      ],
+      "clues": [
+        "\"rotate automatically\"",
+        "\"database credentials\"",
+        "\"hard-coded credentials\"",
+        "\"API keys\""
+      ]
+    },
+    {
+      "id": "S-security-hub",
+      "objectiveIds": [
+        "2.2.3",
+        "2.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub-v2.html",
+        "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Security Hub",
+      "category": "Security, Identity, and Compliance",
+      "listStatus": "in-scope",
+      "purpose": "One place for the security findings of many AWS services and accounts. The checks against standards such as CIS and PCI DSS, which older courses teach under this name, are now a separate part: AWS Security Hub CSPM.",
+      "whenToUse": [
+        "You use GuardDuty, Inspector and Macie and want one list of all findings.",
+        "You want to check your accounts against a security standard (Security Hub CSPM)."
+      ],
+      "whenNotToUse": [
+        "You want to detect the threats. Use Amazon GuardDuty. Security Hub collects its findings.",
+        "You want to study one finding in depth. Use Amazon Detective."
+      ],
+      "similar": [
+        "S-guardduty",
+        "S-inspector",
+        "S-detective",
+        "S-config"
+      ],
+      "clues": [
+        "\"aggregate findings\"",
+        "\"single view of security\"",
+        "\"security standards checks\""
+      ]
+    },
+    {
+      "id": "S-shield",
+      "objectiveIds": [
+        "2.4.1",
+        "2.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html",
+        "https://docs.aws.amazon.com/waf/latest/developerguide/shield-chapter.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS Shield",
+      "category": "Security, Identity, and Compliance",
+      "listStatus": "in-scope",
+      "purpose": "Protects against DDoS attacks, which flood a site with traffic. Shield Standard is automatic and free. Shield Advanced is a paid plan with more protection.",
+      "whenToUse": [
+        "Every customer: basic protection is already on.",
+        "An important public site needs stronger protection against attacks (Shield Advanced)."
+      ],
+      "whenNotToUse": [
+        "The attack is inside a web request, such as SQL injection. Use AWS WAF.",
+        "You want the same rules in many accounts. Add AWS Firewall Manager."
+      ],
+      "similar": [
+        "S-waf",
+        "S-firewall-manager",
+        "S-guardduty"
+      ],
+      "clues": [
+        "\"DDoS\"",
+        "\"flood of traffic\"",
+        "\"no additional cost (Standard)\""
+      ]
+    },
+    {
+      "id": "S-waf",
+      "objectiveIds": [
+        "2.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.3",
+      "name": "AWS WAF",
+      "category": "Security, Identity, and Compliance",
+      "listStatus": "in-scope",
+      "purpose": "A firewall for web applications. It checks HTTP requests and blocks bad ones, for example SQL injection or requests from certain IP addresses.",
+      "whenToUse": [
+        "A website behind CloudFront, a load balancer or API Gateway must be protected against web attacks.",
+        "You want to block or count requests by your own rules."
+      ],
+      "whenNotToUse": [
+        "The attack is a very large flood of network traffic. Use AWS Shield.",
+        "You control ports and addresses of an EC2 instance. Use a security group."
+      ],
+      "similar": [
+        "S-shield",
+        "S-firewall-manager",
+        "S-vpc",
+        "S-guardduty"
+      ],
+      "clues": [
+        "\"SQL injection\"",
+        "\"cross-site scripting\"",
+        "\"web application firewall\"",
+        "\"filter HTTP requests\""
+      ]
+    },
+    {
       "id": "S-elastic-load-balancing",
       "objectiveIds": [
         "3.3.5"
