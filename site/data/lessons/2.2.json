@@ -318,7 +318,7 @@
       "status": "verified",
       "sourceUrls": [
         "https://aws.amazon.com/compliance/programs/",
-        "https://aws.amazon.com/compliance/pci-dss-level-1-faqs/",
+        "https://aws.amazon.com/compliance/pci-faqs/",
         "https://aws.amazon.com/compliance/hipaa-compliance/",
         "https://aws.amazon.com/compliance/gdpr-center/",
         "https://aws.amazon.com/compliance/fedramp/",
@@ -492,7 +492,7 @@
           ],
           "status": "verified",
           "sourceUrls": [
-            "https://aws.amazon.com/compliance/pci-dss-level-1-faqs/",
+            "https://aws.amazon.com/compliance/pci-faqs/",
             "https://aws.amazon.com/compliance/hipaa-compliance/",
             "https://aws.amazon.com/compliance/fedramp/",
             "https://aws.amazon.com/compliance/gdpr-center/"
@@ -580,7 +580,7 @@
           ],
           "status": "verified",
           "sourceUrls": [
-            "https://aws.amazon.com/compliance/pci-dss-level-1-faqs/",
+            "https://aws.amazon.com/compliance/pci-faqs/",
             "https://aws.amazon.com/compliance/gdpr-center/",
             "https://aws.amazon.com/compliance/programs/"
           ],
@@ -1623,11 +1623,11 @@
           },
           {
             "title": "Network traffic: VPC Flow Logs",
-            "text": "They record information about the IP traffic of network interfaces. You must turn them on."
+            "text": "They record information about the IP traffic of network interfaces. You must turn them on. They can go to Amazon S3, CloudWatch Logs or Amazon Data Firehose."
           },
           {
             "title": "Requests: access logs",
-            "text": "Amazon S3 and Elastic Load Balancing can write a record for each request. Both are off by default."
+            "text": "Amazon S3 and Elastic Load Balancing can write a record for each request. Both are off by default. The classic place is an S3 bucket. CloudWatch Logs is a newer choice."
           },
           {
             "title": "Applications and systems: CloudWatch Logs",
@@ -1775,7 +1775,7 @@
       "rememberThis": [
         "CloudTrail event history: 90 days, on by default, no charge.",
         "Longer than 90 days: create a trail to Amazon S3.",
-        "IP traffic: VPC Flow Logs, to S3 or CloudWatch Logs.",
+        "IP traffic: VPC Flow Logs, usually to S3 or CloudWatch Logs.",
         "Requests to S3 or a load balancer: access logs, off by default.",
         "Search log files and create alarms: CloudWatch Logs."
       ],
@@ -1882,7 +1882,7 @@
           "type": "multiple-choice",
           "style": "comparison",
           "difficulty": "medium",
-          "stem": "A company must keep a record of its account activity for five years. What should it do?",
+          "stem": "A company uses only the CloudTrail event history. In June, an auditor asks who changed a security group in January of the same year. The company finds nothing. What should it do, so that this does not happen again?",
           "options": [
             {
               "id": "a",
@@ -1891,13 +1891,13 @@
             },
             {
               "id": "b",
-              "text": "Use the CloudTrail event history and check it once each year",
-              "explanation": "The event history covers 90 days only."
+              "text": "Open the CloudTrail event history on the first day of each year",
+              "explanation": "The event history covers 90 days only, so most of the year is missing."
             },
             {
               "id": "c",
               "text": "Turn on VPC Flow Logs for each network of the company",
-              "explanation": "Flow logs record IP traffic, not account activity."
+              "explanation": "Flow logs record IP traffic, not changes to a security group."
             },
             {
               "id": "d",
@@ -1908,7 +1908,7 @@
           "correct": [
             "a"
           ],
-          "clue": "\"Five years\" is longer than the free history."
+          "clue": "From January to June is longer than the free history."
         }
       ]
     },
@@ -1921,7 +1921,7 @@
       "sourceUrls": [
         "https://aws.amazon.com/compliance/services-in-scope/",
         "https://aws.amazon.com/compliance/hipaa-eligible-services-reference/",
-        "https://aws.amazon.com/compliance/pci-dss-level-1-faqs/",
+        "https://aws.amazon.com/compliance/pci-faqs/",
         "https://aws.amazon.com/compliance/programs/",
         "https://aws.amazon.com/compliance/shared-responsibility-model/",
         "https://docs.aws.amazon.com/lambda/latest/dg/security-compliance.html",
@@ -2164,7 +2164,7 @@
           "status": "verified",
           "sourceUrls": [
             "https://aws.amazon.com/compliance/services-in-scope/",
-            "https://aws.amazon.com/compliance/pci-dss-level-1-faqs/"
+            "https://aws.amazon.com/compliance/pci-faqs/"
           ],
           "lastVerified": "2026-12-26",
           "guideVersion": "1.3",

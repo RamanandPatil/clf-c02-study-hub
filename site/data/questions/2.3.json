@@ -400,7 +400,8 @@
       "status": "verified",
       "sourceUrls": [
         "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html",
-        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html"
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -421,18 +422,18 @@
         },
         {
           "id": "c",
-          "text": "Store the root password in the code of the application",
-          "explanation": "Everybody who can read the code would get full access."
+          "text": "Create root access keys, so that scripts do not need the password",
+          "explanation": "Root access keys open the full account to anybody who finds them. Do not create them."
         },
         {
           "id": "d",
-          "text": "Use the private email address of the first developer",
+          "text": "Use the personal email address of the first developer",
           "explanation": "If this person leaves, the company can lose control. A group address is better."
         },
         {
           "id": "e",
-          "text": "Turn off alerts for sign-ins, to reduce messages",
-          "explanation": "Alerts show misuse early, so they should stay on."
+          "text": "Limit the root user with an IAM policy that allows only billing",
+          "explanation": "You cannot attach an IAM policy to the root user."
         }
       ],
       "correct": [
@@ -863,8 +864,8 @@
         },
         {
           "id": "d",
-          "text": "Move both credentials into a comment in the same file",
-          "explanation": "A comment is as readable as the code."
+          "text": "Make the repository private and keep both credentials in it",
+          "explanation": "Everybody with access could still read them, and copies may already exist."
         },
         {
           "id": "e",
@@ -978,7 +979,7 @@
       "type": "multiple-choice",
       "style": "scenario",
       "difficulty": "medium",
-      "stem": "An audit company has its own AWS account. For three weeks it must read log files in the AWS account of an insurance customer. What should the customer do?",
+      "stem": "An audit company has its own AWS account. For three weeks it must read log files in the AWS account of an insurance customer. What is the BEST way for the customer to give this access?",
       "options": [
         {
           "id": "a",
@@ -987,8 +988,8 @@
         },
         {
           "id": "b",
-          "text": "Create one IAM user and send its access keys by email",
-          "explanation": "Keys in an email are long-term credentials that can be copied."
+          "text": "Create one IAM user and share its access keys with the auditors",
+          "explanation": "Access keys are long-term credentials. They can be copied and keep working after three weeks."
         },
         {
           "id": "c",
@@ -997,8 +998,8 @@
         },
         {
           "id": "d",
-          "text": "Copy the log files to a public website for three weeks",
-          "explanation": "Everybody could read the log files."
+          "text": "Create an IAM user for each auditor and delete the users after three weeks",
+          "explanation": "This works, but it adds identities and passwords to manage. The auditors already have identities in their own account."
         }
       ],
       "correct": [
