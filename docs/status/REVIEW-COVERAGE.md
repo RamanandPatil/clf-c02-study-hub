@@ -9,6 +9,8 @@ Review date: 2026-12-27. Exam guide: version 1.3.
 - Added 833 links to 432 AWS pages inside the lessons: in the steps, the services and the cost tradeoffs. Each one has a readable name.
 - Closed small gaps: "customer service and communities" (named in the guide for 4.3.3) in the lesson, the glossary and a flashcard; flashcards for AWS RAM and AWS Config.
 - Replaced or completed general references for Storage Gateway, tiered pricing, AWS Partner Central and partner discounts.
+- Lesson 4.2.2 now says that only the public Pricing Calculator is fully free. Bill estimates in the console cost USD 2 each after five per month.
+- The mocks had no question for 4.3.1 and 4.3.7. The question review added both (PR 21).
 - Added `tests/content/references.test.mjs`.
 
 ## Decisions
@@ -24,7 +26,6 @@ Each page was downloaded. A script compared the words and numbers of the stateme
 
 ## Open
 
-- The mocks have no question for 4.3.1 and 4.3.7. Sent to the question review.
 - The study plan does not schedule labs, comparisons or mixed quizzes.
 - Readiness needs 3 mocks in a row at 90% or more, and there are only 4 mocks. A fifth and sixth mock would give more room.
 

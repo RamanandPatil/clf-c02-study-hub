@@ -350,7 +350,7 @@
       "guideVersion": "1.3",
       "title": "Pricing information and the Pricing Calculator",
       "minutes": 8,
-      "oneSentence": "Find the **unit price** on the pricing page of each service, and estimate the **total of a planned solution** with the free AWS Pricing Calculator.",
+      "oneSentence": "Find the **unit price** on the pricing page of each service, and estimate the **total of a planned solution** with the free public AWS Pricing Calculator.",
       "whyItMatters": "Before a project starts, somebody asks: \"What will it cost per month?\" AWS has no single price list on paper. Prices depend on the service, the Region and the way you use it.\n\nThe exam checks if you know the right source **before** you build. That is different from the tools that look at costs you **already have**.",
       "howItWorks": {
         "steps": [
@@ -376,7 +376,7 @@
           },
           {
             "title": "Have an account already?",
-            "text": "The version in the billing console can use your own discounts and your past usage for a better estimate. AWS page: [Generating estimates with Pricing Calculator](https://docs.aws.amazon.com/cost-management/latest/userguide/pricing-calculator.html)"
+            "text": "The version in the billing console can use your own discounts and your past usage for a better estimate. Workload estimates are free there. Bill estimates are free five times a month, and then cost USD 2 each. AWS page: [Generating estimates with Pricing Calculator](https://docs.aws.amazon.com/cost-management/latest/userguide/pricing-calculator.html)"
           }
         ],
         "diagram": {
@@ -437,7 +437,7 @@
       "tradeoffs": [
         {
           "aspect": "cost",
-          "text": "The calculator is free. Forgetting data transfer or backups in the estimate is the usual expensive mistake."
+          "text": "The public calculator is free. Forgetting data transfer or backups in the estimate is the usual expensive mistake."
         },
         {
           "aspect": "accuracy",
@@ -496,7 +496,7 @@
       },
       "memoryHook": "**Calculate before, explore after.** The Calculator belongs to things that do not exist yet. The Explorer walks through land that is already there.",
       "rememberThis": [
-        "The Pricing Calculator estimates planned solutions. It is free and needs no account.",
+        "The Pricing Calculator estimates planned solutions. The public version is free and needs no account.",
         "Estimates can be shared by link or exported, and exclude taxes.",
         "Unit prices are on the pricing page of each service, by Region.",
         "Programs read prices with the AWS Price List API.",
