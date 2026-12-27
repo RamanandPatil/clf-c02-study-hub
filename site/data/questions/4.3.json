@@ -96,7 +96,7 @@
       "sourceUrls": [
         "https://aws.amazon.com/blogs/"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.3",
       "type": "multiple-choice",
       "style": "scenario",
@@ -116,7 +116,7 @@
         {
           "id": "c",
           "text": "The AWS Pricing Calculator",
-          "explanation": "It estimates costs."
+          "explanation": "It estimates costs. It has no news and no code examples."
         },
         {
           "id": "d",
@@ -183,7 +183,7 @@
         "https://docs.aws.amazon.com/",
         "https://aws.amazon.com/whitepapers/"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.3",
       "type": "multiple-response",
       "style": "recall",
@@ -193,12 +193,12 @@
         {
           "id": "a",
           "text": "AWS documentation",
-          "explanation": "It is a public website."
+          "explanation": "It is a public website. You can read it without signing in."
         },
         {
           "id": "b",
           "text": "AWS whitepapers",
-          "explanation": "They are public."
+          "explanation": "They are public documents that everyone can read or download."
         },
         {
           "id": "c",
@@ -316,7 +316,7 @@
       "sourceUrls": [
         "https://aws.amazon.com/about-aws/whats-new/2023/03/aws-re-post-includes-knowledge-center-articles/"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.3",
       "type": "multiple-choice",
       "style": "scenario",
@@ -331,12 +331,12 @@
         {
           "id": "b",
           "text": "AWS What's New",
-          "explanation": "It announces new features."
+          "explanation": "It announces new features. It does not solve known problems."
         },
         {
           "id": "c",
           "text": "AWS Pricing Calculator",
-          "explanation": "It estimates costs."
+          "explanation": "It estimates costs. It has no help articles."
         },
         {
           "id": "d",
@@ -402,7 +402,7 @@
         "https://aws.amazon.com/blogs/aws/aws-repost-a-reimagined-qa-experience-for-the-aws-community/",
         "https://aws.amazon.com/about-aws/whats-new/2021/12/aws-repost-community-question-answer-service/"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.3",
       "type": "multiple-response",
       "style": "recall",
@@ -412,12 +412,12 @@
         {
           "id": "a",
           "text": "AWS customers and other community members",
-          "explanation": "It is a community site."
+          "explanation": "It is a community site, so other users share their experience."
         },
         {
           "id": "b",
           "text": "AWS employees",
-          "explanation": "They take part as well."
+          "explanation": "They take part as well, next to the community."
         },
         {
           "id": "c",
@@ -494,7 +494,7 @@
         "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html",
         "https://docs.aws.amazon.com/awssupport/latest/user/getting-started.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.3",
       "type": "multiple-response",
       "style": "recall",
@@ -504,7 +504,7 @@
         {
           "id": "a",
           "text": "Help with account and billing questions",
-          "explanation": "It is open to every customer."
+          "explanation": "Account and billing cases are open to every customer, without a paid plan."
         },
         {
           "id": "b",
@@ -755,7 +755,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/health/latest/ug/aws-health-account-views.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.3",
       "type": "multiple-choice",
       "style": "scenario",
@@ -775,7 +775,7 @@
         {
           "id": "c",
           "text": "AWS Cost Explorer",
-          "explanation": "It shows costs."
+          "explanation": "It shows costs and usage over time, not events of AWS services."
         },
         {
           "id": "d",
@@ -1892,7 +1892,7 @@
       "sourceUrls": [
         "https://aws.amazon.com/blogs/training-and-certification/engaging-a-solutions-architect/"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.3",
       "type": "multiple-response",
       "style": "recall",
@@ -1912,7 +1912,7 @@
         {
           "id": "c",
           "text": "Write the invoices for AWS customers",
-          "explanation": "This is billing."
+          "explanation": "The billing system of AWS creates the invoices. Architects work on technical design."
         },
         {
           "id": "d",

@@ -406,7 +406,7 @@
         "https://docs.aws.amazon.com/mgn/latest/ug/what-is-mgn.html",
         "https://docs.aws.amazon.com/mgn/latest/ug/migration-workflow-gs.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.3",
       "type": "multiple-choice",
       "style": "scenario",
@@ -426,7 +426,7 @@
         {
           "id": "c",
           "text": "Launch test instances while the source servers stay in use",
-          "explanation": "The service can start test copies on AWS. The original servers continue to work."
+          "explanation": "The service can start test copies on AWS. The original servers continue to work. AWS now calls the service AWS Transform MGN."
         },
         {
           "id": "d",
@@ -1149,7 +1149,59 @@
         "a",
         "d"
       ],
-      "clue": "A designated TAM starts with the Enterprise level."
+      "clue": "A designated TAM starts with the Enterprise level.",
+      "retired": true
+    },
+    {
+      "id": "M3-Q66",
+      "objectiveIds": [
+        "4.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/",
+        "https://aws.amazon.com/whitepapers/",
+        "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html",
+        "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A city library collects sources for its first AWS project. Which TWO needs are matched with the right source? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "All limits and settings of one service: an AWS blog",
+          "explanation": "A blog tells news and examples about selected topics. The full reference is in the AWS documentation."
+        },
+        {
+          "id": "b",
+          "text": "Step-by-step help to set up one service: the AWS documentation",
+          "explanation": "Each service has its own user guide there, with the steps and the settings."
+        },
+        {
+          "id": "c",
+          "text": "Unused servers in the account of the library: the AWS documentation",
+          "explanation": "A public website cannot see the account. AWS Trusted Advisor checks the resources in it."
+        },
+        {
+          "id": "d",
+          "text": "Architecture advice that covers many services: AWS whitepapers",
+          "explanation": "Whitepapers explain larger topics in depth, such as architecture and security."
+        },
+        {
+          "id": "e",
+          "text": "A SOC audit report about AWS: AWS whitepapers",
+          "explanation": "Audit reports are in AWS Artifact. A whitepaper is written to explain a topic."
+        }
+      ],
+      "correct": [
+        "b",
+        "d"
+      ],
+      "clue": "Ask for each need: one service, a large topic, the own account, or a proof?"
     },
     {
       "id": "M3-Q27",
@@ -1294,9 +1346,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://aws.amazon.com/ebs/pricing/"
+        "https://aws.amazon.com/s3/pricing/",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.3",
       "type": "multiple-choice",
       "style": "scenario",
@@ -1681,7 +1734,52 @@
       "correct": [
         "d"
       ],
-      "clue": "To integrate means to bring systems together, which is a service and not a product."
+      "clue": "To integrate means to bring systems together, which is a service and not a product.",
+      "retired": true
+    },
+    {
+      "id": "M3-Q67",
+      "objectiveIds": [
+        "4.3.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/partners/training/",
+        "https://aws.amazon.com/partners/programs/solution-provider/",
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A consulting company already uses AWS for its own systems. The director wants to know what the company would get ONLY if it becomes an AWS Partner. What is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Volume discounts for the usage of its own accounts",
+          "explanation": "Every customer can combine the usage of its accounts with consolidated billing."
+        },
+        {
+          "id": "b",
+          "text": "AWS Certification exams for its engineers",
+          "explanation": "Everybody can take these exams, also without a partner company."
+        },
+        {
+          "id": "c",
+          "text": "Courses that teach how to advise and sell to AWS customers",
+          "explanation": "AWS has courses only for partners, and part of its partner training is about sales."
+        },
+        {
+          "id": "d",
+          "text": "Answers from the community on AWS re:Post",
+          "explanation": "This site is open to everybody."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "Three of these things are already open to every customer."
     },
     {
       "id": "M3-Q39",
@@ -2475,10 +2573,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html",
-        "https://aws.amazon.com/elasticbeanstalk/faqs/"
+        "https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html",
+        "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.3",
       "type": "multiple-choice",
       "style": "scenario",
@@ -2518,10 +2616,11 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html",
-        "https://docs.aws.amazon.com/translate/latest/dg/what-is.html"
+        "https://docs.aws.amazon.com/textract/latest/dg/what-is.html",
+        "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html",
+        "https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.3",
       "type": "multiple-response",
       "style": "scenario",

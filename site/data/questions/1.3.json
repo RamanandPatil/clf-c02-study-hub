@@ -447,7 +447,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/migrationhub/latest/ug/whatishub.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.3",
       "type": "multiple-choice",
       "style": "recall",
@@ -457,7 +457,7 @@
         {
           "id": "a",
           "text": "To plan and track application migrations in a single place",
-          "explanation": "It shows the status, also when several migration tools are used."
+          "explanation": "It shows the status, also when several migration tools are used. It retires on 31 March 2027, and AWS recommends AWS Transform instead."
         },
         {
           "id": "b",
@@ -487,9 +487,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/application-discovery/latest/userguide/what-is-appdiscovery.html"
+        "https://docs.aws.amazon.com/application-discovery/latest/userguide/what-is-appdiscovery.html",
+        "https://docs.aws.amazon.com/migrationhub/latest/ug/whatishub.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.3",
       "type": "multiple-choice",
       "style": "scenario",
@@ -499,7 +500,7 @@
         {
           "id": "a",
           "text": "AWS Application Discovery Service",
-          "explanation": "It collects configuration, usage and network connections of on-premises servers."
+          "explanation": "It collects configuration, usage and network connections of on-premises servers. It is closed to new customers and retires on 31 March 2027. AWS recommends AWS Transform instead."
         },
         {
           "id": "b",
@@ -575,7 +576,7 @@
         "https://docs.aws.amazon.com/mgn/latest/ug/what-is-mgn.html",
         "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.3",
       "type": "multiple-response",
       "style": "scenario",
@@ -585,7 +586,7 @@
         {
           "id": "a",
           "text": "AWS Application Migration Service, for the servers",
-          "explanation": "It rehosts complete servers with little downtime."
+          "explanation": "It rehosts complete servers with little downtime. AWS now calls it AWS Transform MGN."
         },
         {
           "id": "b",

@@ -676,7 +676,7 @@
         "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html",
         "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.3",
       "type": "multiple-choice",
       "style": "recall",
@@ -707,7 +707,7 @@
       "correct": [
         "a"
       ],
-      "clue": "Look for a paid plan that is still offered in 2027."
+      "clue": "\"ALL\" is the key word. The free plan shows only a part of the checks."
     },
     {
       "id": "Q-2.4.4-02",

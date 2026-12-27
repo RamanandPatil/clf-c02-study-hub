@@ -919,7 +919,7 @@
             "https://docs.aws.amazon.com/application-discovery/latest/userguide/what-is-appdiscovery.html",
             "https://docs.aws.amazon.com/migrationhub/latest/ug/whatishub.html"
           ],
-          "lastVerified": "2026-12-26",
+          "lastVerified": "2026-12-27",
           "guideVersion": "1.3",
           "type": "multiple-choice",
           "style": "comparison",
@@ -929,7 +929,7 @@
             {
               "id": "a",
               "text": "The first collects data about servers. The second shows the migration status in one place.",
-              "explanation": "Discovery gives information for the plan. The hub gives the overview."
+              "explanation": "Discovery gives information for the plan. The hub gives the overview. Both retire on 31 March 2027. AWS recommends AWS Transform instead."
             },
             {
               "id": "b",

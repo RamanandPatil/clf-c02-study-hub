@@ -275,7 +275,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/connect/latest/adminguide/what-is-amazon-connect.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.3",
       "type": "multiple-choice",
       "style": "scenario",
@@ -285,7 +285,7 @@
         {
           "id": "a",
           "text": "Amazon Connect",
-          "explanation": "It is a cloud contact center. The staff can work from any place with a browser."
+          "explanation": "It is a cloud contact center. The staff can work from any place with a browser. Its new name is Amazon Connect Customer."
         },
         {
           "id": "b",
@@ -405,7 +405,7 @@
         "https://docs.aws.amazon.com/connect/latest/adminguide/what-is-amazon-connect.html",
         "https://docs.aws.amazon.com/ses/latest/dg/Welcome.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.3",
       "type": "multiple-response",
       "style": "scenario",
@@ -415,7 +415,7 @@
         {
           "id": "a",
           "text": "Leading an incoming call to a free employee",
-          "explanation": "Finding the right employee for a contact is a main function of a contact center."
+          "explanation": "Finding the right employee for a contact is a main function of a contact center. The new name of the service is Amazon Connect Customer."
         },
         {
           "id": "b",
@@ -895,7 +895,7 @@
         "https://docs.aws.amazon.com/workspaces/latest/adminguide/amazon-workspaces.html",
         "https://docs.aws.amazon.com/workspaces-web/latest/adminguide/what-is-workspaces-secure-browser.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.3",
       "type": "multiple-choice",
       "style": "recall",
@@ -905,7 +905,7 @@
         {
           "id": "a",
           "text": "Amazon AppStream 2.0, WorkSpaces, WorkSpaces Secure Browser",
-          "explanation": "All three run software on AWS and stream the picture. This is end-user computing."
+          "explanation": "All three run software on AWS and stream the picture. This is end-user computing. The new name of AppStream 2.0 is Amazon WorkSpaces Applications."
         },
         {
           "id": "b",
@@ -980,7 +980,7 @@
         "https://aws.amazon.com/workspaces/applications/",
         "https://docs.aws.amazon.com/appstream2/latest/developerguide/what-is-appstream.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.3",
       "type": "multiple-choice",
       "style": "scenario",
@@ -990,7 +990,7 @@
         {
           "id": "a",
           "text": "Amazon AppStream 2.0",
-          "explanation": "It streams the existing desktop application to a browser without code changes."
+          "explanation": "It streams the existing desktop application to a browser without code changes. Its new name is Amazon WorkSpaces Applications."
         },
         {
           "id": "b",
@@ -1023,7 +1023,7 @@
         "https://docs.aws.amazon.com/workspaces/latest/adminguide/amazon-workspaces.html",
         "https://docs.aws.amazon.com/appstream2/latest/developerguide/what-is-appstream.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.3",
       "type": "multiple-choice",
       "style": "comparison",
@@ -1033,7 +1033,7 @@
         {
           "id": "a",
           "text": "Amazon WorkSpaces and Amazon AppStream 2.0",
-          "explanation": "The teachers get lasting desktops, and the students get one streamed application."
+          "explanation": "The teachers get lasting desktops, and the students get one streamed application. The new name of AppStream 2.0 is Amazon WorkSpaces Applications."
         },
         {
           "id": "b",
@@ -1243,9 +1243,10 @@
       "status": "verified",
       "sourceUrls": [
         "https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html",
-        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/mobile-services.html"
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/mobile-services.html",
+        "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.3",
       "type": "multiple-choice",
       "style": "comparison",
