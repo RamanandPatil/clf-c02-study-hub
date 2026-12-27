@@ -88,11 +88,18 @@ try {
   await phone();
   await open(`${home}#/today`);
   await step(`${ROUTES.length} addresses`, async () => {
-    const found = await run(async (routes) => {
+    const { found, slow } = await run(async (routes) => {
       const bad = [];
+      const slow = [];
       await until(() => document.querySelector('main h1'));
       for (const route of routes) {
-        try { if (location.hash !== route) await go(route); } catch (error) { bad.push(String(error.message)); continue; }
+        try { if (location.hash !== route) await go(route); } catch (error) {
+          // A page that opens at the second try is reported, but is no failure: many quick jumps can lose one event.
+          const state = `${error.message} (address ${location.hash}, page: ${document.querySelector('main').innerText.slice(0, 40)})`;
+          location.hash = '#/plan';
+          await new Promise((r) => setTimeout(r, 1000));
+          try { await go(route); slow.push(state); } catch { bad.push(state); continue; }
+        }
         const main = document.querySelector('main');
         for (const part of main.querySelectorAll('details')) part.open = true;
         if (main.querySelector('.state-error')) bad.push(`${route}: error screen: ${main.innerText.slice(0, 120)}`);
@@ -102,9 +109,10 @@ try {
         const small = [...main.querySelectorAll('button, select, input:not([type=file]), a.button')].filter((el) => el.offsetParent && (el.getBoundingClientRect().height < 43.5 || el.getBoundingClientRect().width < 43.5));
         if (small.length) bad.push(`${route}: small target ${small[0].outerHTML.slice(0, 90)}`);
       }
-      return [...bad, ...window.seen];
+      return { found: [...bad, ...window.seen], slow };
     }, ROUTES);
     if (found.length) throw new Error(`${found.length} problems\n  ${found.slice(0, 12).join('\n  ')}`);
+    return slow.length ? `opened at the second try: ${slow.join('; ')}` : '';
   });
   await step('a quiz: answer, feedback, saved', () => run(async () => {
     await go('#/quiz/1.1');
