@@ -2,7 +2,7 @@
 import { active, indexSyllabus, loadFlashcards, loadGlossary, loadLessons, loadServices, loadSyllabus } from '../core/data.js';
 import { mainObjective } from '../core/ids.js';
 import { emptyState, h, inline, notice, pageHeader, verifyBadge } from '../core/ui.js';
-import { reviewFlags } from './quiz.js';
+import { reviewFlags, sourceList } from './quiz.js';
 
 const SHOWN = 5;
 
@@ -62,7 +62,12 @@ export const lessonText = (lesson) => ({
 /** The glossary by first letter, for people who do not know the word yet. Digits and signs come first, under "0-9". */
 export function byLetter(items) {
   const sorted = [...items].sort((a, b) => a.term.localeCompare(b.term, 'en', { sensitivity: 'base' }));
-  return Map.groupBy(sorted, (item) => (/^[a-z]/i.test(item.term) ? item.term[0].toUpperCase() : '0-9'));
+  const letters = new Map(); // Map.groupBy is missing in Safari before 17.4
+  for (const item of sorted) {
+    const letter = /^[a-z]/i.test(item.term) ? item.term[0].toUpperCase() : '0-9';
+    letters.set(letter, [...(letters.get(letter) ?? []), item]);
+  }
+  return letters;
 }
 
 async function browse(root) {
@@ -75,7 +80,7 @@ async function browse(root) {
       h('dt', {}, item.term),
       h('dd', {}, h('p', {}, inline(item.meaning)),
         item.objectiveIds.length > 0 && h('a', { class: 'link-row', href: `#/learn/${mainObjective(item)}` }, `Lesson ${mainObjective(item)}`),
-        verifyBadge(item, flags)))))));
+        verifyBadge(item, flags), sourceList(item.sourceUrls)))))));
   root.append(h('section', {}, h('h2', { class: 'group-title' }, `Glossary (${terms.length})`),
     h('p', {}, 'Every term in one line. Open a letter. The label [BEYOND EXAM] marks words that are not in the exam guide.'), sections));
 }
@@ -124,17 +129,17 @@ export async function render(root, { page, query }) {
   if (errors.length && !lessons.length && !services.length && !glossary.length && !cards.length) throw errors[0];
 
   const lessonLink = (item) => h('a', { class: 'link-row', href: `#/learn/${mainObjective(item)}` }, `Lesson ${mainObjective(item)}`);
-  const entry = (title, text, ...links) => h('li', {}, h('h3', {}, title), h('p', {}, text), h('div', { class: 'found-links' }, links));
+  const entry = (title, text, links, sources) => h('li', {}, h('h3', {}, title), h('p', {}, text), h('div', { class: 'found-links' }, links), sourceList(sources));
   const groups = [
     group('Lessons', find(lessons, wanted, lessonText), (lesson) => entry(
-      h('a', { href: `#/learn/${mainObjective(lesson)}` }, `${mainObjective(lesson)} ${lesson.title}`), inline(lesson.oneSentence), verifyBadge(lesson, flags))),
+      h('a', { href: `#/learn/${mainObjective(lesson)}` }, `${mainObjective(lesson)} ${lesson.title}`), inline(lesson.oneSentence), [verifyBadge(lesson, flags)])),
     group('Services', find(services, wanted, serviceText), (service) => entry(
       h('a', { href: `#/services/${service.id}` }, service.name), inline(service.purpose),
-      service.listStatus !== 'in-scope' && h('span', { class: 'badge' }, 'Legacy or unlisted'), verifyBadge(service, flags))),
+      [service.listStatus !== 'in-scope' && h('span', { class: 'badge' }, 'Legacy or unlisted'), verifyBadge(service, flags)])),
     group('Glossary', find(glossary, wanted, (item) => ({ title: item.term, text: item.meaning })), (item) => entry(
-      item.term, inline(item.meaning), item.objectiveIds.length > 0 && lessonLink(item), verifyBadge(item, flags))),
+      item.term, inline(item.meaning), [item.objectiveIds.length > 0 && lessonLink(item), verifyBadge(item, flags)], item.sourceUrls)),
     group('Cards', find(cards, wanted, (item) => ({ title: item.front, text: item.back })), (card) => entry(
-      inline(card.front), inline(card.back), lessonLink(card), verifyBadge(card, flags))),
+      inline(card.front), inline(card.back), [lessonLink(card), verifyBadge(card, flags)], card.sourceUrls)),
   ].filter(Boolean);
 
   root.append(

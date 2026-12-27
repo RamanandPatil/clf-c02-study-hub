@@ -36,6 +36,6 @@ export async function render(root, { page, params }) {
     h('div', { class: 'no-print' },
       h('div', { class: 'row' }, printButton('Print this page')),
       h('p', {}, 'It fits one A4 page. In the print window, keep the scale at 100%.'),
-      item.sourceUrls.length > 0 && sourceList(item.sourceUrls),
+      sourceList(item.sourceUrls),
       pager(page, sheets, item)));
 }

@@ -1,6 +1,7 @@
 // The readiness gate (docs/SPEC.md, "Readiness gate"). Pure functions.
 // Owner: EXAM-UI.
 
+import { MOCK_NUMBERS } from './data.js';
 import { domainOf } from './ids.js';
 import { countedAttempts, goalOf } from './review.js';
 
@@ -20,6 +21,16 @@ export function firstAttempts(mocks) {
     .filter((mock) => mock.total === MOCK_QUESTIONS);
 }
 
+const passes = (mock, domains) => mock.percent >= MOCK_PASS && domains.every((domain) => (mock.byDomain?.[domain]?.percent ?? 0) >= DOMAIN_PASS);
+
+/** Says it when the mocks that are left can no longer give 3 good ones in a row. Else ''. */
+function moreMocks(first, domains) {
+  const streak = [...first].reverse().findIndex((mock) => !passes(mock, domains));
+  const needed = MOCKS_NEEDED - (streak === -1 ? first.length : streak);
+  const left = Math.max(0, MOCK_NUMBERS.length - first.length);
+  return needed <= left ? '' : ` You need ${needed} more in a row, and ${left ? `only ${left} new ${left === 1 ? 'mock is' : 'mocks are'}` : 'no new mock is'} left. Type new-mock in your Claude project to get another one.`;
+}
+
 /** An unread exam change that is, or may be, live by the exam date. */
 export function blockingChanges(changes, readChanges, examDate) {
   return changes.filter((change) => change.kind === 'exam'
@@ -35,7 +46,8 @@ export function blockingChanges(changes, readChanges, examDate) {
  *   missing: every open point of the gate, for the Progress page. Objective IDs for 'coverage', change IDs for 'changes'.
  */
 export function checkReadiness({ progress, objectiveIds, changes }) {
-  const recent = firstAttempts(progress.mocks).slice(-MOCKS_NEEDED);
+  const first = firstAttempts(progress.mocks);
+  const recent = first.slice(-MOCKS_NEEDED);
   const good = recent.filter((mock) => mock.percent >= MOCK_PASS).length;
   const name = (mock) => mock.mockId.replace(/^mock-/, 'Mock exam ');
   const domains = [...new Set(objectiveIds.map(domainOf))];
@@ -53,7 +65,7 @@ export function checkReadiness({ progress, objectiveIds, changes }) {
   const gates = [
     {
       id: 'mocks', label: '3 new full mocks in a row at 90% or higher', passed: enough && good === MOCKS_NEEDED,
-      detail: enough ? `${good} of your last 3 first attempts reached 90%.` : `${recent.length} of 3 mocks taken.`,
+      detail: `${enough ? `${good} of your last 3 first attempts reached 90%.` : `${recent.length} of 3 mocks taken.`}${moreMocks(first, domains)}`,
       missing: recent.filter((mock) => mock.percent < MOCK_PASS).map((mock) => `${name(mock)}: ${mock.percent}%`),
     },
     {

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
   <title>CLF-C02 Study Hub</title>
   <meta name="description" content="Free, independent study site for the AWS Certified Cloud Practitioner (CLF-C02) exam.">
   <meta name="theme-color" content="#7a2e5d">
@@ -13,6 +13,18 @@
   <script src="js/core/theme-init.js"></script>
   <link rel="stylesheet" href="css/base.css">
   <script type="module" src="js/core/app.js"></script>
+  <link rel="modulepreload" href="js/core/data.js">
+  <link rel="modulepreload" href="js/core/dates.js">
+  <link rel="modulepreload" href="js/core/ids.js">
+  <link rel="modulepreload" href="js/core/keep.js">
+  <link rel="modulepreload" href="js/core/pages.js">
+  <link rel="modulepreload" href="js/core/review.js">
+  <link rel="modulepreload" href="js/core/router.js">
+  <link rel="modulepreload" href="js/core/scoring.js">
+  <link rel="modulepreload" href="js/core/sources.js">
+  <link rel="modulepreload" href="js/core/store.js">
+  <link rel="modulepreload" href="js/core/ui.js">
+  <link rel="modulepreload" href="js/pages/quiz.js">
 </head>
 <body>
   <a class="skip-link" href="#main" id="skip-link">Skip to content</a>
@@ -23,7 +35,7 @@
       <span class="visually-hidden">Menu</span>
     </button>
     <a class="brand" href="#/today">CLF-C02 <span>Study Hub</span></a>
-    <form class="searchbox" id="search-form" role="search">
+    <form class="searchbox" id="search-form" role="search" aria-label="Whole site">
       <label class="visually-hidden" for="search-input">Search lessons, services, glossary and cards</label>
       <input id="search-input" name="q" type="search" placeholder="Search" autocomplete="off" enterkeyhint="search">
       <button type="submit" class="icon-button">
@@ -43,10 +55,12 @@
       <div id="notices" aria-live="polite"></div>
       <main id="main" tabindex="-1">
         <noscript><p>This site needs JavaScript. Turn it on in your browser, then reload the page.</p></noscript>
+        <!-- The first page replaces this. It stays when the code cannot start, so nobody sees an empty page. -->
+        <p class="slow-start">Loading the site. If this does not go away, check your connection and reload the page. The site needs a current version of Chrome, Edge, Firefox or Safari.</p>
       </main>
       <footer class="footer">
         <p>Independent study project. Not affiliated with or endorsed by AWS.</p>
-        <p>All questions are original. Always check the <a href="https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html" rel="noopener">official exam guide</a>.</p>
+        <p>All questions are original. Always check the <a href="https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html" class="external" target="_blank" rel="noopener">official exam guide<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
       </footer>
     </div>
   </div>

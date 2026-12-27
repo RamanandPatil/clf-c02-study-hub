@@ -41,3 +41,4 @@
 .page-progress .gaps li { padding-bottom: .5rem; }
 .page-progress .sheet { margin-top: 1rem; }
 .page-progress .sheet .sheet-domain { margin-bottom: 0; }
+@media (forced-colors: active) { .page-progress .column:not(.hollow) { forced-color-adjust: none; background: Highlight; border-color: Highlight; } }

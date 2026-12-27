@@ -3,7 +3,7 @@ import { active, indexSyllabus, loadLessons, loadSyllabus } from '../core/data.j
 import { mainObjective } from '../core/ids.js';
 import { store } from '../core/store.js';
 import { emptyState, h, inline, pageHeader, verifyBadge } from '../core/ui.js';
-import { reviewFlags, save } from './quiz.js';
+import { reviewFlags, save, sourceList } from './quiz.js';
 
 const SAVE_DELAY = 600;
 
@@ -68,7 +68,7 @@ export async function render(root, { page, params }) {
         h('h2', {}, h('a', { href: `#/learn/${id}` }, `${id} ${lesson.title}`), ' ', verifyBadge(lesson, flags)),
         h('p', {}, inline(lesson.oneSentence)),
         h('ul', {}, lesson.rememberThis.map((text) => h('li', {}, inline(text)))),
-        h('p', {}, h('strong', {}, 'Memory hook: '), inline(lesson.memoryHook)));
+        h('p', {}, h('strong', {}, 'Memory hook: '), inline(lesson.memoryHook)), sourceList(lesson.sourceUrls));
     }),
     ...(missing.length ? [h('p', { class: 'state' }, `Not written yet: ${missing.map((objective) => `${objective.id} ${objective.title}`).join(', ')}.`)] : []),
     own.element,

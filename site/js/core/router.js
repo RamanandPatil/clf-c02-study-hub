@@ -47,6 +47,11 @@ function loadPageCss(id) {
   });
 }
 
+/** Loads the code of a page. A browser remembers a failed download, so only a reload can try again. */
+const loadPage = (id) => import(`../pages/${id}.js`).catch((error) => {
+  throw Object.assign(new Error(error.message), { needsReload: true, userMessage: 'This page did not download. Check your connection, then try again. Your saved progress is safe.' });
+});
+
 export function startRouter({ main, onChange = () => {} }) {
   let visit = 0;
   let cleanup = null;
@@ -67,7 +72,7 @@ export function startRouter({ main, onChange = () => {} }) {
 
     try {
       if (page) {
-        const [module] = await Promise.all([import(`../pages/${page.id}.js`), loadPageCss(page.id)]);
+        const [module] = await Promise.all([loadPage(page.id), loadPageCss(page.id)]);
         if (!isCurrent()) return;
         const result = await module.render(root, { page, params, query, navigate, isCurrent });
         if (!isCurrent()) {
@@ -89,7 +94,7 @@ export function startRouter({ main, onChange = () => {} }) {
         title: `${page.title} could not open`,
         message: error?.userMessage ?? 'Something went wrong while opening this page.',
         details: error?.message,
-        action: h('button', { type: 'button', class: 'button', onclick: () => show({ moveFocus: true }) }, 'Try again'),
+        action: h('button', { type: 'button', class: 'button', onclick: () => (error?.needsReload ? location.reload() : show({ moveFocus: true })) }, 'Try again'),
       }));
     }
 
@@ -103,5 +108,7 @@ export function startRouter({ main, onChange = () => {} }) {
   }
 
   window.addEventListener('hashchange', () => show({ moveFocus: true }));
-  return show({ moveFocus: false });
+  show({ moveFocus: false });
+  /** Draws the open page again, for example on a new day. */
+  return { refresh: () => show({ moveFocus: false }) };
 }

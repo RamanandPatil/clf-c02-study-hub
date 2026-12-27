@@ -4,7 +4,7 @@ import { mainObjective } from '../core/ids.js';
 import { completeLesson, mastery, pickQuestions } from '../core/review.js';
 import { store } from '../core/store.js';
 import { clear, emptyState, h, icon, inline, pageHeader, paragraphs, toast, verifyBadge } from '../core/ui.js';
-import { copyButton, loadForObjectives, newSession, playQuestions, resultView, reviewFlags, sourceList } from './quiz.js';
+import { copyButton, loadForObjectives, newSession, playQuestions, resultView, reviewFlags, sourceLinks } from './quiz.js';
 
 const STATES = { empty: 'Not started', part: 'Started', full: 'Mastered' };
 const CHECK_SIZE = 3;
@@ -200,10 +200,11 @@ async function renderLesson(root, { objective, index, syllabus, isCurrent }) {
     h('header', { class: 'page-header' }, h('h1', {}, lesson.title),
       h('p', { class: 'meta' }, `${lesson.minutes} minutes. `, state, '. ', verifyBadge(lesson, flags))),
     h('article', { class: 'lesson' }, ...lessonBody(lesson)),
+    lesson.sourceUrls.length > 0 && h('section', { class: 'read-more' }, h('h2', {}, 'Read more on AWS'),
+      h('p', {}, 'The official pages behind this lesson. If a page and this lesson differ, trust AWS.'), sourceLinks(lesson.sourceUrls)),
     h('div', { class: 'row' }, copyButton('Explain differently', () => explainPrompt(lesson)), copyButton('Go deeper', () => deeperPrompt(lesson))),
     checkSection(lesson, { flags, syllabus, next, isCurrent, onState: (text) => { state.textContent = text; } }),
     teachBack(lesson, objective.terms),
-    sourceList(lesson.sourceUrls),
     h('p', { class: 'meta' }, `Last checked: ${lesson.lastVerified}. Exam guide ${lesson.guideVersion}.`),
     nav);
 }

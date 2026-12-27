@@ -30,11 +30,11 @@ test('the issue is assigned, and still created when the assignee is refused', as
   assert.deepEqual(calls[1].body.labels, ['exam-update']);
 });
 
-test('open issues come with their comments, without pull requests', async () => {
+test('open issues come with the comments of the bot and the owner, without strangers and pull requests', async () => {
   const { hub } = api(({ path }) => (path.includes('/comments')
-    ? [200, [{ body: 'second' }]]
+    ? [200, [{ body: 'second', user: { type: 'Bot' } }, { body: 'third', user: { type: 'User' }, author_association: 'OWNER' }, { body: 'fake', user: { type: 'User' }, author_association: 'NONE' }]]
     : [200, [{ number: 1, title: 'A', body: 'first', html_url: 'u', comments: 1 }, { number: 2, pull_request: {} }]]));
-  assert.deepEqual(await hub.openIssues('exam-update'), [{ number: 1, url: 'u', title: 'A', texts: ['first', 'second'] }]);
+  assert.deepEqual(await hub.openIssues('exam-update'), [{ number: 1, url: 'u', title: 'A', texts: ['first', 'second', 'third'] }]);
 });
 
 test('a failed call throws, so nothing is saved', async () => {

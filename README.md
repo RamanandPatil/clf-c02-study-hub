@@ -70,6 +70,8 @@ node tests/site/flows.mjs        content updates, running mock, exam changes, of
 node tests/engine/browser.mjs    the first days of a learner
 node tests/exam/browser.mjs      a full mock exam
 node tests/extras/browser.mjs    reference pages, printing, offline use
+node tests/site/shell.mjs        source links, high contrast, a tab that stays open, a slow or failed start
+node tests/site/engines.mjs firefox    every address in Firefox. Or: safari, on a Mac. The Browsers workflow runs both
 ```
 
 ## How it is built
