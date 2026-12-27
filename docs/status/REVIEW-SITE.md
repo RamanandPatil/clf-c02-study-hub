@@ -39,7 +39,7 @@ References: every lesson has "Read more on AWS" before the check. Flashcards, gl
 ## Not tested
 
 - A real iPhone, and Windows high contrast on Windows.
-- A real alert issue on GitHub, and the first run on the schedule.
+- A real alert issue on GitHub, and a run started by the schedule (the first is due on Monday, 28 December 2026, 09:43 India time).
 
 ## Decisions
 
@@ -50,5 +50,5 @@ References: every lesson has "Read more on AWS" before the check. Flashcards, gl
 
 ## Ramanand decides (repository settings)
 
-- A rule for `main` that needs a green Validate check. GitHub Actions must be allowed to bypass it, or the monitor cannot save. See the README.
+- The rule `protect-main` of 27 December 2026. It works with the bypass list, but it also asks for an approval, a deployment and no updates, which nobody can give a normal pull request. The README names better settings.
 - Private vulnerability reporting: off today.

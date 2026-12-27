@@ -47,7 +47,11 @@ If the Deploy run fails at the "deploy" step, check step 2 first. Then open the 
 
 ### If you protect the main branch
 
-The exam monitor saves its results with a commit to `main`. A branch rule that requires pull requests can block that commit. Leave `main` without that rule, or let GitHub Actions bypass it.
+You can. The exam monitor never writes to `main`. It saves its results on the branch `monitor-results`, and Deploy adds them to the site. Do not protect or delete that branch.
+
+Some rules stop every normal merge, so leave them off: **Restrict updates**, **Require deployments to succeed** (the site deploys only after a merge), and **Require approvals** when you work alone (GitHub does not let you approve your own pull request). With them, only people and apps on the bypass list can merge. Good rules are: require a pull request, require the check `validate`, block force pushes, and restrict deletions.
+
+Before you update the site after an exam change, run `node scripts/monitor-results.mjs load`. It brings the new changelog entry, the flags and the map into your folder. Commit them together with your update. From then on, the files on `main` count for that change.
 
 ## Use it on your computer
 

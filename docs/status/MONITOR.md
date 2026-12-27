@@ -2,6 +2,16 @@
 
 Status: merged and live on 26 December 2026. First run on GitHub: 27 December 2026, started by hand. All 12 pages were read, the 12 snapshots were saved, no issue opened, and Deploy passed.
 
+## Change on 27 December 2026: results on their own branch
+
+The rule `protect-main` refused the commit of the monitor (tested with a run on GitHub: "Cannot update this protected ref"). An AWS change would have opened an issue, but the site would never have shown it.
+
+- The monitor now saves its files on the branch `monitor-results` and never writes to `main`. `scripts/monitor-results.mjs` loads and saves them.
+- Deploy adds them to the site before its tests. Only the status, the changelog, the flags, the map and the snapshots are taken, never code or lessons.
+- For a change that is not in the changelog on `main` yet, the results branch counts. As soon as `main` has the entry, the flags and the map on `main` count.
+- **check-updates starts with `node scripts/monitor-results.mjs load`.** Commit the loaded files together with the update. The text of each alert issue says this too.
+- The copy of these files on `main` is therefore older than the live site. Read the Updates page, or run `load`, to see the last run.
+
 ## Done
 
 - Schedule: `13 4 * * 1,3,5`, which is 09:43 India time on Monday, Wednesday and Friday. The copy still had the time of the AIF monitor.

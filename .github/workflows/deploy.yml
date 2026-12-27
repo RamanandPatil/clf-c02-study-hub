@@ -1,6 +1,6 @@
 # Publishes the site/ folder to GitHub Pages. If a check fails, nothing is
 # published and the old site stays live. The exam monitor also starts this
-# workflow, because its own commits do not trigger a push event.
+# workflow, because it saves its results on another branch.
 name: Deploy
 
 on:
@@ -26,10 +26,12 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
+      - name: Add the results of the exam monitor
+        run: node scripts/monitor-results.mjs load
       - run: npm test
       - run: npm run validate
-      - name: Set the cache version to the commit ID
-        run: sed -i "s/__BUILD_ID__/${GITHUB_SHA}/" site/sw.js
+      - name: Set the cache version to the commit and the run
+        run: sed -i "s/__BUILD_ID__/${GITHUB_SHA}-${GITHUB_RUN_ID}/" site/sw.js
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
