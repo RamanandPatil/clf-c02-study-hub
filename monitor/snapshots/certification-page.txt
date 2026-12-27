@@ -1,0 +1,9 @@
+AWS Certified Cloud Practitioner
+The AWS Certified Cloud Practitioner validates foundational, high-level understanding of AWS Cloud, services, and terminology. This is a good starting point on the AWS Certification journey for individuals with no prior IT or cloud experience switching to a cloud career or for line-of-business employees looking for foundational cloud literacy.
+The AWS Certified Cloud Practitioner exam in Italian and German will be retired after December 31, 2026.
+What certification(s) should I take next after AWS Certified Cloud Practitioner?
+How will the AWS Certified Cloud Practitioner help my career?
+Earning this certification validates high-level understanding of AWS Cloud, services, and terminology. This certification serves as an entry point to a cloud career for candidates from non-IT backgrounds switching to cloud. Job listings requiring AWS Certified Cloud Practitioner have increased 84% (Oct 2021 - Sept 2022) per Lightcast™ October 2022. This certification is also ideal for line-of-business employees (sales, product management, project management, etc.) who want to gain cloud literacy and communicate more effectively with technical teams and customers.
+Complete the new AWS Cloud Quest: Recertify Cloud Practitioner game-based learning. This guided, self-paced option is free during the beta period which concludes the end of July 2025. No exam prep or exam is needed for this game-based recertification option.
+Pass the latest version of the AWS Certified Cloud Practitioner exam
+Are there any savings on exams after earning the AWS Certified Cloud Practitioner?

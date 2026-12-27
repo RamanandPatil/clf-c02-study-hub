@@ -1,0 +1,67 @@
+# Out-of-Scope AWS Services
+The following list contains AWS services and features that are out of scope for the AWS Certified Cloud Practitioner (CLF-C02) exam. This list is non-exhaustive and is subject to change.
+## Analytics
+- Amazon AppFlow
+- AWS Clean Rooms
+- AWS Data Exchange
+- Amazon DataZone
+- Amazon Managed Streaming for Apache Kafka (Amazon MSK)
+## Application Integration
+- AWS AppFabric
+- Amazon Simple Workflow Service
+## Compute
+- AWS Copilot
+- AWS Wavelength
+## Cost Management
+- AWS Application Cost Profiler
+- Amazon DevPay
+## Customer Enablement
+- AWS Activate
+- AWS IQ
+- Amazon Managed Services (AMS)
+## Cloud Financial Management
+- AWS Billing Conductor
+## Database
+- Amazon Keyspaces (for Apache Cassandra)
+- Amazon MemoryDB for Redis OSS
+- AWS AppConfig
+## Developer Tools
+- AWS Application Composer
+- AWS CodeArtifact
+- AWS CodeDeploy
+- Amazon CodeGuru
+- AWS CloudShell
+- AWS Device Farm
+## Game Tech
+- Amazon GameLift
+## Internet of Things (IoT)
+- AWS IoT Device Defender
+- AWS IoT Greengrass
+## Machine Learning
+- Amazon Fraud Detector
+- Amazon Personalize
+## Management and Governance
+- AWS Chatbot
+- Amazon Data Lifecycle Manager
+- AWS Launch Wizard
+## Media Services
+- AWS Elemental Appliances and Software
+- AWS Elemental MediaConnect
+- AWS Elemental MediaConvert
+- AWS Elemental MediaLive
+- AWS Elemental MediaPackage
+- AWS Elemental MediaTailor
+- Amazon Interactive Video Service (Amazon IVS)
+## Migration and Transfer
+- AWS Migration Hub Refactor Spaces
+- AWS Transfer Family
+## Networking and Content Delivery
+- AWS Cloud Map
+- AWS Network Access Analyzer
+- AWS Ground Station
+- Amazon VPC Lattice
+## Security, Identity, and Compliance
+- Amazon Cloud Directory
+- AWS Network Firewall
+## Storage
+- Amazon FSx for Lustre

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "guideVersion": "1.3",
+  "guidePublished": "2026-10-29",
+  "lastRun": "2026-12-27T15:54:43.573Z",
+  "lastSuccess": "2026-12-27T15:54:43.573Z",
+  "sources": [
+    {
+      "id": "revisions",
+      "title": "Exam guide revisions",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-revisions.md",
+      "page": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-revisions.html",
+      "main": true,
+      "lastSuccess": "2026-12-27T15:54:43.573Z",
+      "failedRuns": 0
+    },
+    {
+      "id": "guide",
+      "title": "Exam guide main page",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.md",
+      "page": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html",
+      "main": true,
+      "lastSuccess": "2026-12-27T15:54:43.573Z",
+      "failedRuns": 0
+    },
+    {
+      "id": "domain1",
+      "title": "Domain 1 objectives",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain1.md",
+      "page": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain1.html",
+      "main": true,
+      "lastSuccess": "2026-12-27T15:54:43.573Z",
+      "failedRuns": 0
+    },
+    {
+      "id": "domain2",
+      "title": "Domain 2 objectives",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain2.md",
+      "page": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain2.html",
+      "main": true,
+      "lastSuccess": "2026-12-27T15:54:43.573Z",
+      "failedRuns": 0
+    },
+    {
+      "id": "domain3",
+      "title": "Domain 3 objectives",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.md",
+      "page": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.html",
+      "main": true,
+      "lastSuccess": "2026-12-27T15:54:43.573Z",
+      "failedRuns": 0
+    },
+    {
+      "id": "domain4",
+      "title": "Domain 4 objectives",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.md",
+      "page": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html",
+      "main": true,
+      "lastSuccess": "2026-12-27T15:54:43.573Z",
+      "failedRuns": 0
+    },
+    {
+      "id": "in-scope",
+      "title": "In-scope services",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-in-scope-services.md",
+      "page": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-in-scope-services.html",
+      "main": true,
+      "lastSuccess": "2026-12-27T15:54:43.573Z",
+      "failedRuns": 0
+    },
+    {
+      "id": "out-of-scope",
+      "title": "Out-of-scope services",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-out-of-scope-services.md",
+      "page": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-out-of-scope-services.html",
+      "main": true,
+      "lastSuccess": "2026-12-27T15:54:43.573Z",
+      "failedRuns": 0
+    },
+    {
+      "id": "concepts",
+      "title": "Technologies and concepts",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-technologies-concepts.md",
+      "page": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-technologies-concepts.html",
+      "main": true,
+      "lastSuccess": "2026-12-27T15:54:43.573Z",
+      "failedRuns": 0
+    },
+    {
+      "id": "certification-page",
+      "title": "Cloud Practitioner certification page",
+      "url": "https://aws.amazon.com/certification/certified-cloud-practitioner/",
+      "page": "https://aws.amazon.com/certification/certified-cloud-practitioner/",
+      "main": false,
+      "lastSuccess": "2026-12-27T15:54:43.573Z",
+      "failedRuns": 0
+    },
+    {
+      "id": "coming-soon",
+      "title": "Coming soon to AWS Certification",
+      "url": "https://aws.amazon.com/certification/coming-soon/",
+      "page": "https://aws.amazon.com/certification/coming-soon/",
+      "main": false,
+      "lastSuccess": "2026-12-27T15:54:43.573Z",
+      "failedRuns": 0
+    },
+    {
+      "id": "blog",
+      "title": "AWS Training and Certification blog",
+      "url": "https://aws.amazon.com/blogs/training-and-certification/feed/",
+      "page": "https://aws.amazon.com/blogs/training-and-certification/",
+      "main": false,
+      "lastSuccess": "2026-12-27T15:54:43.573Z",
+      "failedRuns": 0
+    }
+  ]
+}
