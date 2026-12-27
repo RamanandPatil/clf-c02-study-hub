@@ -16,7 +16,10 @@
         "https://aws.amazon.com/what-is/cloud-governance/",
         "https://aws.amazon.com/compliance/programs/",
         "https://aws.amazon.com/compliance/shared-responsibility-model/",
-        "https://aws.amazon.com/compliance/soc-faqs/"
+        "https://aws.amazon.com/compliance/soc-faqs/",
+        "https://docs.aws.amazon.com/audit-manager/latest/userguide/what-is.html",
+        "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -32,19 +35,19 @@
           },
           {
             "title": "Set your governance",
-            "text": "Decide on policies, such as which Regions people may use, and enforce them."
+            "text": "Decide on policies, such as which Regions people may use, and enforce them. AWS page: [What is Cloud Governance?](https://aws.amazon.com/what-is/cloud-governance/)"
           },
           {
             "title": "Get proof for the AWS part",
-            "text": "Open **AWS Artifact** in the console and download reports, such as SOC, PCI and ISO documents."
+            "text": "Open **AWS Artifact** in the console and download reports, such as SOC, PCI and ISO documents. AWS page: [Downloading reports in AWS Artifact](https://docs.aws.amazon.com/artifact/latest/ug/downloading-documents.html)"
           },
           {
             "title": "Accept agreements",
-            "text": "Artifact also shows legal agreements with AWS. You review them, accept them and track their status, for one account or for your whole organization."
+            "text": "Artifact also shows legal agreements with AWS. You review them, accept them and track their status, for one account or for your whole organization. AWS page: [Managing agreements in AWS Artifact](https://docs.aws.amazon.com/artifact/latest/ug/managing-agreements.html)"
           },
           {
             "title": "Prove your own part",
-            "text": "Show that your settings, access and data handling follow the rules. AWS cannot do this for you."
+            "text": "Show that your settings, access and data handling follow the rules. AWS cannot do this for you. AWS page: [Shared Responsibility Model](https://aws.amazon.com/compliance/shared-responsibility-model/)"
           }
         ],
         "diagram": {
@@ -93,25 +96,25 @@
         {
           "service": "AWS Artifact",
           "listStatus": "in-scope",
-          "what": "Compliance reports about AWS, and agreements with AWS.",
+          "what": "Compliance reports about AWS, and agreements with AWS. AWS page: [What is AWS Artifact?](https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html)",
           "chooseWhen": "Somebody asks for proof of the AWS controls, or you must accept an agreement."
         },
         {
           "service": "AWS Config",
           "listStatus": "in-scope",
-          "what": "Checks the configuration of your own resources against rules.",
+          "what": "Checks the configuration of your own resources against rules. AWS page: [What Is AWS Config?](https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html)",
           "chooseWhen": "You need proof that your resources follow your policy."
         },
         {
           "service": "AWS CloudTrail",
           "listStatus": "in-scope",
-          "what": "Records who did what in your account.",
+          "what": "Records who did what in your account. AWS page: [What Is AWS CloudTrail?](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html)",
           "chooseWhen": "You need proof of the actions in your account."
         },
         {
           "service": "AWS Audit Manager",
           "listStatus": "legacy-or-unlisted",
-          "what": "Collects evidence for audits of your own usage. It no longer accepts new customers.",
+          "what": "Collects evidence for audits of your own usage. It no longer accepts new customers. AWS page: [What is AWS Audit Manager?](https://docs.aws.amazon.com/audit-manager/latest/userguide/what-is.html)",
           "chooseWhen": "You already use it. It is not in the list of services for this exam."
         }
       ],
@@ -324,7 +327,8 @@
         "https://aws.amazon.com/compliance/fedramp/",
         "https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/whatis.html",
         "https://aws.amazon.com/compliance/data-privacy-faq/",
-        "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html"
+        "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
+        "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -340,15 +344,15 @@
           },
           {
             "title": "Ask about industry",
-            "text": "Payments, health and government each have their own standards."
+            "text": "Payments, health and government each have their own standards. AWS pages: [PCI DSS on AWS](https://aws.amazon.com/compliance/pci-faqs/), [HIPAA compliance on AWS](https://aws.amazon.com/compliance/hipaa-compliance/)"
           },
           {
             "title": "Find the program",
-            "text": "AWS lists its compliance programs on one page: certifications, laws and regulations, and frameworks."
+            "text": "AWS lists its compliance programs on one page: certifications, laws and regulations, and frameworks. AWS page: [AWS compliance programs](https://aws.amazon.com/compliance/programs/)"
           },
           {
             "title": "Select the Region",
-            "text": "You choose where your content is stored. AWS does not move or copy it to another Region without your agreement, except to provide a service that you started or to obey the law."
+            "text": "You choose where your content is stored. AWS does not move or copy it to another Region without your agreement, except to provide a service that you started or to obey the law. AWS page: [AWS data privacy FAQ](https://aws.amazon.com/compliance/data-privacy-faq/)"
           },
           {
             "title": "Do your part",
@@ -410,13 +414,13 @@
         {
           "service": "AWS Artifact",
           "listStatus": "in-scope",
-          "what": "Reports for many compliance programs, and agreements such as the BAA.",
+          "what": "Reports for many compliance programs, and agreements such as the BAA. AWS page: [What is AWS Artifact?](https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html)",
           "chooseWhen": "You need the documents for your industry or country."
         },
         {
           "service": "AWS GovCloud (US)",
           "listStatus": "legacy-or-unlisted",
-          "what": "Separate Regions for US government agencies and customers with strict US rules. It is a part of the infrastructure, not a service in the exam list.",
+          "what": "Separate Regions for US government agencies and customers with strict US rules. It is a part of the infrastructure, not a service in the exam list. AWS page: [What Is AWS GovCloud (US)?](https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/whatis.html)",
           "chooseWhen": "A US workload needs FedRAMP High or similar rules."
         }
       ],
@@ -634,7 +638,9 @@
         "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-standard-summary.html",
         "https://aws.amazon.com/shield/pricing/",
         "https://aws.amazon.com/compliance/shared-responsibility-model/",
-        "https://docs.aws.amazon.com/wellarchitected/latest/framework/security.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/security.html",
+        "https://aws.amazon.com/guardduty/pricing/",
+        "https://aws.amazon.com/inspector/pricing/"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -646,19 +652,19 @@
         "steps": [
           {
             "title": "Before an attack: Amazon Inspector",
-            "text": "It scans EC2 instances, container images and Lambda functions for known software vulnerabilities and unintended network exposure."
+            "text": "It scans EC2 instances, container images and Lambda functions for known software vulnerabilities and unintended network exposure. AWS page: [What is Amazon Inspector?](https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html)"
           },
           {
             "title": "During an attack: Amazon GuardDuty",
-            "text": "It continuously analyzes logs and other data in your account and reports suspicious behavior, such as the use of stolen credentials."
+            "text": "It continuously analyzes logs and other data in your account and reports suspicious behavior, such as the use of stolen credentials. AWS page: [What is Amazon GuardDuty?](https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html)"
           },
           {
             "title": "Against a flood: AWS Shield",
-            "text": "It protects against DDoS attacks. **Shield Standard** is automatic and has no extra charge. **Shield Advanced** is a paid subscription with more protection."
+            "text": "It protects against DDoS attacks. **Shield Standard** is automatic and has no extra charge. **Shield Advanced** is a paid subscription with more protection. AWS page: [How AWS Shield and Shield Advanced work](https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html)"
           },
           {
             "title": "The overview: AWS Security Hub",
-            "text": "It collects the findings of the other services in one place, across accounts and Regions."
+            "text": "It collects the findings of the other services in one place, across accounts and Regions. AWS page: [Introduction to AWS Security Hub](https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub-v2.html)"
           },
           {
             "title": "React",
@@ -717,32 +723,32 @@
         {
           "service": "Amazon Inspector",
           "listStatus": "in-scope",
-          "what": "Scans for vulnerabilities and unintended network exposure.",
+          "what": "Scans for vulnerabilities and unintended network exposure. AWS page: [What is Amazon Inspector?](https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html)",
           "chooseWhen": "You ask: \"Do our systems have known flaws?\""
         },
         {
           "service": "Amazon GuardDuty",
           "listStatus": "in-scope",
-          "what": "Detects threats from logs and activity.",
+          "what": "Detects threats from logs and activity. AWS page: [What is Amazon GuardDuty?](https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html)",
           "chooseWhen": "You ask: \"Is somebody attacking us or misusing an account?\""
         },
         {
           "service": "AWS Shield",
           "listStatus": "in-scope",
-          "what": "Protects against DDoS attacks.",
+          "what": "Protects against DDoS attacks. AWS page: [How AWS Shield and Shield Advanced work](https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html)",
           "chooseWhen": "You ask: \"What happens when a flood of traffic hits our site?\""
         },
         {
           "service": "AWS Security Hub",
           "listStatus": "in-scope",
-          "what": "One view of the findings from many services and accounts.",
+          "what": "One view of the findings from many services and accounts. AWS page: [Introduction to AWS Security Hub](https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub-v2.html)",
           "chooseWhen": "You ask: \"Can we see all security problems in one place?\""
         }
       ],
       "tradeoffs": [
         {
           "aspect": "cost",
-          "text": "Shield Standard has no extra charge. The detection and scanning services cost money by usage, and Shield Advanced needs a subscription for one year."
+          "text": "Shield Standard has no extra charge. The detection and scanning services cost money by usage, and Shield Advanced needs a subscription for one year. AWS pages: [AWS Shield pricing](https://aws.amazon.com/shield/pricing/), [Amazon GuardDuty pricing](https://aws.amazon.com/guardduty/pricing/), [Amazon Inspector pricing](https://aws.amazon.com/inspector/pricing/)"
         },
         {
           "aspect": "risk",
@@ -953,7 +959,11 @@
         "https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.html",
         "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html",
         "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption.html",
-        "https://docs.aws.amazon.com/wellarchitected/latest/framework/security.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/security.html",
+        "https://aws.amazon.com/kms/pricing/",
+        "https://aws.amazon.com/certificate-manager/pricing/",
+        "https://aws.amazon.com/cloudhsm/pricing/",
+        "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -965,7 +975,7 @@
         "steps": [
           {
             "title": "Is the data stored?",
-            "text": "This is **at rest**: files in Amazon S3, disks in Amazon EBS, databases. You encrypt it with a key."
+            "text": "This is **at rest**: files in Amazon S3, disks in Amazon EBS, databases. You encrypt it with a key. AWS page: [Amazon EBS encryption](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption.html)"
           },
           {
             "title": "Is the data moving?",
@@ -973,15 +983,15 @@
           },
           {
             "title": "Select who manages the keys",
-            "text": "**AWS KMS** creates and protects keys in a managed service. **AWS CloudHSM** gives you your own hardware security modules, and you manage the keys and their users."
+            "text": "**AWS KMS** creates and protects keys in a managed service. **AWS CloudHSM** gives you your own hardware security modules, and you manage the keys and their users. AWS pages: [AWS Key Management Service](https://docs.aws.amazon.com/kms/latest/developerguide/overview.html), [What is AWS CloudHSM?](https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html)"
           },
           {
             "title": "Get a certificate",
-            "text": "**AWS Certificate Manager (ACM)** creates, stores and renews TLS certificates for services such as load balancers and Amazon CloudFront."
+            "text": "**AWS Certificate Manager (ACM)** creates, stores and renews TLS certificates for services such as load balancers and Amazon CloudFront. AWS page: [ACM: integrated services](https://docs.aws.amazon.com/acm/latest/userguide/acm-services.html)"
           },
           {
             "title": "Know the defaults",
-            "text": "Amazon S3 encrypts all new objects at rest automatically. For other services, check the setting."
+            "text": "Amazon S3 encrypts all new objects at rest automatically. For other services, check the setting. AWS page: [Protecting data with encryption (Amazon S3)](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html)"
           }
         ],
         "diagram": {
@@ -1039,32 +1049,32 @@
         {
           "service": "AWS Key Management Service (AWS KMS)",
           "listStatus": "in-scope",
-          "what": "Managed encryption keys that work with many AWS services.",
+          "what": "Managed encryption keys that work with many AWS services. AWS page: [AWS Key Management Service](https://docs.aws.amazon.com/kms/latest/developerguide/overview.html)",
           "chooseWhen": "You want encryption at rest with little effort and central control."
         },
         {
           "service": "AWS CloudHSM",
           "listStatus": "in-scope",
-          "what": "Your own single-tenant hardware security modules.",
+          "what": "Your own single-tenant hardware security modules. AWS page: [What is AWS CloudHSM?](https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html)",
           "chooseWhen": "A rule says that only you may control the hardware for the keys."
         },
         {
           "service": "AWS Certificate Manager (ACM)",
           "listStatus": "in-scope",
-          "what": "TLS certificates with managed renewal.",
+          "what": "TLS certificates with managed renewal. AWS page: [What is AWS Certificate Manager?](https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html)",
           "chooseWhen": "You need HTTPS for a website or an API."
         },
         {
           "service": "AWS Secrets Manager",
           "listStatus": "in-scope",
-          "what": "Stores passwords and other secrets. It is not a place for encryption keys.",
+          "what": "Stores passwords and other secrets. It is not a place for encryption keys. AWS page: [What is AWS Secrets Manager?](https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html)",
           "chooseWhen": "An application needs a database password. Objective 2.3.4 covers it."
         }
       ],
       "tradeoffs": [
         {
           "aspect": "cost",
-          "text": "Public certificates from ACM have no additional charge. KMS is paid by keys and requests. CloudHSM means paying for your own modules."
+          "text": "Public certificates from ACM have no additional charge. KMS is paid by keys and requests. CloudHSM means paying for your own modules. AWS pages: [AWS KMS pricing](https://aws.amazon.com/kms/pricing/), [AWS Certificate Manager Pricing](https://aws.amazon.com/certificate-manager/pricing/), [AWS CloudHSM pricing](https://aws.amazon.com/cloudhsm/pricing/)"
         },
         {
           "aspect": "risk",
@@ -1273,7 +1283,9 @@
         "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html",
         "https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html",
         "https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html",
-        "https://docs.aws.amazon.com/ram/latest/userguide/what-is.html"
+        "https://docs.aws.amazon.com/ram/latest/userguide/what-is.html",
+        "https://aws.amazon.com/cloudtrail/pricing/",
+        "https://aws.amazon.com/config/pricing/"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -1285,23 +1297,23 @@
         "steps": [
           {
             "title": "Monitor: Amazon CloudWatch",
-            "text": "It collects metrics and logs, shows dashboards and sends an alarm when a value crosses a limit."
+            "text": "It collects metrics and logs, shows dashboards and sends an alarm when a value crosses a limit. AWS page: [What is Amazon CloudWatch?](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html)"
           },
           {
             "title": "Audit actions: AWS CloudTrail",
-            "text": "It records the actions of users, roles and AWS services: who, what, when and from where."
+            "text": "It records the actions of users, roles and AWS services: who, what, when and from where. AWS page: [What Is AWS CloudTrail?](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html)"
           },
           {
             "title": "Audit configuration: AWS Config",
-            "text": "It records how resources are configured over time, and marks the ones that break your rules."
+            "text": "It records how resources are configured over time, and marks the ones that break your rules. AWS page: [Evaluating Resources with AWS Config Rules](https://docs.aws.amazon.com/config/latest/developerguide/evaluate-config.html)"
           },
           {
             "title": "Report access",
-            "text": "The **IAM credential report** lists all IAM users and the state of their passwords, access keys and MFA. IAM Access Analyzer shows resources that are shared with others."
+            "text": "The **IAM credential report** lists all IAM users and the state of their passwords, access keys and MFA. IAM Access Analyzer shows resources that are shared with others. AWS pages: [Generate credential reports for your AWS account](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html), [Using AWS Identity and Access Management Access Analyzer](https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html)"
           },
           {
             "title": "Govern many accounts",
-            "text": "**AWS Control Tower** sets up accounts by best practices, with controls (guardrails). **AWS RAM** lets accounts use one shared resource."
+            "text": "**AWS Control Tower** sets up accounts by best practices, with controls (guardrails). **AWS RAM** lets accounts use one shared resource. AWS pages: [What Is AWS Control Tower?](https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html), [What is AWS Resource Access Manager?](https://docs.aws.amazon.com/ram/latest/userguide/what-is.html)"
           }
         ],
         "diagram": {
@@ -1361,38 +1373,38 @@
         {
           "service": "Amazon CloudWatch",
           "listStatus": "in-scope",
-          "what": "Metrics, logs, dashboards and alarms.",
+          "what": "Metrics, logs, dashboards and alarms. AWS page: [What is Amazon CloudWatch?](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html)",
           "chooseWhen": "You need to know about performance and health."
         },
         {
           "service": "AWS CloudTrail",
           "listStatus": "in-scope",
-          "what": "Record of the actions in your account.",
+          "what": "Record of the actions in your account. AWS page: [What Is AWS CloudTrail?](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html)",
           "chooseWhen": "You need to know who did something, and when."
         },
         {
           "service": "AWS Config",
           "listStatus": "in-scope",
-          "what": "Configuration history and rules.",
+          "what": "Configuration history and rules. AWS page: [What Is AWS Config?](https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html)",
           "chooseWhen": "You need to know how a resource is set up and if it follows the rules."
         },
         {
           "service": "AWS Control Tower",
           "listStatus": "in-scope",
-          "what": "Setup and governance of many accounts.",
+          "what": "Setup and governance of many accounts. AWS page: [What Is AWS Control Tower?](https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html)",
           "chooseWhen": "You start or manage many accounts and want the same rules everywhere."
         },
         {
           "service": "AWS Resource Access Manager (AWS RAM)",
           "listStatus": "in-scope",
-          "what": "Sharing of resources between accounts.",
+          "what": "Sharing of resources between accounts. AWS page: [What is AWS Resource Access Manager?](https://docs.aws.amazon.com/ram/latest/userguide/what-is.html)",
           "chooseWhen": "Several accounts need the same resource, and you do not want copies."
         }
       ],
       "tradeoffs": [
         {
           "aspect": "cost",
-          "text": "The CloudTrail event history has no charge. Longer storage, Config recordings and many custom metrics cost money."
+          "text": "The CloudTrail event history has no charge. Longer storage, Config recordings and many custom metrics cost money. AWS pages: [AWS CloudTrail pricing](https://aws.amazon.com/cloudtrail/pricing/), [AWS Config Pricing](https://aws.amazon.com/config/pricing/)"
         },
         {
           "aspect": "risk",
@@ -1603,7 +1615,9 @@
         "https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html",
         "https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerLogs.html",
         "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-access-logs.html",
-        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-query-logs.html"
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-query-logs.html",
+        "https://docs.aws.amazon.com/security-lake/latest/userguide/what-is-security-lake.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -1615,23 +1629,23 @@
         "steps": [
           {
             "title": "Account activity: AWS CloudTrail",
-            "text": "The **event history** shows the management events of the last 90 days in a Region. It is on by default and has no charge."
+            "text": "The **event history** shows the management events of the last 90 days in a Region. It is on by default and has no charge. AWS page: [Working with CloudTrail event history](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html)"
           },
           {
             "title": "Keep it longer: a trail",
-            "text": "A **trail** delivers the events to an Amazon S3 bucket, so you can keep them for years."
+            "text": "A **trail** delivers the events to an Amazon S3 bucket, so you can keep them for years. AWS page: [What Is AWS CloudTrail?](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html)"
           },
           {
             "title": "Network traffic: VPC Flow Logs",
-            "text": "They record information about the IP traffic of network interfaces. You must turn them on. They can go to Amazon S3, CloudWatch Logs or Amazon Data Firehose."
+            "text": "They record information about the IP traffic of network interfaces. You must turn them on. They can go to Amazon S3, CloudWatch Logs or Amazon Data Firehose. AWS page: [Logging IP traffic using VPC Flow Logs](https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html)"
           },
           {
             "title": "Requests: access logs",
-            "text": "Amazon S3 and Elastic Load Balancing can write a record for each request. Both are off by default. The classic place is an S3 bucket. CloudWatch Logs is a newer choice."
+            "text": "Amazon S3 and Elastic Load Balancing can write a record for each request. Both are off by default. The classic place is an S3 bucket. CloudWatch Logs is a newer choice. AWS pages: [Amazon S3 server access logging](https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerLogs.html), [Access logs for your Application Load Balancer](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-access-logs.html)"
           },
           {
             "title": "Applications and systems: CloudWatch Logs",
-            "text": "It collects log files from EC2 instances and many AWS services, so you can search them and create alarms."
+            "text": "It collects log files from EC2 instances and many AWS services, so you can search them and create alarms. AWS page: [What is Amazon CloudWatch Logs?](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html)"
           }
         ],
         "diagram": {
@@ -1687,31 +1701,31 @@
         {
           "service": "AWS CloudTrail",
           "listStatus": "in-scope",
-          "what": "Records account activity.",
+          "what": "Records account activity. AWS page: [What Is AWS CloudTrail?](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html)",
           "chooseWhen": "You want to know who did what."
         },
         {
           "service": "Amazon CloudWatch",
           "listStatus": "in-scope",
-          "what": "Its Logs feature stores, searches and monitors log files.",
+          "what": "Its Logs feature stores, searches and monitors log files. AWS page: [What is Amazon CloudWatch Logs?](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html)",
           "chooseWhen": "You want to search logs or get an alarm from a log line."
         },
         {
           "service": "Amazon S3",
           "listStatus": "in-scope",
-          "what": "Stores log files for a long time.",
+          "what": "Stores log files for a long time. AWS page: [What is Amazon S3?](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html)",
           "chooseWhen": "You must keep logs for years."
         },
         {
           "service": "Amazon VPC",
           "listStatus": "in-scope",
-          "what": "Its Flow Logs feature records IP traffic information.",
+          "what": "Its Flow Logs feature records IP traffic information. AWS page: [Logging IP traffic using VPC Flow Logs](https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html)",
           "chooseWhen": "You want to know which addresses talked to an instance."
         },
         {
           "service": "Amazon Security Lake",
           "listStatus": "legacy-or-unlisted",
-          "what": "Collects security logs from many sources in one data lake.",
+          "what": "Collects security logs from many sources in one data lake. AWS page: [What is Amazon Security Lake?](https://docs.aws.amazon.com/security-lake/latest/userguide/what-is-security-lake.html)",
           "chooseWhen": "It is not in the list of services for this exam. Knowing the name is enough."
         }
       ],
@@ -1925,7 +1939,9 @@
         "https://aws.amazon.com/compliance/programs/",
         "https://aws.amazon.com/compliance/shared-responsibility-model/",
         "https://docs.aws.amazon.com/lambda/latest/dg/security-compliance.html",
-        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html"
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html",
+        "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html",
+        "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -1941,7 +1957,7 @@
           },
           {
             "title": "Open the list",
-            "text": "The AWS page **Services in Scope by Compliance Program** shows which services belong to each program. HIPAA has its own list of **eligible services**."
+            "text": "The AWS page **Services in Scope by Compliance Program** shows which services belong to each program. HIPAA has its own list of **eligible services**. AWS pages: [AWS Services in Scope by Compliance Program](https://aws.amazon.com/compliance/services-in-scope/), [HIPAA Eligible Services Reference](https://aws.amazon.com/compliance/hipaa-eligible-services-reference/)"
           },
           {
             "title": "Compare it with your design",
@@ -1953,7 +1969,7 @@
           },
           {
             "title": "Configure your part",
-            "text": "An in-scope service with wrong settings is still a problem. The shared responsibility model applies to each service."
+            "text": "An in-scope service with wrong settings is still a problem. The shared responsibility model applies to each service. AWS page: [Compliance validation for AWS Lambda](https://docs.aws.amazon.com/lambda/latest/dg/security-compliance.html)"
           }
         ],
         "diagram": {
@@ -1994,19 +2010,19 @@
         {
           "service": "AWS Artifact",
           "listStatus": "in-scope",
-          "what": "The reports for each compliance program.",
+          "what": "The reports for each compliance program. AWS page: [What is AWS Artifact?](https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html)",
           "chooseWhen": "You need the document that shows what an auditor checked."
         },
         {
           "service": "Amazon EC2",
           "listStatus": "in-scope",
-          "what": "You must prove more yourself, such as patching of the guest operating system.",
+          "what": "You must prove more yourself, such as patching of the guest operating system. AWS page: [Security in Amazon EC2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html)",
           "chooseWhen": "You need full control and accept more compliance work."
         },
         {
           "service": "Amazon DynamoDB",
           "listStatus": "in-scope",
-          "what": "AWS runs the servers and the software, so your part is data, access and settings.",
+          "what": "AWS runs the servers and the software, so your part is data, access and settings. AWS page: [What is Amazon DynamoDB?](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html)",
           "chooseWhen": "You want less to prove on your side."
         }
       ],

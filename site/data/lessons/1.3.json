@@ -26,7 +26,7 @@
         "steps": [
           {
             "title": "Envision",
-            "text": "Find out how the cloud can help the business, and choose the best opportunities."
+            "text": "Find out how the cloud can help the business, and choose the best opportunities. AWS page: [AWS CAF: your cloud transformation journey](https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/your-cloud-transformation-journey.html)"
           },
           {
             "title": "Align",
@@ -42,7 +42,7 @@
           },
           {
             "title": "Use the perspectives all the time",
-            "text": "Each **perspective** is a group of capabilities that the same kind of people own: Business, People, Governance, Platform, Security, Operations."
+            "text": "Each **perspective** is a group of capabilities that the same kind of people own: Business, People, Governance, Platform, Security, Operations. AWS page: [AWS CAF: foundational capabilities](https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/foundational-capabilities.html)"
           }
         ],
         "diagram": {
@@ -318,7 +318,9 @@
         "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html",
         "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html",
         "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html",
-        "https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html"
+        "https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html",
+        "https://docs.aws.amazon.com/mgn/latest/ug/what-is-mgn.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -330,7 +332,7 @@
         "steps": [
           {
             "title": "Do not move it",
-            "text": "**Retire:** switch it off, because nobody needs it. **Retain:** keep it where it is, for now."
+            "text": "**Retire:** switch it off, because nobody needs it. **Retain:** keep it where it is, for now. AWS page: [About the migration strategies](https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html)"
           },
           {
             "title": "Move it without changes",
@@ -350,7 +352,7 @@
           },
           {
             "title": "Move the data",
-            "text": "A database can be copied with **replication**. The old one stays in use while changes flow to the new one. Then you switch."
+            "text": "A database can be copied with **replication**. The old one stays in use while changes flow to the new one. Then you switch. AWS page: [Creating tasks for ongoing replication using AWS DMS](https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html)"
           }
         ],
         "diagram": {
@@ -413,25 +415,25 @@
         {
           "service": "AWS Application Migration Service",
           "listStatus": "in-scope",
-          "what": "Rehosts servers to AWS. AWS now calls it **AWS Transform MGN**. The exam guide uses the older name.",
+          "what": "Rehosts servers to AWS. AWS now calls it **AWS Transform MGN**. The exam guide uses the older name. AWS page: [What Is AWS Transform MGN?](https://docs.aws.amazon.com/mgn/latest/ug/what-is-mgn.html)",
           "chooseWhen": "You want to lift and shift servers with little downtime."
         },
         {
           "service": "AWS Database Migration Service (AWS DMS)",
           "listStatus": "in-scope",
-          "what": "Migrates databases, once or with ongoing replication.",
+          "what": "Migrates databases, once or with ongoing replication. AWS page: [What is AWS Database Migration Service?](https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html)",
           "chooseWhen": "The database must stay in use during the migration."
         },
         {
           "service": "AWS Schema Conversion Tool (AWS SCT)",
           "listStatus": "in-scope",
-          "what": "Converts a database schema from one engine to another.",
+          "what": "Converts a database schema from one engine to another. AWS page: [What is the AWS Schema Conversion Tool?](https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html)",
           "chooseWhen": "The source and the target use different database engines."
         },
         {
           "service": "Amazon RDS",
           "listStatus": "in-scope",
-          "what": "Managed relational databases.",
+          "what": "Managed relational databases. AWS page: [What is Amazon Relational Database Service (Amazon RDS)?](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html)",
           "chooseWhen": "You replatform a database that you ran yourself."
         }
       ],
@@ -666,23 +668,23 @@
         "steps": [
           {
             "title": "Is it worth it? Migration Evaluator",
-            "text": "It looks at your current servers and creates a **business case** with expected costs on AWS. AWS offers it at no charge."
+            "text": "It looks at your current servers and creates a **business case** with expected costs on AWS. AWS offers it at no charge. AWS page: [AWS Migration Evaluator](https://aws.amazon.com/migration-evaluator/)"
           },
           {
             "title": "What do we have? Application Discovery Service",
-            "text": "It collects configuration, usage and connections of your own servers."
+            "text": "It collects configuration, usage and connections of your own servers. AWS page: [What is AWS Application Discovery Service?](https://docs.aws.amazon.com/application-discovery/latest/userguide/what-is-appdiscovery.html)"
           },
           {
             "title": "Where are we? Migration Hub",
-            "text": "It shows the status of all migrations in **one place**."
+            "text": "It shows the status of all migrations in **one place**. AWS page: [What Is AWS Migration Hub?](https://docs.aws.amazon.com/migrationhub/latest/ug/whatishub.html)"
           },
           {
             "title": "Move the servers: Application Migration Service",
-            "text": "It copies servers to AWS block by block and starts them there. It is the lift-and-shift tool. AWS now calls it **AWS Transform MGN**."
+            "text": "It copies servers to AWS block by block and starts them there. It is the lift-and-shift tool. AWS now calls it **AWS Transform MGN**. AWS page: [What Is AWS Transform MGN?](https://docs.aws.amazon.com/mgn/latest/ug/what-is-mgn.html)"
           },
           {
             "title": "What is new? AWS Transform",
-            "text": "A service with AI agents for discovery, planning and migration. AWS recommends it instead of Migration Hub and Application Discovery Service."
+            "text": "A service with AI agents for discovery, planning and migration. AWS recommends it instead of Migration Hub and Application Discovery Service. AWS page: [What is AWS Transform?](https://docs.aws.amazon.com/transform/latest/userguide/what-is-service.html)"
           }
         ],
         "diagram": {
@@ -728,31 +730,31 @@
         {
           "service": "Migration Evaluator",
           "listStatus": "in-scope",
-          "what": "Creates a business case with projected AWS costs.",
+          "what": "Creates a business case with projected AWS costs. AWS page: [AWS Migration Evaluator](https://aws.amazon.com/migration-evaluator/)",
           "chooseWhen": "You need numbers before the decision to migrate."
         },
         {
           "service": "AWS Application Discovery Service",
           "listStatus": "in-scope",
-          "what": "Collects server inventory, usage and network connections. **Closed to new customers.**",
+          "what": "Collects server inventory, usage and network connections. **Closed to new customers.** AWS page: [What is AWS Application Discovery Service?](https://docs.aws.amazon.com/application-discovery/latest/userguide/what-is-appdiscovery.html)",
           "chooseWhen": "Exam: you must find out what runs in the data center, and what depends on what."
         },
         {
           "service": "AWS Migration Hub",
           "listStatus": "in-scope",
-          "what": "Tracks migrations across tools. **Closed to new customers.**",
+          "what": "Tracks migrations across tools. **Closed to new customers.** AWS page: [What Is AWS Migration Hub?](https://docs.aws.amazon.com/migrationhub/latest/ug/whatishub.html)",
           "chooseWhen": "Exam: you want one place for the status of many migrations."
         },
         {
           "service": "AWS Application Migration Service",
           "listStatus": "in-scope",
-          "what": "Rehosts servers. New name: **AWS Transform MGN**.",
+          "what": "Rehosts servers. New name: **AWS Transform MGN**. AWS page: [What Is AWS Transform MGN?](https://docs.aws.amazon.com/mgn/latest/ug/what-is-mgn.html)",
           "chooseWhen": "You want to lift and shift physical, virtual or cloud servers."
         },
         {
           "service": "AWS Transform",
           "listStatus": "legacy-or-unlisted",
-          "what": "Discovery, planning and migration with AI agents.",
+          "what": "Discovery, planning and migration with AI agents. AWS page: [What is AWS Transform?](https://docs.aws.amazon.com/transform/latest/userguide/what-is-service.html)",
           "chooseWhen": "Real life: you start a new migration project today."
         }
       ],

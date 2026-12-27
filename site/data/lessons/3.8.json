@@ -21,7 +21,11 @@
         "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-saas.html",
         "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html",
         "https://docs.aws.amazon.com/step-functions/latest/dg/use-cases.html",
-        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html"
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html",
+        "https://aws.amazon.com/sqs/pricing/",
+        "https://aws.amazon.com/sns/pricing/",
+        "https://aws.amazon.com/eventbridge/pricing/",
+        "https://aws.amazon.com/step-functions/pricing/"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -37,23 +41,23 @@
           },
           {
             "title": "One worker should do the job later: SQS",
-            "text": "The message waits in a **queue**. The worker takes it, does the work and deletes it."
+            "text": "The message waits in a **queue**. The worker takes it, does the work and deletes it. AWS page: [What is Amazon Simple Queue Service?](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html)"
           },
           {
             "title": "Many receivers should know now: SNS",
-            "text": "You publish to a **topic**. SNS pushes the message to every subscriber: email, SMS, app, queue or function."
+            "text": "You publish to a **topic**. SNS pushes the message to every subscriber: email, SMS, app, queue or function. AWS page: [What is Amazon SNS?](https://docs.aws.amazon.com/sns/latest/dg/welcome.html)"
           },
           {
             "title": "The right target depends on the event: EventBridge",
-            "text": "A rule looks at each event and sends it on. Events come from AWS services, your applications or partner software."
+            "text": "A rule looks at each event and sends it on. Events come from AWS services, your applications or partner software. AWS page: [What Is Amazon EventBridge?](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html)"
           },
           {
             "title": "Several steps must run in order: Step Functions",
-            "text": "A **workflow** calls one service after another, tries again after errors, and shows where it is."
+            "text": "A **workflow** calls one service after another, tries again after errors, and shows where it is. AWS page: [What is Step Functions?](https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html)"
           },
           {
             "title": "Combine them",
-            "text": "Common pattern: SNS sends one message to several SQS queues. This is called **fanout**."
+            "text": "Common pattern: SNS sends one message to several SQS queues. This is called **fanout**. AWS page: [Amazon SQS, Amazon SNS, or Amazon EventBridge?](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/sns-or-sqs-or-eventbridge.html)"
           }
         ],
         "diagram": {
@@ -121,38 +125,38 @@
         {
           "service": "Amazon SQS",
           "listStatus": "in-scope",
-          "what": "Message queue. Receivers pull.",
+          "what": "Message queue. Receivers pull. AWS page: [What is Amazon Simple Queue Service?](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html)",
           "chooseWhen": "Work may wait, and no message should be lost."
         },
         {
           "service": "Amazon SNS",
           "listStatus": "in-scope",
-          "what": "Publish/subscribe notifications. Push.",
+          "what": "Publish/subscribe notifications. Push. AWS page: [What is Amazon SNS?](https://docs.aws.amazon.com/sns/latest/dg/welcome.html)",
           "chooseWhen": "Many receivers or people must be told now."
         },
         {
           "service": "Amazon EventBridge",
           "listStatus": "in-scope",
-          "what": "Event routing by rules, and schedules.",
+          "what": "Event routing by rules, and schedules. AWS page: [What Is Amazon EventBridge?](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html)",
           "chooseWhen": "Reactions depend on the kind of event, or events come from AWS services and partner software."
         },
         {
           "service": "AWS Step Functions",
           "listStatus": "in-scope",
-          "what": "Workflow with steps.",
+          "what": "Workflow with steps. AWS page: [What is Step Functions?](https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html)",
           "chooseWhen": "Several services must work in a fixed order with error handling."
         },
         {
           "service": "Amazon CloudWatch",
           "listStatus": "in-scope",
-          "what": "Watches metrics. An alarm can send a message to an SNS topic.",
+          "what": "Watches metrics. An alarm can send a message to an SNS topic. AWS page: [Using Amazon CloudWatch alarms](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html)",
           "chooseWhen": "A person should be told when a value is too high."
         }
       ],
       "tradeoffs": [
         {
           "aspect": "cost",
-          "text": "SQS and SNS charge for requests and deliveries, EventBridge for events, and Step Functions for the steps or the run time. Without messages, the cost is close to zero."
+          "text": "SQS and SNS charge for requests and deliveries, EventBridge for events, and Step Functions for the steps or the run time. Without messages, the cost is close to zero. AWS pages: [Amazon SQS Pricing](https://aws.amazon.com/sqs/pricing/), [Amazon SNS pricing](https://aws.amazon.com/sns/pricing/), [Amazon EventBridge pricing](https://aws.amazon.com/eventbridge/pricing/), [AWS Step Functions Pricing](https://aws.amazon.com/step-functions/pricing/)"
         },
         {
           "aspect": "speed",
@@ -384,7 +388,7 @@
           },
           {
             "title": "Customers want help: Amazon Connect",
-            "text": "You choose a phone number and design the path of a call in the browser. No phone system has to be installed."
+            "text": "You choose a phone number and design the path of a call in the browser. No phone system has to be installed. AWS page: [What is Connect Customer?](https://docs.aws.amazon.com/connect/latest/adminguide/what-is-amazon-connect.html)"
           },
           {
             "title": "Connect finds the right employee",
@@ -392,11 +396,11 @@
           },
           {
             "title": "Applications send email: Amazon SES",
-            "text": "Order confirmations, password mails, newsletters. The application calls an API or uses SMTP, the standard way to send mail."
+            "text": "Order confirmations, password mails, newsletters. The application calls an API or uses SMTP, the standard way to send mail. AWS page: [What is Amazon SES?](https://docs.aws.amazon.com/ses/latest/dg/Welcome.html)"
           },
           {
             "title": "Prove who you are",
-            "text": "In SES you verify your address or domain. New accounts start in a **sandbox** and can write only to verified addresses."
+            "text": "In SES you verify your address or domain. New accounts start in a **sandbox** and can write only to verified addresses. AWS page: [Production access and sending limits in Amazon SES](https://docs.aws.amazon.com/ses/latest/dg/request-production-access.html)"
           },
           {
             "title": "Pay for what you use",
@@ -445,32 +449,32 @@
         {
           "service": "Amazon Connect",
           "listStatus": "in-scope",
-          "what": "Cloud contact center for phone, chat and more.",
+          "what": "Cloud contact center for phone, chat and more. AWS page: [What is Connect Customer?](https://docs.aws.amazon.com/connect/latest/adminguide/what-is-amazon-connect.html)",
           "chooseWhen": "Employees must help customers, and you want no phone hardware."
         },
         {
           "service": "Amazon SES",
           "listStatus": "in-scope",
-          "what": "Email sending and receiving for applications.",
+          "what": "Email sending and receiving for applications. AWS page: [What is Amazon SES?](https://docs.aws.amazon.com/ses/latest/dg/Welcome.html)",
           "chooseWhen": "An application sends order mails, password mails or newsletters."
         },
         {
           "service": "Amazon Lex",
           "listStatus": "in-scope",
-          "what": "Chatbots and voice bots. Works inside Connect.",
+          "what": "Chatbots and voice bots. Works inside Connect. AWS page: [Add an Amazon Lex bot to Connect Customer](https://docs.aws.amazon.com/connect/latest/adminguide/amazon-lex.html)",
           "chooseWhen": "A bot should answer simple questions before a person helps."
         },
         {
           "service": "Amazon SNS",
           "listStatus": "in-scope",
-          "what": "Short notifications to subscribers.",
+          "what": "Short notifications to subscribers. AWS page: [What is Amazon SNS?](https://docs.aws.amazon.com/sns/latest/dg/welcome.html)",
           "chooseWhen": "Your own team or systems need an alert, not a designed email."
         }
       ],
       "tradeoffs": [
         {
           "aspect": "cost",
-          "text": "Both are pay for use, without a minimum contract. AWS lists SES Essentials at 0.16 USD per 1,000 emails. Phone numbers and call minutes in Connect cost extra."
+          "text": "Both are pay for use, without a minimum contract. AWS lists SES Essentials at 0.16 USD per 1,000 emails. Phone numbers and call minutes in Connect cost extra. AWS pages: [Amazon SES pricing](https://aws.amazon.com/ses/pricing/), [Amazon Connect Customer Pricing](https://aws.amazon.com/products/connect/customer/pricing/)"
         },
         {
           "aspect": "speed",
@@ -671,7 +675,9 @@
         "https://aws.amazon.com/premiumsupport/faqs/",
         "https://docs.aws.amazon.com/awssupport/latest/user/case-management.html",
         "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/customer-enablement.html",
-        "https://aws.amazon.com/professional-services/"
+        "https://aws.amazon.com/professional-services/",
+        "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html",
+        "https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -687,11 +693,11 @@
           },
           {
             "title": "Account, bill or a higher quota",
-            "text": "Every customer can open such a case, also with **Basic Support**, at no additional charge."
+            "text": "Every customer can open such a case, also with **Basic Support**, at no additional charge. AWS page: [AWS Support case management](https://docs.aws.amazon.com/awssupport/latest/user/case-management.html)"
           },
           {
             "title": "Technical problem",
-            "text": "You need a paid plan to open a technical case. The first one is **Business Support+**. With it you reach engineers at any time by phone, chat and web."
+            "text": "You need a paid plan to open a technical case. The first one is **Business Support+**. With it you reach engineers at any time by phone, chat and web. AWS page: [AWS Support plan comparison](https://aws.amazon.com/premiumsupport/plans/)"
           },
           {
             "title": "Business-critical systems",
@@ -703,7 +709,7 @@
           },
           {
             "title": "Work that support does not do",
-            "text": "AWS Support does not write your code or run your servers. For a project, ask **AWS Professional Services** or an **AWS Partner**."
+            "text": "AWS Support does not write your code or run your servers. For a project, ask **AWS Professional Services** or an **AWS Partner**. AWS page: [AWS Premium Support FAQs](https://aws.amazon.com/premiumsupport/faqs/)"
           }
         ],
         "diagram": {
@@ -754,26 +760,26 @@
         {
           "service": "AWS Support",
           "listStatus": "in-scope",
-          "what": "Help from AWS, at a level that you choose.",
+          "what": "Help from AWS, at a level that you choose. AWS page: [AWS Support Plans](https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html)",
           "chooseWhen": "You have a question or a problem with your account or an AWS service."
         },
         {
           "service": "AWS Trusted Advisor",
           "listStatus": "in-scope",
-          "what": "Automatic checks and recommendations. The paid plans include the full set.",
+          "what": "Automatic checks and recommendations. The paid plans include the full set. AWS page: [AWS Trusted Advisor](https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html)",
           "chooseWhen": "You want to find problems yourself before you need help."
         },
         {
           "service": "AWS Health Dashboard",
           "listStatus": "in-scope",
-          "what": "Shows events at AWS that affect your resources.",
+          "what": "Shows events at AWS that affect your resources. AWS page: [What is AWS Health?](https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html)",
           "chooseWhen": "You want to know if the problem comes from AWS."
         }
       ],
       "tradeoffs": [
         {
           "aspect": "cost",
-          "text": "Basic has no additional charge. The minimum per month is 29 USD per account for Business Support+, 5,000 USD for Enterprise Support and 50,000 USD for Unified Operations. With a larger AWS bill, you pay a percentage instead."
+          "text": "Basic has no additional charge. The minimum per month is 29 USD per account for Business Support+, 5,000 USD for Enterprise Support and 50,000 USD for Unified Operations. With a larger AWS bill, you pay a percentage instead. AWS page: [AWS Support pricing](https://aws.amazon.com/premiumsupport/pricing/)"
         },
         {
           "aspect": "speed",
@@ -986,7 +992,9 @@
         "https://docs.aws.amazon.com/codepipeline/latest/userguide/concepts-devops-example.html",
         "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html",
         "https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-daemon-timeline.html",
-        "https://docs.aws.amazon.com/codedeploy/latest/userguide/welcome.html"
+        "https://docs.aws.amazon.com/codedeploy/latest/userguide/welcome.html",
+        "https://aws.amazon.com/codepipeline/pricing/",
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -1002,23 +1010,23 @@
           },
           {
             "title": "CodePipeline notices it",
-            "text": "It starts the **pipeline**: a fixed series of stages for every change."
+            "text": "It starts the **pipeline**: a fixed series of stages for every change. AWS page: [What is AWS CodePipeline?](https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html)"
           },
           {
             "title": "CodeBuild does the building",
-            "text": "It compiles the code, runs the tests and creates a package that is ready to use."
+            "text": "It compiles the code, runs the tests and creates a package that is ready to use. AWS page: [What is AWS CodeBuild?](https://docs.aws.amazon.com/codebuild/latest/userguide/welcome.html)"
           },
           {
             "title": "A person can approve",
-            "text": "The pipeline can stop and wait for a manual approval before the last stage."
+            "text": "The pipeline can stop and wait for a manual approval before the last stage. AWS page: [What can I do with CodePipeline?](https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome-what-can-I-do.html)"
           },
           {
             "title": "The pipeline deploys",
-            "text": "It hands the package to a deployment service, and the new version goes live."
+            "text": "It hands the package to a deployment service, and the new version goes live. AWS page: [DevOps pipeline example](https://docs.aws.amazon.com/codepipeline/latest/userguide/concepts-devops-example.html)"
           },
           {
             "title": "X-Ray watches the requests",
-            "text": "It follows a request through all services and draws a map. You see which part is slow."
+            "text": "It follows a request through all services and draws a map. You see which part is slow. AWS page: [What is AWS X-Ray?](https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html)"
           }
         ],
         "diagram": {
@@ -1071,38 +1079,38 @@
         {
           "service": "AWS CodeBuild",
           "listStatus": "in-scope",
-          "what": "Builds and tests code.",
+          "what": "Builds and tests code. AWS page: [What is AWS CodeBuild?](https://docs.aws.amazon.com/codebuild/latest/userguide/welcome.html)",
           "chooseWhen": "You want no build server of your own."
         },
         {
           "service": "AWS CodePipeline",
           "listStatus": "in-scope",
-          "what": "Automates the release from source to production.",
+          "what": "Automates the release from source to production. AWS page: [What is AWS CodePipeline?](https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html)",
           "chooseWhen": "Every change should take the same steps automatically."
         },
         {
           "service": "AWS X-Ray",
           "listStatus": "in-scope",
-          "what": "Follows requests and shows slow parts and errors.",
+          "what": "Follows requests and shows slow parts and errors. AWS page: [What is AWS X-Ray?](https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html)",
           "chooseWhen": "An application has many parts and you must find the guilty one."
         },
         {
           "service": "AWS CodeDeploy",
           "listStatus": "legacy-or-unlisted",
-          "what": "Puts a new version on EC2, Lambda, Amazon ECS or your own servers.",
+          "what": "Puts a new version on EC2, Lambda, Amazon ECS or your own servers. AWS page: [What is CodeDeploy?](https://docs.aws.amazon.com/codedeploy/latest/userguide/welcome.html)",
           "chooseWhen": "You meet it in older courses. It exists, but it is not on the exam list."
         },
         {
           "service": "Amazon CloudWatch",
           "listStatus": "in-scope",
-          "what": "Metrics, logs and alarms.",
+          "what": "Metrics, logs and alarms. AWS page: [What is Amazon CloudWatch?](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html)",
           "chooseWhen": "You ask how a resource is doing, not which path a request took."
         }
       ],
       "tradeoffs": [
         {
           "aspect": "cost",
-          "text": "CodeBuild charges for the time that a build runs. There is no cost for a server that waits. CodePipeline charges for the use of pipelines, and X-Ray for recorded traces."
+          "text": "CodeBuild charges for the time that a build runs. There is no cost for a server that waits. CodePipeline charges for the use of pipelines, and X-Ray for recorded traces. AWS pages: [AWS CodeBuild pricing](https://aws.amazon.com/codebuild/pricing/), [AWS CodePipeline pricing](https://aws.amazon.com/codepipeline/pricing/)"
         },
         {
           "aspect": "speed",
@@ -1324,15 +1332,15 @@
           },
           {
             "title": "Whole desktop: Amazon WorkSpaces",
-            "text": "The user has a personal Windows or Linux desktop that looks the same every morning."
+            "text": "The user has a personal Windows or Linux desktop that looks the same every morning. AWS page: [What is Amazon WorkSpaces?](https://docs.aws.amazon.com/workspaces/latest/adminguide/amazon-workspaces.html)"
           },
           {
             "title": "Single applications: AppStream 2.0",
-            "text": "The user opens one program in the browser, without installing it. AWS now calls the service **Amazon WorkSpaces Applications**."
+            "text": "The user opens one program in the browser, without installing it. AWS now calls the service **Amazon WorkSpaces Applications**. AWS page: [What Is Amazon WorkSpaces Applications?](https://docs.aws.amazon.com/appstream2/latest/developerguide/what-is-appstream.html)"
           },
           {
             "title": "Only a browser: WorkSpaces Secure Browser",
-            "text": "The user works in a protected browser on AWS and can reach internal websites without a VPN."
+            "text": "The user works in a protected browser on AWS and can reach internal websites without a VPN. AWS page: [What is Amazon WorkSpaces Secure Browser?](https://docs.aws.amazon.com/workspaces-web/latest/adminguide/what-is-workspaces-secure-browser.html)"
           },
           {
             "title": "Remove the access",
@@ -1384,26 +1392,26 @@
         {
           "service": "Amazon WorkSpaces",
           "listStatus": "in-scope",
-          "what": "A full personal desktop in the cloud.",
+          "what": "A full personal desktop in the cloud. AWS page: [What is Amazon WorkSpaces?](https://docs.aws.amazon.com/workspaces/latest/adminguide/amazon-workspaces.html)",
           "chooseWhen": "People need a complete computer for their daily work."
         },
         {
           "service": "Amazon AppStream 2.0",
           "listStatus": "in-scope",
-          "what": "Single applications as a stream. Now named Amazon WorkSpaces Applications.",
+          "what": "Single applications as a stream. Now named Amazon WorkSpaces Applications. AWS page: [What Is Amazon WorkSpaces Applications?](https://docs.aws.amazon.com/appstream2/latest/developerguide/what-is-appstream.html)",
           "chooseWhen": "People need one or two programs, not a desktop."
         },
         {
           "service": "Amazon WorkSpaces Secure Browser",
           "listStatus": "in-scope",
-          "what": "A protected browser as a stream. Only for existing customers.",
+          "what": "A protected browser as a stream. Only for existing customers. AWS page: [What is Amazon WorkSpaces Secure Browser?](https://docs.aws.amazon.com/workspaces-web/latest/adminguide/what-is-workspaces-secure-browser.html)",
           "chooseWhen": "People need only websites, and no data may stay on the device."
         }
       ],
       "tradeoffs": [
         {
           "aspect": "cost",
-          "text": "WorkSpaces is billed per month or per hour. Monthly fits full-time users, and hourly fits people who work a few hours. With AppStream 2.0 you pay for the streaming resources and, for Windows, a small fee per user."
+          "text": "WorkSpaces is billed per month or per hour. Monthly fits full-time users, and hourly fits people who work a few hours. With AppStream 2.0 you pay for the streaming resources and, for Windows, a small fee per user. AWS pages: [Amazon WorkSpaces Pricing](https://aws.amazon.com/workspaces/pricing/), [Amazon WorkSpaces Applications pricing](https://aws.amazon.com/workspaces/applications/pricing/)"
         },
         {
           "aspect": "speed",
@@ -1601,7 +1609,12 @@
         "https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html",
         "https://aws.amazon.com/amplify/",
         "https://docs.aws.amazon.com/amplify/hosting/userguide/welcome.html",
-        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/mobile-services.html"
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/mobile-services.html",
+        "https://docs.aws.amazon.com/appsync/latest/devguide/what-is-appsync.html",
+        "https://aws.amazon.com/amplify/pricing/",
+        "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+        "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -1617,7 +1630,7 @@
           },
           {
             "title": "Amplify builds it",
-            "text": "It recognizes the framework, such as React or Next.js, and creates the finished web app."
+            "text": "It recognizes the framework, such as React or Next.js, and creates the finished web app. AWS page: [Welcome to AWS Amplify Hosting](https://docs.aws.amazon.com/amplify/hosting/userguide/welcome.html)"
           },
           {
             "title": "Amplify hosts it",
@@ -1625,7 +1638,7 @@
           },
           {
             "title": "Add a backend when you need one",
-            "text": "Sign-in for users, a database and an API: Amplify creates and runs them for you."
+            "text": "Sign-in for users, a database and an API: Amplify creates and runs them for you. AWS page: [AWS Amplify](https://aws.amazon.com/amplify/)"
           },
           {
             "title": "Change and check",
@@ -1682,38 +1695,38 @@
         {
           "service": "AWS Amplify",
           "listStatus": "in-scope",
-          "what": "Builds and hosts web and mobile apps, with a backend.",
+          "what": "Builds and hosts web and mobile apps, with a backend. AWS page: [AWS Amplify](https://aws.amazon.com/amplify/)",
           "chooseWhen": "A frontend or mobile team wants to publish an app quickly."
         },
         {
           "service": "AWS Elastic Beanstalk",
           "listStatus": "in-scope",
-          "what": "Runs web applications and manages the servers under them.",
+          "what": "Runs web applications and manages the servers under them. AWS page: [What is AWS Elastic Beanstalk?](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html)",
           "chooseWhen": "You have a server application, for example in Java, and want little server work."
         },
         {
           "service": "Amazon S3",
           "listStatus": "in-scope",
-          "what": "Can host a static website: only files, no backend.",
+          "what": "Can host a static website: only files, no backend. AWS page: [What is Amazon S3?](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html)",
           "chooseWhen": "The site is simple, and you can set up the rest yourself."
         },
         {
           "service": "Amazon Cognito",
           "listStatus": "in-scope",
-          "what": "Sign-up and sign-in for the users of an app.",
+          "what": "Sign-up and sign-in for the users of an app. AWS page: [What is Amazon Cognito?](https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html)",
           "chooseWhen": "You need only the sign-in part, with your own application around it."
         },
         {
           "service": "AWS AppSync",
           "listStatus": "legacy-or-unlisted",
-          "what": "An API service for web and mobile apps.",
+          "what": "An API service for web and mobile apps. AWS page: [What is AWS AppSync?](https://docs.aws.amazon.com/appsync/latest/devguide/what-is-appsync.html)",
           "chooseWhen": "You meet it in older courses. It is not on the exam list."
         }
       ],
       "tradeoffs": [
         {
           "aspect": "cost",
-          "text": "You pay for what the app uses, or for a plan, depending on the version of Amplify. For a small app this is little. Check the price page before a large launch."
+          "text": "You pay for what the app uses, or for a plan, depending on the version of Amplify. For a small app this is little. Check the price page before a large launch. AWS page: [AWS Amplify Pricing](https://aws.amazon.com/amplify/pricing/)"
         },
         {
           "aspect": "speed",
@@ -1918,7 +1931,9 @@
         "https://docs.aws.amazon.com/iot/latest/developerguide/iot-device-shadows.html",
         "https://docs.aws.amazon.com/greengrass/v2/developerguide/what-is-iot-greengrass.html",
         "https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html",
-        "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+        "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html",
+        "https://docs.aws.amazon.com/streams/latest/dev/introduction.html",
+        "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -1930,7 +1945,7 @@
         "steps": [
           {
             "title": "Give each device an identity",
-            "text": "A device proves who it is, usually with a digital certificate. The connection is encrypted."
+            "text": "A device proves who it is, usually with a digital certificate. The connection is encrypted. AWS page: [AWS IoT security](https://docs.aws.amazon.com/iot/latest/developerguide/iot-security.html)"
           },
           {
             "title": "The device sends a message",
@@ -1938,15 +1953,15 @@
           },
           {
             "title": "AWS IoT Core receives it",
-            "text": "Its **message broker** takes messages from many devices and passes them on."
+            "text": "Its **message broker** takes messages from many devices and passes them on. AWS page: [How AWS IoT works](https://docs.aws.amazon.com/iot/latest/developerguide/aws-iot-how-it-works.html)"
           },
           {
             "title": "A rule decides what happens",
-            "text": "The **rules engine** sends the data on, for example to Lambda, DynamoDB, S3, Kinesis or SNS."
+            "text": "The **rules engine** sends the data on, for example to Lambda, DynamoDB, S3, Kinesis or SNS. AWS page: [Rules for AWS IoT](https://docs.aws.amazon.com/iot/latest/developerguide/iot-rules.html)"
           },
           {
             "title": "Know the last state",
-            "text": "The **device shadow** stores the last known state, so apps can read it even when the device is offline."
+            "text": "The **device shadow** stores the last known state, so apps can read it even when the device is offline. AWS page: [AWS IoT Device Shadow service](https://docs.aws.amazon.com/iot/latest/developerguide/iot-device-shadows.html)"
           },
           {
             "title": "Send something back",
@@ -2003,32 +2018,32 @@
         {
           "service": "AWS IoT Core",
           "listStatus": "in-scope",
-          "what": "Connects devices and routes their messages.",
+          "what": "Connects devices and routes their messages. AWS page: [What is AWS IoT?](https://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html)",
           "chooseWhen": "Sensors or machines must send data to AWS or receive commands."
         },
         {
           "service": "Amazon Kinesis",
           "listStatus": "in-scope",
-          "what": "Collects large streams of data for analysis.",
+          "what": "Collects large streams of data for analysis. AWS page: [What is Amazon Kinesis Data Streams?](https://docs.aws.amazon.com/streams/latest/dev/introduction.html)",
           "chooseWhen": "The main task is live analysis, and the device connection is not the problem."
         },
         {
           "service": "AWS Lambda",
           "listStatus": "in-scope",
-          "what": "Runs code when a message arrives.",
+          "what": "Runs code when a message arrives. AWS page: [What is AWS Lambda?](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html)",
           "chooseWhen": "A message should start a reaction."
         },
         {
           "service": "AWS IoT Greengrass",
           "listStatus": "legacy-or-unlisted",
-          "what": "Runs software on the devices or near them, also with a poor connection.",
+          "what": "Runs software on the devices or near them, also with a poor connection. AWS page: [What is AWS IoT Greengrass?](https://docs.aws.amazon.com/greengrass/v2/developerguide/what-is-iot-greengrass.html)",
           "chooseWhen": "Devices must react locally. It is not on the exam list."
         }
       ],
       "tradeoffs": [
         {
           "aspect": "cost",
-          "text": "There is no minimum fee. You pay separately for connection time, messages, stored device state and rules. A sensor that reports every second costs more than one that reports every hour."
+          "text": "There is no minimum fee. You pay separately for connection time, messages, stored device state and rules. A sensor that reports every second costs more than one that reports every hour. AWS page: [AWS IoT Core pricing](https://aws.amazon.com/iot-core/pricing/)"
         },
         {
           "aspect": "speed",

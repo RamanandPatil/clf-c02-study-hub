@@ -12,7 +12,10 @@
       "sourceUrls": [
         "https://aws.amazon.com/compliance/shared-responsibility-model/",
         "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html",
-        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html"
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+        "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -24,7 +27,7 @@
         "steps": [
           {
             "title": "Start at the bottom",
-            "text": "AWS runs the buildings, the hardware, the network and the software that provides the services. This is security **of** the cloud."
+            "text": "AWS runs the buildings, the hardware, the network and the software that provides the services. This is security **of** the cloud. AWS page: [Shared Responsibility Model](https://aws.amazon.com/compliance/shared-responsibility-model/)"
           },
           {
             "title": "Look at the top",
@@ -32,7 +35,7 @@
           },
           {
             "title": "Find the line",
-            "text": "On Amazon EC2, AWS manages everything up to the host operating system and the virtualization layer. Your part starts at the guest operating system."
+            "text": "On Amazon EC2, AWS manages everything up to the host operating system and the virtualization layer. Your part starts at the guest operating system. AWS page: [Security pillar: shared responsibility](https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html)"
           },
           {
             "title": "Check the service",
@@ -85,19 +88,19 @@
         {
           "service": "AWS Identity and Access Management (IAM)",
           "listStatus": "in-scope",
-          "what": "Controls who can do what in your AWS account.",
+          "what": "Controls who can do what in your AWS account. AWS page: [What is IAM?](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html)",
           "chooseWhen": "You need to do your part of access control."
         },
         {
           "service": "Amazon EC2",
           "listStatus": "in-scope",
-          "what": "Virtual servers. The guest operating system is yours to secure.",
+          "what": "Virtual servers. The guest operating system is yours to secure. AWS page: [What is Amazon EC2?](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html)",
           "chooseWhen": "You want full control of the server and accept the extra security work."
         },
         {
           "service": "AWS Artifact",
           "listStatus": "in-scope",
-          "what": "Gives you reports from independent auditors about the AWS part of the model.",
+          "what": "Gives you reports from independent auditors about the AWS part of the model. AWS page: [What is AWS Artifact?](https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html)",
           "chooseWhen": "You must prove that AWS does its part."
         }
       ],
@@ -304,7 +307,12 @@
         "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html",
         "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/update-management.html",
         "https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html",
-        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html"
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+        "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
+        "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -316,23 +324,23 @@
         "steps": [
           {
             "title": "Protect your data",
-            "text": "Decide how sensitive it is, who needs it, and how it is encrypted. AWS offers the encryption. You choose the options."
+            "text": "Decide how sensitive it is, who needs it, and how it is encrypted. AWS offers the encryption. You choose the options. AWS page: [Protecting data with encryption (Amazon S3)](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html)"
           },
           {
             "title": "Manage access",
-            "text": "Create users and roles, give only the permissions that they need, and remove access when somebody leaves."
+            "text": "Create users and roles, give only the permissions that they need, and remove access when somebody leaves. AWS page: [Security best practices in IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html)"
           },
           {
             "title": "Configure the firewall",
-            "text": "A **security group** is a firewall that AWS provides. The rules in it are your work."
+            "text": "A **security group** is a firewall that AWS provides. The rules in it are your work. AWS page: [Control traffic to your AWS resources using security groups](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html)"
           },
           {
             "title": "Patch the guest operating system",
-            "text": "On EC2, you install the updates and security patches. AWS Systems Manager Patch Manager can automate this, but it is still your task."
+            "text": "On EC2, you install the updates and security patches. AWS Systems Manager Patch Manager can automate this, but it is still your task. AWS page: [AWS Systems Manager Patch Manager](https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html)"
           },
           {
             "title": "Secure your application",
-            "text": "Your code, its libraries and any software that you install are yours, on every service."
+            "text": "Your code, its libraries and any software that you install are yours, on every service. AWS page: [Shared Responsibility Model](https://aws.amazon.com/compliance/shared-responsibility-model/)"
           }
         ],
         "diagram": {
@@ -378,25 +386,25 @@
         {
           "service": "AWS Identity and Access Management (IAM)",
           "listStatus": "in-scope",
-          "what": "Users, roles and permissions for your account.",
+          "what": "Users, roles and permissions for your account. AWS page: [What is IAM?](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html)",
           "chooseWhen": "You decide who can do what."
         },
         {
           "service": "AWS Systems Manager",
           "listStatus": "in-scope",
-          "what": "Its Patch Manager installs updates on your instances automatically.",
+          "what": "Its Patch Manager installs updates on your instances automatically. AWS page: [AWS Systems Manager Patch Manager](https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html)",
           "chooseWhen": "You have many instances and do not want to patch by hand."
         },
         {
           "service": "AWS Key Management Service (AWS KMS)",
           "listStatus": "in-scope",
-          "what": "Creates and controls encryption keys.",
+          "what": "Creates and controls encryption keys. AWS page: [AWS Key Management Service](https://docs.aws.amazon.com/kms/latest/developerguide/overview.html)",
           "chooseWhen": "You want to control the keys that protect your data."
         },
         {
           "service": "Amazon Inspector",
           "listStatus": "in-scope",
-          "what": "Scans your workloads for known software vulnerabilities.",
+          "what": "Scans your workloads for known software vulnerabilities. AWS page: [What is Amazon Inspector?](https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html)",
           "chooseWhen": "You want to know which of your systems need a patch."
         }
       ],
@@ -607,7 +615,9 @@
         "https://aws.amazon.com/compliance/shared-responsibility-model/",
         "https://aws.amazon.com/trust-center/data-center/our-controls/",
         "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html",
-        "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -619,7 +629,7 @@
         "steps": [
           {
             "title": "Physical security",
-            "text": "AWS controls who enters a data center. People need approval and a business reason, and the access is logged and ends after a set time."
+            "text": "AWS controls who enters a data center. People need approval and a business reason, and the access is logged and ends after a set time. AWS page: [AWS data center controls](https://aws.amazon.com/trust-center/data-center/our-controls/)"
           },
           {
             "title": "Hardware",
@@ -631,11 +641,11 @@
           },
           {
             "title": "Software of the services",
-            "text": "AWS patches the host operating system and the virtualization layer. For managed services, it also runs the operating system and the platform."
+            "text": "AWS patches the host operating system and the virtualization layer. For managed services, it also runs the operating system and the platform. AWS page: [Shared Responsibility Model](https://aws.amazon.com/compliance/shared-responsibility-model/)"
           },
           {
             "title": "Proof",
-            "text": "Independent auditors check these controls. You download their reports from AWS Artifact."
+            "text": "Independent auditors check these controls. You download their reports from AWS Artifact. AWS page: [What is AWS Artifact?](https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html)"
           }
         ],
         "diagram": {
@@ -682,19 +692,19 @@
         {
           "service": "AWS Artifact",
           "listStatus": "in-scope",
-          "what": "Free download of audit reports about the AWS controls.",
+          "what": "Free download of audit reports about the AWS controls. AWS page: [What is AWS Artifact?](https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html)",
           "chooseWhen": "An auditor asks for proof of the AWS part."
         },
         {
           "service": "Amazon EC2",
           "listStatus": "in-scope",
-          "what": "AWS runs the hosts and the virtualization layer below your instances.",
+          "what": "AWS runs the hosts and the virtualization layer below your instances. AWS page: [What is Amazon EC2?](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html)",
           "chooseWhen": "You want virtual servers without hardware work."
         },
         {
           "service": "Amazon S3",
           "listStatus": "in-scope",
-          "what": "AWS runs everything below your data: hardware, operating system and storage software.",
+          "what": "AWS runs everything below your data: hardware, operating system and storage software. AWS page: [What is Amazon S3?](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html)",
           "chooseWhen": "You want storage with no servers to maintain."
         }
       ],
@@ -903,7 +913,10 @@
       "sourceUrls": [
         "https://aws.amazon.com/compliance/shared-responsibility-model/",
         "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html",
-        "https://aws.amazon.com/trust-center/data-center/our-controls/"
+        "https://aws.amazon.com/trust-center/data-center/our-controls/",
+        "https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html",
+        "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
+        "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -915,7 +928,7 @@
         "steps": [
           {
             "title": "Inherited controls",
-            "text": "You get them completely from AWS. Example: physical and environmental controls, such as fire protection in the data center."
+            "text": "You get them completely from AWS. Example: physical and environmental controls, such as fire protection in the data center. AWS page: [Shared Responsibility Model](https://aws.amazon.com/compliance/shared-responsibility-model/)"
           },
           {
             "title": "Shared control 1: patch management",
@@ -979,19 +992,19 @@
         {
           "service": "AWS Systems Manager",
           "listStatus": "in-scope",
-          "what": "Patch Manager automates your half of patching.",
+          "what": "Patch Manager automates your half of patching. AWS page: [What is AWS Systems Manager?](https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html)",
           "chooseWhen": "You have many instances to keep up to date."
         },
         {
           "service": "AWS Config",
           "listStatus": "in-scope",
-          "what": "Records how your resources are configured and checks them against rules.",
+          "what": "Records how your resources are configured and checks them against rules. AWS page: [What Is AWS Config?](https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html)",
           "chooseWhen": "You want to control your half of configuration management."
         },
         {
           "service": "AWS Artifact",
           "listStatus": "in-scope",
-          "what": "Audit reports about the controls that you inherit from AWS.",
+          "what": "Audit reports about the controls that you inherit from AWS. AWS page: [What is AWS Artifact?](https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html)",
           "chooseWhen": "An auditor asks about inherited controls."
         }
       ],
@@ -1202,7 +1215,9 @@
         "https://docs.aws.amazon.com/lambda/latest/dg/lambda-security.html",
         "https://docs.aws.amazon.com/lambda/latest/dg/runtimes-update.html",
         "https://docs.aws.amazon.com/lambda/latest/dg/security-dataprotection.html",
-        "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/security-shared-model.html"
+        "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/security-shared-model.html",
+        "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html",
+        "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -1214,19 +1229,19 @@
         "steps": [
           {
             "title": "Amazon EC2: most work for you",
-            "text": "You patch the guest operating system, install software, set the firewall rules and manage access. AWS runs the hosts."
+            "text": "You patch the guest operating system, install software, set the firewall rules and manage access. AWS runs the hosts. AWS page: [Security in Amazon EC2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html)"
           },
           {
             "title": "Amazon RDS: less work",
-            "text": "AWS also installs and patches the operating system and the database software, and does the backups. You manage database users, network access, encryption options and your queries. You also choose the maintenance window."
+            "text": "AWS also installs and patches the operating system and the database software, and does the backups. You manage database users, network access, encryption options and your queries. You also choose the maintenance window. AWS page: [What is Amazon Relational Database Service (Amazon RDS)?](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html)"
           },
           {
             "title": "AWS Lambda: least work",
-            "text": "AWS also runs the servers and the scaling, and by default it updates the managed language runtimes. You keep your code, its libraries and the permissions of the function."
+            "text": "AWS also runs the servers and the scaling, and by default it updates the managed language runtimes. You keep your code, its libraries and the permissions of the function. AWS page: [Understanding how Lambda manages runtime updates](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-update.html)"
           },
           {
             "title": "What never moves",
-            "text": "Your data, your access rules and your own code stay with you on every service."
+            "text": "Your data, your access rules and your own code stay with you on every service. AWS page: [Shared Responsibility Model](https://aws.amazon.com/compliance/shared-responsibility-model/)"
           }
         ],
         "diagram": {
@@ -1271,31 +1286,31 @@
         {
           "service": "Amazon EC2",
           "listStatus": "in-scope",
-          "what": "Virtual servers with full control of the guest system.",
+          "what": "Virtual servers with full control of the guest system. AWS page: [Security in Amazon EC2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html)",
           "chooseWhen": "You need special software or full control, and you can do the patching."
         },
         {
           "service": "Amazon RDS",
           "listStatus": "in-scope",
-          "what": "Managed relational databases.",
+          "what": "Managed relational databases. AWS page: [Security in Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.html)",
           "chooseWhen": "You want a relational database without patching and backup work."
         },
         {
           "service": "AWS Lambda",
           "listStatus": "in-scope",
-          "what": "Code without server management.",
+          "what": "Code without server management. AWS page: [Security in AWS Lambda](https://docs.aws.amazon.com/lambda/latest/dg/lambda-security.html)",
           "chooseWhen": "You want the least infrastructure work for event-driven code."
         },
         {
           "service": "Amazon DynamoDB",
           "listStatus": "in-scope",
-          "what": "A NoSQL database without servers to manage.",
+          "what": "A NoSQL database without servers to manage. AWS page: [What is Amazon DynamoDB?](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html)",
           "chooseWhen": "You want a database where AWS applies patches with no action from you."
         },
         {
           "service": "AWS Fargate",
           "listStatus": "in-scope",
-          "what": "Runs containers. AWS provisions and patches the infrastructure, and you own the container images.",
+          "what": "Runs containers. AWS provisions and patches the infrastructure, and you own the container images. AWS page: [Architect for AWS Fargate for Amazon ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html)",
           "chooseWhen": "You want containers without managing servers."
         }
       ],
