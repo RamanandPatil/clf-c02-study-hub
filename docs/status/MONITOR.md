@@ -1,6 +1,6 @@
 # MONITOR
 
-Status: merged and live on 26 December 2026. Not yet run on GitHub: the first scheduled run is on Monday, 28 December 2026.
+Status: merged and live on 26 December 2026. First run on GitHub: 27 December 2026, started by hand. All 12 pages were read, the 12 snapshots were saved, no issue opened, and Deploy passed.
 
 ## Done
 
@@ -26,7 +26,7 @@ Status: merged and live on 26 December 2026. Not yet run on GitHub: the first sc
 - All 12 source URLs opened from the cloud session. The dry run on the live pages read 4 weightings, 19 tasks with 135 points, and 111 in-scope services, and changed no file.
 - Copies of the live pages with one edit each: new version, 3rd point of task 1.4 (gives 1.4.1), CLF-C03, weighting, exam format, new service, new topic. Each got the right level.
 - The Updates page with a simulated change and a failed page: 380 px and desktop, light and dark, no console errors.
-- Not tested: a real run on GitHub, a real issue and the commit to `main`.
+- Not tested: a run started by the schedule (the first is due on Monday, 28 December 2026), and a real issue, because AWS has changed nothing yet.
 
 ## The map does not always repair itself
 
