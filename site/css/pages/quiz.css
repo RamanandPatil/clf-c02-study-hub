@@ -52,7 +52,7 @@
 .is-wrong .icon, .is-wrong .marked-tag { color: var(--wrong); }
 .marked-tag { font-weight: 700; font-size: .9375rem; }
 .sources summary { display: list-item; align-content: center; min-height: var(--tap); cursor: pointer; }
-.source-links { padding-left: 1.25rem; }
+.source-links { list-style: none; padding: 0; }
 .source-links li { margin-bottom: .5rem; overflow-wrap: anywhere; }
 .source-links a { display: inline-block; min-height: var(--tap); padding-block: .5rem .25rem; }
 .source-links .address { display: block; margin-top: -.375rem; font-size: .875rem; line-height: 1.4; color: var(--pencil-soft); }

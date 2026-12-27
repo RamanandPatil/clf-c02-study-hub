@@ -48,7 +48,7 @@ function keepBox() {
   }
   button.hidden = true;
   isKept().then((kept) => show(kept));
-  return h('div', {}, text, button);
+  return h('div', {}, text, h('div', { class: 'row' }, button));
 }
 
 export async function render(root, { page }) {
