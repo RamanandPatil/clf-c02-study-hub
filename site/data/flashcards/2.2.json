@@ -321,7 +321,8 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/ram/latest/userguide/what-is.html"
+        "https://docs.aws.amazon.com/ram/latest/userguide/what-is.html",
+        "https://docs.aws.amazon.com/ram/latest/userguide/shareable.html"
       ],
       "lastVerified": "2026-12-27",
       "guideVersion": "1.3",
