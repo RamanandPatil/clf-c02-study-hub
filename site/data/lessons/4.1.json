@@ -19,7 +19,13 @@
         "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-instance.html",
         "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html",
         "https://aws.amazon.com/ec2/pricing/",
-        "https://aws.amazon.com/savingsplans/compute-pricing/"
+        "https://aws.amazon.com/savingsplans/compute-pricing/",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-on-demand-instances.html",
+        "https://aws.amazon.com/ec2/spot/",
+        "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html",
+        "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html",
+        "https://docs.aws.amazon.com/license-manager/latest/userguide/license-manager.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -31,27 +37,27 @@
         "steps": [
           {
             "title": "Start with On-Demand",
-            "text": "No promise and no upfront payment. You pay per second or per hour while the instance runs. Good for short, new or unpredictable work that must not stop."
+            "text": "No promise and no upfront payment. You pay per second or per hour while the instance runs. Good for short, new or unpredictable work that must not stop. AWS page: [Purchasing On-Demand Instances for Amazon EC2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-on-demand-instances.html)"
           },
           {
             "title": "Is the usage steady for a year or more? Commit",
-            "text": "With **Savings Plans** you promise to spend an amount per hour for 1 or 3 years. With **Reserved Instances** you promise an instance configuration for 1 or 3 years. Both save up to 72% compared with On-Demand."
+            "text": "With **Savings Plans** you promise to spend an amount per hour for 1 or 3 years. With **Reserved Instances** you promise an instance configuration for 1 or 3 years. Both save up to 72% compared with On-Demand. AWS pages: [What are Savings Plans?](https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html), [Reserved Instances for Amazon EC2 overview](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html)"
           },
           {
             "title": "Can the work be interrupted? Use Spot",
-            "text": "**Spot Instances** use spare EC2 capacity for up to 90% less. EC2 can take the capacity back with a two-minute notice."
+            "text": "**Spot Instances** use spare EC2 capacity for up to 90% less. EC2 can take the capacity back with a two-minute notice. AWS pages: [Spot Instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html), [Amazon EC2 Spot Instances](https://aws.amazon.com/ec2/spot/)"
           },
           {
             "title": "Do you need a whole server? Use Dedicated Hosts",
-            "text": "You get one physical server and can see its sockets and cores. This lets you use software licenses that are counted per socket or per core."
+            "text": "You get one physical server and can see its sockets and cores. This lets you use software licenses that are counted per socket or per core. AWS page: [Amazon EC2 Dedicated Hosts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html)"
           },
           {
             "title": "Do you only need hardware without other customers? Use Dedicated Instances",
-            "text": "The instances run on hardware for your account only. You pay per instance and do not see or control the server."
+            "text": "The instances run on hardware for your account only. You pay per instance and do not see or control the server. AWS page: [Amazon EC2 Dedicated Instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-instance.html)"
           },
           {
             "title": "Must the capacity be there? Reserve it",
-            "text": "A **Capacity Reservation** holds capacity for you in one Availability Zone. You pay the On-Demand rate, whether you use it or not. It gives no discount by itself."
+            "text": "A **Capacity Reservation** holds capacity for you in one Availability Zone. You pay the On-Demand rate, whether you use it or not. It gives no discount by itself. AWS page: [Reserve compute capacity with EC2 On-Demand Capacity Reservations](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html)"
           }
         ],
         "diagram": {
@@ -112,31 +118,31 @@
         {
           "service": "Amazon EC2",
           "listStatus": "in-scope",
-          "what": "Virtual servers that you can buy in all these ways.",
+          "what": "Virtual servers that you can buy in all these ways. AWS page: [Amazon EC2 billing and purchasing options](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html)",
           "chooseWhen": "You need control of a virtual server."
         },
         {
           "service": "AWS Fargate",
           "listStatus": "in-scope",
-          "what": "Runs containers without servers. Compute Savings Plans also cover it.",
+          "what": "Runs containers without servers. Compute Savings Plans also cover it. AWS page: [Architect for AWS Fargate for Amazon ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html)",
           "chooseWhen": "You want the discount for containers without managing EC2."
         },
         {
           "service": "AWS Lambda",
           "listStatus": "in-scope",
-          "what": "Runs code on demand. Compute Savings Plans also cover it.",
+          "what": "Runs code on demand. Compute Savings Plans also cover it. AWS page: [What is AWS Lambda?](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html)",
           "chooseWhen": "You have a commitment and part of the work is serverless."
         },
         {
           "service": "AWS Cost Explorer",
           "listStatus": "in-scope",
-          "what": "Recommends Savings Plans and Reserved Instances from your past usage.",
+          "what": "Recommends Savings Plans and Reserved Instances from your past usage. AWS page: [Analyzing your costs and usage with AWS Cost Explorer](https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html)",
           "chooseWhen": "You want to know how much to commit."
         },
         {
           "service": "AWS License Manager",
           "listStatus": "in-scope",
-          "what": "Tracks software licenses and works with Dedicated Hosts.",
+          "what": "Tracks software licenses and works with Dedicated Hosts. AWS page: [What is AWS License Manager?](https://docs.aws.amazon.com/license-manager/latest/userguide/license-manager.html)",
           "chooseWhen": "You bring your own licenses."
         }
       ],
@@ -362,7 +368,11 @@
         "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ri-modifying.html",
         "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ri-convertible-exchange.html",
         "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ri-market-general.html",
-        "https://aws.amazon.com/ec2/pricing/reserved-instances/"
+        "https://aws.amazon.com/ec2/pricing/reserved-instances/",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html",
+        "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -374,15 +384,15 @@
         "steps": [
           {
             "title": "Choose the class",
-            "text": "**Standard** saves up to 72%. **Convertible** saves up to 66% but can be exchanged."
+            "text": "**Standard** saves up to 72%. **Convertible** saves up to 66% but can be exchanged. AWS pages: [Types of Reserved Instances (offering classes)](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-types.html), [Amazon EC2 Reserved Instances pricing](https://aws.amazon.com/ec2/pricing/reserved-instances/)"
           },
           {
             "title": "Choose the scope",
-            "text": "A **regional** Reserved Instance works in every Availability Zone of the Region. A **zonal** one works in one zone and also reserves capacity there."
+            "text": "A **regional** Reserved Instance works in every Availability Zone of the Region. A **zonal** one works in one zone and also reserves capacity there. AWS page: [Regional and zonal Reserved Instances (scope)](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-scope.html)"
           },
           {
             "title": "Let the discount find your instances",
-            "text": "AWS applies the discount automatically to running instances that match. You do not connect it to one server."
+            "text": "AWS applies the discount automatically to running instances that match. You do not connect it to one server. AWS page: [How Reserved Instance discounts are applied](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/apply_ri.html)"
           },
           {
             "title": "Use other sizes",
@@ -390,11 +400,11 @@
           },
           {
             "title": "Modify for free",
-            "text": "For both classes you can change the zone or the scope. For Linux you can also split or join sizes in the same family."
+            "text": "For both classes you can change the zone or the scope. For Linux you can also split or join sizes in the same family. AWS page: [Modify Reserved Instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ri-modifying.html)"
           },
           {
             "title": "Need something really different?",
-            "text": "Exchange a **Convertible** for another Convertible of equal or higher value. Sell a **Standard** one in the Reserved Instance Marketplace."
+            "text": "Exchange a **Convertible** for another Convertible of equal or higher value. Sell a **Standard** one in the Reserved Instance Marketplace. AWS pages: [Exchange Convertible Reserved Instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ri-convertible-exchange.html), [Sell Reserved Instances for Amazon EC2 in the Reserved Instance Marketplace](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ri-market-general.html)"
           }
         ],
         "diagram": {
@@ -440,25 +450,25 @@
         {
           "service": "Amazon EC2",
           "listStatus": "in-scope",
-          "what": "Offers Standard and Convertible Reserved Instances.",
+          "what": "Offers Standard and Convertible Reserved Instances. AWS page: [What is Amazon EC2?](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html)",
           "chooseWhen": "Your EC2 usage is steady for 1 or 3 years."
         },
         {
           "service": "AWS Cost Explorer",
           "listStatus": "in-scope",
-          "what": "Shows how much of your Reserved Instances you use, and recommends purchases.",
+          "what": "Shows how much of your Reserved Instances you use, and recommends purchases. AWS page: [Analyzing your costs and usage with AWS Cost Explorer](https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html)",
           "chooseWhen": "You want to check that no reservation is wasted."
         },
         {
           "service": "AWS Budgets",
           "listStatus": "in-scope",
-          "what": "Sends an alert when the use of your Reserved Instances falls under a limit.",
+          "what": "Sends an alert when the use of your Reserved Instances falls under a limit. AWS page: [Managing your costs with AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)",
           "chooseWhen": "You want a warning instead of a monthly look."
         },
         {
           "service": "AWS Compute Optimizer",
           "listStatus": "in-scope",
-          "what": "Recommends better instance types and sizes.",
+          "what": "Recommends better instance types and sizes. AWS page: [What is AWS Compute Optimizer?](https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html)",
           "chooseWhen": "You want the right size before you commit."
         }
       ],
@@ -669,7 +679,11 @@
         "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ri-behavior.html",
         "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ri-turn-off.html",
         "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidatedbilling-other.html",
-        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html"
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html",
+        "https://docs.aws.amazon.com/billingconductor/latest/userguide/what-is-billingconductor.html",
+        "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -681,7 +695,7 @@
         "steps": [
           {
             "title": "Join the accounts",
-            "text": "All accounts are in one organization in AWS Organizations. The management account gets one bill."
+            "text": "All accounts are in one organization in AWS Organizations. The management account gets one bill. AWS page: [Consolidating billing for AWS Organizations](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html)"
           },
           {
             "title": "Buy the Reserved Instance",
@@ -689,7 +703,7 @@
           },
           {
             "title": "The owner comes first",
-            "text": "Every hour, the discount goes first to matching instances in the account that owns it."
+            "text": "Every hour, the discount goes first to matching instances in the account that owns it. AWS page: [Reserved Instances (AWS Billing)](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ri-behavior.html)"
           },
           {
             "title": "The rest is shared",
@@ -697,7 +711,7 @@
           },
           {
             "title": "The management account decides",
-            "text": "It can activate or deactivate sharing for each account in the billing preferences. The account that owns and the account that receives must both be activated."
+            "text": "It can activate or deactivate sharing for each account in the billing preferences. The account that owns and the account that receives must both be activated. AWS page: [Reserved Instances and Savings Plans discount sharing](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ri-turn-off.html)"
           },
           {
             "title": "Limit it if you need to",
@@ -748,25 +762,25 @@
         {
           "service": "AWS Organizations",
           "listStatus": "in-scope",
-          "what": "Groups accounts and gives them one bill.",
+          "what": "Groups accounts and gives them one bill. AWS page: [What is AWS Organizations?](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html)",
           "chooseWhen": "You have more than one AWS account."
         },
         {
           "service": "Amazon EC2",
           "listStatus": "in-scope",
-          "what": "The service where Reserved Instances are used.",
+          "what": "The service where Reserved Instances are used. AWS page: [What is Amazon EC2?](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html)",
           "chooseWhen": "The usage is steady."
         },
         {
           "service": "AWS Cost Explorer",
           "listStatus": "in-scope",
-          "what": "Shows how much of the Reserved Instances is used, and recommends purchases for the organization.",
+          "what": "Shows how much of the Reserved Instances is used, and recommends purchases for the organization. AWS page: [Analyzing your costs and usage with AWS Cost Explorer](https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html)",
           "chooseWhen": "You want to find unused reservations."
         },
         {
           "service": "AWS Billing Conductor",
           "listStatus": "legacy-or-unlisted",
-          "what": "Creates custom views of the bill for groups of accounts.",
+          "what": "Creates custom views of the bill for groups of accounts. AWS page: [What is AWS Billing Conductor?](https://docs.aws.amazon.com/billingconductor/latest/userguide/what-is-billingconductor.html)",
           "chooseWhen": "You must show other prices to your own customers or departments."
         }
       ],
@@ -973,7 +987,9 @@
         "https://aws.amazon.com/pricing/",
         "https://aws.amazon.com/blogs/architecture/overview-of-data-transfer-costs-for-common-architectures/",
         "https://aws.amazon.com/cloudfront/pricing/",
-        "https://aws.amazon.com/s3/pricing/"
+        "https://aws.amazon.com/s3/pricing/",
+        "https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -985,11 +1001,11 @@
         "steps": [
           {
             "title": "In from the internet: free",
-            "text": "Uploads to AWS have no data transfer charge. You still pay for the storage and the requests."
+            "text": "Uploads to AWS have no data transfer charge. You still pay for the storage and the requests. AWS page: [AWS blog: data transfer costs](https://aws.amazon.com/blogs/architecture/overview-of-data-transfer-costs-for-common-architectures/)"
           },
           {
             "title": "Out to the internet: charged",
-            "text": "You pay per GB. The first 100 GB per month are free, counted over all services and most Regions together. The price per GB falls when you send more."
+            "text": "You pay per GB. The first 100 GB per month are free, counted over all services and most Regions together. The price per GB falls when you send more. AWS page: [Amazon EC2 On-Demand pricing](https://aws.amazon.com/ec2/pricing/on-demand/)"
           },
           {
             "title": "Between Regions: charged",
@@ -1005,7 +1021,7 @@
           },
           {
             "title": "From AWS to CloudFront: free",
-            "text": "Data from an AWS origin such as S3 or EC2 to CloudFront has no transfer charge. You pay for what CloudFront delivers to your users."
+            "text": "Data from an AWS origin such as S3 or EC2 to CloudFront has no transfer charge. You pay for what CloudFront delivers to your users. AWS page: [Amazon CloudFront pricing](https://aws.amazon.com/cloudfront/pricing/)"
           }
         ],
         "diagram": {
@@ -1054,31 +1070,31 @@
         {
           "service": "Amazon CloudFront",
           "listStatus": "in-scope",
-          "what": "Delivers content from places near your users and keeps copies there.",
+          "what": "Delivers content from places near your users and keeps copies there. AWS page: [Amazon CloudFront pricing](https://aws.amazon.com/cloudfront/pricing/)",
           "chooseWhen": "You send the same files to many users."
         },
         {
           "service": "Amazon S3",
           "listStatus": "in-scope",
-          "what": "No transfer charge to EC2 in the same Region.",
+          "what": "No transfer charge to EC2 in the same Region. AWS page: [Amazon S3 pricing](https://aws.amazon.com/s3/pricing/)",
           "chooseWhen": "Keep the bucket in the Region of the servers that read it."
         },
         {
           "service": "Amazon EC2",
           "listStatus": "in-scope",
-          "what": "Charges for data out to the internet, to other Regions and between zones.",
+          "what": "Charges for data out to the internet, to other Regions and between zones. AWS page: [Amazon EC2 On-Demand pricing](https://aws.amazon.com/ec2/pricing/on-demand/)",
           "chooseWhen": "Plan where instances talk to each other."
         },
         {
           "service": "AWS Pricing Calculator",
           "listStatus": "in-scope",
-          "what": "Lets you add data transfer to an estimate.",
+          "what": "Lets you add data transfer to an estimate. AWS page: [What is AWS Pricing Calculator?](https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html)",
           "chooseWhen": "You want no surprise in the first bill."
         },
         {
           "service": "AWS Cost Explorer",
           "listStatus": "in-scope",
-          "what": "Shows data transfer costs of past months.",
+          "what": "Shows data transfer costs of past months. AWS page: [Analyzing your costs and usage with AWS Cost Explorer](https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html)",
           "chooseWhen": "The transfer costs grow and you want to know why."
         }
       ],
@@ -1291,7 +1307,9 @@
         "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
         "https://aws.amazon.com/ebs/pricing/",
         "https://aws.amazon.com/efs/pricing/",
-        "https://aws.amazon.com/fsx/pricing/"
+        "https://aws.amazon.com/fsx/pricing/",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html",
+        "https://aws.amazon.com/storagegateway/"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -1307,23 +1325,23 @@
           },
           {
             "title": "Know what is counted",
-            "text": "S3 and EFS: the data that you store. Most EBS volumes: the size that you create, also if the disk is half empty or the server is stopped."
+            "text": "S3 and EFS: the data that you store. Most EBS volumes: the size that you create, also if the disk is half empty or the server is stopped. AWS pages: [Amazon EBS pricing](https://aws.amazon.com/ebs/pricing/), [Amazon EFS pricing](https://aws.amazon.com/efs/pricing/)"
           },
           {
             "title": "Choose the tier by access",
-            "text": "Often read: S3 Standard. About once a month: S3 Standard-IA. Archive: the S3 Glacier classes. Unknown: S3 Intelligent-Tiering."
+            "text": "Often read: S3 Standard. About once a month: S3 Standard-IA. Archive: the S3 Glacier classes. Unknown: S3 Intelligent-Tiering. AWS page: [Object Storage Classes](https://aws.amazon.com/s3/storage-classes/)"
           },
           {
             "title": "Look at the other price parts",
-            "text": "S3 also charges for requests, for retrieval from cold tiers, and for data transfer out."
+            "text": "S3 also charges for requests, for retrieval from cold tiers, and for data transfer out. AWS page: [Amazon S3 pricing](https://aws.amazon.com/s3/pricing/)"
           },
           {
             "title": "Check the minimum time",
-            "text": "Standard-IA: 30 days. Glacier Instant and Flexible Retrieval: 90 days. Glacier Deep Archive: 180 days. If you delete earlier, you pay for the rest."
+            "text": "Standard-IA: 30 days. Glacier Instant and Flexible Retrieval: 90 days. Glacier Deep Archive: 180 days. If you delete earlier, you pay for the rest. AWS page: [Understanding and managing Amazon S3 storage classes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html)"
           },
           {
             "title": "Move data automatically",
-            "text": "S3 Lifecycle rules move old objects to a cheaper class. EFS has lifecycle management too."
+            "text": "S3 Lifecycle rules move old objects to a cheaper class. EFS has lifecycle management too. AWS page: [Managing the lifecycle of objects](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html)"
           }
         ],
         "diagram": {
@@ -1374,31 +1392,31 @@
         {
           "service": "Amazon S3",
           "listStatus": "in-scope",
-          "what": "Object storage with several storage classes.",
+          "what": "Object storage with several storage classes. AWS page: [Amazon S3 pricing](https://aws.amazon.com/s3/pricing/)",
           "chooseWhen": "Files, backups, archives and static websites."
         },
         {
           "service": "Amazon EBS",
           "listStatus": "in-scope",
-          "what": "Disk volumes for EC2, billed mostly by created size.",
+          "what": "Disk volumes for EC2, billed mostly by created size. AWS page: [Amazon EBS pricing](https://aws.amazon.com/ebs/pricing/)",
           "chooseWhen": "One server needs a fast disk."
         },
         {
           "service": "Amazon EFS",
           "listStatus": "in-scope",
-          "what": "Shared file storage for Linux that grows by itself. You pay for what is stored.",
+          "what": "Shared file storage for Linux that grows by itself. You pay for what is stored. AWS page: [Amazon EFS pricing](https://aws.amazon.com/efs/pricing/)",
           "chooseWhen": "Many servers share files and the size is unknown."
         },
         {
           "service": "Amazon FSx",
           "listStatus": "in-scope",
-          "what": "Managed file systems such as Windows File Server.",
+          "what": "Managed file systems such as Windows File Server. AWS page: [Amazon FSx Pricing](https://aws.amazon.com/fsx/pricing/)",
           "chooseWhen": "The application needs one of these file systems."
         },
         {
           "service": "AWS Storage Gateway",
           "listStatus": "in-scope",
-          "what": "Connects your own data center with AWS storage.",
+          "what": "Connects your own data center with AWS storage. AWS page: [AWS Storage Gateway](https://aws.amazon.com/storagegateway/)",
           "chooseWhen": "Local applications should use cloud storage."
         }
       ],

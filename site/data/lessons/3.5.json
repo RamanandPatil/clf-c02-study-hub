@@ -18,7 +18,9 @@
         "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html",
         "https://docs.aws.amazon.com/vpc/latest/userguide/default-vpc.html",
         "https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html",
-        "https://aws.amazon.com/vpc/pricing/"
+        "https://aws.amazon.com/vpc/pricing/",
+        "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html",
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -30,23 +32,23 @@
         "steps": [
           {
             "title": "Create the VPC",
-            "text": "It belongs to one AWS Region, and you choose its range of IP addresses. Each account also gets a **default VPC** in each Region."
+            "text": "It belongs to one AWS Region, and you choose its range of IP addresses. Each account also gets a **default VPC** in each Region. AWS page: [Default VPCs](https://docs.aws.amazon.com/vpc/latest/userguide/default-vpc.html)"
           },
           {
             "title": "Divide it into subnets",
-            "text": "A **subnet** is a part of the address range. It lives in exactly one Availability Zone."
+            "text": "A **subnet** is a part of the address range. It lives in exactly one Availability Zone. AWS page: [Subnets for your VPC](https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html)"
           },
           {
             "title": "Attach an internet gateway",
-            "text": "The **internet gateway** is the door between the VPC and the internet."
+            "text": "The **internet gateway** is the door between the VPC and the internet. AWS page: [Enable internet access for a VPC using an internet gateway](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html)"
           },
           {
             "title": "Set the routes",
-            "text": "A **route table** says where traffic goes. A subnet with a route to the internet gateway is **public**. A subnet without this route is **private**."
+            "text": "A **route table** says where traffic goes. A subnet with a route to the internet gateway is **public**. A subnet without this route is **private**. AWS page: [Configure route tables](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html)"
           },
           {
             "title": "Give private servers a way out",
-            "text": "A **NAT gateway** lets servers in a private subnet start connections to the internet. The internet cannot start a connection to them."
+            "text": "A **NAT gateway** lets servers in a private subnet start connections to the internet. The internet cannot start a connection to them. AWS page: [NAT gateways](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html)"
           },
           {
             "title": "Use two Availability Zones",
@@ -109,26 +111,26 @@
         {
           "service": "Amazon VPC",
           "listStatus": "in-scope",
-          "what": "Your isolated network in AWS.",
+          "what": "Your isolated network in AWS. AWS page: [What is Amazon VPC?](https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html)",
           "chooseWhen": "You run resources such as EC2 or RDS. They always live in a VPC."
         },
         {
           "service": "AWS PrivateLink",
           "listStatus": "in-scope",
-          "what": "Private access to AWS services and other services from your VPC. Objective 3.5.4 covers it.",
+          "what": "Private access to AWS services and other services from your VPC. Objective 3.5.4 covers it. AWS page: [What is AWS PrivateLink?](https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html)",
           "chooseWhen": "Private servers must reach an AWS service without the internet."
         },
         {
           "service": "Elastic Load Balancing",
           "listStatus": "legacy-or-unlisted",
-          "what": "Spreads traffic over several servers. Objective 3.3.5 covers it.",
+          "what": "Spreads traffic over several servers. Objective 3.3.5 covers it. AWS page: [What is Elastic Load Balancing?](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html)",
           "chooseWhen": "Users should reach a load balancer, while the servers stay in private subnets."
         }
       ],
       "tradeoffs": [
         {
           "aspect": "cost",
-          "text": "The VPC, its subnets and the internet gateway have no additional charge. A NAT gateway costs money for each hour and each gigabyte. Public IPv4 addresses also cost money."
+          "text": "The VPC, its subnets and the internet gateway have no additional charge. A NAT gateway costs money for each hour and each gigabyte. Public IPv4 addresses also cost money. AWS page: [Amazon VPC Pricing](https://aws.amazon.com/vpc/pricing/)"
         },
         {
           "aspect": "risk",
@@ -338,7 +340,8 @@
         "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
         "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
         "https://docs.aws.amazon.com/inspector/latest/user/findings-types.html",
-        "https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html"
+        "https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html",
+        "https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -350,23 +353,23 @@
         "steps": [
           {
             "title": "Traffic arrives at the subnet",
-            "text": "The **network ACL** checks its numbered rules, from the lowest number up. The first matching rule decides: allow or deny."
+            "text": "The **network ACL** checks its numbered rules, from the lowest number up. The first matching rule decides: allow or deny. AWS page: [Control subnet traffic with network access control lists](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html)"
           },
           {
             "title": "Traffic arrives at the instance",
-            "text": "The **security group** checks its rules. It has only allow rules. What no rule allows is blocked."
+            "text": "The **security group** checks its rules. It has only allow rules. What no rule allows is blocked. AWS page: [Control traffic to your AWS resources using security groups](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html)"
           },
           {
             "title": "The answer goes back",
-            "text": "The security group remembers the connection and lets the answer out: it is **stateful**. The network ACL forgets it and needs its own rule for the answer: it is **stateless**."
+            "text": "The security group remembers the connection and lets the answer out: it is **stateful**. The network ACL forgets it and needs its own rule for the answer: it is **stateless**. AWS page: [Infrastructure security in Amazon VPC](https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html)"
           },
           {
             "title": "Find what you missed",
-            "text": "**Amazon Inspector** scans EC2 instances and reports open network paths and known vulnerabilities. It reports. It does not block."
+            "text": "**Amazon Inspector** scans EC2 instances and reports open network paths and known vulnerabilities. It reports. It does not block. AWS page: [Amazon Inspector finding types](https://docs.aws.amazon.com/inspector/latest/user/findings-types.html)"
           },
           {
             "title": "See the traffic",
-            "text": "**VPC Flow Logs** record which IP addresses talked to each other."
+            "text": "**VPC Flow Logs** record which IP addresses talked to each other. AWS page: [Logging IP traffic using VPC Flow Logs](https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html)"
           }
         ],
         "diagram": {
@@ -417,25 +420,25 @@
         {
           "service": "Security groups (Amazon VPC)",
           "listStatus": "in-scope",
-          "what": "Stateful firewall at the resource.",
+          "what": "Stateful firewall at the resource. AWS page: [Control traffic to your AWS resources using security groups](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html)",
           "chooseWhen": "Always. This is the main control for traffic to your instances."
         },
         {
           "service": "Network ACLs (Amazon VPC)",
           "listStatus": "in-scope",
-          "what": "Stateless firewall at the subnet.",
+          "what": "Stateless firewall at the subnet. AWS page: [Control subnet traffic with network access control lists](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html)",
           "chooseWhen": "You want a second layer, or you must block a certain IP address."
         },
         {
           "service": "Amazon Inspector",
           "listStatus": "in-scope",
-          "what": "Finds vulnerabilities and open network paths.",
+          "what": "Finds vulnerabilities and open network paths. AWS page: [What is Amazon Inspector?](https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html)",
           "chooseWhen": "You want to know which instances have a problem."
         },
         {
           "service": "AWS WAF",
           "listStatus": "in-scope",
-          "what": "Filters web requests, for example SQL injection. Objective 2.4.1 covers it.",
+          "what": "Filters web requests, for example SQL injection. Objective 2.4.1 covers it. AWS page: [AWS WAF](https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html)",
           "chooseWhen": "The attack is inside an HTTP request, not in the IP address or port."
         }
       ],
@@ -652,7 +655,10 @@
         "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html",
         "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html",
         "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/welcome-dns-service.html",
-        "https://aws.amazon.com/route53/pricing/"
+        "https://aws.amazon.com/route53/pricing/",
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html",
+        "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html",
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -672,15 +678,15 @@
           },
           {
             "title": "A user asks",
-            "text": "The browser asks DNS: \"Where is example.com?\""
+            "text": "The browser asks DNS: \"Where is example.com?\" AWS page: [How internet traffic is routed to your website or web application](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/welcome-dns-service.html)"
           },
           {
             "title": "Route 53 answers",
-            "text": "A **routing policy** decides which answer the user gets."
+            "text": "A **routing policy** decides which answer the user gets. AWS page: [Choosing a routing policy](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html)"
           },
           {
             "title": "Route 53 checks the health",
-            "text": "A **health check** tests your resource. If it fails, Route 53 can answer with a healthy one."
+            "text": "A **health check** tests your resource. If it fails, Route 53 can answer with a healthy one. AWS page: [Creating Amazon Route 53 health checks](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html)"
           }
         ],
         "diagram": {
@@ -740,32 +746,32 @@
         {
           "service": "Amazon Route 53",
           "listStatus": "in-scope",
-          "what": "DNS, domain registration and health checks.",
+          "what": "DNS, domain registration and health checks. AWS page: [What is Amazon Route 53?](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html)",
           "chooseWhen": "You need a domain name, or you want to choose where users go with DNS."
         },
         {
           "service": "Elastic Load Balancing",
           "listStatus": "legacy-or-unlisted",
-          "what": "Spreads requests over servers in one Region. Objective 3.3.5 covers it.",
+          "what": "Spreads requests over servers in one Region. Objective 3.3.5 covers it. AWS page: [What is Elastic Load Balancing?](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html)",
           "chooseWhen": "The users are already at the right Region and you have several servers."
         },
         {
           "service": "AWS Global Accelerator",
           "listStatus": "in-scope",
-          "what": "Moves the traffic itself over the AWS network and gives you fixed IP addresses. Objective 3.5.5 covers it.",
+          "what": "Moves the traffic itself over the AWS network and gives you fixed IP addresses. Objective 3.5.5 covers it. AWS page: [What is AWS Global Accelerator?](https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html)",
           "chooseWhen": "You need fixed IP addresses or a very fast change between Regions."
         },
         {
           "service": "Amazon CloudFront",
           "listStatus": "in-scope",
-          "what": "Caches content at edge locations. Objective 3.5.5 covers it.",
+          "what": "Caches content at edge locations. Objective 3.5.5 covers it. AWS page: [What is Amazon CloudFront?](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html)",
           "chooseWhen": "You want content near your users."
         }
       ],
       "tradeoffs": [
         {
           "aspect": "cost",
-          "text": "You pay for each hosted zone, for DNS queries and for health checks. A domain name has a yearly price."
+          "text": "You pay for each hosted zone, for DNS queries and for health checks. A domain name has a yearly price. AWS page: [Amazon Route 53 pricing](https://aws.amazon.com/route53/pricing/)"
         },
         {
           "aspect": "speed",
@@ -980,7 +986,9 @@
         "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html",
         "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html",
         "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html",
-        "https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html"
+        "https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html",
+        "https://aws.amazon.com/vpn/pricing/",
+        "https://aws.amazon.com/directconnect/pricing/pay-as-you-go/"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -992,23 +1000,23 @@
         "steps": [
           {
             "title": "Office to AWS, quickly",
-            "text": "**AWS Site-to-Site VPN** connects your network to AWS through encrypted tunnels over the internet. You can set it up quickly."
+            "text": "**AWS Site-to-Site VPN** connects your network to AWS through encrypted tunnels over the internet. You can set it up quickly. AWS page: [What is AWS Site-to-Site VPN?](https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html)"
           },
           {
             "title": "Person to AWS",
-            "text": "**AWS Client VPN** connects the laptop of an employee. The employee uses a VPN program."
+            "text": "**AWS Client VPN** connects the laptop of an employee. The employee uses a VPN program. AWS page: [What is AWS Client VPN?](https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/what-is.html)"
           },
           {
             "title": "Office to AWS, with steady performance",
-            "text": "**AWS Direct Connect** is a physical private line. It does not use the public internet. You order it, so it takes time."
+            "text": "**AWS Direct Connect** is a physical private line. It does not use the public internet. You order it, so it takes time. AWS page: [What is Direct Connect?](https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html)"
           },
           {
             "title": "Many VPCs and offices",
-            "text": "**AWS Transit Gateway** is a central hub. Each network connects once to the hub, not to every other network."
+            "text": "**AWS Transit Gateway** is a central hub. Each network connects once to the hub, not to every other network. AWS page: [What is AWS Transit Gateway for Amazon VPC?](https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html)"
           },
           {
             "title": "One service, privately",
-            "text": "**AWS PrivateLink** gives your VPC a private entry to a service, without an internet gateway."
+            "text": "**AWS PrivateLink** gives your VPC a private entry to a service, without an internet gateway. AWS page: [What is AWS PrivateLink?](https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html)"
           }
         ],
         "diagram": {
@@ -1069,38 +1077,38 @@
         {
           "service": "AWS Site-to-Site VPN",
           "listStatus": "in-scope",
-          "what": "Encrypted connection between a network and AWS over the internet.",
+          "what": "Encrypted connection between a network and AWS over the internet. AWS page: [What is AWS Site-to-Site VPN?](https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html)",
           "chooseWhen": "You need a connection soon, at low cost, or as a backup for Direct Connect."
         },
         {
           "service": "AWS Client VPN",
           "listStatus": "in-scope",
-          "what": "Encrypted connection for single users.",
+          "what": "Encrypted connection for single users. AWS page: [What is AWS Client VPN?](https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/what-is.html)",
           "chooseWhen": "Employees at home need access to private resources."
         },
         {
           "service": "AWS Direct Connect",
           "listStatus": "in-scope",
-          "what": "Private physical connection to AWS.",
+          "what": "Private physical connection to AWS. AWS page: [What is Direct Connect?](https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html)",
           "chooseWhen": "You move much data all the time or need steady performance."
         },
         {
           "service": "AWS Transit Gateway",
           "listStatus": "in-scope",
-          "what": "Hub for many VPCs and networks.",
+          "what": "Hub for many VPCs and networks. AWS page: [What is AWS Transit Gateway for Amazon VPC?](https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html)",
           "chooseWhen": "The number of connections between networks gets out of hand."
         },
         {
           "service": "AWS PrivateLink",
           "listStatus": "in-scope",
-          "what": "Private access to one service.",
+          "what": "Private access to one service. AWS page: [What is AWS PrivateLink?](https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html)",
           "chooseWhen": "A VPC must reach a service without the public internet."
         }
       ],
       "tradeoffs": [
         {
           "aspect": "cost",
-          "text": "A VPN is cheap to start. Direct Connect needs a line and has port costs, but it can lower the data transfer cost for large volumes."
+          "text": "A VPN is cheap to start. Direct Connect needs a line and has port costs, but it can lower the data transfer cost for large volumes. AWS pages: [AWS VPN Pricing](https://aws.amazon.com/vpn/pricing/), [AWS Direct Connect pricing](https://aws.amazon.com/directconnect/pricing/pay-as-you-go/)"
         },
         {
           "aspect": "speed",
@@ -1317,7 +1325,8 @@
         "https://aws.amazon.com/global-accelerator/pricing/",
         "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html",
         "https://aws.amazon.com/api-gateway/pricing/",
-        "https://aws.amazon.com/cloudfront/pricing/"
+        "https://aws.amazon.com/cloudfront/pricing/",
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -1329,7 +1338,7 @@
         "steps": [
           {
             "title": "Is it content that can be stored?",
-            "text": "Images, videos and pages can be copied. **CloudFront** keeps copies at edge locations."
+            "text": "Images, videos and pages can be copied. **CloudFront** keeps copies at edge locations. AWS page: [What is Amazon CloudFront?](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html)"
           },
           {
             "title": "CloudFront answers from nearby",
@@ -1337,15 +1346,15 @@
           },
           {
             "title": "Is it live traffic that cannot be stored?",
-            "text": "A game or a voice call is different every second. **Global Accelerator** does not cache. It moves the traffic onto the AWS network early."
+            "text": "A game or a voice call is different every second. **Global Accelerator** does not cache. It moves the traffic onto the AWS network early. AWS page: [What is AWS Global Accelerator?](https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html)"
           },
           {
             "title": "Global Accelerator picks a healthy endpoint",
-            "text": "Users connect to fixed IP addresses. The traffic goes to a healthy endpoint in the best Region."
+            "text": "Users connect to fixed IP addresses. The traffic goes to a healthy endpoint in the best Region. AWS page: [AWS Global Accelerator FAQs](https://aws.amazon.com/global-accelerator/faqs/)"
           },
           {
             "title": "Is it a call to your application?",
-            "text": "**API Gateway** receives the call, checks who is allowed, limits the rate, and passes it on, for example to AWS Lambda."
+            "text": "**API Gateway** receives the call, checks who is allowed, limits the rate, and passes it on, for example to AWS Lambda. AWS page: [What is Amazon API Gateway?](https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html)"
           }
         ],
         "diagram": {
@@ -1397,32 +1406,32 @@
         {
           "service": "Amazon CloudFront",
           "listStatus": "in-scope",
-          "what": "Content delivery network with caching at the edge.",
+          "what": "Content delivery network with caching at the edge. AWS page: [What is Amazon CloudFront?](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html)",
           "chooseWhen": "You deliver web pages, images, video or downloads to users in many places."
         },
         {
           "service": "AWS Global Accelerator",
           "listStatus": "in-scope",
-          "what": "Fast path over the AWS network with static IP addresses.",
+          "what": "Fast path over the AWS network with static IP addresses. AWS page: [What is AWS Global Accelerator?](https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html)",
           "chooseWhen": "You have TCP or UDP traffic such as games or voice, or you need fixed IP addresses and fast failover between Regions."
         },
         {
           "service": "Amazon API Gateway",
           "listStatus": "in-scope",
-          "what": "Managed front door for APIs.",
+          "what": "Managed front door for APIs. AWS page: [What is Amazon API Gateway?](https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html)",
           "chooseWhen": "Apps call your backend, and you want access control, limits and monitoring."
         },
         {
           "service": "Amazon Route 53",
           "listStatus": "in-scope",
-          "what": "DNS. Objective 3.5.3 covers it.",
+          "what": "DNS. Objective 3.5.3 covers it. AWS page: [What is Amazon Route 53?](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html)",
           "chooseWhen": "You need the address for a name, not a faster path."
         }
       ],
       "tradeoffs": [
         {
           "aspect": "cost",
-          "text": "CloudFront can lower the load and the data cost of your origin. Global Accelerator has a fixed hourly fee and a fee for data. API Gateway is paid by API calls and data."
+          "text": "CloudFront can lower the load and the data cost of your origin. Global Accelerator has a fixed hourly fee and a fee for data. API Gateway is paid by API calls and data. AWS pages: [AWS Global Accelerator Pricing](https://aws.amazon.com/global-accelerator/pricing/), [Amazon API Gateway Pricing](https://aws.amazon.com/api-gateway/pricing/)"
         },
         {
           "aspect": "speed",

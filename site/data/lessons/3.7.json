@@ -17,7 +17,10 @@
         "https://docs.aws.amazon.com/textract/latest/dg/what-is.html",
         "https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html",
         "https://docs.aws.amazon.com/translate/latest/dg/what-is.html",
-        "https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html"
+        "https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/ml-guide.html",
+        "https://aws.amazon.com/polly/pricing/",
+        "https://aws.amazon.com/transcribe/pricing/"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -37,7 +40,7 @@
           },
           {
             "title": "Pick the service",
-            "text": "Input and output together lead to one service. Example: speech in, text out is Amazon Transcribe."
+            "text": "Input and output together lead to one service. Example: speech in, text out is Amazon Transcribe. AWS page: [Choosing an AWS machine learning service](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/ml-guide.html)"
           },
           {
             "title": "Send the data",
@@ -109,50 +112,50 @@
         {
           "service": "Amazon Lex",
           "listStatus": "in-scope",
-          "what": "Chatbots and voice bots.",
+          "what": "Chatbots and voice bots. AWS page: [What is Amazon Lex V2?](https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html)",
           "chooseWhen": "Users should talk or write to your application."
         },
         {
           "service": "Amazon Comprehend",
           "listStatus": "in-scope",
-          "what": "Meaning in text.",
+          "what": "Meaning in text. AWS page: [What is Amazon Comprehend?](https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html)",
           "chooseWhen": "You want the mood, the key phrases or the names in many texts."
         },
         {
           "service": "Amazon Polly",
           "listStatus": "in-scope",
-          "what": "Text to speech.",
+          "what": "Text to speech. AWS page: [What Is Amazon Polly?](https://docs.aws.amazon.com/polly/latest/dg/what-is.html)",
           "chooseWhen": "Your application should read something aloud."
         },
         {
           "service": "Amazon Rekognition",
           "listStatus": "in-scope",
-          "what": "Image and video analysis.",
+          "what": "Image and video analysis. AWS page: [What is Amazon Rekognition?](https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html)",
           "chooseWhen": "You want to know what or who is in a picture."
         },
         {
           "service": "Amazon Textract",
           "listStatus": "in-scope",
-          "what": "Text and data from documents.",
+          "what": "Text and data from documents. AWS page: [What is Amazon Textract?](https://docs.aws.amazon.com/textract/latest/dg/what-is.html)",
           "chooseWhen": "You have scans, forms, invoices or ID documents."
         },
         {
           "service": "Amazon Transcribe",
           "listStatus": "in-scope",
-          "what": "Speech to text.",
+          "what": "Speech to text. AWS page: [What is Amazon Transcribe?](https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html)",
           "chooseWhen": "You need subtitles, meeting notes or call transcripts."
         },
         {
           "service": "Amazon Translate",
           "listStatus": "in-scope",
-          "what": "Text to another language.",
+          "what": "Text to another language. AWS page: [What is Amazon Translate?](https://docs.aws.amazon.com/translate/latest/dg/what-is.html)",
           "chooseWhen": "Your content must work in several languages."
         }
       ],
       "tradeoffs": [
         {
           "aspect": "cost",
-          "text": "You pay for what you process, for example the text that Polly speaks or the seconds of audio that Transcribe hears. There is no server to pay for when nothing happens."
+          "text": "You pay for what you process, for example the text that Polly speaks or the seconds of audio that Transcribe hears. There is no server to pay for when nothing happens. AWS pages: [Amazon Polly Pricing](https://aws.amazon.com/polly/pricing/), [Amazon Transcribe Pricing](https://aws.amazon.com/transcribe/pricing/)"
         },
         {
           "aspect": "speed",
@@ -378,7 +381,10 @@
         "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html",
         "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/ml-guide.html",
         "https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html",
-        "https://docs.aws.amazon.com/general/latest/gr/sunset_services.html"
+        "https://docs.aws.amazon.com/general/latest/gr/sunset_services.html",
+        "https://aws.amazon.com/sagemaker/ai/pricing/",
+        "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html",
+        "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -390,7 +396,7 @@
         "steps": [
           {
             "title": "Ask what the result should be",
-            "text": "A standard task, a prediction from your own data, or answers for people?"
+            "text": "A standard task, a prediction from your own data, or answers for people? AWS page: [Choosing an AWS machine learning service](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/ml-guide.html)"
           },
           {
             "title": "Standard task: ready-made service",
@@ -398,15 +404,15 @@
           },
           {
             "title": "Own prediction: Amazon SageMaker AI",
-            "text": "Data scientists **build, train and deploy** a model with the data of the company. AWS manages the infrastructure."
+            "text": "Data scientists **build, train and deploy** a model with the data of the company. AWS manages the infrastructure. AWS page: [What is Amazon SageMaker AI?](https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html)"
           },
           {
             "title": "Little code: tools inside SageMaker AI",
-            "text": "**Canvas** makes predictions without code. **JumpStart** offers pretrained models as a starting point."
+            "text": "**Canvas** makes predictions without code. **JumpStart** offers pretrained models as a starting point. AWS pages: [Amazon SageMaker Canvas](https://docs.aws.amazon.com/sagemaker/latest/dg/canvas.html), [SageMaker JumpStart pretrained models](https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html)"
           },
           {
             "title": "Assistant: Amazon Q",
-            "text": "People ask in plain language. It explains AWS, helps with code and resources, or answers from company data."
+            "text": "People ask in plain language. It explains AWS, helps with code and resources, or answers from company data. AWS pages: [What is the AWS assistant?](https://docs.aws.amazon.com/assistant/latest/userguide/what-is.html), [What is Amazon Q Business?](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/what-is.html)"
           },
           {
             "title": "Choose the simplest level that works",
@@ -473,38 +479,38 @@
         {
           "service": "Amazon SageMaker AI",
           "listStatus": "in-scope",
-          "what": "Build, train and deploy your own ML models.",
+          "what": "Build, train and deploy your own ML models. AWS page: [What is Amazon SageMaker AI?](https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html)",
           "chooseWhen": "You have your own data and a prediction that no ready-made service offers."
         },
         {
           "service": "Amazon Q",
           "listStatus": "in-scope",
-          "what": "Generative AI assistant for people.",
+          "what": "Generative AI assistant for people. AWS page: [Amazon Q](https://aws.amazon.com/q/)",
           "chooseWhen": "People want to ask questions in plain language."
         },
         {
           "service": "Amazon Comprehend",
           "listStatus": "in-scope",
-          "what": "One example of a ready-made service: meaning in text.",
+          "what": "One example of a ready-made service: meaning in text. AWS page: [What is Amazon Comprehend?](https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html)",
           "chooseWhen": "The task is standard and nobody on the team knows ML."
         },
         {
           "service": "Amazon Bedrock",
           "listStatus": "legacy-or-unlisted",
-          "what": "Access to foundation models through an API, to build generative AI applications.",
+          "what": "Access to foundation models through an API, to build generative AI applications. AWS page: [Amazon Bedrock overview](https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html)",
           "chooseWhen": "You build your own generative AI application. It is not on the exam list, but AWS talks about it a lot."
         },
         {
           "service": "Amazon Quick",
           "listStatus": "in-scope",
-          "what": "AI assistant and dashboards for business users.",
+          "what": "AI assistant and dashboards for business users. AWS page: [What is AWS Quick?](https://docs.aws.amazon.com/quick/latest/userguide/what-is.html)",
           "chooseWhen": "You would have chosen Amazon Q Business before. See lesson 3.7.3."
         }
       ],
       "tradeoffs": [
         {
           "aspect": "cost",
-          "text": "A ready-made service costs a little for each request. With SageMaker AI you pay for the compute that trains and runs your model, plus the time of your experts."
+          "text": "A ready-made service costs a little for each request. With SageMaker AI you pay for the compute that trains and runs your model, plus the time of your experts. AWS page: [Amazon SageMaker AI pricing](https://aws.amazon.com/sagemaker/ai/pricing/)"
         },
         {
           "aspect": "speed",
@@ -721,7 +727,8 @@
         "https://aws.amazon.com/opensearch-service/pricing/",
         "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html",
         "https://aws.amazon.com/quick/pricing/",
-        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/analytics-on-aws-how-to-choose.html"
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/analytics-on-aws-how-to-choose.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -733,23 +740,23 @@
         "steps": [
           {
             "title": "Find out where the data is",
-            "text": "Files in Amazon S3? Many business systems? Logs and texts?"
+            "text": "Files in Amazon S3? Many business systems? Logs and texts? AWS page: [Choosing an AWS analytics service](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/analytics-on-aws-how-to-choose.html)"
           },
           {
             "title": "Quick SQL on files in S3: Athena",
-            "text": "No server and no loading. You define a table and run SQL. You pay for the data that each query scans."
+            "text": "No server and no loading. You define a table and run SQL. You pay for the data that each query scans. AWS page: [What is Amazon Athena?](https://docs.aws.amazon.com/athena/latest/ug/what-is.html)"
           },
           {
             "title": "Large reports from many sources: Redshift",
-            "text": "You bring the data together in a **data warehouse** and run complex SQL on it again and again."
+            "text": "You bring the data together in a **data warehouse** and run complex SQL on it again and again. AWS page: [What is Amazon Redshift?](https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html)"
           },
           {
             "title": "Search and log analysis: OpenSearch Service",
-            "text": "It finds words in large amounts of text and analyzes logs almost in real time."
+            "text": "It finds words in large amounts of text and analyzes logs almost in real time. AWS page: [What is Amazon OpenSearch Service?](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html)"
           },
           {
             "title": "Charts for people: Quick",
-            "text": "It connects to sources such as Athena and Redshift and shows **dashboards**."
+            "text": "It connects to sources such as Athena and Redshift and shows **dashboards**. AWS page: [What is AWS Quick?](https://docs.aws.amazon.com/quick/latest/userguide/what-is.html)"
           },
           {
             "title": "Combine them",
@@ -814,38 +821,38 @@
         {
           "service": "Amazon Athena",
           "listStatus": "in-scope",
-          "what": "SQL on files in Amazon S3, serverless.",
+          "what": "SQL on files in Amazon S3, serverless. AWS page: [What is Amazon Athena?](https://docs.aws.amazon.com/athena/latest/ug/what-is.html)",
           "chooseWhen": "You have files in S3 and occasional questions."
         },
         {
           "service": "Amazon Redshift",
           "listStatus": "in-scope",
-          "what": "Data warehouse for complex analysis.",
+          "what": "Data warehouse for complex analysis. AWS page: [What is Amazon Redshift?](https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html)",
           "chooseWhen": "You combine data from many systems and run big reports often."
         },
         {
           "service": "Amazon OpenSearch Service",
           "listStatus": "in-scope",
-          "what": "Search and log analytics.",
+          "what": "Search and log analytics. AWS page: [What is Amazon OpenSearch Service?](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html)",
           "chooseWhen": "Users search in text, or you analyze logs in near real time."
         },
         {
           "service": "Amazon Quick",
           "listStatus": "in-scope",
-          "what": "Dashboards and AI answers for business users.",
+          "what": "Dashboards and AI answers for business users. AWS page: [What is AWS Quick?](https://docs.aws.amazon.com/quick/latest/userguide/what-is.html)",
           "chooseWhen": "People without SQL knowledge should see and explore data."
         },
         {
           "service": "Amazon S3",
           "listStatus": "in-scope",
-          "what": "The storage where the files for Athena stay.",
+          "what": "The storage where the files for Athena stay. AWS page: [What is Amazon S3?](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html)",
           "chooseWhen": "You need a cheap place for large amounts of raw data."
         }
       ],
       "tradeoffs": [
         {
           "aspect": "cost",
-          "text": "Athena charges for scanned data: AWS uses 5 USD per TB in its pricing example. Compressed and well-organized files cost less. A provisioned Redshift warehouse costs money for every hour it runs. Redshift Serverless costs nothing while it is idle, apart from storage."
+          "text": "Athena charges for scanned data: AWS uses 5 USD per TB in its pricing example. Compressed and well-organized files cost less. A provisioned Redshift warehouse costs money for every hour it runs. Redshift Serverless costs nothing while it is idle, apart from storage. AWS pages: [Amazon Athena Pricing](https://aws.amazon.com/athena/pricing/), [Amazon Redshift Pricing](https://aws.amazon.com/redshift/pricing/)"
         },
         {
           "aspect": "speed",
@@ -1081,23 +1088,23 @@
         "steps": [
           {
             "title": "Ask how the data arrives",
-            "text": "All the time, in small pieces? Or as files and tables that already exist?"
+            "text": "All the time, in small pieces? Or as files and tables that already exist? AWS page: [Choosing an AWS analytics service](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/analytics-on-aws-how-to-choose.html)"
           },
           {
             "title": "Streaming data: Kinesis",
-            "text": "Kinesis Data Streams takes in records from many sources. Applications read them within moments."
+            "text": "Kinesis Data Streams takes in records from many sources. Applications read them within moments. AWS page: [What is Amazon Kinesis Data Streams?](https://docs.aws.amazon.com/streams/latest/dev/introduction.html)"
           },
           {
             "title": "Delivery without code: Firehose",
-            "text": "Amazon Data Firehose takes a stream and delivers it to a target such as Amazon S3 or Redshift."
+            "text": "Amazon Data Firehose takes a stream and delivers it to a target such as Amazon S3 or Redshift. AWS page: [What is Amazon Data Firehose?](https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html)"
           },
           {
             "title": "Clean and combine: Glue",
-            "text": "Glue does **ETL**: extract, transform, load. A crawler looks at your data and fills the **Data Catalog**, a list of what you have."
+            "text": "Glue does **ETL**: extract, transform, load. A crawler looks at your data and fills the **Data Catalog**, a list of what you have. AWS page: [AWS Glue components](https://docs.aws.amazon.com/glue/latest/dg/components-overview.html)"
           },
           {
             "title": "Huge or special processing: EMR",
-            "text": "EMR runs frameworks such as **Spark** and **Hadoop** on a group of servers, a cluster."
+            "text": "EMR runs frameworks such as **Spark** and **Hadoop** on a group of servers, a cluster. AWS page: [What is Amazon EMR?](https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html)"
           },
           {
             "title": "Then ask questions",
@@ -1169,38 +1176,38 @@
         {
           "service": "Amazon Kinesis",
           "listStatus": "in-scope",
-          "what": "Collects and processes streaming data in real time.",
+          "what": "Collects and processes streaming data in real time. AWS page: [What is Amazon Kinesis Data Streams?](https://docs.aws.amazon.com/streams/latest/dev/introduction.html)",
           "chooseWhen": "Data arrives all the time and must be used quickly."
         },
         {
           "service": "Amazon Data Firehose",
           "listStatus": "legacy-or-unlisted",
-          "what": "Delivers a stream to S3, Redshift and other targets.",
+          "what": "Delivers a stream to S3, Redshift and other targets. AWS page: [What is Amazon Data Firehose?](https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html)",
           "chooseWhen": "You only want the data to arrive, without writing an application."
         },
         {
           "service": "AWS Glue",
           "listStatus": "in-scope",
-          "what": "Serverless ETL and a data catalog.",
+          "what": "Serverless ETL and a data catalog. AWS page: [What is AWS Glue?](https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html)",
           "chooseWhen": "Data must be cleaned, combined or listed, and you want no servers."
         },
         {
           "service": "Amazon EMR",
           "listStatus": "in-scope",
-          "what": "Big data frameworks such as Spark and Hadoop.",
+          "what": "Big data frameworks such as Spark and Hadoop. AWS page: [What is Amazon EMR?](https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html)",
           "chooseWhen": "You already use these frameworks, or you need full control of large jobs."
         },
         {
           "service": "Amazon Managed Service for Apache Flink",
           "listStatus": "legacy-or-unlisted",
-          "what": "Analyzes streams while they flow.",
+          "what": "Analyzes streams while they flow. AWS page: [What is Amazon Managed Service for Apache Flink?](https://docs.aws.amazon.com/managed-flink/latest/java/what-is.html)",
           "chooseWhen": "You need calculations on live data. It replaced Kinesis Data Analytics."
         }
       ],
       "tradeoffs": [
         {
           "aspect": "cost",
-          "text": "Glue bills the time that jobs and crawlers run, by the second. EMR also bills by the second, but a cluster that you forget to stop keeps costing money. EMR Serverless avoids that."
+          "text": "Glue bills the time that jobs and crawlers run, by the second. EMR also bills by the second, but a cluster that you forget to stop keeps costing money. EMR Serverless avoids that. AWS pages: [AWS Glue Pricing](https://aws.amazon.com/glue/pricing/), [Amazon EMR Pricing](https://aws.amazon.com/emr/pricing/)"
         },
         {
           "aspect": "speed",

@@ -18,7 +18,11 @@
         "https://docs.aws.amazon.com/ec2/latest/instancetypes/mo.html",
         "https://docs.aws.amazon.com/ec2/latest/instancetypes/so.html",
         "https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html",
-        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html"
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-resize.html",
+        "https://aws.amazon.com/ec2/pricing/on-demand/",
+        "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html",
+        "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -34,7 +38,7 @@
           },
           {
             "title": "Choose the family",
-            "text": "Each family is made for one of these needs."
+            "text": "Each family is made for one of these needs. AWS page: [Amazon EC2 instance types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html)"
           },
           {
             "title": "Choose the size",
@@ -42,11 +46,11 @@
           },
           {
             "title": "Launch the instance",
-            "text": "You pick an **AMI**, a template with the operating system, and start the server."
+            "text": "You pick an **AMI**, a template with the operating system, and start the server. AWS page: [What is Amazon EC2?](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html)"
           },
           {
             "title": "Measure and correct",
-            "text": "Look at the real use. You can stop the instance, change its type and start it again."
+            "text": "Look at the real use. You can stop the instance, change its type and start it again. AWS page: [Amazon EC2 instance type changes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-resize.html)"
           }
         ],
         "diagram": {
@@ -100,26 +104,26 @@
         {
           "service": "Amazon EC2",
           "listStatus": "in-scope",
-          "what": "Virtual servers with many instance types.",
+          "what": "Virtual servers with many instance types. AWS page: [What is Amazon EC2?](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html)",
           "chooseWhen": "You need control over the operating system and the hardware profile."
         },
         {
           "service": "AWS Compute Optimizer",
           "listStatus": "in-scope",
-          "what": "Looks at the real use and recommends a better type or size.",
+          "what": "Looks at the real use and recommends a better type or size. AWS page: [What is AWS Compute Optimizer?](https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html)",
           "chooseWhen": "You think that an instance is too large, too small or the wrong family."
         },
         {
           "service": "Amazon EBS",
           "listStatus": "in-scope",
-          "what": "Disks for EC2 instances that keep the data when the instance stops.",
+          "what": "Disks for EC2 instances that keep the data when the instance stops. AWS page: [What is Amazon Elastic Block Store?](https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html)",
           "chooseWhen": "The data must survive a stop of the instance."
         }
       ],
       "tradeoffs": [
         {
           "aspect": "cost",
-          "text": "You pay while the instance runs, also when it does nothing. A stopped instance is not billed, but its EBS disks are."
+          "text": "You pay while the instance runs, also when it does nothing. A stopped instance is not billed, but its EBS disks are. AWS pages: [Amazon EC2 instance state changes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html), [Amazon EC2 On-Demand pricing](https://aws.amazon.com/ec2/pricing/on-demand/)"
         },
         {
           "aspect": "speed",
@@ -344,19 +348,19 @@
           },
           {
             "title": "Store it in Amazon ECR",
-            "text": "The registry keeps the images and their versions."
+            "text": "The registry keeps the images and their versions. AWS page: [What is Amazon Elastic Container Registry?](https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html)"
           },
           {
             "title": "Choose the orchestrator",
-            "text": "**Amazon ECS** is the AWS way and needs less knowledge. **Amazon EKS** is managed Kubernetes."
+            "text": "**Amazon ECS** is the AWS way and needs less knowledge. **Amazon EKS** is managed Kubernetes. AWS page: [Choosing an AWS container service](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-container-service.html)"
           },
           {
             "title": "Choose where containers run",
-            "text": "On EC2 instances, or on **AWS Fargate** without servers to manage."
+            "text": "On EC2 instances, or on **AWS Fargate** without servers to manage. AWS page: [Architect for AWS Fargate for Amazon ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html)"
           },
           {
             "title": "The orchestrator does the daily work",
-            "text": "It starts the containers, replaces failed ones and adds more when needed."
+            "text": "It starts the containers, replaces failed ones and adds more when needed. AWS page: [What is Amazon Elastic Container Service?](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html)"
           }
         ],
         "diagram": {
@@ -407,32 +411,32 @@
         {
           "service": "Amazon ECS",
           "listStatus": "in-scope",
-          "what": "Runs and manages containers with a simple AWS service.",
+          "what": "Runs and manages containers with a simple AWS service. AWS page: [What is Amazon Elastic Container Service?](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html)",
           "chooseWhen": "You want containers on AWS with little operational work, and you do not need Kubernetes."
         },
         {
           "service": "Amazon EKS",
           "listStatus": "in-scope",
-          "what": "Runs managed Kubernetes.",
+          "what": "Runs managed Kubernetes. AWS page: [What is Amazon EKS?](https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html)",
           "chooseWhen": "Your team already uses Kubernetes, or needs its tools and open standard."
         },
         {
           "service": "Amazon ECR",
           "listStatus": "in-scope",
-          "what": "Stores container images.",
+          "what": "Stores container images. AWS page: [What is Amazon Elastic Container Registry?](https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html)",
           "chooseWhen": "You need a private registry for your images."
         },
         {
           "service": "AWS Fargate",
           "listStatus": "in-scope",
-          "what": "Runs containers without servers that you manage. Works with ECS and EKS.",
+          "what": "Runs containers without servers that you manage. Works with ECS and EKS. AWS page: [Architect for AWS Fargate for Amazon ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html)",
           "chooseWhen": "You do not want to manage EC2 instances under your containers."
         }
       ],
       "tradeoffs": [
         {
           "aspect": "cost",
-          "text": "ECS has no additional charge with EC2 or Fargate. EKS has an hourly fee for each cluster. Both also need compute, which you pay for."
+          "text": "ECS has no additional charge with EC2 or Fargate. EKS has an hourly fee for each cluster. Both also need compute, which you pay for. AWS pages: [Amazon ECS pricing](https://aws.amazon.com/ecs/pricing/), [Amazon EKS Pricing](https://aws.amazon.com/eks/pricing/)"
         },
         {
           "aspect": "speed",
@@ -639,7 +643,9 @@
         "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html",
         "https://aws.amazon.com/fargate/pricing/",
         "https://docs.aws.amazon.com/eks/latest/userguide/fargate.html",
-        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-compute-service.html"
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-compute-service.html",
+        "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html",
+        "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -651,7 +657,7 @@
         "steps": [
           {
             "title": "You bring the code",
-            "text": "For Lambda, a **function** with your code. For Fargate, a **container** image and the amount of processor and memory."
+            "text": "For Lambda, a **function** with your code. For Fargate, a **container** image and the amount of processor and memory. AWS page: [What is AWS Lambda?](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html)"
           },
           {
             "title": "Something starts it",
@@ -659,7 +665,7 @@
           },
           {
             "title": "AWS finds the capacity",
-            "text": "You do not choose or see a server. AWS also patches the servers."
+            "text": "You do not choose or see a server. AWS also patches the servers. AWS page: [Architect for AWS Fargate for Amazon ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html)"
           },
           {
             "title": "It scales with the demand",
@@ -667,7 +673,7 @@
           },
           {
             "title": "You pay for the use",
-            "text": "Lambda: number of requests and running time. Fargate: processor and memory for the time that the container runs."
+            "text": "Lambda: number of requests and running time. Fargate: processor and memory for the time that the container runs. AWS pages: [AWS Lambda Pricing](https://aws.amazon.com/lambda/pricing/), [AWS Fargate Pricing](https://aws.amazon.com/fargate/pricing/)"
           }
         ],
         "diagram": {
@@ -710,25 +716,25 @@
         {
           "service": "AWS Lambda",
           "listStatus": "in-scope",
-          "what": "Runs a function when an event happens, and scales automatically.",
+          "what": "Runs a function when an event happens, and scales automatically. AWS page: [What is AWS Lambda?](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html)",
           "chooseWhen": "The work is short, starts with an event, or comes irregularly."
         },
         {
           "service": "AWS Fargate",
           "listStatus": "in-scope",
-          "what": "Runs containers without servers to manage.",
+          "what": "Runs containers without servers to manage. AWS page: [Architect for AWS Fargate for Amazon ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html)",
           "chooseWhen": "You have a container, or a service that runs for a long time, and want no server work."
         },
         {
           "service": "Amazon API Gateway",
           "listStatus": "in-scope",
-          "what": "Receives web requests and can pass them to a Lambda function.",
+          "what": "Receives web requests and can pass them to a Lambda function. AWS page: [What is Amazon API Gateway?](https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html)",
           "chooseWhen": "You build a web API without servers."
         },
         {
           "service": "Amazon EventBridge",
           "listStatus": "in-scope",
-          "what": "Sends events and schedules to targets such as Lambda.",
+          "what": "Sends events and schedules to targets such as Lambda. AWS page: [What Is Amazon EventBridge?](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html)",
           "chooseWhen": "A function should start at a fixed time or after an event in another system."
         }
       ],
@@ -941,7 +947,10 @@
         "https://docs.aws.amazon.com/autoscaling/ec2/userguide/scale-your-group.html",
         "https://aws.amazon.com/autoscaling/",
         "https://docs.aws.amazon.com/autoscaling/plans/userguide/what-is-a-scaling-plan.html",
-        "https://aws.amazon.com/autoscaling/pricing/"
+        "https://aws.amazon.com/autoscaling/pricing/",
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html",
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -957,11 +966,11 @@
           },
           {
             "title": "Set three numbers",
-            "text": "The **minimum**, the **maximum** and the **desired** number of instances."
+            "text": "The **minimum**, the **maximum** and the **desired** number of instances. AWS page: [What is Amazon EC2 Auto Scaling?](https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html)"
           },
           {
             "title": "Say when to scale",
-            "text": "For example: keep the average processor use near 50%, or start more servers each day at 8 am."
+            "text": "For example: keep the average processor use near 50%, or start more servers each day at 8 am. AWS page: [Target tracking scaling policies for Amazon EC2 Auto Scaling](https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html)"
           },
           {
             "title": "Demand rises: scale out",
@@ -973,7 +982,7 @@
           },
           {
             "title": "An instance fails",
-            "text": "The group notices it and starts a new one."
+            "text": "The group notices it and starts a new one. AWS page: [Auto Scaling benefits for application architecture](https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html)"
           }
         ],
         "diagram": {
@@ -1020,32 +1029,32 @@
         {
           "service": "AWS Auto Scaling",
           "listStatus": "in-scope",
-          "what": "Sets up scaling for several services with one plan.",
+          "what": "Sets up scaling for several services with one plan. AWS page: [AWS Auto Scaling: What is a scaling plan?](https://docs.aws.amazon.com/autoscaling/plans/userguide/what-is-a-scaling-plan.html)",
           "chooseWhen": "Your application uses, for example, EC2 and DynamoDB, and both must follow the demand."
         },
         {
           "service": "Amazon EC2",
           "listStatus": "in-scope",
-          "what": "The servers that are added and removed.",
+          "what": "The servers that are added and removed. AWS page: [What is Amazon EC2 Auto Scaling?](https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html)",
           "chooseWhen": "Your application runs on virtual servers."
         },
         {
           "service": "Amazon CloudWatch",
           "listStatus": "in-scope",
-          "what": "Measures values such as processor use. Scaling rules use these numbers.",
+          "what": "Measures values such as processor use. Scaling rules use these numbers. AWS page: [What is Amazon CloudWatch?](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html)",
           "chooseWhen": "You want to scale on real usage."
         },
         {
           "service": "Elastic Load Balancing",
           "listStatus": "legacy-or-unlisted",
-          "what": "Sends traffic to all running instances, also to the new ones.",
+          "what": "Sends traffic to all running instances, also to the new ones. AWS page: [What is Elastic Load Balancing?](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html)",
           "chooseWhen": "More than one instance answers the users."
         }
       ],
       "tradeoffs": [
         {
           "aspect": "cost",
-          "text": "AWS Auto Scaling has no additional charge. You pay for the resources and for CloudWatch monitoring. A maximum protects you from a very high bill."
+          "text": "AWS Auto Scaling has no additional charge. You pay for the resources and for CloudWatch monitoring. A maximum protects you from a very high bill. AWS page: [AWS Auto Scaling pricing](https://aws.amazon.com/autoscaling/pricing/)"
         },
         {
           "aspect": "speed",
@@ -1252,7 +1261,10 @@
         "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html",
         "https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/introduction.html",
         "https://aws.amazon.com/elasticloadbalancing/pricing/",
-        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
+        "https://docs.aws.amazon.com/autoscaling/plans/userguide/what-is-a-scaling-plan.html",
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html",
+        "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -1264,7 +1276,7 @@
         "steps": [
           {
             "title": "Users send requests to one address",
-            "text": "They do not know how many servers are behind it."
+            "text": "They do not know how many servers are behind it. AWS page: [What is Elastic Load Balancing?](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html)"
           },
           {
             "title": "The load balancer checks the servers",
@@ -1272,7 +1284,7 @@
           },
           {
             "title": "It passes on each request",
-            "text": "Only healthy servers get traffic, in one or more Availability Zones."
+            "text": "Only healthy servers get traffic, in one or more Availability Zones. AWS page: [How Elastic Load Balancing works](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html)"
           },
           {
             "title": "A server fails",
@@ -1280,7 +1292,7 @@
           },
           {
             "title": "Servers are added or removed",
-            "text": "Together with auto scaling, new servers join and old ones leave, and users notice nothing."
+            "text": "Together with auto scaling, new servers join and old ones leave, and users notice nothing. AWS page: [What is Amazon EC2 Auto Scaling?](https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html)"
           }
         ],
         "diagram": {
@@ -1331,32 +1343,32 @@
         {
           "service": "Elastic Load Balancing",
           "listStatus": "legacy-or-unlisted",
-          "what": "Spreads incoming traffic over healthy targets in one or more zones.",
+          "what": "Spreads incoming traffic over healthy targets in one or more zones. AWS page: [What is Elastic Load Balancing?](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html)",
           "chooseWhen": "More than one server or container answers the same users."
         },
         {
           "service": "AWS Auto Scaling",
           "listStatus": "in-scope",
-          "what": "Changes how many servers exist.",
+          "what": "Changes how many servers exist. AWS page: [AWS Auto Scaling: What is a scaling plan?](https://docs.aws.amazon.com/autoscaling/plans/userguide/what-is-a-scaling-plan.html)",
           "chooseWhen": "The number of servers behind the load balancer should follow the demand."
         },
         {
           "service": "Amazon Route 53",
           "listStatus": "in-scope",
-          "what": "DNS. Leads a domain name to an address, for example that of a load balancer.",
+          "what": "DNS. Leads a domain name to an address, for example that of a load balancer. AWS page: [What is Amazon Route 53?](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html)",
           "chooseWhen": "Users need a name, or traffic must go to different Regions."
         },
         {
           "service": "AWS Global Accelerator",
           "listStatus": "in-scope",
-          "what": "Leads traffic to the best Region over the AWS network.",
+          "what": "Leads traffic to the best Region over the AWS network. AWS page: [What is AWS Global Accelerator?](https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html)",
           "chooseWhen": "The same application runs in several Regions."
         }
       ],
       "tradeoffs": [
         {
           "aspect": "cost",
-          "text": "You pay for each hour that a load balancer runs and for the traffic that it handles. One small test server does not need it."
+          "text": "You pay for each hour that a load balancer runs and for the traffic that it handles. One small test server does not need it. AWS page: [Elastic Load Balancing pricing](https://aws.amazon.com/elasticloadbalancing/pricing/)"
         },
         {
           "aspect": "speed",
@@ -1581,31 +1593,31 @@
         "steps": [
           {
             "title": "Must it run in your own building?",
-            "text": "Choose **AWS Outposts**."
+            "text": "Choose **AWS Outposts**. AWS page: [What is AWS Outposts?](https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html)"
           },
           {
             "title": "Is it a large number of jobs without users who wait?",
-            "text": "Choose **AWS Batch**. It finds the capacity, runs the jobs and stops."
+            "text": "Choose **AWS Batch**. It finds the capacity, runs the jobs and stops. AWS page: [What is AWS Batch?](https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html)"
           },
           {
             "title": "Is it a short piece of code, started by an event?",
-            "text": "Choose **AWS Lambda**."
+            "text": "Choose **AWS Lambda**. AWS page: [What is AWS Lambda?](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html)"
           },
           {
             "title": "Is it in containers?",
-            "text": "Choose **Amazon ECS** or **Amazon EKS**, with Fargate if you want no servers."
+            "text": "Choose **Amazon ECS** or **Amazon EKS**, with Fargate if you want no servers. AWS page: [What is Amazon Elastic Container Service?](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html)"
           },
           {
             "title": "Is it a web application, and you want to upload only the code?",
-            "text": "Choose **AWS Elastic Beanstalk**. It creates the servers, the load balancer and the scaling."
+            "text": "Choose **AWS Elastic Beanstalk**. It creates the servers, the load balancer and the scaling. AWS page: [What is AWS Elastic Beanstalk?](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html)"
           },
           {
             "title": "Is it a small website with a fixed monthly price?",
-            "text": "Choose **Amazon Lightsail**."
+            "text": "Choose **Amazon Lightsail**. AWS page: [What is Amazon Lightsail?](https://docs.aws.amazon.com/lightsail/latest/userguide/what-is-amazon-lightsail.html)"
           },
           {
             "title": "Do you need full control of the server?",
-            "text": "Choose **Amazon EC2**."
+            "text": "Choose **Amazon EC2**. AWS page: [What is Amazon EC2?](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html)"
           }
         ],
         "diagram": {
@@ -1656,50 +1668,50 @@
         {
           "service": "Amazon EC2",
           "listStatus": "in-scope",
-          "what": "Virtual servers with full control.",
+          "what": "Virtual servers with full control. AWS page: [What is Amazon EC2?](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html)",
           "chooseWhen": "You need a special operating system setting, or you move an old application as it is."
         },
         {
           "service": "AWS Elastic Beanstalk",
           "listStatus": "in-scope",
-          "what": "Deploys web applications from your code and manages the environment.",
+          "what": "Deploys web applications from your code and manages the environment. AWS page: [What is AWS Elastic Beanstalk?](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html)",
           "chooseWhen": "Developers want to deploy without building the infrastructure."
         },
         {
           "service": "Amazon Lightsail",
           "listStatus": "in-scope",
-          "what": "Simple servers and websites with a predictable monthly price.",
+          "what": "Simple servers and websites with a predictable monthly price. AWS page: [What is Amazon Lightsail?](https://docs.aws.amazon.com/lightsail/latest/userguide/what-is-amazon-lightsail.html)",
           "chooseWhen": "A small project, a blog or a first step on AWS."
         },
         {
           "service": "AWS Batch",
           "listStatus": "in-scope",
-          "what": "Plans and runs large numbers of batch jobs.",
+          "what": "Plans and runs large numbers of batch jobs. AWS page: [What is AWS Batch?](https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html)",
           "chooseWhen": "Thousands of jobs can wait in a queue, and no user waits."
         },
         {
           "service": "AWS Outposts",
           "listStatus": "in-scope",
-          "what": "AWS infrastructure on your premises.",
+          "what": "AWS infrastructure on your premises. AWS page: [What is AWS Outposts?](https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html)",
           "chooseWhen": "The workload must stay in your building."
         },
         {
           "service": "AWS Lambda",
           "listStatus": "in-scope",
-          "what": "Runs functions after events.",
+          "what": "Runs functions after events. AWS page: [What is AWS Lambda?](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html)",
           "chooseWhen": "The work is short and starts with an event."
         },
         {
           "service": "Amazon ECS",
           "listStatus": "in-scope",
-          "what": "Runs and manages containers.",
+          "what": "Runs and manages containers. AWS page: [What is Amazon Elastic Container Service?](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html)",
           "chooseWhen": "The application is packed in containers."
         }
       ],
       "tradeoffs": [
         {
           "aspect": "cost",
-          "text": "Elastic Beanstalk and AWS Batch have no additional charge. You pay for the resources that they create. Lightsail has a fixed monthly price for each bundle."
+          "text": "Elastic Beanstalk and AWS Batch have no additional charge. You pay for the resources that they create. Lightsail has a fixed monthly price for each bundle. AWS pages: [AWS Elastic Beanstalk Pricing](https://aws.amazon.com/elasticbeanstalk/pricing/), [AWS Batch Pricing](https://aws.amazon.com/batch/pricing/)"
         },
         {
           "aspect": "speed",

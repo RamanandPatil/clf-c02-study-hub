@@ -29,7 +29,7 @@
         "steps": [
           {
             "title": "AWS owns the hardware",
-            "text": "AWS buys, powers and maintains the servers and the network in its data centers."
+            "text": "AWS buys, powers and maintains the servers and the network in its data centers. AWS page: [What is cloud computing?](https://docs.aws.amazon.com/whitepapers/latest/aws-overview/what-is-cloud-computing.html)"
           },
           {
             "title": "You ask for a resource",
@@ -45,11 +45,11 @@
           },
           {
             "title": "You pay for what you used",
-            "text": "This is **pay-as-you-go**. When you stop using a service, you stop paying for it."
+            "text": "This is **pay-as-you-go**. When you stop using a service, you stop paying for it. AWS page: [AWS pricing](https://aws.amazon.com/pricing/)"
           },
           {
             "title": "You work on your product",
-            "text": "Your team spends its time on customers, not on racks, cables and power."
+            "text": "Your team spends its time on customers, not on racks, cables and power. AWS page: [Six advantages of cloud computing](https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html)"
           }
         ],
         "diagram": {
@@ -112,25 +112,25 @@
         {
           "service": "Amazon EC2",
           "listStatus": "in-scope",
-          "what": "Virtual servers that you can start, resize and stop when you need to.",
+          "what": "Virtual servers that you can start, resize and stop when you need to. AWS page: [What is Amazon EC2?](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html)",
           "chooseWhen": "You want a server without buying one."
         },
         {
           "service": "Amazon S3",
           "listStatus": "in-scope",
-          "what": "Object storage for any amount of data.",
+          "what": "Object storage for any amount of data. AWS page: [What is Amazon S3?](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html)",
           "chooseWhen": "You want to store files without planning disk space."
         },
         {
           "service": "AWS Lambda",
           "listStatus": "in-scope",
-          "what": "Runs your code. AWS manages the servers, the scaling and the patches.",
+          "what": "Runs your code. AWS manages the servers, the scaling and the patches. AWS page: [What is AWS Lambda?](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html)",
           "chooseWhen": "You want no server work at all."
         },
         {
           "service": "AWS Pricing Calculator",
           "listStatus": "in-scope",
-          "what": "A free web tool that estimates the cost of AWS services.",
+          "what": "A free web tool that estimates the cost of AWS services. AWS page: [What is AWS Pricing Calculator?](https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html)",
           "chooseWhen": "You want to know the likely cost before you build."
         }
       ],
@@ -347,7 +347,8 @@
         "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html",
         "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html",
         "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
-        "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html"
+        "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -359,15 +360,15 @@
         "steps": [
           {
             "title": "AWS builds Regions",
-            "text": "A **Region** is a separate geographic area, such as Mumbai or Frankfurt."
+            "text": "A **Region** is a separate geographic area, such as Mumbai or Frankfurt. AWS page: [Regions and Zones (EC2)](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html)"
           },
           {
             "title": "Each Region has Availability Zones",
-            "text": "An **Availability Zone** is one or more data centers with their own power, network and connectivity. AWS says that each Region has at least three."
+            "text": "An **Availability Zone** is one or more data centers with their own power, network and connectivity. AWS says that each Region has at least three. AWS page: [AWS whitepaper: Availability Zones](https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html)"
           },
           {
             "title": "Edge locations bring content closer",
-            "text": "An **edge location** is a smaller site that AWS uses to deliver content near users. Amazon CloudFront works from there."
+            "text": "An **edge location** is a smaller site that AWS uses to deliver content near users. Amazon CloudFront works from there. AWS page: [What is Amazon CloudFront?](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html)"
           },
           {
             "title": "You pick a Region",
@@ -375,7 +376,7 @@
           },
           {
             "title": "You deploy the same design again",
-            "text": "A template can create the same resources in a second Region. No building work is needed."
+            "text": "A template can create the same resources in a second Region. No building work is needed. AWS page: [What is CloudFormation?](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html)"
           }
         ],
         "diagram": {
@@ -422,19 +423,19 @@
         {
           "service": "Amazon CloudFront",
           "listStatus": "in-scope",
-          "what": "Delivers web content to users from edge locations around the world.",
+          "what": "Delivers web content to users from edge locations around the world. AWS page: [What is Amazon CloudFront?](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html)",
           "chooseWhen": "Your users are spread out and you want to deliver content faster."
         },
         {
           "service": "AWS CloudFormation",
           "listStatus": "in-scope",
-          "what": "Creates the resources that you describe in a template, the same way each time.",
+          "what": "Creates the resources that you describe in a template, the same way each time. AWS page: [What is CloudFormation?](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html)",
           "chooseWhen": "You want to repeat the same setup in another Region."
         },
         {
           "service": "Amazon EC2",
           "listStatus": "in-scope",
-          "what": "Virtual servers that you can start in the Region you select.",
+          "what": "Virtual servers that you can start in the Region you select. AWS page: [What is Amazon EC2?](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html)",
           "chooseWhen": "You want to run your application in a new country."
         }
       ],
@@ -645,7 +646,10 @@
         "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
         "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html",
         "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html",
-        "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html"
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/availability.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+        "https://docs.aws.amazon.com/autoscaling/plans/userguide/what-is-a-scaling-plan.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -657,15 +661,15 @@
         "steps": [
           {
             "title": "High availability: is it up?",
-            "text": "The system is available for a very high share of the time. AWS measures availability as a percentage. A short interruption during recovery can still happen."
+            "text": "The system is available for a very high share of the time. AWS measures availability as a percentage. A short interruption during recovery can still happen. AWS page: [Reliability pillar: availability](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/availability.html)"
           },
           {
             "title": "Fault tolerance: does a failure hurt?",
-            "text": "A part fails, and a spare part takes over its work almost without a visible effect. It needs more spare capacity."
+            "text": "A part fails, and a spare part takes over its work almost without a visible effect. It needs more spare capacity. AWS page: [Fault tolerance and fault isolation](https://docs.aws.amazon.com/whitepapers/latest/availability-and-beyond-improving-resilience/fault-tolerance-and-fault-isolation.html)"
           },
           {
             "title": "Scalability: can it grow?",
-            "text": "The system can handle more demand. You add servers (**horizontal** scaling) or use a larger server (**vertical** scaling)."
+            "text": "The system can handle more demand. You add servers (**horizontal** scaling) or use a larger server (**vertical** scaling). AWS page: [Well-Architected: definitions](https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html)"
           },
           {
             "title": "Elasticity: does it follow demand?",
@@ -673,7 +677,7 @@
           },
           {
             "title": "Agility: how fast is the team?",
-            "text": "New resources take minutes, not weeks. So the team can experiment at low cost and stop quickly."
+            "text": "New resources take minutes, not weeks. So the team can experiment at low cost and stop quickly. AWS page: [Six advantages of cloud computing](https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html)"
           }
         ],
         "diagram": {
@@ -728,19 +732,19 @@
         {
           "service": "Amazon EC2",
           "listStatus": "in-scope",
-          "what": "Virtual servers. Run them in more than one Availability Zone for high availability.",
+          "what": "Virtual servers. Run them in more than one Availability Zone for high availability. AWS page: [What is Amazon EC2?](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html)",
           "chooseWhen": "You control the servers and decide where they run."
         },
         {
           "service": "AWS Auto Scaling",
           "listStatus": "in-scope",
-          "what": "Scales resources automatically. For servers, Amazon EC2 Auto Scaling adds, removes and replaces instances.",
+          "what": "Scales resources automatically. For servers, Amazon EC2 Auto Scaling adds, removes and replaces instances. AWS page: [AWS Auto Scaling: What is a scaling plan?](https://docs.aws.amazon.com/autoscaling/plans/userguide/what-is-a-scaling-plan.html)",
           "chooseWhen": "Demand goes up and down, or unhealthy servers must be replaced."
         },
         {
           "service": "Elastic Load Balancing",
           "listStatus": "legacy-or-unlisted",
-          "what": "Spreads traffic over healthy targets in one or more Availability Zones.",
+          "what": "Spreads traffic over healthy targets in one or more Availability Zones. AWS page: [What is Elastic Load Balancing?](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html)",
           "chooseWhen": "Several servers must share the traffic."
         }
       ],

@@ -15,7 +15,8 @@
         "https://aws.amazon.com/blogs/",
         "https://aws.amazon.com/new/",
         "https://aws.amazon.com/architecture/",
-        "https://aws.amazon.com/solutions/"
+        "https://aws.amazon.com/solutions/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/userguide/tool.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -27,23 +28,23 @@
         "steps": [
           {
             "title": "Need the facts of a service? Documentation",
-            "text": "User guides, API references and tutorials for every service: settings, limits, steps."
+            "text": "User guides, API references and tutorials for every service: settings, limits, steps. AWS page: [AWS documentation](https://docs.aws.amazon.com/)"
           },
           {
             "title": "Need the big picture? Whitepapers and guides",
-            "text": "Longer texts by AWS about a topic, for example architecture, security or cost. They are in the AWS Architecture Center."
+            "text": "Longer texts by AWS about a topic, for example architecture, security or cost. They are in the AWS Architecture Center. AWS page: [AWS Whitepapers & Guides](https://aws.amazon.com/whitepapers/)"
           },
           {
             "title": "Need news or a walkthrough? Blogs",
-            "text": "Articles by AWS experts about new features, solutions and customer stories. There are blogs for many topics, for example the AWS News Blog."
+            "text": "Articles by AWS experts about new features, solutions and customer stories. There are blogs for many topics, for example the AWS News Blog. AWS page: [AWS Blogs](https://aws.amazon.com/blogs/)"
           },
           {
             "title": "Only want to know what is new? What's New",
-            "text": "A list of short announcements, one for each release."
+            "text": "A list of short announcements, one for each release. AWS page: [What’s New at AWS](https://aws.amazon.com/new/)"
           },
           {
             "title": "Want something ready to use? AWS Solutions Library",
-            "text": "Tested solutions and guidance for common business problems."
+            "text": "Tested solutions and guidance for common business problems. AWS page: [AWS Solutions Library](https://aws.amazon.com/solutions/)"
           },
           {
             "title": "Pay nothing",
@@ -94,25 +95,25 @@
         {
           "service": "AWS documentation",
           "listStatus": "legacy-or-unlisted",
-          "what": "Technical guides for every service.",
+          "what": "Technical guides for every service. AWS page: [AWS documentation](https://docs.aws.amazon.com/)",
           "chooseWhen": "You need exact facts or steps."
         },
         {
           "service": "AWS whitepapers",
           "listStatus": "legacy-or-unlisted",
-          "what": "In-depth texts about a topic.",
+          "what": "In-depth texts about a topic. AWS page: [AWS Whitepapers & Guides](https://aws.amazon.com/whitepapers/)",
           "chooseWhen": "You prepare a design or a strategy."
         },
         {
           "service": "AWS blogs",
           "listStatus": "legacy-or-unlisted",
-          "what": "News and practical articles.",
+          "what": "News and practical articles. AWS page: [AWS Blogs](https://aws.amazon.com/blogs/)",
           "chooseWhen": "You want examples or to follow new features."
         },
         {
           "service": "AWS Well-Architected Tool",
           "listStatus": "in-scope",
-          "what": "Checks your workload with questions about best practices.",
+          "what": "Checks your workload with questions about best practices. AWS page: [What is AWS Well-Architected Tool?](https://docs.aws.amazon.com/wellarchitected/latest/userguide/tool.html)",
           "chooseWhen": "You want to review your own design, not only read."
         }
       ],
@@ -331,15 +332,15 @@
         "steps": [
           {
             "title": "You plan a migration or modernization",
-            "text": "**AWS Prescriptive Guidance** has strategies, guides and patterns from AWS experts and partners. A pattern gives steps, architecture and code for one task."
+            "text": "**AWS Prescriptive Guidance** has strategies, guides and patterns from AWS experts and partners. A pattern gives steps, architecture and code for one task. AWS page: [AWS Prescriptive Guidance](https://aws.amazon.com/prescriptive-guidance/)"
           },
           {
             "title": "You have a common problem",
-            "text": "The **AWS Knowledge Center** has articles, written by AWS, for the most frequent questions of customers."
+            "text": "The **AWS Knowledge Center** has articles, written by AWS, for the most frequent questions of customers. AWS page: [AWS re:Post now includes AWS Knowledge Center articles](https://aws.amazon.com/about-aws/whats-new/2023/03/aws-re-post-includes-knowledge-center-articles/)"
           },
           {
             "title": "You have a special question",
-            "text": "Ask it on **AWS re:Post**. Customers, partners and AWS employees answer."
+            "text": "Ask it on **AWS re:Post**. Customers, partners and AWS employees answer. AWS page: [Introducing AWS re:Post, a new, community-driven, questions-and-answers service](https://aws.amazon.com/about-aws/whats-new/2021/12/aws-repost-community-question-answer-service/)"
           },
           {
             "title": "Know where they are",
@@ -351,7 +352,7 @@
           },
           {
             "title": "Urgent or private? Use AWS Support",
-            "text": "With a paid plan, an engineer looks at your own resources."
+            "text": "With a paid plan, an engineer looks at your own resources. AWS page: [AWS Support Plans](https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html)"
           }
         ],
         "diagram": {
@@ -399,25 +400,25 @@
         {
           "service": "AWS Prescriptive Guidance",
           "listStatus": "legacy-or-unlisted",
-          "what": "Strategies, guides and patterns.",
+          "what": "Strategies, guides and patterns. AWS page: [AWS Prescriptive Guidance](https://aws.amazon.com/prescriptive-guidance/)",
           "chooseWhen": "You plan a migration or a new architecture."
         },
         {
           "service": "AWS Knowledge Center",
           "listStatus": "legacy-or-unlisted",
-          "what": "Official answers to common questions, in AWS re:Post.",
+          "what": "Official answers to common questions, in AWS re:Post. AWS page: [AWS re:Post now includes AWS Knowledge Center articles](https://aws.amazon.com/about-aws/whats-new/2023/03/aws-re-post-includes-knowledge-center-articles/)",
           "chooseWhen": "You see a known error."
         },
         {
           "service": "AWS re:Post",
           "listStatus": "legacy-or-unlisted",
-          "what": "Community questions and answers.",
+          "what": "Community questions and answers. AWS page: [AWS News Blog: AWS re:Post](https://aws.amazon.com/blogs/aws/aws-repost-a-reimagined-qa-experience-for-the-aws-community/)",
           "chooseWhen": "You did not find an article for your question."
         },
         {
           "service": "AWS Support",
           "listStatus": "in-scope",
-          "what": "AWS engineers for your own case.",
+          "what": "AWS engineers for your own case. AWS page: [AWS Support Plans](https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html)",
           "chooseWhen": "The problem is urgent or needs a look at your account."
         }
       ],
@@ -636,7 +637,10 @@
         "https://docs.aws.amazon.com/awssupport/latest/user/case-management.html",
         "https://aws.amazon.com/premiumsupport/plans/business-plus/",
         "https://aws.amazon.com/premiumsupport/plans/enterprise/",
-        "https://aws.amazon.com/premiumsupport/plans/unified-operations/"
+        "https://aws.amazon.com/premiumsupport/plans/unified-operations/",
+        "https://docs.aws.amazon.com/security-ir/latest/userguide/what-is.html",
+        "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html",
+        "https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -648,27 +652,27 @@
         "steps": [
           {
             "title": "Basic Support: free for everyone",
-            "text": "Help with account and billing questions, requests for higher quotas, documentation, and a set of Trusted Advisor checks. No technical cases."
+            "text": "Help with account and billing questions, requests for higher quotas, documentation, and a set of Trusted Advisor checks. No technical cases. AWS page: [AWS Support Plans](https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html)"
           },
           {
             "title": "AWS Business Support+: the first plan with technical help",
-            "text": "Phone, chat and web, 24 hours a day. All Trusted Advisor checks. An answer in less than **30 minutes** if a business-critical system is down. From USD 29 per month for each account."
+            "text": "Phone, chat and web, 24 hours a day. All Trusted Advisor checks. An answer in less than **30 minutes** if a business-critical system is down. From USD 29 per month for each account. AWS page: [AWS Business Support+](https://aws.amazon.com/premiumsupport/plans/business-plus/)"
           },
           {
             "title": "AWS Enterprise Support: a person who knows you",
-            "text": "A designated **Technical Account Manager (TAM)**, a billing concierge, and an answer within **15 minutes** for critical cases. From USD 5,000 per month."
+            "text": "A designated **Technical Account Manager (TAM)**, a billing concierge, and an answer within **15 minutes** for critical cases. From USD 5,000 per month. AWS page: [AWS Enterprise Support](https://aws.amazon.com/premiumsupport/plans/enterprise/)"
           },
           {
             "title": "AWS Unified Operations: for mission-critical systems",
-            "text": "AWS watches your critical workloads 24 hours a day. You get a TAM and specialist engineers, and an answer within **5 minutes**. From USD 50,000 per month."
+            "text": "AWS watches your critical workloads 24 hours a day. You get a TAM and specialist engineers, and an answer within **5 minutes**. From USD 50,000 per month. AWS page: [AWS Unified Operations](https://aws.amazon.com/premiumsupport/plans/unified-operations/)"
           },
           {
             "title": "The price grows with your usage",
-            "text": "You pay the minimum **or** a percentage of your monthly AWS charges, whichever is greater."
+            "text": "You pay the minimum **or** a percentage of your monthly AWS charges, whichever is greater. AWS page: [AWS Support pricing](https://aws.amazon.com/premiumsupport/pricing/)"
           },
           {
             "title": "Create a case",
-            "text": "Use the **AWS Support Center** in the console. Choose account and billing, a quota increase, or technical."
+            "text": "Use the **AWS Support Center** in the console. Choose account and billing, a quota increase, or technical. AWS page: [AWS Support case management](https://docs.aws.amazon.com/awssupport/latest/user/case-management.html)"
           }
         ],
         "diagram": {
@@ -694,6 +698,10 @@
         {
           "term": "Basic Support",
           "meaning": "The free plan of every AWS account. It covers account and billing questions, but no technical cases."
+        },
+        {
+          "term": "Customer service and communities",
+          "meaning": "Help for every customer, on every plan: customer service at any time, documentation, whitepapers and the community on AWS re:Post. The exam guide names it next to the plans."
         },
         {
           "term": "AWS Business Support+",
@@ -725,32 +733,32 @@
         {
           "service": "AWS Support",
           "listStatus": "in-scope",
-          "what": "The four support plans and the Support Center.",
+          "what": "The four support plans and the Support Center. AWS page: [AWS Support Plans](https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html)",
           "chooseWhen": "You need help from AWS engineers."
         },
         {
           "service": "AWS Trusted Advisor",
           "listStatus": "in-scope",
-          "what": "All checks from AWS Business Support+ upwards.",
+          "what": "All checks from AWS Business Support+ upwards. AWS page: [AWS Trusted Advisor](https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html)",
           "chooseWhen": "You want recommendations for your account."
         },
         {
           "service": "AWS Health Dashboard",
           "listStatus": "in-scope",
-          "what": "Free for all plans. The Health API needs a paid plan.",
+          "what": "Free for all plans. The Health API needs a paid plan. AWS page: [What is AWS Health?](https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html)",
           "chooseWhen": "You want to know about events that affect you."
         },
         {
           "service": "AWS Security Incident Response",
           "listStatus": "legacy-or-unlisted",
-          "what": "Help with security incidents, included from Enterprise Support upwards.",
+          "what": "Help with security incidents, included from Enterprise Support upwards. AWS page: [What is AWS Security Incident Response?](https://docs.aws.amazon.com/security-ir/latest/userguide/what-is.html)",
           "chooseWhen": "You need experts during an attack."
         }
       ],
       "tradeoffs": [
         {
           "aspect": "cost",
-          "text": "Example: with Business Support+ and USD 1,000 of AWS charges, 9% is USD 90. This is more than USD 29, so you pay USD 90."
+          "text": "Example: with Business Support+ and USD 1,000 of AWS charges, 9% is USD 90. This is more than USD 29, so you pay USD 90. AWS page: [AWS Support pricing](https://aws.amazon.com/premiumsupport/pricing/)"
         },
         {
           "aspect": "speed",
@@ -965,7 +973,9 @@
         "https://docs.aws.amazon.com/health/latest/ug/aws-health-dashboard-status.html",
         "https://docs.aws.amazon.com/health/latest/ug/aws-health-account-views.html",
         "https://docs.aws.amazon.com/health/latest/ug/health-api.html",
-        "https://docs.aws.amazon.com/health/latest/ug/cloudwatch-events-health.html"
+        "https://docs.aws.amazon.com/health/latest/ug/cloudwatch-events-health.html",
+        "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html",
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -981,23 +991,23 @@
           },
           {
             "title": "It has six categories",
-            "text": "Cost optimization, performance, security, fault tolerance, service limits and operational excellence."
+            "text": "Cost optimization, performance, security, fault tolerance, service limits and operational excellence. AWS page: [AWS Trusted Advisor](https://aws.amazon.com/premiumsupport/technology/trusted-advisor/)"
           },
           {
             "title": "Know what is free",
-            "text": "Basic Support gets all service limit checks and some checks for security and fault tolerance. All checks, for example those for **cost optimization**, need AWS Business Support+ or higher."
+            "text": "Basic Support gets all service limit checks and some checks for security and fault tolerance. All checks, for example those for **cost optimization**, need AWS Business Support+ or higher. AWS page: [AWS Trusted Advisor](https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html)"
           },
           {
             "title": "AWS Health looks at AWS",
-            "text": "The **AWS Health Dashboard** shows problems of AWS services, planned changes such as maintenance, and other notices."
+            "text": "The **AWS Health Dashboard** shows problems of AWS services, planned changes such as maintenance, and other notices. AWS page: [What is AWS Health?](https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html)"
           },
           {
             "title": "It has two views",
-            "text": "**Service health** is public and shows all services. **Your account health** shows only events that affect your resources."
+            "text": "**Service health** is public and shows all services. **Your account health** shows only events that affect your resources. AWS page: [AWS Health Dashboard](https://docs.aws.amazon.com/health/latest/ug/aws-health-dashboard-status.html)"
           },
           {
             "title": "Connect it to your tools",
-            "text": "The **AWS Health API** lets programs read the events. It needs AWS Business Support+ or higher. Events through Amazon EventBridge are available to all."
+            "text": "The **AWS Health API** lets programs read the events. It needs AWS Business Support+ or higher. Events through Amazon EventBridge are available to all. AWS pages: [Integrating AWS Health with other systems using the AWS Health API](https://docs.aws.amazon.com/health/latest/ug/health-api.html), [Monitoring events in AWS Health with Amazon EventBridge](https://docs.aws.amazon.com/health/latest/ug/cloudwatch-events-health.html)"
           }
         ],
         "diagram": {
@@ -1044,31 +1054,31 @@
         {
           "service": "AWS Trusted Advisor",
           "listStatus": "in-scope",
-          "what": "Recommendations for your account in six categories.",
+          "what": "Recommendations for your account in six categories. AWS page: [AWS Trusted Advisor](https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html)",
           "chooseWhen": "You want to save money, close gaps or avoid limits."
         },
         {
           "service": "AWS Health Dashboard",
           "listStatus": "in-scope",
-          "what": "Events of AWS services and your resources.",
+          "what": "Events of AWS services and your resources. AWS page: [AWS Health Dashboard](https://docs.aws.amazon.com/health/latest/ug/aws-health-dashboard-status.html)",
           "chooseWhen": "You want to know if AWS has a problem or plans a change."
         },
         {
           "service": "Amazon EventBridge",
           "listStatus": "in-scope",
-          "what": "Reacts to AWS Health events automatically.",
+          "what": "Reacts to AWS Health events automatically. AWS page: [Monitoring events in AWS Health with Amazon EventBridge](https://docs.aws.amazon.com/health/latest/ug/cloudwatch-events-health.html)",
           "chooseWhen": "A health event should start a message or a task."
         },
         {
           "service": "AWS Compute Optimizer",
           "listStatus": "in-scope",
-          "what": "Detailed recommendations for the size of compute resources.",
+          "what": "Detailed recommendations for the size of compute resources. AWS page: [What is AWS Compute Optimizer?](https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html)",
           "chooseWhen": "You want the right instance size."
         },
         {
           "service": "Amazon CloudWatch",
           "listStatus": "in-scope",
-          "what": "Metrics and alarms for your own resources.",
+          "what": "Metrics and alarms for your own resources. AWS page: [What is Amazon CloudWatch?](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html)",
           "chooseWhen": "You want to watch your application."
         }
       ],
@@ -1280,7 +1290,11 @@
       "sourceUrls": [
         "https://aws.amazon.com/aup/",
         "https://docs.aws.amazon.com/abuse-signal/latest/userguide/what-is-service.html",
-        "https://aws.amazon.com/security/vulnerability-reporting/"
+        "https://aws.amazon.com/security/vulnerability-reporting/",
+        "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
+        "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html",
+        "https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html",
+        "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -1292,7 +1306,7 @@
         "steps": [
           {
             "title": "Notice the abuse",
-            "text": "For example spam, phishing, port scans, a DDoS attack or malware from an IP address that belongs to AWS."
+            "text": "For example spam, phishing, port scans, a DDoS attack or malware from an IP address that belongs to AWS. AWS page: [AWS Acceptable Use Policy](https://aws.amazon.com/aup/)"
           },
           {
             "title": "Collect facts",
@@ -1300,7 +1314,7 @@
           },
           {
             "title": "Send an abuse report",
-            "text": "Use the abuse form of AWS. For companies with many reports there is also an API. You do not need a support plan."
+            "text": "Use the abuse form of AWS. For companies with many reports there is also an API. You do not need a support plan. AWS page: [What is AWS Abuse Signal API?](https://docs.aws.amazon.com/abuse-signal/latest/userguide/what-is-service.html)"
           },
           {
             "title": "The Trust and Safety team checks it",
@@ -1358,25 +1372,25 @@
         {
           "service": "Amazon GuardDuty",
           "listStatus": "in-scope",
-          "what": "Finds signs of threats in your own account.",
+          "what": "Finds signs of threats in your own account. AWS page: [What is Amazon GuardDuty?](https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html)",
           "chooseWhen": "You want to see if your own resources are misused."
         },
         {
           "service": "AWS Shield",
           "listStatus": "in-scope",
-          "what": "Protects your application against DDoS attacks.",
+          "what": "Protects your application against DDoS attacks. AWS page: [How AWS Shield and Shield Advanced work](https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html)",
           "chooseWhen": "You are the target of an attack."
         },
         {
           "service": "AWS Health Dashboard",
           "listStatus": "in-scope",
-          "what": "Can show abuse notices for your own account.",
+          "what": "Can show abuse notices for your own account. AWS page: [What is AWS Health?](https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html)",
           "chooseWhen": "You want to see messages from AWS about your resources."
         },
         {
           "service": "AWS Support",
           "listStatus": "in-scope",
-          "what": "Helps with your own account and technical problems.",
+          "what": "Helps with your own account and technical problems. AWS page: [AWS Support Plans](https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html)",
           "chooseWhen": "The problem is not abuse by somebody else."
         }
       ],
@@ -1585,7 +1599,9 @@
         "https://aws.amazon.com/partners/services-tiers/",
         "https://aws.amazon.com/partners/programs/",
         "https://aws.amazon.com/partners/programs/isv-accelerate/",
-        "https://aws.amazon.com/professional-services/"
+        "https://aws.amazon.com/professional-services/",
+        "https://aws.amazon.com/partners/programs/msp/",
+        "https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -1597,11 +1613,11 @@
         "steps": [
           {
             "title": "The network",
-            "text": "The AWS Partner Network is the global community of companies that work with AWS and use its programs."
+            "text": "The AWS Partner Network is the global community of companies that work with AWS and use its programs. AWS page: [AWS Partner Network](https://aws.amazon.com/partners/)"
           },
           {
             "title": "Independent software vendors (ISVs)",
-            "text": "They make software that runs on AWS or works with it. You often buy it in AWS Marketplace."
+            "text": "They make software that runs on AWS or works with it. You often buy it in AWS Marketplace. AWS page: [AWS ISV Accelerate Program](https://aws.amazon.com/partners/programs/isv-accelerate/)"
           },
           {
             "title": "System integrators and consulting partners",
@@ -1609,15 +1625,15 @@
           },
           {
             "title": "Managed service providers",
-            "text": "They run your AWS environment for you after it is built."
+            "text": "They run your AWS environment for you after it is built. AWS page: [AWS Managed Services Provider (MSP) Program](https://aws.amazon.com/partners/programs/msp/)"
           },
           {
             "title": "Quality signs",
-            "text": "AWS checks partners. Service partners have tiers (Select, Advanced, Premier). An **AWS Competency** shows proven skill in one area, for example migration or healthcare."
+            "text": "AWS checks partners. Service partners have tiers (Select, Advanced, Premier). An **AWS Competency** shows proven skill in one area, for example migration or healthcare. AWS page: [AWS Partner Services Tiers](https://aws.amazon.com/partners/services-tiers/)"
           },
           {
             "title": "Find one",
-            "text": "Use the AWS Partner Solutions Finder on the AWS website, or AWS Marketplace for products."
+            "text": "Use the AWS Partner Solutions Finder on the AWS website, or AWS Marketplace for products. AWS page: [Work with an AWS Partner](https://aws.amazon.com/partners/work-with-partners/)"
           }
         ],
         "diagram": {
@@ -1665,19 +1681,19 @@
         {
           "service": "AWS Marketplace",
           "listStatus": "in-scope",
-          "what": "Catalog with products and services of partners and other sellers.",
+          "what": "Catalog with products and services of partners and other sellers. AWS page: [What is AWS Marketplace?](https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html)",
           "chooseWhen": "You want to buy software from an ISV."
         },
         {
           "service": "AWS Partner Solutions Finder",
           "listStatus": "legacy-or-unlisted",
-          "what": "Search tool for partner companies.",
+          "what": "Search tool for partner companies. AWS page: [Work with an AWS Partner](https://aws.amazon.com/partners/work-with-partners/)",
           "chooseWhen": "You look for a company with experience in your industry."
         },
         {
           "service": "AWS Professional Services",
           "listStatus": "legacy-or-unlisted",
-          "what": "The consultants of AWS itself. They often work together with partners.",
+          "what": "The consultants of AWS itself. They often work together with partners. AWS page: [AWS Professional Services](https://aws.amazon.com/professional-services/)",
           "chooseWhen": "You want experts from AWS for a large project."
         }
       ],
@@ -1895,7 +1911,10 @@
         "https://aws.amazon.com/partners/programs/solution-provider/",
         "https://aws.amazon.com/partners/funding/",
         "https://aws.amazon.com/partners/services-tiers/",
-        "https://aws.amazon.com/partners/programs/isv-accelerate/"
+        "https://aws.amazon.com/partners/programs/isv-accelerate/",
+        "https://docs.aws.amazon.com/partner-central/latest/getting-started/what-is-partner-central.html",
+        "https://aws.amazon.com/training/digital/",
+        "https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -1907,27 +1926,27 @@
         "steps": [
           {
             "title": "Register",
-            "text": "A company signs up in AWS Partner Central, the portal for partners. Joining is free. Higher levels have conditions and a yearly fee."
+            "text": "A company signs up in AWS Partner Central, the portal for partners. Joining is free. Higher levels have conditions and a yearly fee. AWS page: [What is AWS Partner Central?](https://docs.aws.amazon.com/partner-central/latest/getting-started/what-is-partner-central.html)"
           },
           {
             "title": "Train the team",
-            "text": "Partners get their own courses in AWS Skill Builder and help to prepare for certifications."
+            "text": "Partners get their own courses in AWS Skill Builder and help to prepare for certifications. AWS page: [Training and Certification for AWS Partners](https://aws.amazon.com/partners/training/)"
           },
           {
             "title": "Meet at events",
-            "text": "There are webinars, workshops and partner events, for example AWS PartnerCast."
+            "text": "There are webinars, workshops and partner events, for example AWS PartnerCast. AWS page: [AWS Partner Network](https://aws.amazon.com/partners/)"
           },
           {
             "title": "Buy AWS at a discount",
-            "text": "Partners that resell AWS services in the AWS Solution Provider Program earn discounts. This is what the exam guide calls partner volume discounts."
+            "text": "Partners that resell AWS services in the AWS Solution Provider Program earn discounts. This is what the exam guide calls partner volume discounts. AWS page: [AWS Solution Provider Program](https://aws.amazon.com/partners/programs/solution-provider/)"
           },
           {
             "title": "Sell together with AWS",
-            "text": "AWS offers marketing help, funding programs and co-selling."
+            "text": "AWS offers marketing help, funding programs and co-selling. AWS pages: [Funding for AWS Partners](https://aws.amazon.com/partners/funding/), [AWS ISV Accelerate Program](https://aws.amazon.com/partners/programs/isv-accelerate/)"
           },
           {
             "title": "Show a badge",
-            "text": "A partner that meets the conditions can use a badge and is easier to find for customers."
+            "text": "A partner that meets the conditions can use a badge and is easier to find for customers. AWS page: [AWS Partner Services Tiers](https://aws.amazon.com/partners/services-tiers/)"
           }
         ],
         "diagram": {
@@ -1976,19 +1995,19 @@
         {
           "service": "AWS Marketplace",
           "listStatus": "in-scope",
-          "what": "A place where partners can sell their software.",
+          "what": "A place where partners can sell their software. AWS page: [What is AWS Marketplace?](https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html)",
           "chooseWhen": "A partner wants to reach many AWS customers."
         },
         {
           "service": "AWS Skill Builder",
           "listStatus": "legacy-or-unlisted",
-          "what": "The online training of AWS, with special courses for partners.",
+          "what": "The online training of AWS, with special courses for partners. AWS page: [AWS Skill Builder](https://aws.amazon.com/training/digital/)",
           "chooseWhen": "Employees need to learn AWS."
         },
         {
           "service": "AWS Partner Central",
           "listStatus": "legacy-or-unlisted",
-          "what": "The portal for partners.",
+          "what": "The portal for partners. AWS page: [What is AWS Partner Central?](https://docs.aws.amazon.com/partner-central/latest/getting-started/what-is-partner-central.html)",
           "chooseWhen": "A company wants to join or manage its status."
         }
       ],
@@ -2196,7 +2215,10 @@
         "https://docs.aws.amazon.com/marketplace/latest/buyerguide/private-marketplace-current.html",
         "https://docs.aws.amazon.com/marketplace/latest/buyerguide/procurement-insights.html",
         "https://aws.amazon.com/marketplace/features",
-        "https://docs.aws.amazon.com/license-manager/latest/userguide/granted-licenses.html"
+        "https://docs.aws.amazon.com/license-manager/latest/userguide/granted-licenses.html",
+        "https://docs.aws.amazon.com/marketplace/latest/buyerguide/buyer-private-offers.html",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html",
+        "https://docs.aws.amazon.com/servicecatalog/latest/adminguide/introduction.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -2208,23 +2230,23 @@
         "steps": [
           {
             "title": "Find and buy",
-            "text": "Software, data and services from many sellers. The prices can be hourly, monthly, yearly, for several years, or with your own license."
+            "text": "Software, data and services from many sellers. The prices can be hourly, monthly, yearly, for several years, or with your own license. AWS page: [What is AWS Marketplace?](https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html)"
           },
           {
             "title": "Negotiate if it is big",
-            "text": "A seller can make a **private offer** with its own price and terms for your company."
+            "text": "A seller can make a **private offer** with its own price and terms for your company. AWS page: [Private offers in AWS Marketplace](https://docs.aws.amazon.com/marketplace/latest/buyerguide/buyer-private-offers.html)"
           },
           {
             "title": "Cost management",
-            "text": "The charges are on your AWS bill. You can see them in Cost Explorer, group them with tags, watch them with AWS Budgets, and use the Procurement insights dashboard."
+            "text": "The charges are on your AWS bill. You can see them in Cost Explorer, group them with tags, watch them with AWS Budgets, and use the Procurement insights dashboard. AWS page: [Viewing cost reports with Procurement insights](https://docs.aws.amazon.com/marketplace/latest/buyerguide/procurement-insights.html)"
           },
           {
             "title": "Governance",
-            "text": "With **Private Marketplace** you create a catalog of approved products. People in your company can subscribe only to these."
+            "text": "With **Private Marketplace** you create a catalog of approved products. People in your company can subscribe only to these. AWS page: [Private Marketplace (AWS Marketplace)](https://docs.aws.amazon.com/marketplace/latest/buyerguide/private-marketplace-current.html)"
           },
           {
             "title": "Entitlement",
-            "text": "An entitlement is the right to use a product. With AWS License Manager you can share and track these rights across your accounts."
+            "text": "An entitlement is the right to use a product. With AWS License Manager you can share and track these rights across your accounts. AWS page: [Granted licenses in License Manager](https://docs.aws.amazon.com/license-manager/latest/userguide/granted-licenses.html)"
           },
           {
             "title": "Deploy",
@@ -2282,25 +2304,25 @@
         {
           "service": "AWS Marketplace",
           "listStatus": "in-scope",
-          "what": "Catalog for software, data and services of many sellers.",
+          "what": "Catalog for software, data and services of many sellers. AWS page: [What is AWS Marketplace?](https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html)",
           "chooseWhen": "You need software that is not an AWS service."
         },
         {
           "service": "AWS License Manager",
           "listStatus": "in-scope",
-          "what": "Tracks licenses and shares entitlements across accounts.",
+          "what": "Tracks licenses and shares entitlements across accounts. AWS page: [Granted licenses in License Manager](https://docs.aws.amazon.com/license-manager/latest/userguide/granted-licenses.html)",
           "chooseWhen": "Several accounts should use one purchase."
         },
         {
           "service": "AWS Budgets",
           "listStatus": "in-scope",
-          "what": "Alerts at a spending limit, also for AWS Marketplace.",
+          "what": "Alerts at a spending limit, also for AWS Marketplace. AWS page: [Managing your costs with AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)",
           "chooseWhen": "You want a limit for software costs."
         },
         {
           "service": "AWS Service Catalog",
           "listStatus": "in-scope",
-          "what": "Catalog of approved **own** templates for AWS resources.",
+          "what": "Catalog of approved **own** templates for AWS resources. AWS page: [What Is Service Catalog?](https://docs.aws.amazon.com/servicecatalog/latest/adminguide/introduction.html)",
           "chooseWhen": "Teams should start only approved AWS setups."
         }
       ],
@@ -2511,7 +2533,10 @@
         "https://aws.amazon.com/blogs/training-and-certification/engaging-a-solutions-architect/",
         "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html",
         "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html",
-        "https://docs.aws.amazon.com/general/latest/gr/sunset_services.html"
+        "https://docs.aws.amazon.com/general/latest/gr/sunset_services.html",
+        "https://aws.amazon.com/partners/work-with-partners/",
+        "https://docs.aws.amazon.com/managedservices/latest/userguide/what-is-ams.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/userguide/tool.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -2523,15 +2548,15 @@
         "steps": [
           {
             "title": "You need advice for a design",
-            "text": "**AWS solutions architects** explain services, draw an architecture with you and do a Well-Architected review. AWS describes them as a free resource."
+            "text": "**AWS solutions architects** explain services, draw an architecture with you and do a Well-Architected review. AWS describes them as a free resource. AWS page: [AWS blog: engaging an AWS solutions architect](https://aws.amazon.com/blogs/training-and-certification/engaging-a-solutions-architect/)"
           },
           {
             "title": "You need people who do the work",
-            "text": "**AWS Professional Services** is a team of AWS consultants. It helps large projects such as migrations, for a fee."
+            "text": "**AWS Professional Services** is a team of AWS consultants. It helps large projects such as migrations, for a fee. AWS page: [AWS Professional Services](https://aws.amazon.com/professional-services/)"
           },
           {
             "title": "Something is broken",
-            "text": "**AWS Support** answers technical cases. You need a paid support plan."
+            "text": "**AWS Support** answers technical cases. You need a paid support plan. AWS page: [AWS Support Plans](https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html)"
           },
           {
             "title": "You want one contact who knows you",
@@ -2539,7 +2564,7 @@
           },
           {
             "title": "You want an outside company",
-            "text": "**AWS Partners** also build, migrate and run systems. They often work together with AWS Professional Services."
+            "text": "**AWS Partners** also build, migrate and run systems. They often work together with AWS Professional Services. AWS page: [Work with an AWS Partner](https://aws.amazon.com/partners/work-with-partners/)"
           },
           {
             "title": "You want to read or ask for free",
@@ -2590,25 +2615,25 @@
         {
           "service": "AWS Professional Services",
           "listStatus": "legacy-or-unlisted",
-          "what": "Paid consultants of AWS.",
+          "what": "Paid consultants of AWS. AWS page: [AWS Professional Services](https://aws.amazon.com/professional-services/)",
           "chooseWhen": "A large project needs experienced AWS people."
         },
         {
           "service": "AWS Support",
           "listStatus": "in-scope",
-          "what": "Help with technical problems.",
+          "what": "Help with technical problems. AWS page: [AWS Support Plans](https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html)",
           "chooseWhen": "Something does not work as expected."
         },
         {
           "service": "AWS Well-Architected Tool",
           "listStatus": "in-scope",
-          "what": "Review your workload yourself.",
+          "what": "Review your workload yourself. AWS page: [What is AWS Well-Architected Tool?](https://docs.aws.amazon.com/wellarchitected/latest/userguide/tool.html)",
           "chooseWhen": "You want to prepare or replace a talk with an architect."
         },
         {
           "service": "AWS Managed Services",
           "listStatus": "legacy-or-unlisted",
-          "what": "AWS operates your infrastructure. The plan AMS Advanced ends on 30 June 2027.",
+          "what": "AWS operates your infrastructure. The plan AMS Advanced ends on 30 June 2027. AWS page: [What is AWS Managed Services?](https://docs.aws.amazon.com/managedservices/latest/userguide/what-is-ams.html)",
           "chooseWhen": "You do not want to run it yourself."
         }
       ],

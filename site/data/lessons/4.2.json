@@ -16,7 +16,9 @@
         "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html",
         "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-forecast.html",
         "https://aws.amazon.com/aws-cost-management/aws-cost-explorer/pricing/",
-        "https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html"
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html",
+        "https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html",
+        "https://docs.aws.amazon.com/sns/latest/dg/welcome.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -28,7 +30,7 @@
         "steps": [
           {
             "title": "Set a budget",
-            "text": "In AWS Budgets, choose what to watch: cost, usage, or how well your Reserved Instances and Savings Plans are used."
+            "text": "In AWS Budgets, choose what to watch: cost, usage, or how well your Reserved Instances and Savings Plans are used. AWS page: [Managing your costs with AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)"
           },
           {
             "title": "Choose the limit and the alert",
@@ -40,7 +42,7 @@
           },
           {
             "title": "Add an action if needed",
-            "text": "A budget action can apply an IAM or service control policy, or stop certain EC2 and RDS instances. It runs automatically or after your approval."
+            "text": "A budget action can apply an IAM or service control policy, or stop certain EC2 and RDS instances. It runs automatically or after your approval. AWS page: [Configuring budget actions](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-controls.html)"
           },
           {
             "title": "Find the reason",
@@ -48,7 +50,7 @@
           },
           {
             "title": "Look forward",
-            "text": "Cost Explorer shows about the last 13 months, makes a forecast for up to 18 months, and recommends Reserved Instances and Savings Plans."
+            "text": "Cost Explorer shows about the last 13 months, makes a forecast for up to 18 months, and recommends Reserved Instances and Savings Plans. AWS pages: [Analyzing your costs and usage with AWS Cost Explorer](https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html), [Forecasting with Cost Explorer](https://docs.aws.amazon.com/cost-management/latest/userguide/ce-forecast.html)"
           }
         ],
         "diagram": {
@@ -95,38 +97,38 @@
         {
           "service": "AWS Budgets",
           "listStatus": "in-scope",
-          "what": "Limits, alerts and actions for cost and usage.",
+          "what": "Limits, alerts and actions for cost and usage. AWS page: [Managing your costs with AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)",
           "chooseWhen": "You want to be told when spending is too high."
         },
         {
           "service": "AWS Cost Explorer",
           "listStatus": "in-scope",
-          "what": "Graphs of past cost, a forecast, and recommendations for commitments.",
+          "what": "Graphs of past cost, a forecast, and recommendations for commitments. AWS page: [Analyzing your costs and usage with AWS Cost Explorer](https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html)",
           "chooseWhen": "You want to understand where the money goes."
         },
         {
           "service": "Amazon SNS",
           "listStatus": "in-scope",
-          "what": "Sends the alert of a budget to people or systems.",
+          "what": "Sends the alert of a budget to people or systems. AWS page: [What is Amazon SNS?](https://docs.aws.amazon.com/sns/latest/dg/welcome.html)",
           "chooseWhen": "An email to one person is not enough."
         },
         {
           "service": "AWS Cost Anomaly Detection",
           "listStatus": "legacy-or-unlisted",
-          "what": "Finds unusual spending with machine learning.",
+          "what": "Finds unusual spending with machine learning. AWS page: [Detecting unusual spend with AWS Cost Anomaly Detection](https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html)",
           "chooseWhen": "You do not know a good limit, but want to hear about surprises."
         },
         {
           "service": "AWS Cost and Usage Report",
           "listStatus": "in-scope",
-          "what": "The most detailed cost data in files.",
+          "what": "The most detailed cost data in files. AWS page: [What are AWS Cost and Usage Reports?](https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html)",
           "chooseWhen": "Graphs are not detailed enough."
         }
       ],
       "tradeoffs": [
         {
           "aspect": "cost",
-          "text": "Budget alerts and the Cost Explorer screen are free. The Cost Explorer API costs USD 0.01 per request, hourly detail costs extra, and more than two budgets with actions cost USD 0.10 per day each."
+          "text": "Budget alerts and the Cost Explorer screen are free. The Cost Explorer API costs USD 0.01 per request, hourly detail costs extra, and more than two budgets with actions cost USD 0.10 per day each. AWS pages: [AWS Budgets Pricing](https://aws.amazon.com/aws-cost-management/aws-budgets/pricing/), [AWS Cost Explorer Pricing](https://aws.amazon.com/aws-cost-management/aws-cost-explorer/pricing/)"
         },
         {
           "aspect": "speed",
@@ -340,23 +342,25 @@
         "https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html",
         "https://docs.aws.amazon.com/cost-management/latest/userguide/pricing-calculator.html",
         "https://aws.amazon.com/pricing/",
-        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/price-changes.html"
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/price-changes.html",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
       "title": "Pricing information and the Pricing Calculator",
       "minutes": 8,
-      "oneSentence": "Find the **unit price** on the pricing page of each service, and estimate the **total of a planned solution** with the free AWS Pricing Calculator.",
+      "oneSentence": "Find the **unit price** on the pricing page of each service, and estimate the **total of a planned solution** with the free public AWS Pricing Calculator.",
       "whyItMatters": "Before a project starts, somebody asks: \"What will it cost per month?\" AWS has no single price list on paper. Prices depend on the service, the Region and the way you use it.\n\nThe exam checks if you know the right source **before** you build. That is different from the tools that look at costs you **already have**.",
       "howItWorks": {
         "steps": [
           {
             "title": "Read the pricing page",
-            "text": "Each service has one, for example for Amazon S3. It shows what is counted and the price in each Region."
+            "text": "Each service has one, for example for Amazon S3. It shows what is counted and the price in each Region. AWS page: [AWS pricing](https://aws.amazon.com/pricing/)"
           },
           {
             "title": "Open the AWS Pricing Calculator",
-            "text": "The public version is on calculator.aws. It is free, and you need no AWS account."
+            "text": "The public version is on calculator.aws. It is free, and you need no AWS account. AWS page: [What is AWS Pricing Calculator?](https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html)"
           },
           {
             "title": "Describe the solution",
@@ -372,7 +376,7 @@
           },
           {
             "title": "Have an account already?",
-            "text": "The version in the billing console can use your own discounts and your past usage for a better estimate."
+            "text": "The version in the billing console can use your own discounts and your past usage for a better estimate. Workload estimates are free there. Bill estimates are free five times a month, and then cost USD 2 each. AWS page: [Generating estimates with Pricing Calculator](https://docs.aws.amazon.com/cost-management/latest/userguide/pricing-calculator.html)"
           }
         ],
         "diagram": {
@@ -414,26 +418,26 @@
         {
           "service": "AWS Pricing Calculator",
           "listStatus": "in-scope",
-          "what": "Estimates the cost of a planned solution.",
+          "what": "Estimates the cost of a planned solution. AWS page: [What is AWS Pricing Calculator?](https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html)",
           "chooseWhen": "Nothing is built yet, or you plan a change."
         },
         {
           "service": "AWS Cost Explorer",
           "listStatus": "in-scope",
-          "what": "Analyzes the costs that you already have.",
+          "what": "Analyzes the costs that you already have. AWS page: [Analyzing your costs and usage with AWS Cost Explorer](https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html)",
           "chooseWhen": "You want to see real costs."
         },
         {
           "service": "AWS Budgets",
           "listStatus": "in-scope",
-          "what": "Warns you at a limit.",
+          "what": "Warns you at a limit. AWS page: [Managing your costs with AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)",
           "chooseWhen": "The solution runs and has a limit."
         }
       ],
       "tradeoffs": [
         {
           "aspect": "cost",
-          "text": "The calculator is free. Forgetting data transfer or backups in the estimate is the usual expensive mistake."
+          "text": "The public calculator is free. Forgetting data transfer or backups in the estimate is the usual expensive mistake."
         },
         {
           "aspect": "accuracy",
@@ -492,7 +496,7 @@
       },
       "memoryHook": "**Calculate before, explore after.** The Calculator belongs to things that do not exist yet. The Explorer walks through land that is already there.",
       "rememberThis": [
-        "The Pricing Calculator estimates planned solutions. It is free and needs no account.",
+        "The Pricing Calculator estimates planned solutions. The public version is free and needs no account.",
         "Estimates can be shared by link or exported, and exclude taxes.",
         "Unit prices are on the pricing page of each service, by Region.",
         "Programs read prices with the AWS Price List API.",
@@ -643,7 +647,9 @@
         "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/useconsolidatedbilling-effective.html",
         "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/con-bill-blended-rates.html",
         "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidatedbilling-support.html",
-        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-cost-categories.html"
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-cost-categories.html",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html",
+        "https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -655,7 +661,7 @@
         "steps": [
           {
             "title": "Create an organization",
-            "text": "You do this from one account. It becomes the **management account**. The service is free."
+            "text": "You do this from one account. It becomes the **management account**. The service is free. AWS page: [What is AWS Organizations?](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html)"
           },
           {
             "title": "Add accounts",
@@ -663,19 +669,19 @@
           },
           {
             "title": "Get one bill",
-            "text": "The management account pays the charges of all accounts. The bill still shows the cost of each account."
+            "text": "The management account pays the charges of all accounts. The bill still shows the cost of each account. AWS page: [Consolidating billing for AWS Organizations](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html)"
           },
           {
             "title": "Pay less together",
-            "text": "AWS adds up the usage of all accounts. You reach the cheaper price tiers faster, and you share Reserved Instances and Savings Plans."
+            "text": "AWS adds up the usage of all accounts. You reach the cheaper price tiers faster, and you share Reserved Instances and Savings Plans. AWS page: [Volume discounts (AWS Billing)](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/useconsolidatedbilling-effective.html)"
           },
           {
             "title": "Split the costs",
-            "text": "Look at the cost for each account. For more detail, use cost allocation tags or AWS Cost Categories."
+            "text": "Look at the cost for each account. For more detail, use cost allocation tags or AWS Cost Categories. AWS page: [Organizing costs using AWS Cost Categories](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-cost-categories.html)"
           },
           {
             "title": "Decide how much control you want",
-            "text": "With **all features** you can also set rules with service control policies. With **consolidated billing features** only, you get just the billing part."
+            "text": "With **all features** you can also set rules with service control policies. With **consolidated billing features** only, you get just the billing part. AWS page: [Terminology and concepts for AWS Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html)"
           }
         ],
         "diagram": {
@@ -727,25 +733,25 @@
         {
           "service": "AWS Organizations",
           "listStatus": "in-scope",
-          "what": "Groups accounts, with one bill and central rules.",
+          "what": "Groups accounts, with one bill and central rules. AWS page: [What is AWS Organizations?](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html)",
           "chooseWhen": "You have two or more AWS accounts."
         },
         {
           "service": "AWS Cost Explorer",
           "listStatus": "in-scope",
-          "what": "Shows costs by account, service or tag.",
+          "what": "Shows costs by account, service or tag. AWS page: [Analyzing your costs and usage with AWS Cost Explorer](https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html)",
           "chooseWhen": "The management account wants to compare the accounts."
         },
         {
           "service": "AWS Control Tower",
           "listStatus": "in-scope",
-          "what": "Sets up many accounts with good default rules.",
+          "what": "Sets up many accounts with good default rules. AWS page: [What Is AWS Control Tower?](https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html)",
           "chooseWhen": "You start with many accounts and want a ready structure."
         },
         {
           "service": "AWS Cost Categories",
           "listStatus": "legacy-or-unlisted",
-          "what": "Groups costs by your own rules, for example by department.",
+          "what": "Groups costs by your own rules, for example by department. AWS page: [Organizing costs using AWS Cost Categories](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-cost-categories.html)",
           "chooseWhen": "Your departments do not match accounts one to one."
         }
       ],
@@ -963,7 +969,10 @@
         "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/activating-tags.html",
         "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-allocation-backfill.html",
         "https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html",
-        "https://docs.aws.amazon.com/cur/latest/userguide/what-is-data-exports.html"
+        "https://docs.aws.amazon.com/cur/latest/userguide/what-is-data-exports.html",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+        "https://docs.aws.amazon.com/athena/latest/ug/what-is.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -975,15 +984,15 @@
         "steps": [
           {
             "title": "Put a tag on the resource",
-            "text": "A tag has a key and a value, for example `project = shop`. This is a **user-defined** tag."
+            "text": "A tag has a key and a value, for example `project = shop`. This is a **user-defined** tag. AWS page: [Using user-defined cost allocation tags](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/custom-tags.html)"
           },
           {
             "title": "Or let AWS do it",
-            "text": "The **AWS-generated** tag `aws:createdBy` records who created the resource, for some services."
+            "text": "The **AWS-generated** tag `aws:createdBy` records who created the resource, for some services. AWS page: [Using AWS-generated tags](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/aws-tags.html)"
           },
           {
             "title": "Activate the tag for billing",
-            "text": "The management account, or a single account, does this in the Billing and Cost Management console."
+            "text": "The management account, or a single account, does this in the Billing and Cost Management console. AWS page: [Activating user-defined cost allocation tags](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/activating-tags.html)"
           },
           {
             "title": "Wait up to 24 hours",
@@ -991,11 +1000,11 @@
           },
           {
             "title": "Use it",
-            "text": "Filter by the tag in Cost Explorer or AWS Budgets, or read it in the reports."
+            "text": "Filter by the tag in Cost Explorer or AWS Budgets, or read it in the reports. AWS page: [Organizing and tracking costs using AWS cost allocation tags](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html)"
           },
           {
             "title": "Need every detail?",
-            "text": "The **AWS Cost and Usage Report** writes files to your S3 bucket, with costs by hour, day or month, by resource and by tag. You can analyze them with Amazon Athena."
+            "text": "The **AWS Cost and Usage Report** writes files to your S3 bucket, with costs by hour, day or month, by resource and by tag. You can analyze them with Amazon Athena. AWS page: [What are AWS Cost and Usage Reports?](https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html)"
           }
         ],
         "diagram": {
@@ -1045,31 +1054,31 @@
         {
           "service": "AWS Cost Explorer",
           "listStatus": "in-scope",
-          "what": "Shows costs by activated tag in graphs.",
+          "what": "Shows costs by activated tag in graphs. AWS page: [Analyzing your costs and usage with AWS Cost Explorer](https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html)",
           "chooseWhen": "You want a quick answer, for example cost by team."
         },
         {
           "service": "AWS Cost and Usage Report",
           "listStatus": "in-scope",
-          "what": "Files with the most detailed data.",
+          "what": "Files with the most detailed data. AWS page: [What are AWS Cost and Usage Reports?](https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html)",
           "chooseWhen": "You want to analyze every line, by hour and by resource."
         },
         {
           "service": "Amazon S3",
           "listStatus": "in-scope",
-          "what": "Stores the report files.",
+          "what": "Stores the report files. AWS page: [What is Amazon S3?](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html)",
           "chooseWhen": "Always needed for the Cost and Usage Report."
         },
         {
           "service": "Amazon Athena",
           "listStatus": "in-scope",
-          "what": "Runs SQL queries on the report files.",
+          "what": "Runs SQL queries on the report files. AWS page: [What is Amazon Athena?](https://docs.aws.amazon.com/athena/latest/ug/what-is.html)",
           "chooseWhen": "You want your own analysis without a database."
         },
         {
           "service": "AWS Data Exports",
           "listStatus": "legacy-or-unlisted",
-          "what": "Creates CUR 2.0 and other exports.",
+          "what": "Creates CUR 2.0 and other exports. AWS page: [What is AWS Data Exports?](https://docs.aws.amazon.com/cur/latest/userguide/what-is-data-exports.html)",
           "chooseWhen": "You start with cost files today."
         }
       ],
@@ -1290,7 +1299,9 @@
         "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html",
         "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/tracking-free-tier-usage.html",
         "https://aws.amazon.com/free/free-tier-faqs/",
-        "https://docs.aws.amazon.com/awssupport/latest/user/case-management.html"
+        "https://docs.aws.amazon.com/awssupport/latest/user/case-management.html",
+        "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -1302,7 +1313,7 @@
         "steps": [
           {
             "title": "Open the Billing and Cost Management console",
-            "text": "Here you find bills, payments, payment methods, credits and invoices, and the links to Budgets and Cost Explorer."
+            "text": "Here you find bills, payments, payment methods, credits and invoices, and the links to Budgets and Cost Explorer. AWS page: [What is AWS Billing and Cost Management?](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-what-is.html)"
           },
           {
             "title": "Look for the reason first",
@@ -1310,11 +1321,11 @@
           },
           {
             "title": "Read the ready answers",
-            "text": "AWS re:Post has a Knowledge Center with articles about common billing questions."
+            "text": "AWS re:Post has a Knowledge Center with articles about common billing questions. AWS page: [Getting help with your bills and payments](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-get-answers.html)"
           },
           {
             "title": "Ask AWS",
-            "text": "Create an **account and billing** case in the AWS Support Center. This is free with every support plan, also with Basic Support."
+            "text": "Create an **account and billing** case in the AWS Support Center. This is free with every support plan, also with Basic Support. AWS page: [AWS Support case management](https://docs.aws.amazon.com/awssupport/latest/user/case-management.html)"
           },
           {
             "title": "Know the limit",
@@ -1322,7 +1333,7 @@
           },
           {
             "title": "Test AWS with little risk",
-            "text": "New customers get credits and can choose a free account plan. Many services are always free up to a monthly limit."
+            "text": "New customers get credits and can choose a free account plan. Many services are always free up to a monthly limit. AWS page: [Choosing an AWS Free Tier plan](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html)"
           }
         ],
         "diagram": {
@@ -1375,19 +1386,19 @@
         {
           "service": "AWS Billing and Cost Management",
           "listStatus": "in-scope",
-          "what": "Bills, payments and cost tools in one place.",
+          "what": "Bills, payments and cost tools in one place. AWS page: [What is AWS Billing and Cost Management?](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-what-is.html)",
           "chooseWhen": "You want to see or pay a bill."
         },
         {
           "service": "AWS Support",
           "listStatus": "in-scope",
-          "what": "Free billing help for all, technical help with a paid plan.",
+          "what": "Free billing help for all, technical help with a paid plan. AWS page: [AWS Support Plans](https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html)",
           "chooseWhen": "You cannot explain a charge."
         },
         {
           "service": "AWS Budgets",
           "listStatus": "in-scope",
-          "what": "Sends an alert at a limit.",
+          "what": "Sends an alert at a limit. AWS page: [Managing your costs with AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)",
           "chooseWhen": "You test AWS and are afraid of a surprise."
         },
         {
