@@ -2110,10 +2110,11 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://docs.aws.amazon.com/connect/latest/adminguide/what-is-amazon-connect.html",
         "https://docs.aws.amazon.com/ses/latest/dg/Welcome.html",
         "https://docs.aws.amazon.com/sns/latest/dg/welcome.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.3",
       "type": "multiple-choice",
       "style": "scenario",
@@ -2123,7 +2124,7 @@
         {
           "id": "a",
           "text": "Amazon Connect",
-          "explanation": "It is a contact center in the cloud. Agents need a browser and a headset, and the price follows the use."
+          "explanation": "It is a contact center in the cloud. Agents need a browser and a headset, and the price follows the use. Its new name is Amazon Connect Customer."
         },
         {
           "id": "b",
@@ -2547,7 +2548,7 @@
         "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html",
         "https://docs.aws.amazon.com/migrationhub/latest/ug/whatishub.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.3",
       "type": "multiple-choice",
       "style": "comparison",
@@ -2567,12 +2568,12 @@
         {
           "id": "c",
           "text": "Migration Evaluator, Application Migration Service, Database Migration Service",
-          "explanation": "The first creates the business case, the second copies servers, and the third copies database content."
+          "explanation": "The first creates the business case, the second copies servers, and the third copies database content. The new name of the second one is AWS Transform MGN."
         },
         {
           "id": "d",
           "text": "Migration Evaluator, Database Migration Service, Application Migration Service",
-          "explanation": "The last two are exchanged."
+          "explanation": "The last two are exchanged: DMS does not move servers, and the other service does not move only a database."
         }
       ],
       "correct": [

@@ -406,7 +406,7 @@
         "https://docs.aws.amazon.com/mgn/latest/ug/what-is-mgn.html",
         "https://docs.aws.amazon.com/mgn/latest/ug/migration-workflow-gs.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.3",
       "type": "multiple-choice",
       "style": "scenario",
@@ -426,7 +426,7 @@
         {
           "id": "c",
           "text": "Launch test instances while the source servers stay in use",
-          "explanation": "The service can start test copies on AWS. The original servers continue to work."
+          "explanation": "The service can start test copies on AWS. The original servers continue to work. AWS now calls the service AWS Transform MGN."
         },
         {
           "id": "d",
@@ -1294,9 +1294,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://aws.amazon.com/ebs/pricing/"
+        "https://aws.amazon.com/s3/pricing/",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.3",
       "type": "multiple-choice",
       "style": "scenario",
@@ -2475,10 +2476,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html",
-        "https://aws.amazon.com/elasticbeanstalk/faqs/"
+        "https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html",
+        "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.3",
       "type": "multiple-choice",
       "style": "scenario",
@@ -2518,10 +2519,11 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html",
-        "https://docs.aws.amazon.com/translate/latest/dg/what-is.html"
+        "https://docs.aws.amazon.com/textract/latest/dg/what-is.html",
+        "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html",
+        "https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.3",
       "type": "multiple-response",
       "style": "scenario",

@@ -2007,7 +2007,7 @@
         "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html",
         "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.3",
       "type": "multiple-choice",
       "style": "comparison",
@@ -2016,8 +2016,8 @@
       "options": [
         {
           "id": "a",
-          "text": "The AWS Security Center (AWS Cloud Security website)",
-          "explanation": "It is the public starting page for security on AWS and links to all these topics. The exam guide calls it AWS Security Center."
+          "text": "The AWS Security Center website",
+          "explanation": "It is the public starting page for security on AWS and links to all these topics. The page itself has the title AWS Cloud Security."
         },
         {
           "id": "b",
@@ -2094,7 +2094,7 @@
         "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html",
         "https://aws.amazon.com/migration-evaluator/"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.3",
       "type": "multiple-choice",
       "style": "scenario",
@@ -2104,7 +2104,7 @@
         {
           "id": "a",
           "text": "AWS Application Migration Service",
-          "explanation": "It copies whole servers to AWS and keeps the copies up to date, so the final switch takes only minutes."
+          "explanation": "It copies whole servers to AWS and keeps the copies up to date, so the final switch takes only minutes. AWS now calls it AWS Transform MGN."
         },
         {
           "id": "b",

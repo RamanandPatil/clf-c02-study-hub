@@ -439,24 +439,25 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html"
+        "https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/pricing-calculator.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.3",
       "type": "multiple-response",
       "style": "recall",
       "difficulty": "easy",
-      "stem": "Which TWO statements about the AWS Pricing Calculator are correct? (Choose TWO.)",
+      "stem": "Which TWO statements about the public AWS Pricing Calculator are correct? (Choose TWO.)",
       "options": [
         {
           "id": "a",
           "text": "It is free of charge",
-          "explanation": "There is no price for making estimates."
+          "explanation": "Everybody can use the public website at no cost. Only the version inside the AWS console charges for some bill estimates."
         },
         {
           "id": "b",
           "text": "It estimates the cost of services before they are used",
-          "explanation": "This is its main purpose."
+          "explanation": "This is its main purpose: you see the expected cost before you build anything."
         },
         {
           "id": "c",
@@ -471,7 +472,7 @@
         {
           "id": "e",
           "text": "It buys the resources of the estimate automatically",
-          "explanation": "It only calculates."
+          "explanation": "It only calculates. You create the resources yourself."
         }
       ],
       "correct": [
