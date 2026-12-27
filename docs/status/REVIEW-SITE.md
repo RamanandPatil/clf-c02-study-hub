@@ -29,6 +29,7 @@ References: every lesson has "Read more on AWS" before the check. Flashcards, gl
 
 ## Tested
 
+- The final check of 27 December 2026 found links to pricing pages that were 37 pixels high on a phone. They are 44 now.
 - Unit tests, content validation, smoke test, and all browser tests in Chromium.
 - 342 addresses, a quiz, a mock, a backup and offline use in Safari 27.2 on a Mac, in Firefox, and in WebKitGTK 2.52 on Linux. The Browsers workflow repeats Safari and Firefox for each pull request that changes the site.
 - In Safari the test jumps through 342 addresses without a pause, and Safari ignored one of these jumps. The address opened at the second try. A person does not click that fast.
