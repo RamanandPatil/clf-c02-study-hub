@@ -21,6 +21,10 @@ No saved answer was wrong. 59 questions were improved:
 
 `lastVerified` is new only for these 59 questions.
 
+## New questions
+
+Objectives 4.3.1 and 4.3.7 had no mock question. M3-Q66 (4.3.1) and M3-Q67 (4.3.7) are new. They replace M3-Q26 and M3-Q38, which are retired because other mock or diagnostic questions test the same point. The mock still has 65 active questions with the split 16 / 19 / 22 / 8.
+
 ## Decisions
 
 - The exam guide names stay in stems and options. The new name is in the explanation.
