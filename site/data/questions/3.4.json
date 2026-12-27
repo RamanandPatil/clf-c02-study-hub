@@ -1093,11 +1093,11 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://docs.aws.amazon.com/mgn/latest/ug/what-is-mgn.html",
         "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html",
-        "https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html",
-        "https://docs.aws.amazon.com/general/latest/gr/sunset_services.html"
+        "https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.3",
       "type": "multiple-choice",
       "style": "comparison",
@@ -1107,7 +1107,7 @@
         {
           "id": "a",
           "text": "Project 1: Application Migration Service. Project 2: AWS DMS",
-          "explanation": "The first service moves whole servers. DMS moves the data of databases."
+          "explanation": "The first service moves whole servers, and AWS now calls it AWS Transform MGN. DMS moves the data of databases."
         },
         {
           "id": "b",
