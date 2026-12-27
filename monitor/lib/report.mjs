@@ -63,7 +63,7 @@ export function updateBody(updates, markers) {
     }
     body += 'This list is cut, because it is too long for one issue. Open the sources for the rest.';
   }
-  return `${body}\n\n---\n**Next step:** type \`check-updates\` in the Claude project. Close this issue when the site is updated.\n\n${markers.join('\n')}`;
+  return `${body}\n\n---\n**Next step:** type \`check-updates\` in the Claude project. The update starts with \`node scripts/monitor-results.mjs load\`, which brings the changelog entry, the flags and the map of this change into the branch. Close this issue when the site is updated.\n\n${markers.join('\n')}`;
 }
 
 export const brokenBody = (rows, marker) => [

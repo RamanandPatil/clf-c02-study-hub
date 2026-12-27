@@ -1,6 +1,6 @@
 // Offline use. Online, every file comes from the network, so old content is never shown.
 // The saved copy is used only when the network fails.
-// deploy.yml replaces __BUILD_ID__ with the commit ID. Do not edit it by hand.
+// deploy.yml replaces __BUILD_ID__ with the commit ID and the run ID. Do not edit it by hand.
 const BUILD_ID = '__BUILD_ID__';
 const CACHE_NAME = `clfc02-${BUILD_ID}`;
 

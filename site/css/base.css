@@ -64,7 +64,7 @@ h3 { font-size: 1.0625rem; }
 p, ul, ol { margin: 0 0 1rem; }
 a { color: var(--ink); text-underline-offset: .2em; }
 /* An outside link. The padding makes it easier to tap and does not move the lines. */
-.external { padding-block: .5rem; }
+.external { padding-block: .75rem; }
 .external::after { content: '\2197'; content: '\2197' / ''; margin-left: .15em; font-size: .85em; }
 code, pre { font-family: var(--mono); font-size: .875em; }
 /* A diagram line has up to 38 characters. On a phone the letters shrink, so that it fits. */

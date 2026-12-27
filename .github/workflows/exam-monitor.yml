@@ -1,6 +1,7 @@
 # Checks the AWS exam pages on Monday, Wednesday and Friday at 09:43 India time
 # (GitHub uses UTC), half an hour after the AIF-C01 monitor. Opens an issue when
-# something changed, saves the result on the default branch, and publishes the site again.
+# something changed, saves the result on the branch monitor-results, and publishes the site
+# again. It never writes to main, so main can be protected.
 name: Exam monitor
 
 on:
@@ -14,7 +15,7 @@ on:
         default: false
 
 permissions:
-  contents: write # save snapshots and status
+  contents: write # save snapshots and status on the branch monitor-results
   issues: write # tell the owner about a change
   actions: write # start the Deploy workflow
 
@@ -37,6 +38,10 @@ jobs:
         with:
           node-version: 24
 
+      - name: Get the results of the last run
+        id: load
+        run: node scripts/monitor-results.mjs load
+
       - name: Check the AWS pages
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -49,34 +54,20 @@ jobs:
           fi
 
       # Runs also after a failed check step: that step still saved the time of the run.
+      # Never without the last results, because it would write old files over them.
       - name: Save the result
         id: save
-        if: ${{ !cancelled() && !inputs.dry_run }}
+        if: ${{ !cancelled() && steps.load.outcome == 'success' && !inputs.dry_run }}
         run: |
-          git add monitor site/data/monitor-status.json site/data/changelog.json site/data/review-flags.json
-          if git diff --cached --quiet; then
-            echo "Nothing to save."
-            exit 0
-          fi
           # A broken data file would stop every later deploy.
           npm run validate
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Exam monitor: save the check of $(date -u +%F)"
-          for attempt in 1 2 3; do
-            if git pull --rebase origin "$BRANCH" && git push origin "HEAD:$BRANCH"; then
-              echo "pushed=true" >> "$GITHUB_OUTPUT"
-              exit 0
-            fi
-            git rebase --abort 2>/dev/null || true
-            sleep $((attempt * 5))
-          done
-          echo "::error title=Result not saved::The commit to $BRANCH was refused. If the branch is protected, let GitHub Actions bypass the rule. See the README."
-          exit 1
+          node scripts/monitor-results.mjs save
 
       # A commit made with the built-in token does not start other workflows.
       - name: Publish the site
-        if: ${{ !cancelled() && steps.save.outputs.pushed == 'true' }}
+        if: ${{ !cancelled() && steps.save.outputs.saved == 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH"

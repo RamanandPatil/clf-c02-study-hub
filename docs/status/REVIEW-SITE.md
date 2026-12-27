@@ -29,6 +29,7 @@ References: every lesson has "Read more on AWS" before the check. Flashcards, gl
 
 ## Tested
 
+- The final check of 27 December 2026 found links to pricing pages that were 37 pixels high on a phone. They are 44 now.
 - Unit tests, content validation, smoke test, and all browser tests in Chromium.
 - 342 addresses, a quiz, a mock, a backup and offline use in Safari 27.2 on a Mac, in Firefox, and in WebKitGTK 2.52 on Linux. The Browsers workflow repeats Safari and Firefox for each pull request that changes the site.
 - In Safari the test jumps through 342 addresses without a pause, and Safari ignored one of these jumps. The address opened at the second try. A person does not click that fast.
@@ -39,7 +40,7 @@ References: every lesson has "Read more on AWS" before the check. Flashcards, gl
 ## Not tested
 
 - A real iPhone, and Windows high contrast on Windows.
-- A real alert issue on GitHub, and the first run on the schedule.
+- A real alert issue on GitHub, and a run started by the schedule (the first is due on Monday, 28 December 2026, 09:43 India time).
 
 ## Decisions
 
@@ -50,5 +51,5 @@ References: every lesson has "Read more on AWS" before the check. Flashcards, gl
 
 ## Ramanand decides (repository settings)
 
-- A rule for `main` that needs a green Validate check. GitHub Actions must be allowed to bypass it, or the monitor cannot save. See the README.
+- The rule `protect-main` of 27 December 2026. It works with the bypass list, but it also asks for an approval, a deployment and no updates, which nobody can give a normal pull request. The README names better settings.
 - Private vulnerability reporting: off today.
