@@ -22,6 +22,7 @@ No way was found for a stranger to run code on the site or to change it. The sit
 | Offline | The browser could stop the worker before a new file was saved | The worker waits for it |
 | Accessibility | In Windows high contrast, a chosen answer looked like the others | Fixed for answers, bubbles, bars and gates |
 | Accessibility | Two search forms had the same role and no name | Both have a name |
+| Safari | On a Mac, select boxes were less than 44 pixels high | The site draws them itself |
 | Readiness | With 4 mocks, one low score can make "3 in a row" impossible, and nothing said so | The gate says how many are needed and to type `new-mock` |
 
 References: every lesson has "Read more on AWS" before the check. Flashcards, glossary, search results, memory aids, clue words and notes show their AWS sources too. Each source has a readable name with its address below. The names come from the address (`site/js/core/sources.js`), so new sources need no extra work.
@@ -29,7 +30,8 @@ References: every lesson has "Read more on AWS" before the check. Flashcards, gl
 ## Tested
 
 - Unit tests, content validation, smoke test, and all browser tests in Chromium.
-- 342 addresses, a quiz, a mock, a backup and offline use in Firefox 162 and in WebKitGTK 2.52 (the engine of Safari, on Linux).
+- 342 addresses, a quiz, a mock, a backup and offline use in Safari 27.2 on a Mac, in Firefox, and in WebKitGTK 2.52 on Linux. The Browsers workflow repeats Safari and Firefox for each pull request that changes the site.
+- In Safari the test jumps through 342 addresses without a pause, and Safari ignored one of these jumps. The address opened at the second try. A person does not click that fast.
 - axe-core, WCAG 2.2 A and AA, 27 pages in both themes: no finding.
 - 8,000 saved answers (1 MB): saving takes about 20 ms.
 - The monitor with changed AWS pages (new version, new objective, new weighting, new service): it opens a High issue, and the tests still pass afterwards, so Deploy is not blocked.
