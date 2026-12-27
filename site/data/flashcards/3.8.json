@@ -452,9 +452,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html",
         "https://aws.amazon.com/amplify/"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.3",
       "kind": "difference",
       "front": "AWS Amplify or AWS Elastic Beanstalk: what does each one run?",
@@ -497,9 +498,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html",
         "https://aws.amazon.com/iot-core/"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.3",
       "kind": "which-service",
       "front": "Which AWS service connects sensors and machines securely to the cloud?",

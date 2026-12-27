@@ -700,6 +700,10 @@
           "meaning": "The free plan of every AWS account. It covers account and billing questions, but no technical cases."
         },
         {
+          "term": "Customer service and communities",
+          "meaning": "Help for every customer, on every plan: customer service at any time, documentation, whitepapers and the community on AWS re:Post. The exam guide names it next to the plans."
+        },
+        {
           "term": "AWS Business Support+",
           "meaning": "The entry plan for technical support, 24 hours a day. AWS recommends at least this plan for production."
         },
