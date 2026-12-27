@@ -69,3 +69,13 @@ test('only unread exam changes that can reach the exam date block', () => {
 test('an empty syllabus is never ready', () => {
   assert.equal(check(readyProgress(), [], []).ready, false);
 });
+
+test('says when the mocks that are left are not enough', () => {
+  const detail = (...mocks) => check({ ...emptyProgress(), mocks }).gates[0].detail;
+  assert.equal(detail(), '0 of 3 mocks taken.');
+  assert.equal(detail(mock(1, 10, 60)), '1 of 3 mocks taken.');
+  assert.match(detail(mock(1, 10), mock(2, 12, 60)), /You need 3 more in a row, and only 2 new mocks are left\. Type new-mock/);
+  assert.match(detail(mock(1, 10), mock(2, 12), mock(3, 14, 92, 80)), /need 3 more in a row, and only 1 new mock is left/);
+  assert.match(detail(mock(1, 10, 60), mock(2, 12), mock(3, 14), mock(4, 16, 60)), /no new mock is left/);
+  assert.doesNotMatch(detail(mock(1, 10, 60), mock(2, 12), mock(3, 14)), /new-mock/);
+});

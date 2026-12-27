@@ -23,7 +23,7 @@ export const lessonLinks = (objectiveIds) => h('div', { class: 'chips' }, h('spa
 export const itemFooter = (item, flags) => [
   verifyBadge(item, flags),
   item.objectiveIds.length > 0 && lessonLinks(item.objectiveIds),
-  item.sourceUrls.length > 0 && sourceList(item.sourceUrls),
+  sourceList(item.sourceUrls),
 ];
 
 export function notFound(root, page, id) {

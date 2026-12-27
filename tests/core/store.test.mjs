@@ -112,3 +112,21 @@ test('works without storage, and says so', () => {
     assert.equal(store.get().notes.a, 'b');
   }
 });
+
+test('a damaged unfinished set is dropped, and the rest of the progress stays', () => {
+  const good = { ids: ['Q-1.1.1-01'], index: 0, answers: { 'Q-1.1.1-01': { selected: ['a'], confidence: null } }, checked: [] };
+  const data = (sessions) => ({ ...emptyProgress(), notes: { 1.1: 'mine' }, sessions });
+  assert.deepEqual(normalize(data({ quiz: good, diagnostic: good, memory: { missed: ['CW-x'] }, labs: { 'LAB-x': ['a'] }, final48: { done: [] }, later: { any: 1 } })).sessions,
+    { quiz: good, diagnostic: good, memory: { missed: ['CW-x'] }, labs: { 'LAB-x': ['a'] }, final48: { done: [] }, later: { any: 1 } });
+  const result = normalize(data({
+    quiz: {}, diagnostic: { ...good, index: 5 }, memory: { missed: 'x' }, labs: { 'LAB-x': 'a' }, final48: {},
+  }));
+  assert.deepEqual(result.sessions, {});
+  assert.equal(result.notes['1.1'], 'mine');
+});
+
+test('the copy of damaged progress can be read back', () => {
+  assert.equal(createStore(memoryStorage({ [STORAGE_KEY]: '{oops' })).damagedCopy(), '{oops');
+  assert.equal(createStore(memoryStorage()).damagedCopy(), null);
+  assert.equal(createStore(null).damagedCopy(), null);
+});

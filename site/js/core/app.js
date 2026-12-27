@@ -1,7 +1,9 @@
 // Starts the site: menu, theme, search box, notices, then the router.
 
+import { dayString } from './dates.js';
+import { askToKeep, decidesQuietly } from './keep.js';
 import { GROUPS, PAGES } from './pages.js';
-import { navigate, startRouter } from './router.js';
+import { navigate, parseHash, startRouter } from './router.js';
 import { store } from './store.js';
 import { h, notice } from './ui.js';
 
@@ -78,6 +80,16 @@ byId('search-form').addEventListener('submit', (event) => {
 // --- Problems with saved progress are shown, never hidden ---
 if (store.problem) byId('notices').append(notice('warning', store.problem));
 
+// --- Ask the browser to keep the progress, as soon as there is some ---
+let asked = false;
+function keepProgress() {
+  if (asked || !decidesQuietly() || !store.get().updatedAt) return;
+  asked = true;
+  askToKeep();
+}
+store.subscribe(keepProgress);
+keepProgress();
+
 // --- No connection: say that this is the saved copy ---
 let savedCopy = false; // the service worker used its copy for the last file
 let offlineNotice = null;
@@ -111,7 +123,7 @@ window.addEventListener('offline', showConnection);
 window.addEventListener('online', () => { savedCopy = false; showConnection(); checkAgain(); });
 showConnection();
 
-startRouter({
+const router = startRouter({
   main,
   onChange({ page, query }) {
     setMenu(false); // also after the Back button
@@ -121,6 +133,33 @@ startRouter({
     }
     searchInput.value = page?.id === 'search' ? query.q ?? '' : '';
   },
+});
+
+// --- A tab or Home Screen app can stay open for days ---
+const HOUR = 3_600_000;
+let shownDay = dayString();
+let lastUpdateCheck = Date.now();
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible') return;
+  if (dayString() !== shownDay) {
+    shownDay = dayString();
+    // Only Today depends on the date alone. Another page may be in the middle of a quiz.
+    if (parseHash(location.hash).id === 'today') router.refresh();
+  }
+  if (Date.now() - lastUpdateCheck > HOUR) {
+    lastUpdateCheck = Date.now();
+    navigator.serviceWorker?.getRegistration().then((registration) => registration?.update()).catch(() => {});
+  }
+});
+
+/** The code of an open page stays old until a reload. The first service worker of a new visitor is no update. */
+let hadWorker = Boolean(navigator.serviceWorker?.controller);
+navigator.serviceWorker?.addEventListener('controllerchange', () => {
+  if (hadWorker && !byId('new-version')) {
+    byId('notices').append(h('div', { id: 'new-version' }, notice('info', ['A new version of the site is ready. Your progress is saved. ',
+      h('button', { type: 'button', class: 'button button-quiet', onclick: () => location.reload() }, 'Reload')])));
+  }
+  hadWorker = true;
 });
 
 // The service worker is off on localhost, so you never test old files.

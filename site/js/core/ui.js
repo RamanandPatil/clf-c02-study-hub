@@ -7,6 +7,8 @@ export function h(tag, props = {}, ...children) {
   for (const [name, value] of Object.entries(props)) {
     if (value === undefined || value === null || value === false) continue;
     if (name.startsWith('on') && typeof value === 'function') element.addEventListener(name.slice(2), value);
+    // The page's security policy refuses style attributes, but not styles set by our own code.
+    else if (name === 'style') element.style.cssText = value;
     else element.setAttribute(name, value === true ? '' : value);
   }
   element.append(...children.flat(Infinity).filter((child) => child !== null && child !== undefined && child !== false));
@@ -38,12 +40,16 @@ export function parseInline(text) {
   return tokens;
 }
 
+/** A link to another site. It opens in a new tab, shows an arrow, and says so to a screen reader. */
+export const external = (href, ...label) => h('a', { class: 'external', href, rel: 'noopener', target: '_blank' },
+  ...label, h('span', { class: 'visually-hidden' }, ' (opens in a new tab)'));
+
 /** One line of content -> array of nodes. */
 export function inline(text) {
   return parseInline(text).map((token) => {
     if (token.type === 'bold') return h('strong', {}, token.text);
     if (token.type === 'code') return h('code', {}, token.text);
-    if (token.type === 'link') return h('a', { href: token.href, rel: 'noopener' }, token.text);
+    if (token.type === 'link') return token.href.startsWith('#') ? h('a', { href: token.href }, token.text) : external(token.href, token.text);
     return token.text;
   });
 }

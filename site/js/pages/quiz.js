@@ -11,8 +11,9 @@ import {
   dueItems, goalOf, interleave, mixingStarted, olderObjectives, pickQuestions, recordAnswer, weakObjectives,
 } from '../core/review.js';
 import { isCorrect, scoreQuestions, shuffle } from '../core/scoring.js';
+import { sourceName } from '../core/sources.js';
 import { store } from '../core/store.js';
-import { clear, copyText, emptyState, h, icon, inline, notice, pageHeader, toast, verifyBadge } from '../core/ui.js';
+import { clear, copyText, emptyState, external, h, icon, inline, notice, pageHeader, toast, verifyBadge } from '../core/ui.js';
 
 // --- Helpers for every study page ---------------------------------------------------
 
@@ -195,11 +196,15 @@ export function questionReview(question, { selected, confidence = null, seed = '
       verifyBadge(question, flags),
       location.hash !== `#/learn/${mainObjective(question)}` && h('a', { class: 'link-row', href: `#/learn/${mainObjective(question)}` }, `Open lesson ${mainObjective(question)}`),
       copyButton('Challenge this answer', () => challengePrompt(question, selected))),
-    question.sourceUrls.length > 0 && sourceList(question.sourceUrls));
+    sourceList(question.sourceUrls));
 }
 
-export const sourceList = (urls) => h('details', { class: 'sources' }, h('summary', {}, `AWS sources (${urls.length})`),
-  h('ul', {}, urls.map((url) => h('li', {}, h('a', { href: url, rel: 'noopener', target: '_blank' }, url.replace('https://', ''))))));
+/** Links to AWS pages: the name of each page, with its full address below. */
+export const sourceLinks = (urls) => h('ul', { class: 'source-links' }, urls.map((url) => h('li', {},
+  external(url, sourceName(url)), h('span', { class: 'address' }, url.replace('https://', '')))));
+
+/** The same links, folded. null when there are none. */
+export const sourceList = (urls = []) => (urls.length ? h('details', { class: 'sources' }, h('summary', {}, `AWS sources (${urls.length})`), sourceLinks(urls)) : null);
 
 /**
  * Runs a set of questions inside `host`.

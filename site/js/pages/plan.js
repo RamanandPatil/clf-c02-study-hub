@@ -1,6 +1,6 @@
 // The study plan. It is calculated from today every time, never saved, so it always
 // fits the start date, the target date, the weekly hours and the lessons that are left.
-import { indexSyllabus, loadSyllabus } from '../core/data.js';
+import { indexSyllabus, loadSyllabus, MOCK_NUMBERS } from '../core/data.js';
 import { addDays, dayString, daysBetween, isDay } from '../core/dates.js';
 import { goalOf } from '../core/review.js';
 import { store } from '../core/store.js';
@@ -9,7 +9,7 @@ import { choice, save } from './quiz.js';
 
 /** Minutes of work. Estimates: they are shown to the learner on the page. */
 export const MINUTES = { lesson: 40, mock: 150, outsideExam: 150, finalReview: 180 };
-export const MOCKS = 4;
+export const MOCKS = MOCK_NUMBERS.length;
 const REVIEW_SHARE = 0.2; // daily recall and card reviews
 const MAX_HOURS = 80;     // a week
 const SPARE_DAYS = 7;     // in a calculated target date, so that one missed week is not a problem

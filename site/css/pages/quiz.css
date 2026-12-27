@@ -52,8 +52,10 @@
 .is-wrong .icon, .is-wrong .marked-tag { color: var(--wrong); }
 .marked-tag { font-weight: 700; font-size: .9375rem; }
 .sources summary { display: list-item; align-content: center; min-height: var(--tap); cursor: pointer; }
-.sources li { overflow-wrap: anywhere; }
-.sources a { display: inline-flex; align-items: center; min-height: var(--tap); }
+.source-links { list-style: none; padding: 0; }
+.source-links li { margin-bottom: .5rem; overflow-wrap: anywhere; }
+.source-links a { display: inline-block; min-height: var(--tap); padding-block: .5rem .25rem; }
+.source-links .address { display: block; margin-top: -.375rem; font-size: .875rem; line-height: 1.4; color: var(--pencil-soft); }
 
 /* --- Result --- */
 .score { font-size: 1.3rem; }
@@ -67,3 +69,9 @@
 .score-number { font-variant-numeric: tabular-nums; }
 .bar { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: var(--rule); overflow: hidden; }
 .bar span { display: block; height: 100%; background: var(--pencil); }
+
+/* Windows high contrast removes background colours, so a filled bubble looks empty. */
+@media (forced-colors: active) {
+  .choice input:checked::before, .meter .done, .meter .now, .bar span { forced-color-adjust: none; background: Highlight; border-color: Highlight; color: HighlightText; }
+  .bar, .meter span { border: 1px solid CanvasText; }
+}

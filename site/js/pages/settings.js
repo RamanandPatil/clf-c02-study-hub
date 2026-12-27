@@ -1,6 +1,7 @@
 // Study goal, theme, and export, import or reset of progress.
 import { indexSyllabus, loadSyllabus } from '../core/data.js';
 import { dayString } from '../core/dates.js';
+import { askToKeep, isKept } from '../core/keep.js';
 import { backupDue } from '../core/review.js';
 import { ProgressError, isMarkedBackup, store } from '../core/store.js';
 import { h, notice, pageHeader, toast } from '../core/ui.js';
@@ -33,6 +34,21 @@ function confirmBox(title, text, label, action, close) {
       h('button', { type: 'button', class: 'button button-quiet', onclick: close }, 'Cancel')));
   queueMicrotask(() => heading.focus());
   return box;
+}
+
+/** Says if the browser promised to keep the data, with a button to ask for it. */
+function keepBox() {
+  const text = h('p', { role: 'status' });
+  const button = h('button', { type: 'button', class: 'button button-quiet', async onclick() { show(await askToKeep(), true); } }, 'Ask the browser to keep it');
+  function show(kept, answered = false) {
+    text.textContent = kept ? 'This browser agreed not to delete your progress to make space.'
+      : kept === null ? 'This browser cannot say if it keeps your progress. Export often.'
+        : `${answered ? 'The browser said no this time. ' : ''}This browser may delete your progress when the device is full. Export often.`;
+    button.hidden = kept !== false;
+  }
+  button.hidden = true;
+  isKept().then((kept) => show(kept));
+  return h('div', {}, text, h('div', { class: 'row' }, button));
 }
 
 export async function render(root, { page }) {
@@ -89,6 +105,7 @@ export async function render(root, { page }) {
 
     const heading = pageHeader(page.title, page.about);
     heading.querySelector('h1').tabIndex = -1;
+    const damaged = store.damagedCopy();
     root.append(heading,
       ...(store.problem ? [notice('warning', store.problem)] : []),
       h('section', {}, h('h2', {}, 'Study goal'), goalForm(objectives, { onSaved: (saved) => { if (saved) toast('Saved. Your plan is up to date.'); } })),
@@ -96,6 +113,10 @@ export async function render(root, { page }) {
       h('section', {}, h('h2', {}, 'Your progress'),
         notice('info', 'Your progress is only in this browser on this device. If you clear the browser data, it is gone. Export it every 7 days.'),
         backupDue(progress) && notice('warning', 'It is time for a new backup.'),
+        keepBox(),
+        h('p', {}, 'Safari can also delete the data of a site that you did not open for 7 days. This does not happen when you add the site to the Home Screen. The Home Screen app can start empty: export in Safari first, then import there.'),
+        damaged && h('div', {}, notice('warning', 'This browser has a copy of progress that could not be read. Download it if you want to try to repair it.'),
+          h('button', { type: 'button', class: 'button button-quiet', onclick: () => download('clf-c02-damaged-progress.txt', damaged, 'text/plain') }, 'Download the damaged copy')),
         h('p', {}, progress.lastExportAt ? `Last export: ${when(progress.lastExportAt)}.` : 'You have not exported yet.'),
         h('div', { class: 'row' }, exportButton(), copyButton('Copy progress for Claude', () => progressText({ progress: store.get(), syllabus }))),
         h('div', { class: 'field' }, h('label', { for: 'import-file' }, 'Import a backup file'), file), problem, place),

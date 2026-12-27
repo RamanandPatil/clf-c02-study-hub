@@ -4,7 +4,7 @@ import { dayString, daysBetween } from '../core/dates.js';
 import { ID_PATTERNS, domainOf, mainObjective, taskOf } from '../core/ids.js';
 import { goalOf, strength } from '../core/review.js';
 import { store } from '../core/store.js';
-import { h, inline, notice, pageHeader, verifyBadge } from '../core/ui.js';
+import { external, h, inline, notice, pageHeader, verifyBadge } from '../core/ui.js';
 import { linkList } from './compare.js';
 import { checklist } from './labs.js';
 import { loadForObjectives, reviewFlags, save, sourceList } from './quiz.js';
@@ -99,7 +99,7 @@ export async function render(root, { page }) {
     ...CHECKLISTS.map(([legend, entries]) => checklist(legend, entries.map(([id, content]) => ({ id, content })), done, tick(entries.map(([id]) => id)))),
     h('p', {}, 'AWS posts the result in your account within five business days. If you do not pass, you can try again after 14 days.'),
     h('p', {}, 'Rules checked on 26 December 2026. They can change, so read your booking email too. For an exam at home, also read the ',
-      h('a', { href: 'https://www.pearsonvue.com/us/en/aws/onvue.html', rel: 'noopener' }, 'Pearson VUE rules for online exams'), '.'),
+      external('https://www.pearsonvue.com/us/en/aws/onvue.html', 'Pearson VUE rules for online exams'), '.'),
     sourceList(SOURCES),
 
     h('h2', { class: 'group-title' }, 'Cheat sheets'),

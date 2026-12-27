@@ -90,6 +90,17 @@ const ENTRY_RULES = {
   readChanges: (entry) => typeof entry === 'string',
 };
 
+const isTextList = (value) => Array.isArray(value) && value.every((entry) => typeof entry === 'string');
+const isQuestionSet = (set) => isTextList(set.ids) && set.ids.length > 0 && isTextList(set.checked) && Number.isInteger(set.index) && set.index >= 0 && set.index < set.ids.length
+  && isObject(set.answers) && Object.values(set.answers).every((answer) => isObject(answer) && isTextList(answer.selected));
+const SESSION_RULES = {
+  quiz: isQuestionSet,
+  diagnostic: isQuestionSet,
+  labs: (labs) => Object.values(labs).every(isTextList),
+  memory: (memory) => isTextList(memory.missed),
+  final48: (final48) => isTextList(final48.done),
+};
+
 /**
  * Checks and upgrades saved or imported data. Fields that are missing get their
  * default. Fields this version does not know are kept.
@@ -114,6 +125,10 @@ export function normalize(data, migrations = MIGRATIONS, version = VERSION) {
   }
   for (const [key, isValid] of Object.entries(ENTRY_RULES)) {
     if (!Object.values(current[key]).every(isValid)) throw new ProgressError(`The progress file is damaged: an entry in "${key}" has the wrong form.`);
+  }
+  // An unfinished set that is broken is worth less than all the rest, so only the set goes.
+  for (const [key, isValid] of Object.entries(SESSION_RULES)) {
+    if (current.sessions[key] !== undefined && !isValid(current.sessions[key])) delete current.sessions[key];
   }
   current.settings = { ...defaults.settings, ...current.settings };
   const { examDate, weeklyHours } = current.settings;
@@ -234,6 +249,11 @@ export function createStore(storage, now = () => new Date()) {
     exportText() {
       this.update((next) => { next.lastExportAt = now().toISOString(); });
       return JSON.stringify({ exam: EXAM, ...progress }, null, 2);
+    },
+
+    /** The text of saved progress that could not be read, or null. */
+    damagedCopy() {
+      try { return storage?.getItem(`${STORAGE_KEY}.damaged`) ?? null; } catch { return null; }
     },
 
     /** Checks a backup file and returns its progress, without changing anything. Throws ProgressError. */

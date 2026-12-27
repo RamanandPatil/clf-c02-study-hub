@@ -6,7 +6,7 @@ import { applyReview, dueItems, dueOn, goalOf, interleave, recordCard } from '..
 import { shuffle } from '../core/scoring.js';
 import { store } from '../core/store.js';
 import { clear, h, inline, pageHeader, parseInline, toast, verifyBadge } from '../core/ui.js';
-import { choices, loadForObjectives, objectivesIn, reviewFlags, save, scopeOptions } from './quiz.js';
+import { choices, loadForObjectives, objectivesIn, reviewFlags, save, scopeOptions, sourceList } from './quiz.js';
 
 export const NEW_CARDS_A_DAY = 20;
 const GRADES = [['again', 'Again'], ['hard', 'Hard'], ['good', 'Good'], ['easy', 'Easy']];
@@ -116,7 +116,7 @@ export async function render(root, { page, params, query, isCurrent }) {
           show();
         };
         const back = h('div', { class: 'back', tabindex: '-1' }, h('p', {}, inline(card.back)),
-          h('div', { class: 'row' }, verifyBadge(card, flags), h('a', { class: 'link-row', href: `#/learn/${mainObjective(card)}` }, `Lesson ${mainObjective(card)}`)));
+          h('div', { class: 'row' }, verifyBadge(card, flags), h('a', { class: 'link-row', href: `#/learn/${mainObjective(card)}` }, `Lesson ${mainObjective(card)}`)), sourceList(card.sourceUrls));
         flip.replaceWith(h('div', { class: 'grades', role: 'group', 'aria-label': 'How well did you know it?' }, GRADES.map(([value, label], i) =>
           h('button', { type: 'button', class: `button${value === 'good' ? '' : ' button-quiet'}`, onclick: () => grade(value) },
             h('span', {}, label), h('small', {}, value === 'again' ? 'repeat now' : inDays(daysBetween(today, dueOn(applyReview(record, value, { today, examDate }), examDate))),

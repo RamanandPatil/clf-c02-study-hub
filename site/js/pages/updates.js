@@ -1,7 +1,7 @@
 // Exam guide version, the last AWS check, detected changes and what to check again.
 import { loadChangelog, loadMonitorStatus, loadReviewFlags, loadSyllabus } from '../core/data.js';
 import { store } from '../core/store.js';
-import { h, icon, notice, pageHeader, verifyBadge } from '../core/ui.js';
+import { external, h, icon, notice, pageHeader, verifyBadge } from '../core/ui.js';
 import { save } from './quiz.js';
 
 const DAY = 86_400_000;
@@ -36,7 +36,6 @@ export function monitorHealth(status, siteVersion, now = new Date()) {
 
 const showDay = (day) => new Date(`${day}T00:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const showTime = (time) => new Date(time).toLocaleString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-const external = (href, text) => h('a', { href, rel: 'noopener' }, text);
 const objectiveLink = (id) => h('a', { class: 'chip', href: `#/learn/${id}`, 'aria-label': `Open lesson ${id}` }, id);
 
 /** Remembers that the learner read a change. The readiness gate asks for it. */

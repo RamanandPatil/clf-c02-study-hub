@@ -116,11 +116,13 @@ const FILES = [
   'js/core/data.js',
   'js/core/dates.js',
   'js/core/ids.js',
+  'js/core/keep.js',
   'js/core/pages.js',
   'js/core/readiness.js',
   'js/core/review.js',
   'js/core/router.js',
   'js/core/scoring.js',
+  'js/core/sources.js',
   'js/core/store.js',
   'js/core/theme-init.js',
   'js/core/ui.js',
@@ -183,6 +185,7 @@ async function networkFirst(event) {
   const key = request.mode === 'navigate' ? self.registration.scope : request.url;
   const saved = async () => (await caches.open(CACHE_NAME)).match(key, { ignoreSearch: true });
   let timer;
+  let written; // the new copy. The browser must not stop this worker before it is saved.
   // Without a saved copy there is nothing better to do than wait, so this never ends.
   const tooSlow = new Promise((resolve) => {
     timer = setTimeout(async () => { const copy = await saved(); if (copy) { silent = true; tell(event, true); resolve(copy); } }, silent ? SILENT_TIMEOUT : NETWORK_TIMEOUT);
@@ -192,13 +195,14 @@ async function networkFirst(event) {
     silent = false;
     if (response.ok) {
       const copy = response.clone();
-      caches.open(CACHE_NAME).then((cache) => cache.put(key, copy)).catch(() => {});
+      written = caches.open(CACHE_NAME).then((cache) => cache.put(key, copy)).catch(() => {});
     }
     // A missing file must look missing. A server problem is like being offline.
     const copy = response.status >= 500 ? await saved() : null;
     tell(event, Boolean(copy));
     return copy ?? response;
   });
+  event.waitUntil(online.then(() => written, () => {}));
   try {
     return await Promise.race([online, tooSlow]);
   } catch (error) {
