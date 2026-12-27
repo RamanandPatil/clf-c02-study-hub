@@ -756,9 +756,9 @@
           ],
           "status": "verified",
           "sourceUrls": [
-            "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"
           ],
-          "lastVerified": "2026-12-26",
+          "lastVerified": "2026-12-27",
           "guideVersion": "1.3",
           "type": "multiple-choice",
           "style": "scenario",
@@ -998,9 +998,10 @@
           ],
           "status": "verified",
           "sourceUrls": [
-            "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+            "https://aws.amazon.com/s3/pricing/",
+            "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html"
           ],
-          "lastVerified": "2026-12-26",
+          "lastVerified": "2026-12-27",
           "guideVersion": "1.3",
           "type": "multiple-choice",
           "style": "comparison",
@@ -1154,10 +1155,11 @@
           ],
           "status": "verified",
           "sourceUrls": [
-            "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
-            "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"
+            "https://aws.amazon.com/compliance/shared-responsibility-model/",
+            "https://docs.aws.amazon.com/lambda/latest/dg/lambda-security.html",
+            "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html"
           ],
-          "lastVerified": "2026-12-26",
+          "lastVerified": "2026-12-27",
           "guideVersion": "1.3",
           "type": "multiple-response",
           "style": "scenario",
@@ -1498,10 +1500,10 @@
           ],
           "status": "verified",
           "sourceUrls": [
-            "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+            "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups.html",
             "https://docs.aws.amazon.com/IAM/latest/UserGuide/id.html"
           ],
-          "lastVerified": "2026-12-26",
+          "lastVerified": "2026-12-27",
           "guideVersion": "1.3",
           "type": "multiple-choice",
           "style": "recall",
@@ -1939,10 +1941,9 @@
           ],
           "status": "verified",
           "sourceUrls": [
-            "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
             "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/what_is.html"
           ],
-          "lastVerified": "2026-12-26",
+          "lastVerified": "2026-12-27",
           "guideVersion": "1.3",
           "type": "multiple-choice",
           "style": "scenario",
@@ -2298,10 +2299,10 @@
           ],
           "status": "verified",
           "sourceUrls": [
-            "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+            "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub-v2.html",
             "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
           ],
-          "lastVerified": "2026-12-26",
+          "lastVerified": "2026-12-27",
           "guideVersion": "1.3",
           "type": "multiple-choice",
           "style": "recall",
@@ -4736,9 +4737,9 @@
           ],
           "status": "verified",
           "sourceUrls": [
-            "https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html"
+            "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html"
           ],
-          "lastVerified": "2026-12-26",
+          "lastVerified": "2026-12-27",
           "guideVersion": "1.3",
           "type": "multiple-choice",
           "style": "recall",
@@ -4778,10 +4779,10 @@
           ],
           "status": "verified",
           "sourceUrls": [
-            "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html",
-            "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+            "https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html",
+            "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html"
           ],
-          "lastVerified": "2026-12-26",
+          "lastVerified": "2026-12-27",
           "guideVersion": "1.3",
           "type": "multiple-choice",
           "style": "scenario",
@@ -4821,10 +4822,9 @@
           ],
           "status": "verified",
           "sourceUrls": [
-            "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
             "https://docs.aws.amazon.com/mgn/latest/ug/what-is-mgn.html"
           ],
-          "lastVerified": "2026-12-26",
+          "lastVerified": "2026-12-27",
           "guideVersion": "1.3",
           "type": "multiple-choice",
           "style": "scenario",
@@ -4975,10 +4975,10 @@
           ],
           "status": "verified",
           "sourceUrls": [
-            "https://docs.aws.amazon.com/connect/latest/adminguide/what-is-amazon-connect.html",
+            "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html",
             "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
           ],
-          "lastVerified": "2026-12-26",
+          "lastVerified": "2026-12-27",
           "guideVersion": "1.3",
           "type": "multiple-choice",
           "style": "scenario",
@@ -5018,11 +5018,10 @@
           ],
           "status": "verified",
           "sourceUrls": [
-            "https://docs.aws.amazon.com/connect/latest/adminguide/what-is-amazon-connect.html",
-            "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html",
-            "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+            "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html",
+            "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
           ],
-          "lastVerified": "2026-12-26",
+          "lastVerified": "2026-12-27",
           "guideVersion": "1.3",
           "type": "multiple-choice",
           "style": "comparison",
@@ -5326,9 +5325,10 @@
           ],
           "status": "verified",
           "sourceUrls": [
+            "https://docs.aws.amazon.com/sns/latest/dg/welcome.html",
             "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
           ],
-          "lastVerified": "2026-12-26",
+          "lastVerified": "2026-12-27",
           "guideVersion": "1.3",
           "type": "multiple-choice",
           "style": "scenario",
@@ -5371,7 +5371,7 @@
             "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html",
             "https://docs.aws.amazon.com/scheduler/latest/UserGuide/what-is-scheduler.html"
           ],
-          "lastVerified": "2026-12-26",
+          "lastVerified": "2026-12-27",
           "guideVersion": "1.3",
           "type": "multiple-choice",
           "style": "scenario",
@@ -5391,7 +5391,7 @@
             {
               "id": "c",
               "text": "Amazon SES",
-              "explanation": "It sends email."
+              "explanation": "It sends email. It cannot start a function on a schedule."
             },
             {
               "id": "d",
@@ -5532,10 +5532,9 @@
           ],
           "status": "verified",
           "sourceUrls": [
-            "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html",
-            "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/what-is.html"
+            "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html"
           ],
-          "lastVerified": "2026-12-26",
+          "lastVerified": "2026-12-27",
           "guideVersion": "1.3",
           "type": "multiple-choice",
           "style": "recall",
@@ -5789,7 +5788,7 @@
           "sourceUrls": [
             "https://docs.aws.amazon.com/textract/latest/dg/what-is.html"
           ],
-          "lastVerified": "2026-12-26",
+          "lastVerified": "2026-12-27",
           "guideVersion": "1.3",
           "type": "multiple-choice",
           "style": "scenario",
@@ -5814,7 +5813,7 @@
             {
               "id": "d",
               "text": "Amazon Transcribe",
-              "explanation": "It writes down speech."
+              "explanation": "It writes down speech. The forms are images, not recordings."
             }
           ],
           "correct": [
@@ -6135,10 +6134,10 @@
           ],
           "status": "verified",
           "sourceUrls": [
-            "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html",
-            "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html"
+            "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html",
+            "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html"
           ],
-          "lastVerified": "2026-12-26",
+          "lastVerified": "2026-12-27",
           "guideVersion": "1.3",
           "type": "multiple-choice",
           "style": "recall",
@@ -6346,12 +6345,12 @@
             "https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html",
             "https://docs.aws.amazon.com/cost-management/latest/userguide/pricing-calculator.html"
           ],
-          "lastVerified": "2026-12-26",
+          "lastVerified": "2026-12-27",
           "guideVersion": "1.3",
           "type": "multiple-choice",
           "style": "scenario",
           "difficulty": "easy",
-          "stem": "An estimate in AWS Pricing Calculator says 300 USD per month. The first real bill is 420 USD. What is the MOST likely reason?",
+          "stem": "An estimate in the public AWS Pricing Calculator says 300 USD per month. The first real bill is 420 USD. What is the MOST likely reason?",
           "options": [
             {
               "id": "a",
@@ -6366,7 +6365,7 @@
             {
               "id": "c",
               "text": "The calculator adds a fee to the bill for each estimate",
-              "explanation": "It is free, also when you make many estimates."
+              "explanation": "The public calculator is free, also when you make many estimates."
             },
             {
               "id": "d",
@@ -6429,9 +6428,10 @@
           ],
           "status": "verified",
           "sourceUrls": [
+            "https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html",
             "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
           ],
-          "lastVerified": "2026-12-26",
+          "lastVerified": "2026-12-27",
           "guideVersion": "1.3",
           "type": "multiple-choice",
           "style": "comparison",
@@ -6757,10 +6757,10 @@
           ],
           "status": "verified",
           "sourceUrls": [
-            "https://aws.amazon.com/prescriptive-guidance/",
-            "https://aws.amazon.com/about-aws/whats-new/2023/03/aws-re-post-includes-knowledge-center-articles/"
+            "https://aws.amazon.com/blogs/aws/aws-repost-a-reimagined-qa-experience-for-the-aws-community/",
+            "https://aws.amazon.com/prescriptive-guidance/"
           ],
-          "lastVerified": "2026-12-26",
+          "lastVerified": "2026-12-27",
           "guideVersion": "1.3",
           "type": "multiple-choice",
           "style": "recall",

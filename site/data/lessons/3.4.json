@@ -15,7 +15,9 @@
         "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html",
         "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html",
         "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/databases-on-aws-how-to-choose.html",
-        "https://docs.aws.amazon.com/general/latest/gr/sunset_services.html"
+        "https://docs.aws.amazon.com/general/latest/gr/sunset_services.html",
+        "https://aws.amazon.com/rds/pricing/",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -27,11 +29,11 @@
         "steps": [
           {
             "title": "Start with managed",
-            "text": "AWS recommends Amazon RDS as the default choice for most relational databases."
+            "text": "AWS recommends Amazon RDS as the default choice for most relational databases. AWS page: [What is Amazon Relational Database Service (Amazon RDS)?](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html)"
           },
           {
             "title": "Look for a reason against it",
-            "text": "Does the team need access to the operating system? Does it use a database engine that no managed service offers? Then EC2 is possible."
+            "text": "Does the team need access to the operating system? Does it use a database engine that no managed service offers? Then EC2 is possible. AWS page: [Choosing an AWS database service](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/databases-on-aws-how-to-choose.html)"
           },
           {
             "title": "On EC2, you do the work",
@@ -87,32 +89,32 @@
         {
           "service": "Amazon RDS",
           "listStatus": "in-scope",
-          "what": "A managed service for relational databases with six common engines.",
+          "what": "A managed service for relational databases with six common engines. AWS page: [What is Amazon Relational Database Service (Amazon RDS)?](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html)",
           "chooseWhen": "You want a standard relational database and no server work."
         },
         {
           "service": "Amazon Aurora",
           "listStatus": "in-scope",
-          "what": "A managed relational database from AWS, compatible with MySQL and PostgreSQL.",
+          "what": "A managed relational database from AWS, compatible with MySQL and PostgreSQL. AWS page: [What is Amazon Aurora?](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html)",
           "chooseWhen": "You want a managed database with more speed and availability."
         },
         {
           "service": "Amazon DynamoDB",
           "listStatus": "in-scope",
-          "what": "A serverless NoSQL database.",
+          "what": "A serverless NoSQL database. AWS page: [What is Amazon DynamoDB?](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html)",
           "chooseWhen": "You want no servers, and your data fits a key-value model."
         },
         {
           "service": "Amazon EC2",
           "listStatus": "in-scope",
-          "what": "Virtual servers on which you can install any database.",
+          "what": "Virtual servers on which you can install any database. AWS page: [What is Amazon EC2?](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html)",
           "chooseWhen": "You need control of the operating system, or an engine that no managed service offers."
         }
       ],
       "tradeoffs": [
         {
           "aspect": "cost",
-          "text": "A managed database can have a higher price per hour than the same server on EC2. Add the hours that your team saves before you compare."
+          "text": "A managed database can have a higher price per hour than the same server on EC2. Add the hours that your team saves before you compare. AWS page: [Amazon RDS pricing](https://aws.amazon.com/rds/pricing/)"
         },
         {
           "aspect": "speed",
@@ -320,7 +322,10 @@
         "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html",
         "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html",
         "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html",
-        "https://aws.amazon.com/rds/what-is-a-relational-database/"
+        "https://aws.amazon.com/rds/what-is-a-relational-database/",
+        "https://aws.amazon.com/rds/pricing/",
+        "https://aws.amazon.com/rds/aurora/pricing/",
+        "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -332,27 +337,27 @@
         "steps": [
           {
             "title": "Recognize relational data",
-            "text": "The data has fixed columns, tables that refer to each other, and queries in SQL that join them."
+            "text": "The data has fixed columns, tables that refer to each other, and queries in SQL that join them. AWS page: [What is a Relational Database?](https://aws.amazon.com/rds/what-is-a-relational-database/)"
           },
           {
             "title": "Pick the engine",
-            "text": "Amazon RDS offers IBM Db2, MariaDB, Microsoft SQL Server, MySQL, Oracle Database and PostgreSQL. Aurora is compatible with MySQL and PostgreSQL only."
+            "text": "Amazon RDS offers IBM Db2, MariaDB, Microsoft SQL Server, MySQL, Oracle Database and PostgreSQL. Aurora is compatible with MySQL and PostgreSQL only. AWS page: [What is Amazon Relational Database Service (Amazon RDS)?](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html)"
           },
           {
             "title": "Protect against a failure",
-            "text": "With a **Multi-AZ** deployment, RDS keeps a synchronous standby copy in another Availability Zone and fails over to it automatically."
+            "text": "With a **Multi-AZ** deployment, RDS keeps a synchronous standby copy in another Availability Zone and fails over to it automatically. AWS page: [Multi-AZ DB instance deployments for Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html)"
           },
           {
             "title": "Add read capacity",
-            "text": "A **read replica** is a read-only copy. Send reports and other reads to it, and the main database has less work."
+            "text": "A **read replica** is a read-only copy. Send reports and other reads to it, and the main database has less work. AWS page: [Amazon RDS read replicas](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html)"
           },
           {
             "title": "Consider Aurora",
-            "text": "Aurora keeps copies of your data in three Availability Zones, and its storage grows automatically. It can have up to 15 replicas."
+            "text": "Aurora keeps copies of your data in three Availability Zones, and its storage grows automatically. It can have up to 15 replicas. AWS pages: [High availability for Amazon Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html), [Amazon Aurora storage](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html)"
           },
           {
             "title": "Handle changing demand",
-            "text": "**Aurora serverless** adds and removes database capacity automatically."
+            "text": "**Aurora serverless** adds and removes database capacity automatically. AWS page: [Using Aurora serverless](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html)"
           }
         ],
         "diagram": {
@@ -405,32 +410,32 @@
         {
           "service": "Amazon RDS",
           "listStatus": "in-scope",
-          "what": "Managed relational databases with six engines.",
+          "what": "Managed relational databases with six engines. AWS page: [What is Amazon Relational Database Service (Amazon RDS)?](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html)",
           "chooseWhen": "You need a standard engine, for example Oracle or SQL Server."
         },
         {
           "service": "Amazon Aurora",
           "listStatus": "in-scope",
-          "what": "A MySQL and PostgreSQL compatible engine with storage across three Availability Zones.",
+          "what": "A MySQL and PostgreSQL compatible engine with storage across three Availability Zones. AWS page: [What is Amazon Aurora?](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html)",
           "chooseWhen": "You use MySQL or PostgreSQL and want more performance and availability."
         },
         {
           "service": "Amazon Redshift",
           "listStatus": "in-scope",
-          "what": "A data warehouse for analysis with SQL. Objective 3.7.3 covers it.",
+          "what": "A data warehouse for analysis with SQL. Objective 3.7.3 covers it. AWS page: [What is Amazon Redshift?](https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html)",
           "chooseWhen": "You analyze large amounts of historical data. It is not for daily transactions."
         },
         {
           "service": "Amazon DynamoDB",
           "listStatus": "in-scope",
-          "what": "A NoSQL database. Objective 3.4.3 covers it.",
+          "what": "A NoSQL database. Objective 3.4.3 covers it. AWS page: [What is Amazon DynamoDB?](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html)",
           "chooseWhen": "The data does not need tables that refer to each other."
         }
       ],
       "tradeoffs": [
         {
           "aspect": "cost",
-          "text": "A standby and each read replica cost extra, because they are additional database instances. Aurora serverless saves money when the load changes a lot."
+          "text": "A standby and each read replica cost extra, because they are additional database instances. Aurora serverless saves money when the load changes a lot. AWS pages: [Amazon RDS pricing](https://aws.amazon.com/rds/pricing/), [Amazon Aurora Pricing](https://aws.amazon.com/rds/aurora/pricing/)"
         },
         {
           "aspect": "speed",
@@ -654,19 +659,19 @@
         "steps": [
           {
             "title": "Look at the shape of the data",
-            "text": "Is it one record that you find by a key? A flexible document? Or a network of connections?"
+            "text": "Is it one record that you find by a key? A flexible document? Or a network of connections? AWS page: [What is a NoSQL Database?](https://aws.amazon.com/nosql/)"
           },
           {
             "title": "Key and value: DynamoDB",
-            "text": "The application asks for one key, such as a user ID, and gets the item in single-digit milliseconds, at any scale."
+            "text": "The application asks for one key, such as a user ID, and gets the item in single-digit milliseconds, at any scale. AWS page: [What is Amazon DynamoDB?](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html)"
           },
           {
             "title": "Documents from MongoDB: DocumentDB",
-            "text": "Applications that use MongoDB can keep their code, drivers and tools."
+            "text": "Applications that use MongoDB can keep their code, drivers and tools. AWS page: [What is Amazon DocumentDB?](https://docs.aws.amazon.com/documentdb/latest/devguide/what-is.html)"
           },
           {
             "title": "Connections: Neptune",
-            "text": "A graph database stores things and the relationships between them, for example \"Ana follows Ben\"."
+            "text": "A graph database stores things and the relationships between them, for example \"Ana follows Ben\". AWS page: [What Is Amazon Neptune?](https://docs.aws.amazon.com/neptune/latest/userguide/intro.html)"
           },
           {
             "title": "Let AWS run it",
@@ -674,7 +679,7 @@
           },
           {
             "title": "Go global if you need to",
-            "text": "**DynamoDB global tables** copy a table to several Regions. Each copy accepts reads and writes."
+            "text": "**DynamoDB global tables** copy a table to several Regions. Each copy accepts reads and writes. AWS page: [DynamoDB global tables](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html)"
           }
         ],
         "diagram": {
@@ -727,32 +732,32 @@
         {
           "service": "Amazon DynamoDB",
           "listStatus": "in-scope",
-          "what": "Serverless key-value and document database.",
+          "what": "Serverless key-value and document database. AWS page: [What is Amazon DynamoDB?](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html)",
           "chooseWhen": "You need fast answers at any scale, simple lookups and no server work."
         },
         {
           "service": "Amazon DocumentDB (with MongoDB compatibility)",
           "listStatus": "in-scope",
-          "what": "Managed document database.",
+          "what": "Managed document database. AWS page: [What is Amazon DocumentDB?](https://docs.aws.amazon.com/documentdb/latest/devguide/what-is.html)",
           "chooseWhen": "Your application already uses MongoDB."
         },
         {
           "service": "Amazon Neptune",
           "listStatus": "in-scope",
-          "what": "Managed graph database.",
+          "what": "Managed graph database. AWS page: [What Is Amazon Neptune?](https://docs.aws.amazon.com/neptune/latest/userguide/intro.html)",
           "chooseWhen": "The connections are the important part: social networks, fraud rings, recommendations."
         },
         {
           "service": "Amazon RDS",
           "listStatus": "in-scope",
-          "what": "Managed relational databases.",
+          "what": "Managed relational databases. AWS page: [What is Amazon Relational Database Service (Amazon RDS)?](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html)",
           "chooseWhen": "You need SQL joins and strict relations between tables."
         }
       ],
       "tradeoffs": [
         {
           "aspect": "cost",
-          "text": "DynamoDB on-demand mode charges for each request, so an idle table costs little. Provisioned mode has a fixed capacity and suits steady traffic."
+          "text": "DynamoDB on-demand mode charges for each request, so an idle table costs little. Provisioned mode has a fixed capacity and suits steady traffic. AWS page: [DynamoDB throughput capacity](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html)"
         },
         {
           "aspect": "speed",
@@ -963,7 +968,8 @@
         "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html",
         "https://docs.aws.amazon.com/memorydb/latest/devguide/what-is-memorydb.html",
         "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html",
-        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+        "https://aws.amazon.com/elasticache/pricing/"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -975,7 +981,7 @@
         "steps": [
           {
             "title": "The application asks the cache",
-            "text": "It looks for the data in ElastiCache first."
+            "text": "It looks for the data in ElastiCache first. AWS page: [What is Amazon ElastiCache?](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html)"
           },
           {
             "title": "Cache hit",
@@ -983,7 +989,7 @@
           },
           {
             "title": "Cache miss",
-            "text": "The data is not there. The application reads it from the database."
+            "text": "The data is not there. The application reads it from the database. AWS page: [Caching strategies for Memcached](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html)"
           },
           {
             "title": "Fill the cache",
@@ -1035,32 +1041,32 @@
         {
           "service": "Amazon ElastiCache",
           "listStatus": "in-scope",
-          "what": "Managed in-memory cache with Valkey, Memcached or Redis OSS.",
+          "what": "Managed in-memory cache with Valkey, Memcached or Redis OSS. AWS page: [What is Amazon ElastiCache?](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html)",
           "chooseWhen": "The same data is read again and again, or you store sessions and leaderboards."
         },
         {
           "service": "DynamoDB Accelerator (DAX)",
           "listStatus": "legacy-or-unlisted",
-          "what": "A cache only for DynamoDB. It is a feature of DynamoDB, not an own entry on the exam list.",
+          "what": "A cache only for DynamoDB. It is a feature of DynamoDB, not an own entry on the exam list. AWS page: [In-memory acceleration with DynamoDB Accelerator (DAX)](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html)",
           "chooseWhen": "The slow part is reads from a DynamoDB table."
         },
         {
           "service": "Amazon CloudFront",
           "listStatus": "in-scope",
-          "what": "Caches web content at edge locations. Objective 3.5.5 covers it.",
+          "what": "Caches web content at edge locations. Objective 3.5.5 covers it. AWS page: [What is Amazon CloudFront?](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html)",
           "chooseWhen": "You want images, pages and videos near your users."
         },
         {
           "service": "Amazon MemoryDB",
           "listStatus": "legacy-or-unlisted",
-          "what": "A durable in-memory database.",
+          "what": "A durable in-memory database. AWS page: [What is Amazon MemoryDB?](https://docs.aws.amazon.com/memorydb/latest/devguide/what-is-memorydb.html)",
           "chooseWhen": "You want one service that is both the fast cache and the main database."
         }
       ],
       "tradeoffs": [
         {
           "aspect": "cost",
-          "text": "Memory costs more than disk. The cache pays off when it saves many database queries or lets you use a smaller database."
+          "text": "Memory costs more than disk. The cache pays off when it saves many database queries or lets you use a smaller database. AWS page: [Amazon ElastiCache Pricing](https://aws.amazon.com/elasticache/pricing/)"
         },
         {
           "aspect": "speed",
@@ -1266,7 +1272,10 @@
         "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Tasks.html",
         "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_SchemaConversion.html",
         "https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html",
-        "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+        "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html",
+        "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html",
+        "https://aws.amazon.com/dms/pricing/",
+        "https://docs.aws.amazon.com/mgn/latest/ug/what-is-mgn.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -1278,19 +1287,19 @@
         "steps": [
           {
             "title": "Compare source and target",
-            "text": "Same engine, for example MySQL to MySQL? This is a **homogeneous** migration. Different engines, for example Oracle to Aurora PostgreSQL? This is **heterogeneous**."
+            "text": "Same engine, for example MySQL to MySQL? This is a **homogeneous** migration. Different engines, for example Oracle to Aurora PostgreSQL? This is **heterogeneous**. AWS page: [What is AWS Database Migration Service?](https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html)"
           },
           {
             "title": "Convert the schema if the engines differ",
-            "text": "SCT, or DMS Schema Conversion in the AWS console, translates the tables, views and code. It also shows what you must fix by hand."
+            "text": "SCT, or DMS Schema Conversion in the AWS console, translates the tables, views and code. It also shows what you must fix by hand. AWS page: [Converting database schemas using DMS Schema Conversion](https://docs.aws.amazon.com/dms/latest/userguide/CHAP_SchemaConversion.html)"
           },
           {
             "title": "Copy the existing data",
-            "text": "DMS reads from the source and writes to the target. This phase is the **full load**."
+            "text": "DMS reads from the source and writes to the target. This phase is the **full load**. AWS page: [Working with AWS DMS tasks](https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Tasks.html)"
           },
           {
             "title": "Keep both in sync",
-            "text": "DMS copies new changes continuously. AWS calls this **change data capture (CDC)**. The old database stays in use."
+            "text": "DMS copies new changes continuously. AWS calls this **change data capture (CDC)**. The old database stays in use. AWS page: [Creating tasks for ongoing replication using AWS DMS](https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html)"
           },
           {
             "title": "Switch over",
@@ -1349,26 +1358,26 @@
         {
           "service": "AWS Database Migration Service (AWS DMS)",
           "listStatus": "in-scope",
-          "what": "Moves the data and can keep source and target in sync.",
+          "what": "Moves the data and can keep source and target in sync. AWS page: [What is AWS Database Migration Service?](https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html)",
           "chooseWhen": "You move a database with little downtime, or you want ongoing replication."
         },
         {
           "service": "AWS Schema Conversion Tool (AWS SCT)",
           "listStatus": "in-scope",
-          "what": "Converts schema and code to another engine.",
+          "what": "Converts schema and code to another engine. AWS page: [What is the AWS Schema Conversion Tool?](https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html)",
           "chooseWhen": "Source and target use different engines."
         },
         {
           "service": "AWS Application Migration Service",
           "listStatus": "in-scope",
-          "what": "Moves whole servers. Its current name is AWS Transform MGN. Objective 1.3.3 covers it.",
+          "what": "Moves whole servers. Its current name is AWS Transform MGN. Objective 1.3.3 covers it. AWS page: [What Is AWS Transform MGN?](https://docs.aws.amazon.com/mgn/latest/ug/what-is-mgn.html)",
           "chooseWhen": "You want to move a complete server without changes, not only its data."
         }
       ],
       "tradeoffs": [
         {
           "aspect": "cost",
-          "text": "You pay for DMS resources only while you use them. Leaving a commercial engine can also save license costs."
+          "text": "You pay for DMS resources only while you use them. Leaving a commercial engine can also save license costs. AWS page: [AWS DMS Pricing](https://aws.amazon.com/dms/pricing/)"
         },
         {
           "aspect": "speed",

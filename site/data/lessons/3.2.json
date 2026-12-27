@@ -17,7 +17,10 @@
         "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/points-of-presence.html",
         "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
         "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html",
-        "https://docs.aws.amazon.com/local-zones/latest/ug/what-is-aws-local-zones.html"
+        "https://docs.aws.amazon.com/local-zones/latest/ug/what-is-aws-local-zones.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html",
+        "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -29,11 +32,11 @@
         "steps": [
           {
             "title": "Start with the Region",
-            "text": "A **Region** is a place in the world, such as Mumbai or Ireland. Each one is isolated from the others."
+            "text": "A **Region** is a place in the world, such as Mumbai or Ireland. Each one is isolated from the others. AWS page: [AWS whitepaper: Regions](https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/regions.html)"
           },
           {
             "title": "Look inside: Availability Zones",
-            "text": "Each Region has at least three **Availability Zones**. A zone is one or more data centers with their own power, cooling and network."
+            "text": "Each Region has at least three **Availability Zones**. A zone is one or more data centers with their own power, cooling and network. AWS page: [AWS whitepaper: Availability Zones](https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html)"
           },
           {
             "title": "The zones are linked",
@@ -41,11 +44,11 @@
           },
           {
             "title": "Look outside: edge locations",
-            "text": "**Edge locations** are not part of an Availability Zone. They sit in many more cities than Regions do."
+            "text": "**Edge locations** are not part of an Availability Zone. They sit in many more cities than Regions do. AWS page: [AWS whitepaper: points of presence](https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/points-of-presence.html)"
           },
           {
             "title": "Edge and Region work together",
-            "text": "A user reaches the nearest edge location first. If it does not have the content, it gets it from the source, for example in a Region."
+            "text": "A user reaches the nearest edge location first. If it does not have the content, it gets it from the source, for example in a Region. AWS page: [What is Amazon CloudFront?](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html)"
           }
         ],
         "diagram": {
@@ -93,25 +96,25 @@
         {
           "service": "Amazon EC2",
           "listStatus": "in-scope",
-          "what": "Virtual servers. You choose the Region, and you can choose the zone.",
+          "what": "Virtual servers. You choose the Region, and you can choose the zone. AWS page: [What is Amazon EC2?](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html)",
           "chooseWhen": "You want to decide where a server runs."
         },
         {
           "service": "Amazon CloudFront",
           "listStatus": "in-scope",
-          "what": "Delivers content from edge locations.",
+          "what": "Delivers content from edge locations. AWS page: [What is Amazon CloudFront?](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html)",
           "chooseWhen": "Users in many places need fast content."
         },
         {
           "service": "Amazon Route 53",
           "listStatus": "in-scope",
-          "what": "DNS service that translates names to addresses, and runs at the edge.",
+          "what": "DNS service that translates names to addresses, and runs at the edge. AWS page: [What is Amazon Route 53?](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html)",
           "chooseWhen": "You need a domain name that leads users to your application."
         },
         {
           "service": "AWS Global Accelerator",
           "listStatus": "in-scope",
-          "what": "Sends user traffic over the AWS network to a healthy endpoint, starting at the edge.",
+          "what": "Sends user traffic over the AWS network to a healthy endpoint, starting at the edge. AWS page: [What is AWS Global Accelerator?](https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html)",
           "chooseWhen": "A global application needs a faster and steadier network path."
         }
       ],
@@ -328,7 +331,10 @@
         "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html",
         "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html",
         "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/business-continuity-plan-bcp.html",
-        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html",
+        "https://docs.aws.amazon.com/autoscaling/plans/userguide/what-is-a-scaling-plan.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -344,19 +350,19 @@
           },
           {
             "title": "Put a copy in a second zone",
-            "text": "Run the same application on servers in two or more Availability Zones of the Region."
+            "text": "Run the same application on servers in two or more Availability Zones of the Region. AWS page: [Regions and Zones (EC2)](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html)"
           },
           {
             "title": "Add a load balancer",
-            "text": "It sends users to healthy servers in all zones."
+            "text": "It sends users to healthy servers in all zones. AWS page: [What is Elastic Load Balancing?](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html)"
           },
           {
             "title": "Copy the data between zones",
-            "text": "The database keeps a second copy in another zone. The fast network between zones makes this possible."
+            "text": "The database keeps a second copy in another zone. The fast network between zones makes this possible. AWS page: [Multi-AZ DB instance deployments for Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html)"
           },
           {
             "title": "Let AWS replace what fails",
-            "text": "Auto Scaling starts new servers when old ones fail, also in another zone."
+            "text": "Auto Scaling starts new servers when old ones fail, also in another zone. AWS page: [Auto Scaling benefits for application architecture](https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html)"
           },
           {
             "title": "One zone fails",
@@ -406,25 +412,25 @@
         {
           "service": "Elastic Load Balancing",
           "listStatus": "legacy-or-unlisted",
-          "what": "Spreads traffic over healthy targets in one or more zones.",
+          "what": "Spreads traffic over healthy targets in one or more zones. AWS page: [What is Elastic Load Balancing?](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html)",
           "chooseWhen": "Users should not notice when one server or zone fails."
         },
         {
           "service": "AWS Auto Scaling",
           "listStatus": "in-scope",
-          "what": "Adjusts capacity automatically. The EC2 part also replaces failed instances and balances them over zones.",
+          "what": "Adjusts capacity automatically. The EC2 part also replaces failed instances and balances them over zones. AWS page: [AWS Auto Scaling: What is a scaling plan?](https://docs.aws.amazon.com/autoscaling/plans/userguide/what-is-a-scaling-plan.html)",
           "chooseWhen": "The number of healthy servers should stay correct without manual work."
         },
         {
           "service": "Amazon RDS",
           "listStatus": "in-scope",
-          "what": "Managed relational databases, with an option for a standby copy in another zone.",
+          "what": "Managed relational databases, with an option for a standby copy in another zone. AWS page: [Configuring and managing a Multi-AZ deployment for Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html)",
           "chooseWhen": "The database must survive a problem in one zone."
         },
         {
           "service": "Amazon EC2",
           "listStatus": "in-scope",
-          "what": "Virtual servers. You decide in which zones they run.",
+          "what": "Virtual servers. You decide in which zones they run. AWS page: [What is Amazon EC2?](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html)",
           "chooseWhen": "You build the application servers yourself."
         }
       ],
@@ -638,7 +644,9 @@
         "https://aws.amazon.com/blogs/architecture/what-to-consider-when-selecting-a-region-for-your-workloads/",
         "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/",
         "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html",
-        "https://docs.aws.amazon.com/drs/latest/userguide/what-is-drs.html"
+        "https://docs.aws.amazon.com/drs/latest/userguide/what-is-drs.html",
+        "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -650,15 +658,15 @@
         "steps": [
           {
             "title": "Find the reason",
-            "text": "Disaster, distance or law? Without one of these, several zones in one Region are usually enough."
+            "text": "Disaster, distance or law? Without one of these, several zones in one Region are usually enough. AWS page: [High availability is not disaster recovery](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/high-availability-is-not-disaster-recovery.html)"
           },
           {
             "title": "Choose the second Region",
-            "text": "For users: a Region near them. For a law: a Region in the right country. For recovery: a Region far away from the first."
+            "text": "For users: a Region near them. For a law: a Region in the right country. For recovery: a Region far away from the first. AWS page: [AWS blog: selecting a Region](https://aws.amazon.com/blogs/architecture/what-to-consider-when-selecting-a-region-for-your-workloads/)"
           },
           {
             "title": "Copy the data",
-            "text": "AWS does not copy your data between Regions unless you set it up. Many services have a copy or replication feature."
+            "text": "AWS does not copy your data between Regions unless you set it up. Many services have a copy or replication feature. AWS page: [AWS whitepaper: Regions](https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/regions.html)"
           },
           {
             "title": "Prepare the application",
@@ -666,7 +674,7 @@
           },
           {
             "title": "Decide how ready it must be",
-            "text": "Only backups are cheap and slow to recover. A full running copy is fast and expensive."
+            "text": "Only backups are cheap and slow to recover. A full running copy is fast and expensive. AWS page: [Disaster recovery options in the cloud](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html)"
           },
           {
             "title": "Test it",
@@ -716,25 +724,25 @@
         {
           "service": "AWS Elastic Disaster Recovery",
           "listStatus": "in-scope",
-          "what": "Copies servers to AWS continuously and starts them there after a disaster.",
+          "what": "Copies servers to AWS continuously and starts them there after a disaster. AWS page: [What is Elastic Disaster Recovery?](https://docs.aws.amazon.com/drs/latest/userguide/what-is-drs.html)",
           "chooseWhen": "You need a fast recovery of complete servers."
         },
         {
           "service": "AWS Backup",
           "listStatus": "in-scope",
-          "what": "Manages backups in one place and can copy them to another Region.",
+          "what": "Manages backups in one place and can copy them to another Region. AWS page: [What is AWS Backup?](https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html)",
           "chooseWhen": "A cheap recovery from copies is good enough."
         },
         {
           "service": "Amazon S3",
           "listStatus": "in-scope",
-          "what": "Object storage. Cross-Region Replication copies new objects to another Region.",
+          "what": "Object storage. Cross-Region Replication copies new objects to another Region. AWS page: [What is Amazon S3?](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html)",
           "chooseWhen": "Files must also exist in a second Region."
         },
         {
           "service": "Amazon Route 53",
           "listStatus": "in-scope",
-          "what": "DNS with health checks and routing to different Regions.",
+          "what": "DNS with health checks and routing to different Regions. AWS page: [What is Amazon Route 53?](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html)",
           "chooseWhen": "Users should reach the nearest or the healthy Region."
         }
       ],
@@ -953,7 +961,8 @@
         "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/points-of-presence.html",
         "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html",
         "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html",
-        "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html"
+        "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html",
+        "https://aws.amazon.com/cloudfront/pricing/"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -965,11 +974,11 @@
         "steps": [
           {
             "title": "Tell CloudFront where your content is",
-            "text": "The source is called the **origin**. It can be an S3 bucket or a web server."
+            "text": "The source is called the **origin**. It can be an S3 bucket or a web server. AWS page: [What is Amazon CloudFront?](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html)"
           },
           {
             "title": "A user asks for a file",
-            "text": "The request goes to the edge location that can serve it best, usually the one with the lowest latency."
+            "text": "The request goes to the edge location that can serve it best, usually the one with the lowest latency. AWS page: [How CloudFront delivers content](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html)"
           },
           {
             "title": "The file is in the cache",
@@ -1023,25 +1032,25 @@
         {
           "service": "Amazon CloudFront",
           "listStatus": "in-scope",
-          "what": "Content delivery network. Caches and delivers web content from edge locations.",
+          "what": "Content delivery network. Caches and delivers web content from edge locations. AWS page: [What is Amazon CloudFront?](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html)",
           "chooseWhen": "Users in many places load images, videos, files or web pages."
         },
         {
           "service": "AWS Global Accelerator",
           "listStatus": "in-scope",
-          "what": "Leads traffic over the AWS network to the best endpoint. It does not cache content.",
+          "what": "Leads traffic over the AWS network to the best endpoint. It does not cache content. AWS page: [What is AWS Global Accelerator?](https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html)",
           "chooseWhen": "An application, not a file, must be reached faster from all over the world."
         },
         {
           "service": "Amazon Route 53",
           "listStatus": "in-scope",
-          "what": "DNS service that answers from the edge network.",
+          "what": "DNS service that answers from the edge network. AWS page: [What is Amazon Route 53?](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html)",
           "chooseWhen": "A domain name must lead to the right place."
         },
         {
           "service": "AWS Shield",
           "listStatus": "in-scope",
-          "what": "Protects against DDoS attacks, also for traffic that enters through CloudFront.",
+          "what": "Protects against DDoS attacks, also for traffic that enters through CloudFront. AWS page: [How AWS Shield and Shield Advanced work](https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html)",
           "chooseWhen": "You want attack traffic to be stopped before it reaches your servers."
         }
       ],
@@ -1052,7 +1061,7 @@
         },
         {
           "aspect": "cost",
-          "text": "You pay for CloudFront traffic and requests. In return, your servers have less work."
+          "text": "You pay for CloudFront traffic and requests. In return, your servers have less work. AWS page: [Amazon CloudFront pricing](https://aws.amazon.com/cloudfront/pricing/)"
         },
         {
           "aspect": "accuracy",

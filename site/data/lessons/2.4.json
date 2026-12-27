@@ -21,7 +21,9 @@
         "https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html",
         "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
         "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html",
-        "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub-v2.html"
+        "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub-v2.html",
+        "https://aws.amazon.com/guardduty/pricing/",
+        "https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -33,27 +35,27 @@
         "steps": [
           {
             "title": "Block bad web requests",
-            "text": "**AWS WAF** reads HTTP and HTTPS requests and blocks them by your rules, for example SQL injection, or all requests from one country."
+            "text": "**AWS WAF** reads HTTP and HTTPS requests and blocks them by your rules, for example SQL injection, or all requests from one country. AWS page: [What are AWS WAF, AWS Shield Advanced, and AWS Firewall Manager?](https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html)"
           },
           {
             "title": "Absorb floods of traffic",
-            "text": "**AWS Shield** protects against DDoS attacks. Shield Standard is automatic and has no additional cost. Shield Advanced is a paid subscription."
+            "text": "**AWS Shield** protects against DDoS attacks. Shield Standard is automatic and has no additional cost. Shield Advanced is a paid subscription. AWS page: [How AWS Shield and Shield Advanced work](https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html)"
           },
           {
             "title": "Keep rules the same everywhere",
-            "text": "**AWS Firewall Manager** applies WAF rules, Shield Advanced and security groups across the accounts of an organization."
+            "text": "**AWS Firewall Manager** applies WAF rules, Shield Advanced and security groups across the accounts of an organization. AWS page: [AWS Firewall Manager](https://docs.aws.amazon.com/waf/latest/developerguide/fms-chapter.html)"
           },
           {
             "title": "Detect threats",
-            "text": "**Amazon GuardDuty** reads logs all the time and reports suspicious behavior, for example stolen credentials or crypto mining."
+            "text": "**Amazon GuardDuty** reads logs all the time and reports suspicious behavior, for example stolen credentials or crypto mining. AWS page: [What is Amazon GuardDuty?](https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html)"
           },
           {
             "title": "Find sensitive data",
-            "text": "**Amazon Macie** looks into Amazon S3 for personal or financial data, and warns about public buckets."
+            "text": "**Amazon Macie** looks into Amazon S3 for personal or financial data, and warns about public buckets. AWS page: [What is Amazon Macie?](https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html)"
           },
           {
             "title": "Investigate",
-            "text": "**Amazon Detective** connects the events and shows how an incident started and what it touched."
+            "text": "**Amazon Detective** connects the events and shows how an incident started and what it touched. AWS page: [What is Amazon Detective?](https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html)"
           }
         ],
         "diagram": {
@@ -113,56 +115,56 @@
         {
           "service": "AWS WAF",
           "listStatus": "in-scope",
-          "what": "Filters web requests for CloudFront, Application Load Balancer, API Gateway and more.",
+          "what": "Filters web requests for CloudFront, Application Load Balancer, API Gateway and more. AWS page: [AWS WAF](https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html)",
           "chooseWhen": "You must block harmful or unwanted web requests."
         },
         {
           "service": "AWS Shield",
           "listStatus": "in-scope",
-          "what": "Protects against DDoS attacks.",
+          "what": "Protects against DDoS attacks. AWS page: [How AWS Shield and Shield Advanced work](https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html)",
           "chooseWhen": "The threat is a flood of traffic."
         },
         {
           "service": "AWS Firewall Manager",
           "listStatus": "in-scope",
-          "what": "One place for protections in many accounts.",
+          "what": "One place for protections in many accounts. AWS page: [AWS Firewall Manager](https://docs.aws.amazon.com/waf/latest/developerguide/fms-chapter.html)",
           "chooseWhen": "You use AWS Organizations and want the same rules everywhere."
         },
         {
           "service": "Amazon GuardDuty",
           "listStatus": "in-scope",
-          "what": "Detects threats from logs and activity.",
+          "what": "Detects threats from logs and activity. AWS page: [What is Amazon GuardDuty?](https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html)",
           "chooseWhen": "You want to know if somebody misuses the account."
         },
         {
           "service": "Amazon Macie",
           "listStatus": "in-scope",
-          "what": "Finds sensitive data in Amazon S3.",
+          "what": "Finds sensitive data in Amazon S3. AWS page: [What is Amazon Macie?](https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html)",
           "chooseWhen": "You must know where personal data is stored."
         },
         {
           "service": "Amazon Detective",
           "listStatus": "in-scope",
-          "what": "Shows the history and the links behind a finding.",
+          "what": "Shows the history and the links behind a finding. AWS page: [What is Amazon Detective?](https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html)",
           "chooseWhen": "You have a finding and need the root cause."
         },
         {
           "service": "Amazon Inspector",
           "listStatus": "in-scope",
-          "what": "Scans EC2 instances, container images and Lambda functions for software vulnerabilities.",
+          "what": "Scans EC2 instances, container images and Lambda functions for software vulnerabilities. AWS page: [What is Amazon Inspector?](https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html)",
           "chooseWhen": "You look for weak software, not for an attacker."
         },
         {
           "service": "AWS Security Hub",
           "listStatus": "in-scope",
-          "what": "Collects findings from other services in one place. The part with checks against standards is now named AWS Security Hub CSPM.",
+          "what": "Collects findings from other services in one place. The part with checks against standards is now named AWS Security Hub CSPM. AWS page: [Introduction to AWS Security Hub](https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub-v2.html)",
           "chooseWhen": "You want one view of all findings."
         }
       ],
       "tradeoffs": [
         {
           "aspect": "cost",
-          "text": "Shield Standard has no additional cost. Shield Advanced costs 3,000 USD a month in the AWS pricing examples, plus usage, with a commitment of one year. GuardDuty has a free trial of 30 days."
+          "text": "Shield Standard has no additional cost. Shield Advanced costs 3,000 USD a month in the AWS pricing examples, plus usage, with a commitment of one year. GuardDuty has a free trial of 30 days. AWS pages: [AWS Shield pricing](https://aws.amazon.com/shield/pricing/), [Amazon GuardDuty pricing](https://aws.amazon.com/guardduty/pricing/)"
         },
         {
           "aspect": "risk",
@@ -382,7 +384,10 @@
         "https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html",
         "https://docs.aws.amazon.com/marketplace/latest/buyerguide/buyer-paying-for-products.html",
         "https://aws.amazon.com/marketplace/solutions/security",
-        "https://aws.amazon.com/security/"
+        "https://aws.amazon.com/security/",
+        "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html",
+        "https://docs.aws.amazon.com/marketplace/latest/buyerguide/buyer-private-offers.html",
+        "https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -394,15 +399,15 @@
         "steps": [
           {
             "title": "Find a product",
-            "text": "Search the catalog of AWS Marketplace, for example for firewalls, endpoint protection or identity tools."
+            "text": "Search the catalog of AWS Marketplace, for example for firewalls, endpoint protection or identity tools. AWS page: [Security software in AWS Marketplace](https://aws.amazon.com/marketplace/solutions/security)"
           },
           {
             "title": "Compare the offers",
-            "text": "Look at the pricing model: free trial, hourly, monthly, yearly, or your own license (BYOL)."
+            "text": "Look at the pricing model: free trial, hourly, monthly, yearly, or your own license (BYOL). AWS page: [Paying for products in AWS Marketplace](https://docs.aws.amazon.com/marketplace/latest/buyerguide/buyer-paying-for-products.html)"
           },
           {
             "title": "Subscribe",
-            "text": "Accept the price and the terms of the seller. A seller can also make you a private offer."
+            "text": "Accept the price and the terms of the seller. A seller can also make you a private offer. AWS page: [Private offers in AWS Marketplace](https://docs.aws.amazon.com/marketplace/latest/buyerguide/buyer-private-offers.html)"
           },
           {
             "title": "Deploy",
@@ -461,19 +466,19 @@
         {
           "service": "AWS Marketplace",
           "listStatus": "in-scope",
-          "what": "Catalog for software, data and services of other companies.",
+          "what": "Catalog for software, data and services of other companies. AWS page: [What is AWS Marketplace?](https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html)",
           "chooseWhen": "You want a product of another vendor with AWS billing."
         },
         {
           "service": "AWS WAF",
           "listStatus": "in-scope",
-          "what": "Can use managed rule groups from AWS Marketplace sellers.",
+          "what": "Can use managed rule groups from AWS Marketplace sellers. AWS page: [AWS WAF](https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html)",
           "chooseWhen": "You want ready-made web rules of a security vendor."
         },
         {
           "service": "AWS Security Hub CSPM",
           "listStatus": "in-scope",
-          "what": "Can receive findings from supported third-party products.",
+          "what": "Can receive findings from supported third-party products. AWS page: [Introduction to AWS Security Hub CSPM](https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html)",
           "chooseWhen": "You want findings of AWS services and other products together."
         }
       ],
@@ -687,7 +692,10 @@
         "https://aws.amazon.com/blogs/security/",
         "https://aws.amazon.com/security/security-bulletins/",
         "https://aws.amazon.com/blogs/security/introducing-the-aws-trust-center/",
-        "https://aws.amazon.com/security/vulnerability-reporting/"
+        "https://aws.amazon.com/security/vulnerability-reporting/",
+        "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html",
+        "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html",
+        "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -699,23 +707,23 @@
         "steps": [
           {
             "title": "You have one concrete question",
-            "text": "Example: \"Why can my user not open this bucket?\" Open the **AWS Knowledge Center**. It has articles and videos for the most frequent questions."
+            "text": "Example: \"Why can my user not open this bucket?\" Open the **AWS Knowledge Center**. It has articles and videos for the most frequent questions. AWS page: [AWS re:Post now includes AWS Knowledge Center articles](https://aws.amazon.com/about-aws/whats-new/2023/03/aws-re-post-includes-knowledge-center-articles/)"
           },
           {
             "title": "You want the official security overview",
-            "text": "Open the **AWS Security Center**, the security pages at aws.amazon.com/security. They link to best practices, compliance and learning."
+            "text": "Open the **AWS Security Center**, the security pages at aws.amazon.com/security. They link to best practices, compliance and learning. AWS page: [AWS Cloud Security](https://aws.amazon.com/security/)"
           },
           {
             "title": "You want to know if a vulnerability affects you",
-            "text": "Open the **Security Bulletins**. They are part of the same security pages."
+            "text": "Open the **Security Bulletins**. They are part of the same security pages. AWS page: [AWS security bulletins](https://aws.amazon.com/security/security-bulletins/)"
           },
           {
             "title": "You want news and examples",
-            "text": "Read the **AWS Security Blog**. It announces new features and explains how to use them."
+            "text": "Read the **AWS Security Blog**. It announces new features and explains how to use them. AWS page: [AWS Security Blog](https://aws.amazon.com/blogs/security/)"
           },
           {
             "title": "You found a problem in AWS itself",
-            "text": "Use the vulnerability reporting page of AWS."
+            "text": "Use the vulnerability reporting page of AWS. AWS page: [AWS vulnerability reporting](https://aws.amazon.com/security/vulnerability-reporting/)"
           }
         ],
         "diagram": {
@@ -765,19 +773,19 @@
         {
           "service": "AWS Trusted Advisor",
           "listStatus": "in-scope",
-          "what": "Checks **your** account. The pages in this lesson are general and know nothing about your account.",
+          "what": "Checks **your** account. The pages in this lesson are general and know nothing about your account. AWS page: [AWS Trusted Advisor](https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html)",
           "chooseWhen": "You want findings about your own settings."
         },
         {
           "service": "AWS Artifact",
           "listStatus": "in-scope",
-          "what": "Offers compliance reports of AWS for download.",
+          "what": "Offers compliance reports of AWS for download. AWS page: [What is AWS Artifact?](https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html)",
           "chooseWhen": "An auditor asks for a report, not for an article."
         },
         {
           "service": "AWS Support",
           "listStatus": "in-scope",
-          "what": "Answers account and billing questions for everybody. Technical cases need a paid plan.",
+          "what": "Answers account and billing questions for everybody. Technical cases need a paid plan. AWS page: [AWS Support Plans](https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html)",
           "chooseWhen": "The public pages do not solve the problem."
         }
       ],
@@ -899,7 +907,7 @@
             "https://aws.amazon.com/security/security-bulletins/",
             "https://aws.amazon.com/security/"
           ],
-          "lastVerified": "2026-12-26",
+          "lastVerified": "2026-12-27",
           "guideVersion": "1.3",
           "type": "multiple-choice",
           "style": "scenario",
@@ -919,7 +927,7 @@
             {
               "id": "c",
               "text": "In the AWS Pricing Calculator",
-              "explanation": "It estimates costs."
+              "explanation": "It estimates costs. It has no security notices."
             },
             {
               "id": "d",
@@ -991,7 +999,9 @@
         "https://docs.aws.amazon.com/awssupport/latest/user/get-started-with-aws-trusted-advisor.html",
         "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html",
         "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
-        "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+        "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
+        "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -1007,11 +1017,11 @@
           },
           {
             "title": "It sorts the checks",
-            "text": "There are six categories: cost optimization, performance, **security**, fault tolerance, service limits and operational excellence."
+            "text": "There are six categories: cost optimization, performance, **security**, fault tolerance, service limits and operational excellence. AWS page: [AWS Trusted Advisor check reference](https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor-check-reference.html)"
           },
           {
             "title": "It shows a color",
-            "text": "Red: action recommended. Yellow: investigation recommended. Green: no problem detected."
+            "text": "Red: action recommended. Yellow: investigation recommended. Green: no problem detected. AWS page: [Get started with Trusted Advisor Recommendations](https://docs.aws.amazon.com/awssupport/latest/user/get-started-with-aws-trusted-advisor.html)"
           },
           {
             "title": "You read the recommendation",
@@ -1023,7 +1033,7 @@
           },
           {
             "title": "Your support plan decides how much you see",
-            "text": "Basic Support gives all service limit checks and only a few security checks. The paid plans give all checks."
+            "text": "Basic Support gives all service limit checks and only a few security checks. The paid plans give all checks. AWS page: [AWS Trusted Advisor](https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html)"
           }
         ],
         "diagram": {
@@ -1072,31 +1082,31 @@
         {
           "service": "AWS Trusted Advisor",
           "listStatus": "in-scope",
-          "what": "Checks settings against best practices in six categories.",
+          "what": "Checks settings against best practices in six categories. AWS page: [AWS Trusted Advisor](https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html)",
           "chooseWhen": "You want recommendations for the whole account."
         },
         {
           "service": "Amazon Inspector",
           "listStatus": "in-scope",
-          "what": "Scans workloads for software vulnerabilities and unintended network exposure.",
+          "what": "Scans workloads for software vulnerabilities and unintended network exposure. AWS page: [What is Amazon Inspector?](https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html)",
           "chooseWhen": "You ask: does our software have known weaknesses?"
         },
         {
           "service": "Amazon GuardDuty",
           "listStatus": "in-scope",
-          "what": "Detects threats and suspicious activity.",
+          "what": "Detects threats and suspicious activity. AWS page: [What is Amazon GuardDuty?](https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html)",
           "chooseWhen": "You ask: is somebody attacking us?"
         },
         {
           "service": "AWS Security Hub CSPM",
           "listStatus": "in-scope",
-          "what": "Checks the account against security standards and collects findings from other services.",
+          "what": "Checks the account against security standards and collects findings from other services. AWS page: [Introduction to AWS Security Hub CSPM](https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html)",
           "chooseWhen": "You need checks against a standard such as CIS or PCI DSS."
         },
         {
           "service": "AWS IAM Access Analyzer",
           "listStatus": "in-scope",
-          "what": "Finds resources that are shared with somebody outside your account or organization. It is a feature of IAM.",
+          "what": "Finds resources that are shared with somebody outside your account or organization. It is a feature of IAM. AWS page: [Using AWS Identity and Access Management Access Analyzer](https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html)",
           "chooseWhen": "You ask: who from outside can reach our resources?"
         }
       ],

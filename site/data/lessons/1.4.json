@@ -13,7 +13,11 @@
         "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
         "https://aws.amazon.com/pricing/",
         "https://aws.amazon.com/blogs/enterprise-strategy/the-digital-cfo/",
-        "https://aws.amazon.com/economics/"
+        "https://aws.amazon.com/economics/",
+        "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -29,15 +33,15 @@
           },
           {
             "title": "You move to pay-as-you-go",
-            "text": "You pay for what you use. More users mean a higher bill, and fewer users mean a lower one."
+            "text": "You pay for what you use. More users mean a higher bill, and fewer users mean a lower one. AWS page: [AWS pricing](https://aws.amazon.com/pricing/)"
           },
           {
             "title": "The type of expense changes",
-            "text": "Buying servers is usually a **capital expense**. A monthly cloud bill is usually an **operating expense**."
+            "text": "Buying servers is usually a **capital expense**. A monthly cloud bill is usually an **operating expense**. AWS page: [AWS blog: The Digital CFO](https://aws.amazon.com/blogs/enterprise-strategy/the-digital-cfo/)"
           },
           {
             "title": "You can commit, if usage is steady",
-            "text": "With a commitment for one or three years, such as a Savings Plan, you pay less per hour. You give up some flexibility."
+            "text": "With a commitment for one or three years, such as a Savings Plan, you pay less per hour. You give up some flexibility. AWS page: [What are Savings Plans?](https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html)"
           },
           {
             "title": "You look at the value",
@@ -83,19 +87,19 @@
         {
           "service": "Amazon EC2",
           "listStatus": "in-scope",
-          "what": "Virtual servers with On-Demand prices, among other options.",
+          "what": "Virtual servers with On-Demand prices, among other options. AWS page: [What is Amazon EC2?](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html)",
           "chooseWhen": "You want servers as a variable cost."
         },
         {
           "service": "AWS Budgets",
           "listStatus": "in-scope",
-          "what": "Warns you when costs or usage pass a limit that you set.",
+          "what": "Warns you when costs or usage pass a limit that you set. AWS page: [Managing your costs with AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)",
           "chooseWhen": "You want to control a bill that changes every month."
         },
         {
           "service": "AWS Cost Explorer",
           "listStatus": "in-scope",
-          "what": "Shows costs and usage over time.",
+          "what": "Shows costs and usage over time. AWS page: [Analyzing your costs and usage with AWS Cost Explorer](https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html)",
           "chooseWhen": "You want to understand why the bill changed."
         }
       ],
@@ -255,9 +259,10 @@
           "status": "verified",
           "sourceUrls": [
             "https://aws.amazon.com/pricing/",
-            "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+            "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
+            "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html"
           ],
-          "lastVerified": "2026-12-26",
+          "lastVerified": "2026-12-27",
           "guideVersion": "1.3",
           "type": "multiple-choice",
           "style": "comparison",
@@ -320,7 +325,7 @@
           },
           {
             "title": "List the hidden costs",
-            "text": "Building, racks, power, cooling, physical security, and the staff who take care of the hardware."
+            "text": "Building, racks, power, cooling, physical security, and the staff who take care of the hardware. AWS page: [AWS blog: Cloud Value Framework, cost savings](https://aws.amazon.com/blogs/migration-and-modernization/unleashing-the-power-of-the-cloud-with-the-aws-cloud-value-framework-cvf-cost-savings-2-7/)"
           },
           {
             "title": "Add software and spare capacity",
@@ -328,11 +333,11 @@
           },
           {
             "title": "Calculate the same work on AWS",
-            "text": "Use the size that you really need, not a copy of the old servers."
+            "text": "Use the size that you really need, not a copy of the old servers. AWS page: [What is AWS Pricing Calculator?](https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html)"
           },
           {
             "title": "Compare the totals",
-            "text": "This is the **TCO comparison**. Then add other value, such as faster work and less downtime."
+            "text": "This is the **TCO comparison**. Then add other value, such as faster work and less downtime. AWS page: [AWS Migration Evaluator](https://aws.amazon.com/migration-evaluator/)"
           }
         ],
         "diagram": {
@@ -375,13 +380,13 @@
         {
           "service": "Migration Evaluator",
           "listStatus": "in-scope",
-          "what": "Analyzes your current servers and creates a business case.",
+          "what": "Analyzes your current servers and creates a business case. AWS page: [AWS Migration Evaluator](https://aws.amazon.com/migration-evaluator/)",
           "chooseWhen": "You want a TCO comparison based on real data."
         },
         {
           "service": "AWS Pricing Calculator",
           "listStatus": "in-scope",
-          "what": "Estimates the AWS costs for a setup that you describe.",
+          "what": "Estimates the AWS costs for a setup that you describe. AWS page: [What is AWS Pricing Calculator?](https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html)",
           "chooseWhen": "You know which AWS resources you need."
         }
       ],
@@ -588,7 +593,8 @@
         "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-BYOL.html",
         "https://aws.amazon.com/windows/faq/",
         "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Oracle.Concepts.Licensing.html",
-        "https://aws.amazon.com/migration-evaluator/"
+        "https://aws.amazon.com/migration-evaluator/",
+        "https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -604,19 +610,19 @@
           },
           {
             "title": "Choose BYOL, if it fits",
-            "text": "You use your own license on AWS. The AWS price then does not contain the software."
+            "text": "You use your own license on AWS. The AWS price then does not contain the software. AWS page: [Bring your own software licenses to Amazon EC2 Dedicated Hosts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-BYOL.html)"
           },
           {
             "title": "Or choose license included",
-            "text": "The software is part of the price. You buy nothing separately and pay while you use it."
+            "text": "The software is part of the price. You buy nothing separately and pay while you use it. AWS page: [Microsoft software on AWS FAQ](https://aws.amazon.com/windows/faq/)"
           },
           {
             "title": "Pick the right hardware option",
-            "text": "Some licenses are counted per physical core or socket. An Amazon EC2 **Dedicated Host** shows you these, because the whole server is yours."
+            "text": "Some licenses are counted per physical core or socket. An Amazon EC2 **Dedicated Host** shows you these, because the whole server is yours. AWS page: [Amazon EC2 Dedicated Hosts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html)"
           },
           {
             "title": "Track the licenses",
-            "text": "**AWS License Manager** counts the licenses in use and can stop use above your limit."
+            "text": "**AWS License Manager** counts the licenses in use and can stop use above your limit. AWS page: [What is AWS License Manager?](https://docs.aws.amazon.com/license-manager/latest/userguide/license-manager.html)"
           }
         ],
         "diagram": {
@@ -660,25 +666,25 @@
         {
           "service": "AWS License Manager",
           "listStatus": "in-scope",
-          "what": "Tracks licenses and sets rules for their use.",
+          "what": "Tracks licenses and sets rules for their use. AWS page: [What is AWS License Manager?](https://docs.aws.amazon.com/license-manager/latest/userguide/license-manager.html)",
           "chooseWhen": "You bring licenses and must not use more than you own."
         },
         {
           "service": "Amazon EC2",
           "listStatus": "in-scope",
-          "what": "Offers instances with included Windows licenses, and Dedicated Hosts for BYOL.",
+          "what": "Offers instances with included Windows licenses, and Dedicated Hosts for BYOL. AWS page: [Amazon EC2 Dedicated Hosts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html)",
           "chooseWhen": "You run licensed software on virtual servers."
         },
         {
           "service": "Amazon RDS",
           "listStatus": "in-scope",
-          "what": "For Oracle, it offers BYOL and, for one edition, license included.",
+          "what": "For Oracle, it offers BYOL and, for one edition, license included. AWS page: [RDS for Oracle licensing options](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Oracle.Concepts.Licensing.html)",
           "chooseWhen": "You want a managed database, and the license question matters."
         },
         {
           "service": "AWS Marketplace",
           "listStatus": "in-scope",
-          "what": "Sells software that runs on AWS, with several ways to pay.",
+          "what": "Sells software that runs on AWS, with several ways to pay. AWS page: [What is AWS Marketplace?](https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html)",
           "chooseWhen": "You want to buy software together with the infrastructure."
         }
       ],
@@ -885,7 +891,10 @@
         "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost06.html",
         "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-rightsizing.html",
-        "https://docs.aws.amazon.com/awssupport/latest/user/cost-optimization-checks.html"
+        "https://docs.aws.amazon.com/awssupport/latest/user/cost-optimization-checks.html",
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html",
+        "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -897,7 +906,7 @@
         "steps": [
           {
             "title": "Measure",
-            "text": "Look at the processor, memory, network and disk usage over some weeks."
+            "text": "Look at the processor, memory, network and disk usage over some weeks. AWS page: [What is AWS Compute Optimizer?](https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html)"
           },
           {
             "title": "Compare",
@@ -905,7 +914,7 @@
           },
           {
             "title": "Choose",
-            "text": "Pick the smaller size, or another type that fits the work better."
+            "text": "Pick the smaller size, or another type that fits the work better. AWS page: [Optimizing your cost with rightsizing recommendations](https://docs.aws.amazon.com/cost-management/latest/userguide/ce-rightsizing.html)"
           },
           {
             "title": "Check",
@@ -913,7 +922,7 @@
           },
           {
             "title": "Repeat",
-            "text": "Needs change, and new instance types appear. Do it regularly, and also **before** a migration."
+            "text": "Needs change, and new instance types appear. Do it regularly, and also **before** a migration. AWS page: [Well-Architected: select the correct resource size](https://docs.aws.amazon.com/wellarchitected/latest/framework/cost06.html)"
           }
         ],
         "diagram": {
@@ -951,25 +960,25 @@
         {
           "service": "AWS Compute Optimizer",
           "listStatus": "in-scope",
-          "what": "Recommends sizes for EC2, EBS, Lambda and more. You must opt in first. The basic recommendations cost nothing extra.",
+          "what": "Recommends sizes for EC2, EBS, Lambda and more. You must opt in first. The basic recommendations cost nothing extra. AWS page: [What is AWS Compute Optimizer?](https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html)",
           "chooseWhen": "You want recommendations from real usage data."
         },
         {
           "service": "Amazon CloudWatch",
           "listStatus": "in-scope",
-          "what": "Collects the metrics that show real usage.",
+          "what": "Collects the metrics that show real usage. AWS page: [What is Amazon CloudWatch?](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html)",
           "chooseWhen": "You want to see how busy a resource is."
         },
         {
           "service": "AWS Cost Explorer",
           "listStatus": "in-scope",
-          "what": "Shows costs, and has rightsizing recommendations for EC2.",
+          "what": "Shows costs, and has rightsizing recommendations for EC2. AWS page: [Analyzing your costs and usage with AWS Cost Explorer](https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html)",
           "chooseWhen": "You want to see possible savings next to your costs."
         },
         {
           "service": "AWS Trusted Advisor",
           "listStatus": "in-scope",
-          "what": "Checks an account and reports, for example, resources with low use.",
+          "what": "Checks an account and reports, for example, resources with low use. AWS page: [AWS Trusted Advisor](https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html)",
           "chooseWhen": "You want a wide check of cost, security and more."
         }
       ],
@@ -1177,7 +1186,8 @@
         "https://docs.aws.amazon.com/wellarchitected/latest/framework/ops-operations-as-code.html",
         "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html",
         "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
-        "https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html"
+        "https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html",
+        "https://docs.aws.amazon.com/autoscaling/plans/userguide/what-is-a-scaling-plan.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -1189,15 +1199,15 @@
         "steps": [
           {
             "title": "Find work that repeats",
-            "text": "Good candidates happen often, take long, or are expensive when they go wrong."
+            "text": "Good candidates happen often, take long, or are expensive when they go wrong. AWS page: [Well-Architected: automate operations](https://docs.aws.amazon.com/wellarchitected/latest/framework/cost10.html)"
           },
           {
             "title": "Describe it as code",
-            "text": "A template or a script says what the result must look like."
+            "text": "A template or a script says what the result must look like. AWS page: [Well-Architected: operations as code](https://docs.aws.amazon.com/wellarchitected/latest/framework/ops-operations-as-code.html)"
           },
           {
             "title": "Let a service run it",
-            "text": "It starts on a schedule, or when something happens."
+            "text": "It starts on a schedule, or when something happens. AWS page: [What is AWS Systems Manager?](https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html)"
           },
           {
             "title": "Review and improve",
@@ -1244,19 +1254,19 @@
         {
           "service": "AWS CloudFormation",
           "listStatus": "in-scope",
-          "what": "Creates and changes resources from a template.",
+          "what": "Creates and changes resources from a template. AWS page: [What is CloudFormation?](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html)",
           "chooseWhen": "You want to create the same environment again and again."
         },
         {
           "service": "AWS Auto Scaling",
           "listStatus": "in-scope",
-          "what": "Adds and removes capacity automatically.",
+          "what": "Adds and removes capacity automatically. AWS page: [AWS Auto Scaling: What is a scaling plan?](https://docs.aws.amazon.com/autoscaling/plans/userguide/what-is-a-scaling-plan.html)",
           "chooseWhen": "Demand changes, and nobody should watch it all day."
         },
         {
           "service": "AWS Systems Manager",
           "listStatus": "in-scope",
-          "what": "Manages many servers from one place and can automate common tasks.",
+          "what": "Manages many servers from one place and can automate common tasks. AWS page: [What is AWS Systems Manager?](https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html)",
           "chooseWhen": "You must update or check many servers."
         }
       ],
@@ -1461,7 +1471,9 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
         "https://aws.amazon.com/pricing/",
-        "https://aws.amazon.com/blogs/aws/category/price-reduction/"
+        "https://aws.amazon.com/blogs/aws/category/price-reduction/",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+        "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -1473,7 +1485,7 @@
         "steps": [
           {
             "title": "Many customers use AWS",
-            "text": "AWS adds up the usage of hundreds of thousands of customers."
+            "text": "AWS adds up the usage of hundreds of thousands of customers. AWS page: [Six advantages of cloud computing](https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html)"
           },
           {
             "title": "The total amount is very large",
@@ -1485,11 +1497,11 @@
           },
           {
             "title": "The price can fall",
-            "text": "AWS says that this leads to lower pay-as-you-go prices. It has lowered prices many times."
+            "text": "AWS says that this leads to lower pay-as-you-go prices. It has lowered prices many times. AWS page: [AWS News Blog: price reductions](https://aws.amazon.com/blogs/aws/category/price-reduction/)"
           },
           {
             "title": "Your own volume helps too",
-            "text": "Some services have **tiered pricing**: the more you use, the less you pay per gigabyte."
+            "text": "Some services have **tiered pricing**: the more you use, the less you pay per gigabyte. AWS page: [AWS pricing](https://aws.amazon.com/pricing/)"
           }
         ],
         "diagram": {
@@ -1528,13 +1540,13 @@
         {
           "service": "Amazon S3",
           "listStatus": "in-scope",
-          "what": "Object storage with tiered pricing: large amounts cost less per gigabyte.",
+          "what": "Object storage with tiered pricing: large amounts cost less per gigabyte. AWS page: [What is Amazon S3?](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html)",
           "chooseWhen": "You want to see how your own volume lowers the unit price."
         },
         {
           "service": "AWS Organizations",
           "listStatus": "in-scope",
-          "what": "Combines the usage of several accounts in one bill, which can help to reach volume discounts.",
+          "what": "Combines the usage of several accounts in one bill, which can help to reach volume discounts. AWS page: [What is AWS Organizations?](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html)",
           "chooseWhen": "Your company has many accounts. Task 4.2 teaches this."
         }
       ],

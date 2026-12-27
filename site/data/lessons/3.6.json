@@ -15,7 +15,10 @@
         "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
         "https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html",
         "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html",
-        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html"
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html",
+        "https://aws.amazon.com/s3/pricing/",
+        "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html",
+        "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -27,15 +30,15 @@
         "steps": [
           {
             "title": "Create a bucket",
-            "text": "A **bucket** is a container for objects. You choose its AWS Region. The data stays there unless you move or copy it."
+            "text": "A **bucket** is a container for objects. You choose its AWS Region. The data stays there unless you move or copy it. AWS page: [What is Amazon S3?](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html)"
           },
           {
             "title": "Upload an object",
-            "text": "An **object** is the file plus information about it. Its name is the **key**, for example `photos/2026/cat.jpg`."
+            "text": "An **object** is the file plus information about it. Its name is the **key**, for example `photos/2026/cat.jpg`. AWS page: [Amazon S3 objects overview](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingObjects.html)"
           },
           {
             "title": "S3 stores it several times",
-            "text": "Most storage classes keep the data in at least three Availability Zones. S3 is designed for 99.999999999% (11 nines) durability."
+            "text": "Most storage classes keep the data in at least three Availability Zones. S3 is designed for 99.999999999% (11 nines) durability. AWS page: [Data protection in Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html)"
           },
           {
             "title": "Read it by its key",
@@ -43,7 +46,7 @@
           },
           {
             "title": "Protect it",
-            "text": "New buckets are private. **Versioning** can keep old versions, so that you can restore a deleted or changed object."
+            "text": "New buckets are private. **Versioning** can keep old versions, so that you can restore a deleted or changed object. AWS page: [Retaining multiple versions of objects with S3 Versioning](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html)"
           }
         ],
         "diagram": {
@@ -101,26 +104,26 @@
         {
           "service": "Amazon S3",
           "listStatus": "in-scope",
-          "what": "Object storage with practically unlimited capacity.",
+          "what": "Object storage with practically unlimited capacity. AWS page: [What is Amazon S3?](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html)",
           "chooseWhen": "You store images, video, backups, logs, documents or data for analytics."
         },
         {
           "service": "Amazon EBS",
           "listStatus": "in-scope",
-          "what": "Block storage for an EC2 instance. Objective 3.6.3 covers it.",
+          "what": "Block storage for an EC2 instance. Objective 3.6.3 covers it. AWS page: [What is Amazon Elastic Block Store?](https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html)",
           "chooseWhen": "A server needs a disk, for example for a database."
         },
         {
           "service": "Amazon EFS",
           "listStatus": "in-scope",
-          "what": "Shared file storage. Objective 3.6.4 covers it.",
+          "what": "Shared file storage. Objective 3.6.4 covers it. AWS page: [What is Amazon Elastic File System?](https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html)",
           "chooseWhen": "Many Linux servers must share a file system."
         }
       ],
       "tradeoffs": [
         {
           "aspect": "cost",
-          "text": "You pay for the stored gigabytes, for requests and for some data transfer. You do not pay for empty space."
+          "text": "You pay for the stored gigabytes, for requests and for some data transfer. You do not pay for empty space. AWS page: [Amazon S3 pricing](https://aws.amazon.com/s3/pricing/)"
         },
         {
           "aspect": "risk",
@@ -329,7 +332,8 @@
         "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-expire-general-considerations.html",
         "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering.html",
         "https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html",
-        "https://aws.amazon.com/s3/pricing/"
+        "https://aws.amazon.com/s3/pricing/",
+        "https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -341,11 +345,11 @@
         "steps": [
           {
             "title": "Do you read it often?",
-            "text": "Choose **S3 Standard**. It has no minimum time and no retrieval fee."
+            "text": "Choose **S3 Standard**. It has no minimum time and no retrieval fee. AWS page: [Understanding and managing Amazon S3 storage classes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html)"
           },
           {
             "title": "You do not know how often?",
-            "text": "Choose **S3 Intelligent-Tiering**. It moves each object to the right tier by itself, for a small monitoring fee."
+            "text": "Choose **S3 Intelligent-Tiering**. It moves each object to the right tier by itself, for a small monitoring fee. AWS page: [Managing storage costs with Amazon S3 Intelligent-Tiering](https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering.html)"
           },
           {
             "title": "Rarely, but fast when you need it?",
@@ -357,7 +361,7 @@
           },
           {
             "title": "Is it an archive?",
-            "text": "Choose an **S3 Glacier** class. Decide how long you can wait: milliseconds, minutes to hours, or up to two days."
+            "text": "Choose an **S3 Glacier** class. Decide how long you can wait: milliseconds, minutes to hours, or up to two days. AWS page: [Understanding S3 Glacier storage classes for long-term data storage](https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html)"
           }
         ],
         "diagram": {
@@ -424,26 +428,26 @@
         {
           "service": "Amazon S3",
           "listStatus": "in-scope",
-          "what": "Offers all of these storage classes, also in the same bucket.",
+          "what": "Offers all of these storage classes, also in the same bucket. AWS page: [Understanding and managing Amazon S3 storage classes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html)",
           "chooseWhen": "You set the class for each object at upload, or later with a lifecycle policy."
         },
         {
           "service": "S3 Express One Zone",
           "listStatus": "in-scope",
-          "what": "An S3 class for very fast access in one Availability Zone.",
+          "what": "An S3 class for very fast access in one Availability Zone. AWS page: [Understanding and managing Amazon S3 storage classes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html)",
           "chooseWhen": "An application needs answers in single-digit milliseconds and reads very often."
         },
         {
           "service": "AWS Pricing Calculator",
           "listStatus": "in-scope",
-          "what": "Estimates your AWS cost. Domain 4 covers it.",
+          "what": "Estimates your AWS cost. Domain 4 covers it. AWS page: [What is AWS Pricing Calculator?](https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html)",
           "chooseWhen": "You want to compare classes with your own numbers."
         }
       ],
       "tradeoffs": [
         {
           "aspect": "cost",
-          "text": "Look at two prices: storing and reading. A cheap class becomes expensive when you read it often."
+          "text": "Look at two prices: storing and reading. A cheap class becomes expensive when you read it often. AWS page: [Amazon S3 pricing](https://aws.amazon.com/s3/pricing/)"
         },
         {
           "aspect": "speed",
@@ -659,7 +663,8 @@
         "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html",
         "https://aws.amazon.com/ebs/pricing/",
         "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html",
-        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-lifetime.html"
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-lifetime.html",
+        "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -671,11 +676,11 @@
         "steps": [
           {
             "title": "Create a volume",
-            "text": "An **EBS volume** is a virtual disk. You choose its type and size."
+            "text": "An **EBS volume** is a virtual disk. You choose its type and size. AWS page: [Amazon EBS volume types](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html)"
           },
           {
             "title": "Attach it to an instance",
-            "text": "The volume and the instance are in the same Availability Zone. The instance uses it like a local disk."
+            "text": "The volume and the instance are in the same Availability Zone. The instance uses it like a local disk. AWS page: [Amazon EBS volumes](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html)"
           },
           {
             "title": "Stop the instance",
@@ -683,11 +688,11 @@
           },
           {
             "title": "Make a snapshot",
-            "text": "A **snapshot** is a backup of the volume. Snapshots are **incremental**: only changed blocks are saved again."
+            "text": "A **snapshot** is a backup of the volume. Snapshots are **incremental**: only changed blocks are saved again. AWS page: [Amazon EBS snapshots](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html)"
           },
           {
             "title": "Need very fast temporary space?",
-            "text": "**Instance store** is on disks inside the host computer. Use it for caches and temporary files."
+            "text": "**Instance store** is on disks inside the host computer. Use it for caches and temporary files. AWS page: [Instance store temporary block storage for EC2 instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html)"
           }
         ],
         "diagram": {
@@ -738,26 +743,26 @@
         {
           "service": "Amazon EBS",
           "listStatus": "in-scope",
-          "what": "Persistent block storage for EC2.",
+          "what": "Persistent block storage for EC2. AWS page: [What is Amazon Elastic Block Store?](https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html)",
           "chooseWhen": "An instance needs a boot disk, or a database needs a disk."
         },
         {
           "service": "EC2 instance store",
           "listStatus": "in-scope",
-          "what": "Temporary block storage, part of some instance types.",
+          "what": "Temporary block storage, part of some instance types. AWS page: [Instance store temporary block storage for EC2 instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html)",
           "chooseWhen": "You need very fast space for caches, buffers or temporary files."
         },
         {
           "service": "AWS Backup",
           "listStatus": "in-scope",
-          "what": "Creates backups by plan, also for EBS. Objective 3.6.7 covers it.",
+          "what": "Creates backups by plan, also for EBS. Objective 3.6.7 covers it. AWS page: [What is AWS Backup?](https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html)",
           "chooseWhen": "You want scheduled snapshots for many volumes."
         }
       ],
       "tradeoffs": [
         {
           "aspect": "cost",
-          "text": "You pay for an EBS volume while it exists, also when the instance is stopped. Instance store is included in the price of the instance."
+          "text": "You pay for an EBS volume while it exists, also when the instance is stopped. Instance store is included in the price of the instance. AWS page: [Amazon EBS pricing](https://aws.amazon.com/ebs/pricing/)"
         },
         {
           "aspect": "speed",
@@ -966,7 +971,11 @@
         "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html",
         "https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html",
         "https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/what-is-fsx-ontap.html",
-        "https://docs.aws.amazon.com/fsx/latest/OpenZFSGuide/what-is-fsx.html"
+        "https://docs.aws.amazon.com/fsx/latest/OpenZFSGuide/what-is-fsx.html",
+        "https://aws.amazon.com/efs/pricing/",
+        "https://aws.amazon.com/fsx/pricing/",
+        "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -982,19 +991,19 @@
           },
           {
             "title": "Linux servers?",
-            "text": "Choose **Amazon EFS**. The servers connect with the NFS protocol."
+            "text": "Choose **Amazon EFS**. The servers connect with the NFS protocol. AWS page: [How Amazon EFS works](https://docs.aws.amazon.com/efs/latest/ug/how-it-works.html)"
           },
           {
             "title": "Windows servers?",
-            "text": "Choose **Amazon FSx for Windows File Server**. The servers connect with the SMB protocol and can use Active Directory."
+            "text": "Choose **Amazon FSx for Windows File Server**. The servers connect with the SMB protocol and can use Active Directory. AWS page: [What is FSx for Windows File Server?](https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html)"
           },
           {
             "title": "High performance computing?",
-            "text": "Choose **Amazon FSx for Lustre**. It is built for very fast processing and works together with S3."
+            "text": "Choose **Amazon FSx for Lustre**. It is built for very fast processing and works together with S3. AWS page: [What is Amazon FSx for Lustre?](https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html)"
           },
           {
             "title": "Let it grow",
-            "text": "EFS grows and shrinks automatically when you add and delete files. There is no size to plan."
+            "text": "EFS grows and shrinks automatically when you add and delete files. There is no size to plan. AWS page: [What is Amazon Elastic File System?](https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html)"
           }
         ],
         "diagram": {
@@ -1045,32 +1054,32 @@
         {
           "service": "Amazon EFS",
           "listStatus": "in-scope",
-          "what": "Shared, elastic file system for Linux.",
+          "what": "Shared, elastic file system for Linux. AWS page: [What is Amazon Elastic File System?](https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html)",
           "chooseWhen": "Many EC2 instances, containers or Lambda functions need the same files."
         },
         {
           "service": "Amazon FSx",
           "listStatus": "in-scope",
-          "what": "Managed file systems of well-known types.",
+          "what": "Managed file systems of well-known types. AWS page: [What is FSx for Windows File Server?](https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html)",
           "chooseWhen": "You need Windows file shares, or you already use Lustre, NetApp ONTAP or OpenZFS."
         },
         {
           "service": "Amazon EBS",
           "listStatus": "in-scope",
-          "what": "Disk for EC2. Objective 3.6.3 covers it.",
+          "what": "Disk for EC2. Objective 3.6.3 covers it. AWS page: [What is Amazon Elastic Block Store?](https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html)",
           "chooseWhen": "One server needs its own disk."
         },
         {
           "service": "Amazon S3",
           "listStatus": "in-scope",
-          "what": "Object storage. Objective 3.6.1 covers it.",
+          "what": "Object storage. Objective 3.6.1 covers it. AWS page: [What is Amazon S3?](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html)",
           "chooseWhen": "An application reads and writes whole objects with an API."
         }
       ],
       "tradeoffs": [
         {
           "aspect": "cost",
-          "text": "A gigabyte in EFS Standard costs more than in S3 Standard. Use file storage when you need a real shared file system."
+          "text": "A gigabyte in EFS Standard costs more than in S3 Standard. Use file storage when you need a real shared file system. AWS pages: [Amazon EFS pricing](https://aws.amazon.com/efs/pricing/), [Amazon FSx Pricing](https://aws.amazon.com/fsx/pricing/)"
         },
         {
           "aspect": "speed",
@@ -1275,7 +1284,11 @@
         "https://docs.aws.amazon.com/storagegateway/latest/vgw/WhatIsStorageGateway.html",
         "https://docs.aws.amazon.com/storagegateway/latest/tgw/WhatIsStorageGateway.html",
         "https://docs.aws.amazon.com/filegateway/latest/filefsxw/what-is-file-fsxw.html",
-        "https://aws.amazon.com/storagegateway/"
+        "https://aws.amazon.com/storagegateway/",
+        "https://aws.amazon.com/storagegateway/pricing/",
+        "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
+        "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html",
+        "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -1287,11 +1300,11 @@
         "steps": [
           {
             "title": "Install the gateway",
-            "text": "Storage Gateway runs on-premises, for example as a virtual machine."
+            "text": "Storage Gateway runs on-premises, for example as a virtual machine. AWS page: [AWS Storage Gateway](https://aws.amazon.com/storagegateway/)"
           },
           {
             "title": "The application writes as before",
-            "text": "It uses a normal protocol, such as NFS or SMB. It does not know about the cloud."
+            "text": "It uses a normal protocol, such as NFS or SMB. It does not know about the cloud. AWS page: [What is Amazon S3 File Gateway?](https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html)"
           },
           {
             "title": "The gateway sends the data to AWS",
@@ -1352,32 +1365,32 @@
         {
           "service": "AWS Storage Gateway",
           "listStatus": "in-scope",
-          "what": "Cloud storage for on-premises applications, with a local cache.",
+          "what": "Cloud storage for on-premises applications, with a local cache. AWS page: [AWS Storage Gateway](https://aws.amazon.com/storagegateway/)",
           "chooseWhen": "The application **stays** on-premises and needs more storage or cloud backups."
         },
         {
           "service": "Amazon EFS",
           "listStatus": "in-scope",
-          "what": "Shared file system in AWS. Objective 3.6.4 covers it.",
+          "what": "Shared file system in AWS. Objective 3.6.4 covers it. AWS page: [What is Amazon Elastic File System?](https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html)",
           "chooseWhen": "The servers run in AWS."
         },
         {
           "service": "AWS DataSync",
           "listStatus": "legacy-or-unlisted",
-          "what": "Copies data between storage systems, also from on-premises to AWS.",
+          "what": "Copies data between storage systems, also from on-premises to AWS. AWS page: [What is AWS DataSync?](https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html)",
           "chooseWhen": "You want to **move or copy** data, not to work with it from on-premises."
         },
         {
           "service": "AWS Direct Connect",
           "listStatus": "in-scope",
-          "what": "Private line to AWS. Objective 3.5.4 covers it.",
+          "what": "Private line to AWS. Objective 3.5.4 covers it. AWS page: [What is Direct Connect?](https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html)",
           "chooseWhen": "You need a better connection. It does not store anything."
         }
       ],
       "tradeoffs": [
         {
           "aspect": "cost",
-          "text": "You buy less local hardware. You pay for the cloud storage and for data that you write or read back."
+          "text": "You buy less local hardware. You pay for the cloud storage and for data that you write or read back. AWS page: [AWS Storage Gateway pricing](https://aws.amazon.com/storagegateway/pricing/)"
         },
         {
           "aspect": "speed",
@@ -1580,7 +1593,9 @@
         "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html",
         "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-expire-general-considerations.html",
         "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering.html",
-        "https://docs.aws.amazon.com/efs/latest/ug/lifecycle-management-efs.html"
+        "https://docs.aws.amazon.com/efs/latest/ug/lifecycle-management-efs.html",
+        "https://aws.amazon.com/s3/pricing/",
+        "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -1596,15 +1611,15 @@
           },
           {
             "title": "Choose the objects",
-            "text": "A rule can apply to all objects of a bucket or only to some, for example to all keys that begin with `logs/`."
+            "text": "A rule can apply to all objects of a bucket or only to some, for example to all keys that begin with `logs/`. AWS page: [Managing the lifecycle of objects](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html)"
           },
           {
             "title": "Add a transition",
-            "text": "\"After 30 days, move to S3 Standard-IA. After 90 days, move to a Glacier class.\""
+            "text": "\"After 30 days, move to S3 Standard-IA. After 90 days, move to a Glacier class.\" AWS page: [Transitioning objects using Amazon S3 Lifecycle](https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html)"
           },
           {
             "title": "Add an expiration",
-            "text": "\"After 365 days, delete.\""
+            "text": "\"After 365 days, delete.\" AWS page: [Expiring objects (Amazon S3)](https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-expire-general-considerations.html)"
           },
           {
             "title": "Let S3 work",
@@ -1650,32 +1665,32 @@
         {
           "service": "S3 Lifecycle",
           "listStatus": "in-scope",
-          "what": "Moves and deletes objects by age.",
+          "what": "Moves and deletes objects by age. AWS page: [Managing the lifecycle of objects](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html)",
           "chooseWhen": "You know when the data gets old."
         },
         {
           "service": "S3 Intelligent-Tiering",
           "listStatus": "in-scope",
-          "what": "Moves objects by real use. Objective 3.6.2 covers it.",
+          "what": "Moves objects by real use. Objective 3.6.2 covers it. AWS page: [Managing storage costs with Amazon S3 Intelligent-Tiering](https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering.html)",
           "chooseWhen": "You do not know when the data is used."
         },
         {
           "service": "Amazon EFS lifecycle management",
           "listStatus": "in-scope",
-          "what": "Moves files that nobody reads to cheaper EFS storage classes.",
+          "what": "Moves files that nobody reads to cheaper EFS storage classes. AWS page: [Managing storage lifecycle (Amazon EFS)](https://docs.aws.amazon.com/efs/latest/ug/lifecycle-management-efs.html)",
           "chooseWhen": "The old data is in a shared file system and not in S3."
         },
         {
           "service": "AWS Backup",
           "listStatus": "in-scope",
-          "what": "Has its own lifecycle for backups. Objective 3.6.7 covers it.",
+          "what": "Has its own lifecycle for backups. Objective 3.6.7 covers it. AWS page: [What is AWS Backup?](https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html)",
           "chooseWhen": "You manage backups and not single objects."
         }
       ],
       "tradeoffs": [
         {
           "aspect": "cost",
-          "text": "Colder classes cost less to store. Each transition has a small price per request, so moving millions of tiny files may not save money."
+          "text": "Colder classes cost less to store. Each transition has a small price per request, so moving millions of tiny files may not save money. AWS page: [Amazon S3 pricing](https://aws.amazon.com/s3/pricing/)"
         },
         {
           "aspect": "risk",
@@ -1876,7 +1891,10 @@
         "https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html",
         "https://docs.aws.amazon.com/drs/latest/userguide/what-is-drs.html",
         "https://docs.aws.amazon.com/drs/latest/userguide/CloudEndure-Concepts.html",
-        "https://aws.amazon.com/disaster-recovery/pricing/"
+        "https://aws.amazon.com/disaster-recovery/pricing/",
+        "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html",
+        "https://aws.amazon.com/backup/pricing/",
+        "https://aws.amazon.com/storagegateway/"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -1888,11 +1906,11 @@
         "steps": [
           {
             "title": "Write a backup plan",
-            "text": "In **AWS Backup**, you say what to back up, how often, and how long to keep it."
+            "text": "In **AWS Backup**, you say what to back up, how often, and how long to keep it. AWS page: [AWS Backup plans](https://docs.aws.amazon.com/aws-backup/latest/devguide/about-backup-plans.html)"
           },
           {
             "title": "Let it run",
-            "text": "AWS Backup covers services such as EBS, RDS, DynamoDB, EFS and S3 from one place. It can also copy backups to another Region or account."
+            "text": "AWS Backup covers services such as EBS, RDS, DynamoDB, EFS and S3 from one place. It can also copy backups to another Region or account. AWS page: [What is AWS Backup?](https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html)"
           },
           {
             "title": "Restore the data",
@@ -1900,11 +1918,11 @@
           },
           {
             "title": "Prepare for a disaster",
-            "text": "**AWS Elastic Disaster Recovery** copies your servers to AWS all the time, into a low-cost area."
+            "text": "**AWS Elastic Disaster Recovery** copies your servers to AWS all the time, into a low-cost area. AWS page: [What is Elastic Disaster Recovery?](https://docs.aws.amazon.com/drs/latest/userguide/what-is-drs.html)"
           },
           {
             "title": "Switch over",
-            "text": "In a disaster, you start the servers in AWS, usually within minutes. Later you can go back."
+            "text": "In a disaster, you start the servers in AWS, usually within minutes. Later you can go back. AWS page: [Elastic Disaster Recovery Concepts](https://docs.aws.amazon.com/drs/latest/userguide/CloudEndure-Concepts.html)"
           }
         ],
         "diagram": {
@@ -1961,32 +1979,32 @@
         {
           "service": "AWS Backup",
           "listStatus": "in-scope",
-          "what": "Central backups by plan.",
+          "what": "Central backups by plan. AWS page: [What is AWS Backup?](https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html)",
           "chooseWhen": "You want scheduled backups of many services, with rules for the whole company."
         },
         {
           "service": "AWS Elastic Disaster Recovery",
           "listStatus": "in-scope",
-          "what": "Fast recovery of whole servers in AWS.",
+          "what": "Fast recovery of whole servers in AWS. AWS page: [What is Elastic Disaster Recovery?](https://docs.aws.amazon.com/drs/latest/userguide/what-is-drs.html)",
           "chooseWhen": "On-premises or cloud servers must run again within minutes after a disaster."
         },
         {
           "service": "Amazon EBS snapshots",
           "listStatus": "in-scope",
-          "what": "Backup of one volume. Objective 3.6.3 covers it.",
+          "what": "Backup of one volume. Objective 3.6.3 covers it. AWS page: [Amazon EBS snapshots](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html)",
           "chooseWhen": "You need a single backup of a disk."
         },
         {
           "service": "AWS Storage Gateway",
           "listStatus": "in-scope",
-          "what": "Cloud storage for on-premises applications. Objective 3.6.5 covers it.",
+          "what": "Cloud storage for on-premises applications. Objective 3.6.5 covers it. AWS page: [AWS Storage Gateway](https://aws.amazon.com/storagegateway/)",
           "chooseWhen": "The daily work needs cloud storage. It is not a plan for a disaster."
         }
       ],
       "tradeoffs": [
         {
           "aspect": "cost",
-          "text": "AWS Backup: you pay for the stored backups, for restores and for some transfers. Elastic Disaster Recovery: you pay a fee for each server that is copied, plus the AWS resources behind it."
+          "text": "AWS Backup: you pay for the stored backups, for restores and for some transfers. Elastic Disaster Recovery: you pay a fee for each server that is copied, plus the AWS resources behind it. AWS pages: [AWS Elastic Disaster Recovery pricing](https://aws.amazon.com/disaster-recovery/pricing/), [AWS Backup Pricing](https://aws.amazon.com/backup/pricing/)"
         },
         {
           "aspect": "speed",

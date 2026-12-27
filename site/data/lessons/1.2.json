@@ -16,7 +16,10 @@
         "https://docs.aws.amazon.com/wellarchitected/latest/userguide/well-architected.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/framework/concepts.html",
-        "https://docs.aws.amazon.com/awssupport/latest/user/cost-optimization-checks.html"
+        "https://docs.aws.amazon.com/awssupport/latest/user/cost-optimization-checks.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/userguide/workloads.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/userguide/milestones.html",
+        "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -32,11 +35,11 @@
           },
           {
             "title": "Answer the questions",
-            "text": "The questions are grouped in six **pillars**, such as security and reliability. The next lesson covers them."
+            "text": "The questions are grouped in six **pillars**, such as security and reliability. The next lesson covers them. AWS page: [Well-Architected: definitions](https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html)"
           },
           {
             "title": "Find the risks",
-            "text": "Missing best practices show up as high or medium risks."
+            "text": "Missing best practices show up as high or medium risks. AWS page: [Workloads (Well-Architected Tool)](https://docs.aws.amazon.com/wellarchitected/latest/userguide/workloads.html)"
           },
           {
             "title": "Improve",
@@ -44,7 +47,7 @@
           },
           {
             "title": "Repeat",
-            "text": "The system changes, so you review it again. A saved **milestone** shows the progress."
+            "text": "The system changes, so you review it again. A saved **milestone** shows the progress. AWS page: [Milestones (Well-Architected Tool)](https://docs.aws.amazon.com/wellarchitected/latest/userguide/milestones.html)"
           }
         ],
         "diagram": {
@@ -104,13 +107,13 @@
         {
           "service": "AWS Well-Architected Tool",
           "listStatus": "in-scope",
-          "what": "Guides you through the framework questions for your workload, and gives a list of risks and an improvement plan.",
+          "what": "Guides you through the framework questions for your workload, and gives a list of risks and an improvement plan. AWS page: [What is AWS Well-Architected Tool?](https://docs.aws.amazon.com/wellarchitected/latest/userguide/tool.html)",
           "chooseWhen": "You want to review a workload against AWS best practices."
         },
         {
           "service": "AWS Trusted Advisor",
           "listStatus": "in-scope",
-          "what": "Checks your AWS account automatically and recommends improvements.",
+          "what": "Checks your AWS account automatically and recommends improvements. AWS page: [AWS Trusted Advisor](https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html)",
           "chooseWhen": "You want automatic checks of real resources, not a guided review."
         }
       ],
@@ -322,7 +325,12 @@
         "https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/framework/performance-efficiency.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-optimization.html",
-        "https://docs.aws.amazon.com/wellarchitected/latest/framework/sustainability.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/sustainability.html",
+        "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+        "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html",
+        "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -334,27 +342,27 @@
         "steps": [
           {
             "title": "Operational excellence",
-            "text": "Run and improve the system. Automate changes, watch the system, and learn from incidents."
+            "text": "Run and improve the system. Automate changes, watch the system, and learn from incidents. AWS page: [Operational excellence pillar](https://docs.aws.amazon.com/wellarchitected/latest/framework/operational-excellence.html)"
           },
           {
             "title": "Security",
-            "text": "Protect data, systems and assets. Control who can do what, detect threats, and encrypt data."
+            "text": "Protect data, systems and assets. Control who can do what, detect threats, and encrypt data. AWS page: [Security pillar](https://docs.aws.amazon.com/wellarchitected/latest/framework/security.html)"
           },
           {
             "title": "Reliability",
-            "text": "The system does its job when it should. It recovers from failures and adapts to changes in demand."
+            "text": "The system does its job when it should. It recovers from failures and adapts to changes in demand. AWS page: [Reliability pillar](https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html)"
           },
           {
             "title": "Performance efficiency",
-            "text": "Use computing resources efficiently, and choose the right type as needs and technology change."
+            "text": "Use computing resources efficiently, and choose the right type as needs and technology change. AWS page: [Performance efficiency pillar](https://docs.aws.amazon.com/wellarchitected/latest/framework/performance-efficiency.html)"
           },
           {
             "title": "Cost optimization",
-            "text": "Deliver the business value at the lowest price that still meets the needs."
+            "text": "Deliver the business value at the lowest price that still meets the needs. AWS page: [Cost optimization pillar](https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-optimization.html)"
           },
           {
             "title": "Sustainability",
-            "text": "Reduce the effect on the environment: use less energy and fewer resources for the same result."
+            "text": "Reduce the effect on the environment: use less energy and fewer resources for the same result. AWS page: [Sustainability pillar](https://docs.aws.amazon.com/wellarchitected/latest/framework/sustainability.html)"
           }
         ],
         "diagram": {
@@ -408,31 +416,31 @@
         {
           "service": "AWS CloudFormation",
           "listStatus": "in-scope",
-          "what": "Creates infrastructure from templates.",
+          "what": "Creates infrastructure from templates. AWS page: [What is CloudFormation?](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html)",
           "chooseWhen": "Operational excellence: you want changes that are repeatable and tracked."
         },
         {
           "service": "AWS Identity and Access Management (IAM)",
           "listStatus": "in-scope",
-          "what": "Controls who can use which AWS resources.",
+          "what": "Controls who can use which AWS resources. AWS page: [What is IAM?](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html)",
           "chooseWhen": "Security: you want to give only the needed permissions."
         },
         {
           "service": "AWS Backup",
           "listStatus": "in-scope",
-          "what": "Manages backups of AWS resources in one place.",
+          "what": "Manages backups of AWS resources in one place. AWS page: [What is AWS Backup?](https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html)",
           "chooseWhen": "Reliability: you want to recover data."
         },
         {
           "service": "AWS Compute Optimizer",
           "listStatus": "in-scope",
-          "what": "Recommends better sizes for resources, from their real use.",
+          "what": "Recommends better sizes for resources, from their real use. AWS page: [What is AWS Compute Optimizer?](https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html)",
           "chooseWhen": "Performance and cost: you want resources that fit the work."
         },
         {
           "service": "AWS Cost Explorer",
           "listStatus": "in-scope",
-          "what": "Shows and analyzes your costs and usage.",
+          "what": "Shows and analyzes your costs and usage. AWS page: [Analyzing your costs and usage with AWS Cost Explorer](https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html)",
           "chooseWhen": "Cost optimization: you want to see where the money goes."
         }
       ],
@@ -649,7 +657,10 @@
         "https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/framework/sustainability.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/framework/operational-excellence.html",
-        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html"
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html",
+        "https://docs.aws.amazon.com/autoscaling/plans/userguide/what-is-a-scaling-plan.html",
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/userguide/tool.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.3",
@@ -669,7 +680,7 @@
           },
           {
             "title": "Match the pillar",
-            "text": "Each question belongs to one pillar."
+            "text": "Each question belongs to one pillar. AWS page: [Well-Architected: definitions](https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html)"
           },
           {
             "title": "Check the close pair",
@@ -677,7 +688,7 @@
           },
           {
             "title": "Think about the tradeoff",
-            "text": "If the scenario gives something up, that is **not** the first pillar. \"It costs more, but...\" is not cost optimization."
+            "text": "If the scenario gives something up, that is **not** the first pillar. \"It costs more, but...\" is not cost optimization. AWS page: [Well-Architected: understanding trade-offs](https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-understanding-tradeoffs.html)"
           }
         ],
         "diagram": {
@@ -713,19 +724,19 @@
         {
           "service": "AWS Auto Scaling",
           "listStatus": "in-scope",
-          "what": "Scales resources with demand.",
+          "what": "Scales resources with demand. AWS page: [AWS Auto Scaling: What is a scaling plan?](https://docs.aws.amazon.com/autoscaling/plans/userguide/what-is-a-scaling-plan.html)",
           "chooseWhen": "The same service helps reliability, cost and sustainability. Read the goal."
         },
         {
           "service": "Amazon CloudWatch",
           "listStatus": "in-scope",
-          "what": "Collects metrics, logs and alarms.",
+          "what": "Collects metrics, logs and alarms. AWS page: [What is Amazon CloudWatch?](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html)",
           "chooseWhen": "It helps operations to understand a system, and it can show performance or reliability problems."
         },
         {
           "service": "AWS Well-Architected Tool",
           "listStatus": "in-scope",
-          "what": "Shows risks for each pillar.",
+          "what": "Shows risks for each pillar. AWS page: [What is AWS Well-Architected Tool?](https://docs.aws.amazon.com/wellarchitected/latest/userguide/tool.html)",
           "chooseWhen": "You want to compare the pillars for your own workload."
         }
       ],

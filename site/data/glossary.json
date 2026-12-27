@@ -2080,9 +2080,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://docs.aws.amazon.com/partner-central/latest/getting-started/what-is-partner-central.html",
         "https://aws.amazon.com/partners/"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.3",
       "term": "AWS Partner Central",
       "meaning": "The website where partners manage their profile, training and programs."
@@ -3427,6 +3428,20 @@
       "guideVersion": "1.3",
       "term": "Customer managed policy (custom policy)",
       "meaning": "A policy that you write for your own needs. AWS calls it a **customer managed policy**. You can change it at any time."
+    },
+    {
+      "id": "G-customer-service-and-communities",
+      "objectiveIds": [
+        "4.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/premiumsupport/plans/"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.3",
+      "term": "Customer service and communities",
+      "meaning": "Help for every AWS customer, on every support plan: customer service at any time, documentation, whitepapers and the community on AWS re:Post."
     },
     {
       "id": "G-customer-specific-controls",
@@ -5735,9 +5750,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://aws.amazon.com/partners/programs/solution-provider/",
         "https://aws.amazon.com/partners/"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.3",
       "term": "Partner volume discounts",
       "meaning": "Lower prices for partners that buy and resell AWS services in larger amounts."
@@ -7508,9 +7524,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://aws.amazon.com/s3/pricing/",
         "https://aws.amazon.com/pricing/"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.3",
       "term": "Tiered pricing",
       "meaning": "The price per unit falls when you pass certain amounts. Amazon S3 storage is an example."

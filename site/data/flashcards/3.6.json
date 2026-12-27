@@ -267,9 +267,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html",
         "https://aws.amazon.com/storagegateway/"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.3",
       "kind": "which-service",
       "front": "An on-premises application needs cloud storage with a local cache. Which AWS service fits?",
