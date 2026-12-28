@@ -685,12 +685,12 @@
       "options": [
         {
           "id": "a",
-          "text": "AWS Business Support+",
+          "text": "AWS Business Support+ and higher paid plans",
           "explanation": "It includes all checks. Enterprise Support and Unified Operations include them too."
         },
         {
           "id": "b",
-          "text": "Basic Support",
+          "text": "AWS Basic Support, the free default plan",
           "explanation": "It includes the service limit checks and only selected others."
         },
         {

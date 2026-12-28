@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { cp, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { runMonitor } from '../../monitor/lib/run.mjs';
@@ -102,7 +102,7 @@ test('no change: only the times move', async (t) => {
   await world.run();
   const after = await snapshot(world.root);
   const changed = Object.keys(after).filter((path) => after[path] !== before[path]);
-  assert.deepEqual(changed.map((path) => path.split('/').at(-1)), ['monitor-status.json']);
+  assert.deepEqual(changed.map((path) => basename(path)), ['monitor-status.json']);
   assert.equal((await world.data('monitor-status.json')).lastSuccess, '2026-12-27T03:43:00.000Z');
   assert.equal(world.github.issues.length, 0);
 });

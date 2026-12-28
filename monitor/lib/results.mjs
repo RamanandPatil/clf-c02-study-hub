@@ -47,6 +47,13 @@ export function joinResults(main, saved) {
   joined[FILES.flags] = text({
     ...ours.flags, flags: [...ours.flags.flags, ...theirs.flags.flags.filter((flag) => ids.has(flag.changeId) && objectives.has(flag.objectiveId))],
   });
-  joined[FILES.map] = saved[FILES.map];
+  // Merge objective-map per task so a task already repaired on `main` (no null gaps) is not overwritten.
+  const mergedMap = { ...ours.map };
+  for (const [taskId, theirIds] of Object.entries(theirs.map)) {
+    const ourIds = ours.map[taskId];
+    const oursClean = Array.isArray(ourIds) && !ourIds.includes(null) && ourIds.length === theirIds.length;
+    if (!oursClean) mergedMap[taskId] = theirIds;
+  }
+  joined[FILES.map] = text(mergedMap);
   return joined;
 }

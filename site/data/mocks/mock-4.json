@@ -2383,7 +2383,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Customers profit only after they promise to use AWS for three years",
+          "text": "Customers get the lower prices after they sign a three-year commitment",
           "explanation": "A commitment gives an extra discount. Economies of scale do not need one."
         },
         {
@@ -2393,12 +2393,12 @@
         },
         {
           "id": "c",
-          "text": "Customers profit only when they switch off servers that they do not use",
+          "text": "Customers get the lower prices by switching off idle servers each night",
           "explanation": "This saves money too, but it is the customer's own cost optimization."
         },
         {
           "id": "d",
-          "text": "Only customers with several AWS accounts profit from the lower prices",
+          "text": "Customers must combine several AWS accounts before lower prices apply",
           "explanation": "Combining accounts helps with volume prices, but the pay-as-you-go prices are already low for everybody."
         }
       ],

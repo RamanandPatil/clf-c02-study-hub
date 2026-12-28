@@ -70,9 +70,8 @@ export async function render(root, { page, params, query, isCurrent }) {
   const host = h('div', {});
   const today = dayString();
   let onKey = null;
-  document.addEventListener('keydown', keydown);
   function keydown(event) {
-    if (onKey && !event.ctrlKey && !event.metaKey && !event.altKey && !event.target.closest('input, select, textarea')) onKey(event);
+    if (onKey && !event.repeat && !event.ctrlKey && !event.metaKey && !event.altKey && !event.target.closest('input, select, textarea')) onKey(event);
   }
 
   function study(cards, daily) {
@@ -86,7 +85,7 @@ export async function render(root, { page, params, query, isCurrent }) {
       if (daily) {
         save((progress) => {
           if (progress.daily?.day !== today) progress.daily = { day: today, done: [] };
-          progress.daily.done.push('cards');
+          if (!progress.daily.done.includes('cards')) progress.daily.done.push('cards');
         });
       }
       const heading = h('h2', { tabindex: '-1' }, 'All cards done');
@@ -182,8 +181,9 @@ export async function render(root, { page, params, query, isCurrent }) {
         type: 'button', class: 'button button-quiet',
         onclick: guarded(async () => {
           const cards = await chosen();
+          if (!isCurrent()) return;
           if (!cards.length) { status.textContent = 'There are no cards to export for this topic.'; toast('No cards to export.'); return; }
-          download(`clf-c02-cards-${select.value}.csv`, ankiCsv(cards), 'text/csv');
+          download(`clf-c02-cards-${select.value}.csv`, ankiCsv(cards), 'text/csv;charset=utf-8');
           toast(`${cards.length} cards exported.`);
         }),
       }, 'Download CSV'));
@@ -193,7 +193,9 @@ export async function render(root, { page, params, query, isCurrent }) {
   setup();
   if (query.session === 'today') {
     const { due, fresh } = await todaysCards(store.get(), today);
-    if (isCurrent() && due.length + fresh.length) study([...due, ...fresh], true);
+    if (!isCurrent()) return;
+    if (due.length + fresh.length) study([...due, ...fresh], true);
   }
+  document.addEventListener('keydown', keydown);
   return () => { onKey = null; document.removeEventListener('keydown', keydown); };
 }

@@ -1195,17 +1195,17 @@
         },
         {
           "id": "b",
-          "text": "Only to objects that are uploaded later",
+          "text": "To objects that are uploaded after the rule is saved",
           "explanation": "Existing objects are included too."
         },
         {
           "id": "c",
-          "text": "Only to objects that have several versions",
+          "text": "To objects that have versioning turned on",
           "explanation": "A rule can manage versions, but it is not limited to them."
         },
         {
           "id": "d",
-          "text": "Only to objects in other AWS Regions",
+          "text": "To objects copied to buckets in other AWS Regions",
           "explanation": "A rule belongs to a bucket and applies to the objects in it."
         }
       ],
@@ -1557,17 +1557,17 @@
         },
         {
           "id": "b",
-          "text": "The manager is right, because 11 nines of durability also undo every deletion by a user",
+          "text": "The manager is right, because 11 nines of durability also undo user deletions",
           "explanation": "Durability does not undo a deletion. Versioning or a backup is needed for this."
         },
         {
           "id": "c",
-          "text": "The manager is right, because a second Availability Zone always contains the data from last week",
+          "text": "The manager is right, because a second Availability Zone keeps a copy from last week",
           "explanation": "The second zone has the current state, not an old one."
         },
         {
           "id": "d",
-          "text": "Backups are only needed for companies that do not use AWS",
+          "text": "Backups are needed for on-premises data centers, not for workloads running in AWS",
           "explanation": "Protecting data stays a task of the customer in AWS as well."
         }
       ],

@@ -54,15 +54,22 @@ export async function runMonitor({ root, fetch, github, now, sleep, dryRun = fal
     }
     return { problem };
   }
-  // Snapshots end with a newline in the file, but not in memory.
-  const saved = (source) => snapshots[source.id]?.replace(/\n$/, '');
+  // Snapshots end with a newline in the file, but not in memory. Normalize CRLF for Windows checkouts.
+  const saved = (source) => snapshots[source.id]?.replace(/\r\n/g, '\n').replace(/\n$/, '');
   const results = new Map(await Promise.all(sources.map(async (source) => [source.id, await download(source)])));
 
   // --- 2. Confirm: download every changed page once more after a short wait. ---
 
+  const hasNewFeedPost = (before, after) => {
+    const oldLinks = new Set(before.split('\n').filter(Boolean).map((line) => line.split(' ')[0]));
+    return after.split('\n').filter(Boolean).some((line) => !oldLinks.has(line.split(' ')[0]));
+  };
   const changedSources = sources.filter((source) => {
     const { clean } = results.get(source.id);
-    return clean !== undefined && snapshots[source.id] !== null && clean !== saved(source);
+    if (clean === undefined || snapshots[source.id] === null) return false;
+    const prev = saved(source);
+    if (source.type === 'feed') return hasNewFeedPost(prev, clean);
+    return clean !== prev;
   });
   if (changedSources.length) {
     await sleep(CONFIRM_WAIT);

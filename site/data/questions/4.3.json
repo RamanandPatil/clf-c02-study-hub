@@ -241,7 +241,7 @@
       "options": [
         {
           "id": "a",
-          "text": "AWS re:Post",
+          "text": "AWS re:Post, the public community forum",
           "explanation": "The community and AWS employees answer questions there."
         },
         {
@@ -421,17 +421,17 @@
         },
         {
           "id": "c",
-          "text": "Only customers with AWS Enterprise Support",
+          "text": "Enterprise Support subscribers, because paid plans are required",
           "explanation": "No paid plan is needed to take part."
         },
         {
           "id": "d",
-          "text": "Only partners in the AWS Partner Network",
+          "text": "AWS Partners, who hold exclusive rights to reply to users",
           "explanation": "Partners take part, but they are not the only ones."
         },
         {
           "id": "e",
-          "text": "Only engineers of AWS Support, in private cases",
+          "text": "AWS Support engineers replying through private cases",
           "explanation": "Private cases are in the AWS Support Center. re:Post is public."
         }
       ],
@@ -1423,7 +1423,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Partner events",
+          "text": "Partner events, webinars and workshops",
           "explanation": "Webinars and workshops help partners to learn and meet others."
         },
         {

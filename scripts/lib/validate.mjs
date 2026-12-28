@@ -321,7 +321,8 @@ export function validateData(files, { today = dayString() } = {}) {
     needTexts(where, item, 'clues');
     needTexts(where, item, 'similar', { min: 0 });
     for (const id of Array.isArray(item.similar) ? item.similar : []) {
-      if (!itemsOf(files['services.json']).some((s) => s.id === id) && !syllabus.inScopeServices.some((s) => s.id === id)) error(where, `similar service "${id}" does not exist`);
+      if (id === item.id) error(where, `similar service "${id}" refers to itself`);
+      else if (!activeItems(files['services.json']).some((s) => s.id === id) && !syllabus.inScopeServices.some((s) => s.id === id)) error(where, `similar service "${id}" does not exist`);
     }
     const official = syllabus.inScopeServices.some((service) => service.id === item.id);
     if (official !== (item.listStatus === 'in-scope')) error(where, `"listStatus" must be ${official ? 'in-scope' : 'legacy-or-unlisted'}, to match the syllabus`);
@@ -434,6 +435,12 @@ export function validateData(files, { today = dayString() } = {}) {
       return right && item.options.every((option) => option === right || String(option.text).length < String(right.text).length);
     }).length;
     if (longest / list.length > LONGEST_SHARE) warn(path, `the correct option is the longest one in ${longest} of ${list.length} questions. Aim for about 1 in 4`);
+  }
+
+  // Guard against accidental AIF-C01 content leakage in data files.
+  const LEAK = /\b(?:AIF-?C01|AI Practitioner)\b/i;
+  for (const [path, data] of Object.entries(files)) {
+    if (LEAK.test(JSON.stringify(data))) error(path, 'mentions AIF-C01 or AI Practitioner');
   }
 
   return { errors, warnings };

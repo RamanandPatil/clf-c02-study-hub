@@ -220,6 +220,7 @@ export const sourceList = (urls = []) => (urls.length ? h('details', { class: 's
  *   result = { questions, session, answers: {[id]: {selected, confidence}}, score }
  */
 export function playQuestions(host, { questions, session, mode, source, flags = [], retests = {}, keep = () => {}, complete = () => {}, onFinish }) {
+  if (!questions.length) return;
   const answerOf = (question) => session.answers[question.id] ?? { selected: [], confidence: null };
   const result = () => {
     const selected = Object.fromEntries(questions.map((q) => [q.id, answerOf(q).selected]));
@@ -238,13 +239,13 @@ export function playQuestions(host, { questions, session, mode, source, flags = 
     onFinish(outcome);
   }
 
-  function go(index) {
+  function go(index, message = '') {
     session.index = index;
     save((progress) => keep(progress, session));
-    draw(true);
+    draw(true, message);
   }
 
-  function draw(moveFocus) {
+  function draw(moveFocus, message = '') {
     const question = questions[session.index];
     const answer = answerOf(question);
     const checked = session.checked.includes(question.id);
@@ -252,7 +253,7 @@ export function playQuestions(host, { questions, session, mode, source, flags = 
     const heading = h('h2', { class: 'question-count', tabindex: '-1' }, `Question ${session.index + 1} of ${questions.length}`);
     const bar = h('div', { class: 'meter', 'aria-hidden': 'true' }, questions.map((q, i) =>
       h('span', { class: i < session.index || session.checked.includes(q.id) ? 'done' : i === session.index ? 'now' : '' })));
-    const problem = h('p', { class: 'form-problem', role: 'alert' });
+    const problem = h('p', { class: 'form-problem', role: 'alert' }, message);
     const nextButton = (label) => h('button', { type: 'submit', class: 'button' }, label);
     let form;
 
@@ -288,11 +289,15 @@ export function playQuestions(host, { questions, session, mode, source, flags = 
           }
           if (!last()) { go(session.index + 1); return; }
           const blank = questions.filter((q) => !answerOf(q).selected.length);
+          const wrongCount = questions.filter((q) => { const n = answerOf(q).selected.length; return n > 0 && n !== q.correct.length; });
           const unsaid = questions.findIndex((q) => answerOf(q).selected.length && !answerOf(q).confidence);
-          if (unsaid !== -1) { go(unsaid); return; }
-          if (blank.length && !form.dataset.warned) {
+          if (unsaid !== -1) { go(unsaid, 'Say how confident you are: Sure, Unsure or Guess.'); return; }
+          if ((blank.length || wrongCount.length) && !form.dataset.warned) {
             form.dataset.warned = 'yes';
-            problem.textContent = `${blank.length} ${blank.length === 1 ? 'question has' : 'questions have'} no answer (number ${blank.map((q) => questions.indexOf(q) + 1).join(', ')}). A blank counts as wrong. Go back to answer, or press Finish again.`;
+            const parts = [];
+            if (blank.length) parts.push(`${blank.length} ${blank.length === 1 ? 'question has' : 'questions have'} no answer (number ${blank.map((q) => questions.indexOf(q) + 1).join(', ')}). A blank counts as wrong.`);
+            if (wrongCount.length) parts.push(`${wrongCount.length} ${wrongCount.length === 1 ? 'question has' : 'questions have'} the wrong number of options chosen (number ${wrongCount.map((q) => questions.indexOf(q) + 1).join(', ')}).`);
+            problem.textContent = `${parts.join(' ')} Go back to fix, or press Finish again.`;
             return;
           }
           finish();

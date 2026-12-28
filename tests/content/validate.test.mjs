@@ -133,7 +133,7 @@ test('warns when the correct option is too often the longest', () => {
 
 test('every example in CONTENT_SCHEMA.md is valid', async () => {
   const text = await readFile(new URL('../../docs/CONTENT_SCHEMA.md', import.meta.url), 'utf8');
-  const examples = [...text.matchAll(/<!-- example: (\S+) -->\s*```json\n([\s\S]*?)\n```/g)];
+  const examples = [...text.matchAll(/<!-- example: (\S+) -->\s*```json\r?\n([\s\S]*?)\r?\n```/g)];
   const files = realFiles();
   for (const [, path, json] of examples) files[path] = JSON.parse(json);
   assert.deepEqual(errorsOf(files), []);

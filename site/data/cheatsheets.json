@@ -244,7 +244,7 @@
             "**Inspector**: known flaws. **GuardDuty**: threats",
             "**Macie**: sensitive data in S3",
             "**Detective**: root cause",
-            "**Security Hub**: all findings in one view",
+            "**Security Hub** (CSPM for checks): all findings in one view",
             "**WAF**: bad web requests, SQL injection",
             "**Shield**: DDoS. Standard free, Advanced paid",
             "**Firewall Manager**: rules for many accounts",
@@ -409,7 +409,7 @@
           "points": [
             "**Textract** scans, **Rekognition** pictures, **Comprehend** mood",
             "**Transcribe** speech to text, **Polly** text to speech",
-            "**Lex** chatbot, **Translate**, **SageMaker AI** own model",
+            "**Lex** chatbot, **Translate**, **SageMaker AI** own model, **Amazon Q** assistant",
             "**Athena** SQL on S3, **Quick** dashboards, **OpenSearch** logs",
             "**Kinesis** streams, **Glue** ETL, **EMR** Spark"
           ]
@@ -420,7 +420,7 @@
             "**SQS** queue, **SNS** many now, **EventBridge** rules, **Step Functions** order",
             "**Connect** contact center, **SES** email, **IoT Core** devices",
             "**CodeBuild**, **CodePipeline**, **X-Ray** traces, **Amplify** apps",
-            "**WorkSpaces** desktop, **AppStream 2.0** one app"
+            "**WorkSpaces** desktop, **AppStream 2.0** (WorkSpaces Applications) one app"
           ]
         }
       ]
@@ -502,7 +502,7 @@
             "100 GB out each month free",
             "S3, EFS: pay for what you store. EBS: for the size you create",
             "Stopped instance: the EBS volume still costs",
-            "Colder class: cheaper to keep, dearer to read"
+            "Colder class: cheaper to keep, costlier to read"
           ]
         },
         {
@@ -511,7 +511,7 @@
             "**Pricing Calculator**: before you build",
             "**Budgets**: alert, real or forecast",
             "**Cost Explorer**: graphs, forecast",
-            "**Cost and Usage Report**: every line, to S3",
+            "**Cost and Usage Report** (legacy; see **Data Exports**): every line, to S3",
             "**Cost allocation tags**: activate them first",
             "**Organizations**: one bill, volume discounts, free"
           ]
@@ -661,7 +661,7 @@
             "Can stop: Spot. Steady: Savings Plans or Reserved. Short: On-Demand",
             "Socket or core: Dedicated Host",
             "Data in: free. Data out: per GB",
-            "Calculator before, Budgets alert, Explorer graphs, CUR details",
+            "Calculator before, Budgets alert, Explorer graphs, CUR / Data Exports details",
             "One bill: Organizations",
             "Support: Basic free, Business Support+ 30 min, Enterprise 15 min and TAM, Unified Operations 5 min",
             "Trusted Advisor: your account. Health: AWS events",

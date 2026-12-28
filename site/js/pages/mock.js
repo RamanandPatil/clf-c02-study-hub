@@ -181,19 +181,25 @@ function runExam(root, { items, onEnd }) {
   /** Saves a change of the running attempt. After the deadline nothing can change. */
   function keep(change) {
     if (ended) return;
-    if (secondsLeft(attempt()) === 0) { end(); return; }
+    const current = attempt();
+    if (!current) { ended = true; stop(); onEnd(startedAt); return; }
+    if (secondsLeft(current) === 0) { end(); return; }
     save((progress) => { if (isMine(progress)) change(progress.mockInProgress); });
     if (!ended) showAnswered();
   }
 
   function showAnswered() {
-    const { answers } = attempt();
+    const current = attempt();
+    if (!current) return;
+    const { answers } = current;
     answered.textContent = `${questions.filter((q) => answerState(q, answers[q.id]) === 'full').length} of ${questions.length} answered`;
   }
 
   function tick() {
     if (ended) return;
-    const left = secondsLeft(attempt());
+    const current = attempt();
+    if (!current) { ended = true; stop(); onEnd(startedAt); return; }
+    const left = secondsLeft(current);
     time.textContent = clockText(left);
     time.classList.toggle('low', left <= 300);
     if (left === 0) { end(); return; }

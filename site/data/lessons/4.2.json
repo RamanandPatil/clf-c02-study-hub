@@ -1494,17 +1494,17 @@
             },
             {
               "id": "b",
-              "text": "Only customers with AWS Enterprise Support",
+              "text": "Accounts on AWS Enterprise Support, as lower plans are excluded",
               "explanation": "This plan has extra billing help, but billing cases are open to all."
             },
             {
               "id": "c",
-              "text": "Only customers who spend more than USD 100 per month",
+              "text": "Accounts spending over USD 100 per month on AWS services",
               "explanation": "There is no minimum amount."
             },
             {
               "id": "d",
-              "text": "Only customers with AWS Business Support+ or higher",
+              "text": "Accounts on AWS Business Support+ or a higher paid plan",
               "explanation": "This is the rule for technical cases."
             }
           ],

@@ -41,9 +41,12 @@ function loadPageCss(id) {
   if (document.getElementById(key)) return Promise.resolve();
   return new Promise((resolve) => {
     // A missing stylesheet must not block the page, so an error also resolves.
-    document.head.append(h('link', {
-      id: key, rel: 'stylesheet', href: `css/pages/${id}.css`, onload: resolve, onerror: resolve,
-    }));
+    // Remove a failed link so a later visit can try again once the connection is back.
+    const link = h('link', {
+      id: key, rel: 'stylesheet', href: `css/pages/${id}.css`, onload: resolve,
+      onerror: () => { link.remove(); resolve(); },
+    });
+    document.head.append(link);
   });
 }
 

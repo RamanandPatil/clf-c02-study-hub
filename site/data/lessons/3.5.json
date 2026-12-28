@@ -259,7 +259,7 @@
           "options": [
             {
               "id": "a",
-              "text": "A NAT gateway",
+              "text": "A NAT gateway placed in a public subnet",
               "explanation": "It lets the servers connect out, and it blocks connections that start outside."
             },
             {

@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
+import { join, relative, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { exampleFiles, realFiles } from '../helpers.mjs';
 import { emptyProgress, normalize } from '../../site/js/core/store.js';
 import { setResult } from '../../site/js/pages/compare.js';
@@ -98,9 +100,9 @@ test('sw.js saves every file of the site, so all of it works offline', async () 
   const code = await readFile(new URL('sw.js', site), 'utf8');
   const listed = [...code.match(/const FILES = \[([\s\S]*?)\];/)[1].matchAll(/'([^']+)'/g)].map((match) => match[1]);
   const entries = await readdir(site, { recursive: true, withFileTypes: true });
-  const root = new URL(site).pathname;
+  const root = fileURLToPath(site);
   const real = entries.filter((entry) => entry.isFile() && !entry.name.startsWith('.'))
-    .map((entry) => `${entry.parentPath}/${entry.name}`.replaceAll('//', '/').slice(root.length).replace(/^index\.html$/, './')).filter((path) => path !== 'sw.js');
+    .map((entry) => relative(root, join(entry.parentPath, entry.name)).split(sep).join('/').replace(/^index\.html$/, './')).filter((path) => path !== 'sw.js');
   assert.deepEqual([...listed].sort(), real.sort(), 'update FILES in site/sw.js');
 });
 

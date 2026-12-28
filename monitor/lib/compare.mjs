@@ -135,8 +135,10 @@ function compareTasks(before, after, context) {
 
 /** Objectives that name a service, in the AWS text or in the site syllabus. */
 function objectivesNaming(service, { syllabus, objectiveTexts }) {
-  const names = [service.replace(/\s*\(.*?\)/g, ''), ...[...service.matchAll(/\(((?:Amazon|AWS) .+?)\)/g)].map((match) => match[1])];
-  const pattern = new RegExp(`(?<![\\w-])(?:${names.map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?![\\w-])`, 'i');
+  const base = service.replace(/\s*\(.*?\)/g, '');
+  const short = base.replace(/^(?:Amazon|AWS)\s+/i, '');
+  const names = [base, ...(short !== base && short.length >= 4 ? [short] : []), ...[...service.matchAll(/\(((?:Amazon|AWS) .+?)\)/g)].map((match) => match[1])];
+  const pattern = new RegExp(`(?<![\\w-])(?:${names.map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/s$/i, 's?')).join('|')})(?![\\w-])`, 'i');
   return syllabus.domains.flatMap((domain) => domain.tasks).flatMap((task) => task.objectives)
     .filter((objective) => pattern.test([objectiveTexts[objective.id] ?? '', objective.title, ...objective.terms].join('\n')))
     .map((objective) => objective.id);

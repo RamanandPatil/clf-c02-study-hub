@@ -72,9 +72,11 @@ export async function render(root, { page }) {
   const { tasks } = indexSyllabus(syllabus);
   const progress = store.get();
   const cardIds = weakestCardIds(progress.reviews);
-  const [flags, sheets, lessonFiles, cards] = await Promise.all([
-    reviewFlags(), loadCheatsheets(), Promise.all(tasks.map((task) => loadLessons(task.id))),
+  const [flags, sheets, lessonResults, cards] = await Promise.all([
+    reviewFlags(), loadCheatsheets(), Promise.allSettled(tasks.map((task) => loadLessons(task.id))),
     loadForObjectives(loadFlashcards, [...new Set(cardIds.map((id) => id.match(ID_PATTERNS.flashcard)[1]))])]);
+  const lessonFiles = lessonResults.filter((result) => result.status === 'fulfilled').map((result) => result.value);
+  const failedLessons = lessonResults.length - lessonFiles.length;
   const { examDate } = goalOf(progress);
   const left = daysBetween(dayString(), examDate);
   const byId = new Map(cards.map((card) => [card.id, card]));
@@ -107,6 +109,7 @@ export async function render(root, { page }) {
     h('a', { class: 'button button-quiet', href: '#/cheatsheets/all' }, 'Print all of them'),
 
     h('h2', { class: 'group-title' }, 'Top traps'),
+    failedLessons > 0 && notice('warning', `${failedLessons} lesson ${failedLessons === 1 ? 'file' : 'files'} could not load, so some traps are missing. Check your connection and reload.`),
     h('p', {}, `${traps.length} traps, shared out by exam weight. Your weak objectives come first.`),
     h('ul', { class: 'traps' }, traps.map(({ lesson, trap }) => h('li', {},
       h('p', {}, h('strong', {}, 'Trap: '), inline(trap.trap)), h('p', {}, h('strong', {}, 'Truth: '), inline(trap.truth)),
