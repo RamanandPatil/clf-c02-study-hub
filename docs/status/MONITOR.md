@@ -8,7 +8,7 @@ The rule `protect-main` refused the commit of the monitor (tested with a run on 
 
 - The monitor now saves its files on the branch `monitor-results` and never writes to `main`. `scripts/monitor-results.mjs` loads and saves them.
 - Deploy adds them to the site before its tests. Only the status, the changelog, the flags, the map and the snapshots are taken, never code or lessons.
-- For a change that is not in the changelog on `main` yet, the results branch counts. As soon as `main` has the entry, the flags and the map on `main` count.
+- For a change that is not in the changelog on `main` yet, the results branch counts. As soon as `main` has the entry, the flags and the map on `main` count. While a newer change waits, the saved map counts, but a `null` that was already repaired on `main` stays repaired.
 - **check-updates starts with `node scripts/monitor-results.mjs load`.** Commit the loaded files together with the update. The text of each alert issue says this too.
 - The copy of these files on `main` is therefore older than the live site. Read the Updates page, or run `load`, to see the last run.
 
@@ -36,7 +36,8 @@ The rule `protect-main` refused the commit of the monitor (tested with a run on 
 - All 12 source URLs opened from the cloud session. The dry run on the live pages read 4 weightings, 19 tasks with 135 points, and 111 in-scope services, and changed no file.
 - Copies of the live pages with one edit each: new version, 3rd point of task 1.4 (gives 1.4.1), CLF-C03, weighting, exam format, new service, new topic. Each got the right level.
 - The Updates page with a simulated change and a failed page: 380 px and desktop, light and dark, no console errors.
-- Not tested: a run started by the schedule (the first is due on Monday, 28 December 2026), and a real issue, because AWS has changed nothing yet.
+- The first run started by the schedule passed on Monday, 28 December 2026. GitHub started it at 18:28 India time, not 09:43. A late start is not a fault.
+- Not tested: a real issue, because AWS has changed nothing yet.
 
 ## The map does not always repair itself
 

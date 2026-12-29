@@ -1480,12 +1480,12 @@
             "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-get-answers.html",
             "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html"
           ],
-          "lastVerified": "2026-12-26",
+          "lastVerified": "2026-12-29",
           "guideVersion": "1.3",
           "type": "multiple-choice",
           "style": "recall",
           "difficulty": "easy",
-          "stem": "Which AWS customers can create a support case about a billing question?",
+          "stem": "Exactly which AWS customers can create a support case about a billing question?",
           "options": [
             {
               "id": "a",

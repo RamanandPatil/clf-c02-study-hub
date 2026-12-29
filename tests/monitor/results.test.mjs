@@ -44,6 +44,14 @@ test('after check-updates, a removed flag and a repaired map on main stay', () =
   assert.equal(joined[SNAP], 'new\n', 'the newest snapshot, or the same change would be reported again');
 });
 
+test('a new change of the page wins over the old map on main, but a repair on main stays', () => {
+  const map = (ours, theirs, news) => read(joinResults(files({ lastRun: MON, entries: [A], map: { 1.1: ours } }), files({ lastRun: WED, entries: [entry(B.id, news), A], map: { 1.1: theirs } })), 'map')['1.1'];
+  assert.deepEqual(map(['1.1.1', '1.1.2'], ['1.1.2', '1.1.1'], []), ['1.1.2', '1.1.1'], 'AWS changed the order');
+  assert.deepEqual(map(['1.1.1', '1.1.2'], ['1.1.1', null], ['1.1.2']), ['1.1.1', null], 'AWS replaced a point');
+  assert.deepEqual(map(['1.1.1', '1.1.2'], ['1.1.1', null], ['1.1.1']), ['1.1.1', '1.1.2'], 'the null was repaired on main');
+  assert.deepEqual(map(['1.1.1', '1.1.2'], ['1.1.1', null, '1.1.2'], []), ['1.1.1', null, '1.1.2'], 'AWS added a point');
+});
+
 test('older saved results do not replace a newer run on main', () => {
   const joined = joinResults(files({ lastRun: FRI, snapshot: 'newest\n' }), files({ lastRun: MON }));
   assert.equal(joined[SNAP], 'newest\n');
