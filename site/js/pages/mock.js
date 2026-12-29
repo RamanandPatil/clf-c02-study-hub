@@ -270,7 +270,8 @@ function runExam(root, { items, onEnd }) {
 
   /** The navigator: every question with its state, and the only place to submit. */
   function overview() {
-    if (secondsLeft(attempt()) === 0) { end(); return; }
+    tick(); // ends the exam when the time is over or the attempt is gone
+    if (ended) return;
     const { answers, flagged } = attempt();
     overviewButton.hidden = true;
     const words = { empty: 'no answer', part: 'not finished', full: 'answered' };

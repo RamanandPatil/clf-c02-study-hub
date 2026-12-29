@@ -137,10 +137,12 @@ function compareTasks(before, after, context) {
 function objectivesNaming(service, { syllabus, objectiveTexts }) {
   const base = service.replace(/\s*\(.*?\)/g, '');
   const short = base.replace(/^(?:Amazon|AWS)\s+/i, '');
-  const names = [base, ...(short !== base && short.length >= 4 ? [short] : []), ...[...service.matchAll(/\(((?:Amazon|AWS) .+?)\)/g)].map((match) => match[1])];
-  const pattern = new RegExp(`(?<![\\w-])(?:${names.map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/s$/i, 's?')).join('|')})(?![\\w-])`, 'i');
+  const names = [base, ...[...service.matchAll(/\(((?:Amazon|AWS) .+?)\)/g)].map((match) => match[1])];
+  const find = (list, flags, before = '') => new RegExp(`(?<![\\w-])${before}(?:${list.map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/s$/i, 's?')).join('|')})(?![\\w-])`, flags);
+  // A short name can be a normal word, such as "support", or a part of another service, such as "Direct Connect".
+  const patterns = [find(names, 'i'), ...(short !== base && short.length >= 4 ? [find([short], '', '(?<!Direct )')] : [])];
   return syllabus.domains.flatMap((domain) => domain.tasks).flatMap((task) => task.objectives)
-    .filter((objective) => pattern.test([objectiveTexts[objective.id] ?? '', objective.title, ...objective.terms].join('\n')))
+    .filter((objective) => patterns.some((pattern) => pattern.test([objectiveTexts[objective.id] ?? '', objective.title, ...objective.terms].join('\n'))))
     .map((objective) => objective.id);
 }
 

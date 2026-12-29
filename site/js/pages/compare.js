@@ -96,7 +96,7 @@ export async function render(root, { page, params }) {
     if (!set) { notFound(root, page, params[0]); return; }
     const show = () => {
       const setQuestions = active(set.questions);
-      clear(host).append(
+      clear(host).append(...[
         h('div', { class: 'table-scroll' }, table(set)),
         h('div', { class: 'deciding' }, h('h2', {}, 'The deciding clue'), h('p', {}, inline(set.decidingClue))),
         setQuestions.length > 0 && h('div', { class: 'row' }, h('button', {
@@ -104,8 +104,9 @@ export async function render(root, { page, params }) {
           onclick: () => test(pickQuestions(setQuestions, setQuestions.length, { progress: store.get() }),
             h('button', { type: 'button', class: 'button', onclick: () => { show(); window.scrollTo(0, 0); focusHeading(); } }, 'Back to the table')),
         }, `Answer ${setQuestions.length} questions`), resultTag(setResult(set, store.get()))),
-        ...itemFooter(set, flags).filter(Boolean),
-        pager(page, sets, set));
+        ...itemFooter(set, flags),
+        pager(page, sets, set),
+      ].filter(Boolean));
     };
     root.append(crumb(page, 'Table'), h('h1', {}, set.title), host);
     show();
@@ -117,13 +118,14 @@ export async function render(root, { page, params }) {
   const list = () => {
     const progress = store.get();
     const allQuestions = sets.flatMap((set) => active(set.questions));
-    clear(host).append(
+    clear(host).append(...[
       allQuestions.length > 0 && h('button', {
         type: 'button', class: 'button',
         onclick: () => test(pickQuestions(allQuestions, DRILL_COUNT, { progress: store.get() }),
           h('button', { type: 'button', class: 'button', onclick: () => { list(); window.scrollTo(0, 0); focusHeading(); } }, 'Back to the list')),
       }, `Mixed drill: ${Math.min(DRILL_COUNT, allQuestions.length)} questions`),
-      linkList(sets.map((set) => ({ href: `#/compare/${set.id}`, title: set.title, tag: resultTag(setResult(set, progress)) }))));
+      linkList(sets.map((set) => ({ href: `#/compare/${set.id}`, title: set.title, tag: resultTag(setResult(set, progress)) }))),
+    ].filter(Boolean));
   };
   list();
 }

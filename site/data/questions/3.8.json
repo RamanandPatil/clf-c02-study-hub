@@ -1168,7 +1168,7 @@
       "options": [
         {
           "id": "a",
-          "text": "AWS Amplify with managed hosting, sign-in and data",
+          "text": "AWS Amplify with its ready-made building blocks",
           "explanation": "It brings hosting, sign-in and a database together for frontend teams."
         },
         {

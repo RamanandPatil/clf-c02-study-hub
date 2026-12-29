@@ -47,13 +47,15 @@ export function joinResults(main, saved) {
   joined[FILES.flags] = text({
     ...ours.flags, flags: [...ours.flags.flags, ...theirs.flags.flags.filter((flag) => ids.has(flag.changeId) && objectives.has(flag.objectiveId))],
   });
-  // Merge objective-map per task so a task already repaired on `main` (no null gaps) is not overwritten.
-  const mergedMap = { ...ours.map };
+  // The saved map knows the new page order, so it counts. A null in it may already be repaired on `main`,
+  // but an ID that the new change is about is no repair: AWS changed or removed that point.
+  const touched = new Set(news.flatMap((entry) => entry.objectiveIds));
+  const map = { ...ours.map };
   for (const [taskId, theirIds] of Object.entries(theirs.map)) {
-    const ourIds = ours.map[taskId];
-    const oursClean = Array.isArray(ourIds) && !ourIds.includes(null) && ourIds.length === theirIds.length;
-    if (!oursClean) mergedMap[taskId] = theirIds;
+    const ourIds = ours.map[taskId] ?? [];
+    const samePage = ourIds.length === theirIds.length && theirIds.every((id, index) => id === null || id === ourIds[index]);
+    map[taskId] = samePage ? theirIds.map((id, index) => id ?? (touched.has(ourIds[index]) ? null : ourIds[index])) : theirIds;
   }
-  joined[FILES.map] = text(mergedMap);
+  joined[FILES.map] = text(map);
   return joined;
 }

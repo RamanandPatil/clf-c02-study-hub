@@ -105,6 +105,19 @@ add('compare: answer the questions of one set', async () => {
   await page.context().close();
 });
 
+add('compare: without active questions there is no button and no stray text', async () => {
+  const page = await open({ serviceWorkers: 'block' });
+  const file = structuredClone(files['comparisons.json']);
+  for (const question of file.items.flatMap((set) => set.questions)) question.retired = true;
+  await page.route('**/data/comparisons.json', (route) => route.fulfill({ json: file }));
+  for (const hash of ['#/compare', `#/compare/${file.items[0].id}`]) {
+    await go(page, hash);
+    assert.equal(await leaked(page), null, hash);
+    assert.equal(await page.locator('main button').count(), 0, hash);
+  }
+  await page.context().close();
+});
+
 add('services: search and category', async () => {
   const page = await open();
   await go(page, '#/services');

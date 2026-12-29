@@ -133,6 +133,19 @@ test('a service added, removed or both is medium, with the objectives that name 
   assert.deepEqual(removed[0].objectiveIds, ['3.6.2', '4.1.5']);
 });
 
+test('a short service name counts only as a name, not as a normal word or a part of another name', () => {
+  const objectiveTexts = {
+    '1.3.3': 'Resources to support the cloud migration journey', '3.5.4': 'Options to connect (for example, AWS Direct Connect)',
+    '3.8.2': 'Connect for contact centers', '4.2.5': 'Get help from Support', '4.2.4': 'Read a Cost and Usage Report',
+  };
+  const syllabus = { domains: [{ tasks: [{ objectives: Object.keys(objectiveTexts).map((id) => ({ id, title: '', terms: [] })) }] }] };
+  const named = (service) => comparePage({ type: 'services' }, '# In scope\n- Amazon EC2', `# In scope\n- Amazon EC2\n- ${service}`, { syllabus, objectiveMap: {}, objectiveTexts })
+    .find((change) => change.title.startsWith(service)).objectiveIds;
+  assert.deepEqual(named('AWS Support'), ['4.2.5']);
+  assert.deepEqual(named('Amazon Connect'), ['3.8.2']);
+  assert.deepEqual(named('AWS Cost and Usage Reports'), ['4.2.4']);
+});
+
 test('a service moved to another category is low', () => {
   const changes = edit('in-scope', (text) => text.replace('+ Amazon Comprehend\n', '').replace('+ Amazon S3\n', '+ Amazon S3\n+ Amazon Comprehend\n'));
   assert.deepEqual(levels(changes), ['low']);
