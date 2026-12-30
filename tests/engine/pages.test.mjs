@@ -183,6 +183,17 @@ test('plan: the warning says how many hours and lessons are short', () => {
   assert.match(shortageText(planFor(11, 80)), /too late to prove/);
 });
 
+test('plan: mocks 5 and 6 appear only when three good mocks in a row are still missing', () => {
+  const byDomain = (percent) => Object.fromEntries([1, 2, 3, 4].map((d) => [d, { percent }]));
+  const mocksAfter = (...scores) => itemsOf(planFor(200, 10, (p) => {
+    p.mocks = scores.map((percent, i) => ({ mockId: `mock-${i + 1}`, submittedAt: `2026-12-1${i}T10:00:00.000Z`, total: 65, percent, byDomain: byDomain(percent) }));
+  })).filter((item) => item.type === 'mock').map((item) => item.id);
+  assert.deepEqual(mocksAfter(95, 95, 95), ['mock-4']);
+  assert.deepEqual(mocksAfter(60, 95, 95, 95), []);
+  assert.deepEqual(mocksAfter(95, 60, 95, 95), ['mock-5']);
+  assert.deepEqual(mocksAfter(95, 95, 95, 60), ['mock-5', 'mock-6']);
+});
+
 test('plan: hours alone are not enough, mastery needs a week', () => {
   const plan = planFor(5, 80);
   assert.equal(plan.realistic, false);

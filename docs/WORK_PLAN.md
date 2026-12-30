@@ -69,7 +69,7 @@ A thread changes only its own files, plus its own `docs/status/<PACKAGE>.md` and
 | REFERENCE | `data/comparisons.json`, `glossary.json`, `cheatsheets.json`, `mnemonics.json`, `labs.json`, `beyond.json` |
 | MOCKS-A | `data/mocks/mock-1.json`, `mock-2.json` |
 | MOCKS-B | `data/mocks/mock-3.json`, `mock-4.json` |
-| CONFIDENCE | `data/domain-tests/`, page files for domain-tests |
+| CONFIDENCE | `data/mocks/mock-5.json`, `mock-6.json`, `data/domain-tests/`, page files for domain-tests |
 | AUDIT-A | Content files for D1 and D2 |
 | AUDIT-B | Content files for D3 |
 | AUDIT-C | Content files for D4, all mocks, the diagnostic, and the SERVICES and REFERENCE files |
