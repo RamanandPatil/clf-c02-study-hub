@@ -1,17 +1,19 @@
 // Readiness gate, mastery map, scores over time, mock history and study streak.
 import { indexSyllabus, loadChangelog, loadSyllabus } from '../core/data.js';
 import { addDays, dayString, daysBetween } from '../core/dates.js';
+import { ENOUGH_ANSWERS, LEVELS, confidenceReport, firstAnswers, firstAnswersByDomain, sureButWrong } from '../core/insight.js';
 import { checkReadiness, firstAttempts, MOCK_PASS, SHOWN_POINTS } from '../core/readiness.js';
 import { countedAttempts, dueItems, goalOf, mastery } from '../core/review.js';
 import { clockText, percent } from '../core/scoring.js';
 import { store } from '../core/store.js';
 import { answerSheet, clear, h, icon, notice, pageHeader } from '../core/ui.js';
 import { mockTitle, reportHash, runningAttempt, settleExpired } from './mock.js';
-import { choice, copyButton, save } from './quiz.js';
+import { choice, copyButton, domainScores, save } from './quiz.js';
 import { progressText } from './today.js';
 import { markRead } from './updates.js';
 
 const COLUMNS = 6; // more do not fit on a phone
+const SHOWN_TOPICS = 5;
 const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const shortDay = (day) => new Date(`${day}T00:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 const fullDay = (day) => new Date(`${day}T00:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -44,6 +46,12 @@ export function weeklyScores(attempts, limit = COLUMNS) {
     .map((week) => ({ ...week, percent: percent(week.correct, week.total) }));
 }
 
+/** The weekly scores of new questions and of repeated ones, apart. */
+export function newAndRepeated(attempts) {
+  const first = new Set(firstAnswers(attempts));
+  return { fresh: weeklyScores([...first]), repeated: weeklyScores(attempts.filter((attempt) => !first.has(attempt))) };
+}
+
 /** What a started objective still needs before it is mastered. */
 export function masteryGaps(progress, objectiveId, today = dayString()) {
   const { state, lessonDone, recentOk, laterReviewOk } = mastery(progress, objectiveId);
@@ -69,6 +77,41 @@ function columns(label, bars, line = null) {
         h('span', { class: 'value', style: `bottom:${bar.percent}%` }, `${Math.floor(bar.percent)}%`),
         h('span', { class: `column${bar.hollow ? ' hollow' : ''}`, style: `height:${bar.percent}%`, 'aria-hidden': 'true' }))))),
     h('ol', { class: 'ticks' }, bars.map((bar) => h('li', {}, bar.tick))));
+}
+
+const LEVEL_STEPS = [['learning', 'Learning'], ['on-track', 'On track'], ['ready', 'Ready to book']];
+
+/** The three levels, with the current one marked by a sign, by text for screen readers, and by weight. */
+function levelSteps(level) {
+  const now = LEVEL_STEPS.findIndex(([id]) => id === level);
+  return h('ol', { class: 'levels' }, LEVEL_STEPS.map(([, label], i) => h('li', { class: i < now ? 'is-reached' : i === now ? 'is-now' : '', 'aria-current': i === now ? 'step' : null },
+    h('span', { class: 'step-mark', 'aria-hidden': 'true' }), label)));
+}
+
+const CONFIDENCE_WORDS = { sure: 'Sure', unsure: 'Unsure', guess: 'Guess' };
+
+/** Does "Sure" mean right? From the first answer to each question. */
+function confidenceSection(progress, titles) {
+  const { levels, verdicts } = confidenceReport(progress.attempts);
+  const topics = sureButWrong(progress, [...titles.keys()]);
+  const answered = LEVELS.some((level) => levels[level].total > 0);
+  return h('section', { class: 'confidence' },
+    h('h2', {}, 'Can you trust "Sure"?'),
+    !answered ? h('p', {}, 'After each question you say Sure, Unsure or Guess. Here you will see how often each one was right.') : [
+      h('p', { class: 'soft' }, 'How often you were right, from your first answer to each question. Mock exams do not ask how sure you are, so they are not in here.'),
+      h('ul', { class: 'domain-scores' }, LEVELS.map((level) => h('li', {}, h('span', {}, `You said ${CONFIDENCE_WORDS[level]}`),
+        h('span', { class: 'score-number' }, levels[level].total ? `${levels[level].correct} of ${levels[level].total} right (${levels[level].percent}%)` : 'No answers yet'),
+        h('span', { class: 'bar', 'aria-hidden': 'true' }, h('span', { style: `width:${levels[level].percent}%` }))))),
+      verdicts.length ? verdicts.map((text) => h('p', {}, text))
+        : levels.sure.total < ENOUGH_ANSWERS && h('p', {}, `After ${ENOUGH_ANSWERS} Sure answers you get a verdict here.`),
+      h('h3', {}, 'Sure, but wrong'),
+      topics.length ? [
+        h('p', {}, 'Repeat these first. You would not check them again in the exam, because you feel sure.'),
+        h('ul', { class: 'plain' }, topics.slice(0, SHOWN_TOPICS).map(({ id, count: n }) => h('li', {}, h('a', { class: 'link-row', href: `#/learn/${id}` }, `${id} ${titles.get(id)}: ${count(n, 'answer')}`)))),
+        topics.length > SHOWN_TOPICS && h('p', { class: 'soft' }, `And ${count(topics.length - SHOWN_TOPICS, 'more topic')}.`),
+        h('a', { class: 'link-row', href: '#/mistakes' }, 'Retest them in Mistakes'),
+      ] : h('p', {}, 'None open. A topic leaves this list when you answer it correctly in a retest.'),
+    ]);
 }
 
 function gateLinks(gate, { titles, changes, onRead }) {
@@ -106,11 +149,17 @@ export async function render(root, { page, isCurrent }) {
 
   const gateBox = h('section', { class: 'readiness', 'aria-labelledby': 'readiness-title' });
   function drawGates(focusId) {
-    const { ready, gates } = checkReadiness({ progress: store.get(), objectiveIds: [...titles.keys()], changes: changelog.entries });
+    const { ready, level, track, gates } = checkReadiness({ progress: store.get(), objectiveIds: [...titles.keys()], changes: changelog.entries });
     const left = gates.filter((gate) => !gate.passed).length;
-    clear(gateBox).append(
-      h('h2', { id: 'readiness-title', tabindex: '-1' }, ready ? 'Ready to book' : 'Not ready to book yet'),
-      h('p', {}, ready ? 'Every check passed. This is a strong sign, not a promise about the real exam.' : `${count(left, 'check is', 'checks are')} still open.`),
+    clear(gateBox).append(...[
+      h('h2', { id: 'readiness-title', tabindex: '-1' }, ready ? 'Ready to book' : level === 'on-track' ? 'On track, but not ready to book yet' : 'Not ready to book yet'),
+      levelSteps(level),
+      h('p', {}, ready ? 'Every check passed. This is a strong sign, not a promise about the real exam.' : level === 'on-track' ? 'Your last new mocks were good in every domain. That is a good sign, not a promise about the real exam. The checks below aim higher, for a top score.'
+        : 'First step: reach "On track".'),
+      !ready && level === 'learning' && h('ul', { class: 'gate-list track-list' }, track.checks.map((check) => h('li', { class: check.passed ? 'is-passed' : 'is-open' },
+        icon(check.passed ? 'check' : 'cross'),
+        h('div', {}, h('h3', {}, check.label, h('span', { class: 'visually-hidden' }, check.passed ? ': passed' : ': open')), h('p', {}, check.detail))))),
+      !ready && h('h3', { class: 'gate-title' }, `Checks for "Ready to book": ${left} still open`),
       h('ul', { class: 'gate-list' }, gates.map((gate) => h('li', { class: gate.passed ? 'is-passed' : 'is-open' },
         icon(gate.passed ? 'check' : 'cross'),
         h('div', {},
@@ -131,7 +180,7 @@ export async function render(root, { page, isCurrent }) {
               markRead(id);
               drawGates('title');
             },
-          }))))));
+          })))))].filter(Boolean));
     if (focusId === 'outside') gateBox.querySelector('input[name="outside"]').focus();
     if (focusId === 'title') gateBox.querySelector('h2').focus();
   }
@@ -149,7 +198,9 @@ export async function render(root, { page, isCurrent }) {
     percent: mock.percent ?? 0, hollow: !counted.has(mock), tick: `M${mock.mockId.replace('mock-', '')}`,
     title: `${mockTitle(mock.mockId)}, ${fullDay(dayString(new Date(mock.submittedAt)))}: ${mock.percent}%`,
   }));
-  const weeks = weeklyScores(progress.attempts);
+  const { fresh, repeated } = newAndRepeated(progress.attempts);
+  const weekBars = (weeks) => weeks.map((week) => ({ percent: week.percent, tick: shortDay(week.week), title: `Week of ${fullDay(week.week)}: ${week.correct} of ${week.total} correct` }));
+  const lastWeeks = (weeks) => (weeks.length === COLUMNS ? `, last ${COLUMNS} weeks with answers` : '');
   const started = objectives.filter(({ id }) => states.get(id) === 'part');
 
   root.append(pageHeader(page.title, page.about),
@@ -165,9 +216,16 @@ export async function render(root, { page, isCurrent }) {
       mocks.length ? columns(`Mock exams, oldest first${mocks.length > COLUMNS ? `, last ${COLUMNS}` : ''}`, mockBars, MOCK_PASS)
         : h('p', {}, 'Your mock scores appear here after the first mock exam.'),
       mockBars.some((bar) => bar.hollow) && h('p', { class: 'soft' }, 'Filled: a first attempt, which counts. Outline: a repeat, which does not.'),
-      weeks.length ? columns(`Practice answers correct, by week${weeks.length === COLUMNS ? `, last ${COLUMNS} weeks with answers` : ''}`,
-        weeks.map((week) => ({ percent: week.percent, tick: shortDay(week.week), title: `Week of ${fullDay(week.week)}: ${week.correct} of ${week.total} correct` })))
-        : h('p', {}, 'Your weekly practice scores appear here after the first questions.')),
+      fresh.length ? [
+        columns(`New questions correct, by week${lastWeeks(fresh)}`, weekBars(fresh)),
+        h('p', { class: 'soft' }, 'New means: your first answer to a question. This is the honest score, because you cannot remember the answer.'),
+        repeated.length > 0 && h('details', {}, h('summary', {}, 'Show repeated questions too'), columns(`Repeated questions correct, by week${lastWeeks(repeated)}`, weekBars(repeated))),
+      ] : h('p', {}, 'Your weekly practice scores appear here after the first questions.')),
+    ...(fresh.length ? [h('section', {},
+      h('h2', {}, 'New questions by domain'),
+      h('p', { class: 'soft' }, 'All your first answers, with the diagnostic and the mocks.'),
+      domainScores(firstAnswersByDomain(progress.attempts), syllabus))] : []),
+    confidenceSection(progress, titles),
     h('section', {},
       h('h2', {}, 'Mock history'),
       mocks.length ? h('ul', { class: 'history plain' }, [...mocks].reverse().map((mock) => h('li', {},

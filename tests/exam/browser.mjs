@@ -206,7 +206,9 @@ async function learner() {
   await step('progress: gate, outside exam, history, charts and map', async () => {
     await go(page, '#/progress');
     await page.locator('h2', { hasText: 'Not ready to book yet' }).waitFor();
-    assert.equal(await page.locator('.gate-list > li').count(), 6);
+    assert.equal(await page.locator('.gate-list:not(.track-list) > li').count(), 6);
+    assert.equal(await page.locator('.levels [aria-current]').innerText(), 'Learning');
+    assert.doesNotMatch(await page.locator('main').innerText(), /^(false|null|undefined)$/m);
     const box = page.getByLabel('I passed one');
     await box.check();
     await page.getByText('Ticked.').waitFor();
@@ -244,7 +246,7 @@ const darkTheme = ([size, viewport]) =>
       });
     });
     await go(dark, '#/progress');
-    await dark.getByText('1 check is still open').waitFor();
+    await dark.getByText('1 still open').waitFor();
     await look(dark, `progress-dark-${size}-change`);
     await button(dark, 'I have read this').click();
     await dark.locator('h2:focus', { hasText: 'Ready to book' }).waitFor();

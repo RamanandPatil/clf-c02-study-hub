@@ -20,6 +20,14 @@
 .page-progress .is-open > .icon { color: var(--wrong); }
 .page-progress .gate-list h3, .page-progress .gate-list p { margin: 0; }
 
+.page-progress .readiness .gate-title { margin: 1.25rem 0 .5rem; }
+.page-progress .levels { display: flex; list-style: none; margin: .75rem 0 1rem; padding: 0; }
+.page-progress .levels li { position: relative; flex: 1; padding-top: 1.75rem; text-align: center; font-size: 1rem; line-height: 1.3; color: var(--pencil-soft); }
+.page-progress .levels li + li::before { content: ''; position: absolute; top: 9px; right: calc(50% + 16px); left: calc(-50% + 16px); border-top: 2px solid var(--control); }
+.page-progress .step-mark { position: absolute; top: 0; left: calc(50% - 12px); width: 24px; height: 20px; border: 2px solid var(--control); border-radius: 50%; background: var(--paper); }
+.page-progress .is-reached .step-mark, .page-progress .is-now .step-mark { background: var(--pencil); border-color: var(--pencil); }
+.page-progress .levels .is-now { font-weight: 700; color: var(--ink); }
+
 /* One series, so one ink. Every column carries its value. */
 .page-progress .chart { margin: 1.25rem 0 1.5rem; max-width: 34rem; }
 .page-progress figcaption { font-weight: 700; }
@@ -41,4 +49,4 @@
 .page-progress .gaps li { padding-bottom: .5rem; }
 .page-progress .sheet { margin-top: 1rem; }
 .page-progress .sheet .sheet-domain { margin-bottom: 0; }
-@media (forced-colors: active) { .page-progress .column:not(.hollow) { forced-color-adjust: none; background: Highlight; border-color: Highlight; } }
+@media (forced-colors: active) { .page-progress .is-reached .step-mark, .page-progress .is-now .step-mark { forced-color-adjust: none; background: Highlight; border-color: Highlight; } .page-progress .column:not(.hollow) { forced-color-adjust: none; background: Highlight; border-color: Highlight; } }

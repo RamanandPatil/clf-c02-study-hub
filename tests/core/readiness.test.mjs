@@ -79,3 +79,16 @@ test('says when the mocks that are left are not enough', () => {
   assert.match(detail(mock(1, 10, 60), mock(2, 12), mock(3, 14), mock(4, 16, 60)), /no new mock is left/);
   assert.doesNotMatch(detail(mock(1, 10, 60), mock(2, 12), mock(3, 14)), /new-mock/);
 });
+
+test('on track: the last two new mocks at 80%, and every domain at 70% in both together', () => {
+  const taken = (n, day, percent, right = 7, total = 8) => ({ ...mock(n, day, percent), byDomain: { 1: { correct: right, total, percent: 0 } } });
+  const level = (...mocks) => { const result = check({ ...emptyProgress(), mocks }); return [result.level, ...result.track.checks.map((c) => c.passed)]; };
+  assert.deepEqual(level(), ['learning', false, false]);
+  assert.deepEqual(level(taken(1, 10, 95)), ['learning', false, false]);
+  assert.deepEqual(level(taken(1, 10, 80), taken(2, 12, 81)), ['on-track', true, true]);
+  assert.deepEqual(level(taken(1, 10, 79.9), taken(2, 12, 90)), ['learning', false, true]);
+  assert.deepEqual(level(taken(1, 10, 60), taken(2, 12, 81), taken(3, 14, 81)), ['on-track', true, true], 'an old low score does not matter');
+  assert.deepEqual(level(taken(1, 10, 85, 5), taken(2, 12, 85, 7)), ['on-track', true, true], '5 and 7 of 8 are 75% together');
+  assert.deepEqual(level(taken(1, 10, 85, 5), taken(2, 12, 85, 6)), ['learning', true, false]);
+  assert.equal(check(readyProgress()).level, 'ready');
+});

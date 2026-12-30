@@ -497,6 +497,19 @@ Show "Ready to book" only when all of these are true:
 
 If something is missing, show exactly what.
 
+**Level before it: "On track".** The page shows three levels: Learning, On track, Ready to book. "On track" needs:
+
+- The last 2 new mocks at 80% or higher
+- Every domain at 70% or higher in those two mocks together, because one mock has only 8 questions on Domain 4
+
+These numbers are targets of this site. AWS does not publish how raw marks become the scaled score.
+
+## Honest scores (shown on the Progress page)
+
+- **New and repeated questions apart.** The first answer to a question is the main score. A repeat may only test the memory of the question.
+- **Confidence report.** How often Sure, Unsure and Guess were right, from first answers only. A verdict appears after 20 answers.
+- **Sure, but wrong.** Topics with an answer that was sure and wrong, until a retest fixes it. They come first.
+
 # EXAM UPDATE MONITOR
 
 This has two layers. A script **detects** changes, for free and without AI. Claude then **updates** the content, and I approve it.
