@@ -88,3 +88,14 @@ test('a term gets the page of its service, or a page that is about the term itse
     { url: glossary[2].sourceUrls[1], names: ['Security group'] },
   ]);
 });
+
+test('glossary terms that once cited another product link to their own page', () => {
+  const guides = {
+    'AWS Direct Connect': '/directconnect/', 'Amazon Q Business': '/qbusiness-ug/', 'Tape Gateway': '/storagegateway/latest/tgw/', 'Amazon EC2 Auto Scaling': '/autoscaling/ec2/',
+    'Trace (AWS X-Ray)': '/xray/', 'Landing zone': '/controltower/', 'AWS Cost and Usage Report': '/cur/',
+  };
+  for (const [name, guide] of Object.entries(guides)) {
+    const { sourceUrls } = files['glossary.json'].items.find(({ term }) => term === name);
+    assert.ok(sourceUrls.length && sourceUrls.every((url) => url.includes(guide)), name);
+  }
+});

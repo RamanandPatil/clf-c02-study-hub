@@ -38,22 +38,12 @@ Version 7. Older progress and backups are upgraded when they are read:
 |---|---|---|
 | Storage names start with `clfc02` | `aifc01` | Both sites share one browser storage |
 | Version 7 of saved progress | Version 8 | Each hub has its own history of upgrades |
-| References of a term: the page of the service, or a page about the term itself | Every page of the glossary entry | Some entries here cite a page about another service, see Requests |
+| References of a term: the page of the service, or a page about the term itself | Every page of the glossary entry | Some entries here also cite pages about something near the term |
 | Monitor also reads issue comments of all owners, members, collaborators and bots | Only the owner and its own bot | Not visible on the site |
 
 ## Requests
 
-Content files are not part of this package. These glossary terms need a better source:
-
-| Term | Source now | Problem |
-|---|---|---|
-| AWS Direct Connect | Amazon Connect guide | Wrong service |
-| Amazon Q Business | Amazon Q Developer guide | Other product |
-| Tape Gateway | S3 File Gateway guide | Other gateway type |
-| Amazon EC2 Auto Scaling | EC2 concepts | Too general |
-| Trace (AWS X-Ray) | CodeBuild and CodePipeline guides | Not about X-Ray |
-| Landing zone | CloudWatch, CloudTrail and Config guides | Not about landing zones |
-| AWS Cost and Usage Report | Cost allocation tags | Not about the report |
+None open. Seven glossary terms cited a wrong or weak AWS page: AWS Direct Connect, Amazon Q Business, Tape Gateway, Amazon EC2 Auto Scaling, Trace (AWS X-Ray), Landing zone, AWS Cost and Usage Report. They were corrected on 2026-12-30, and each new page was opened and compared with the text of the term. A test keeps these links on the right product.
 
 ## Not verified
 
