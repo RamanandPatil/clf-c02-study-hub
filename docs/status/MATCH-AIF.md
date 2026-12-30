@@ -38,7 +38,6 @@ Version 7. Older progress and backups are upgraded when they are read:
 |---|---|---|
 | Storage names start with `clfc02` | `aifc01` | Both sites share one browser storage |
 | Version 7 of saved progress | Version 8 | Each hub has its own history of upgrades |
-| References of a term: the page of the service, or a page about the term itself | Every page of the glossary entry | Some entries here also cite pages about something near the term |
 | Results of the exam monitor on the branch `monitor-results` | On `main` | The rule on `main` here refuses direct commits |
 | The plan asks for a practice exam from another source when the learner does not buy the AWS subscription, or fails the AWS practice exam | It does not | See the list below |
 
@@ -64,8 +63,16 @@ Fixed in this check:
 Not changed there. Better or fixed here:
 
 1. **Plan:** without the AWS subscription, or after a failed AWS practice exam, the plan ends but "Ready to book" still asks for an outside exam. No step says so. See `outsideSteps()` in `site/js/pages/plan.js` and `saveWithPlan()` in `site/js/pages/progress.js`.
-2. **References of a term in a lesson:** the first page of the glossary entry is shown, also when it is about something near the term. Here a page must be about the term itself, and the page of the service comes first. See `termReferences()` in `site/js/core/references.js`.
+2. **References of a term in a lesson:** solved in both hubs, see "Links of terms" below.
 3. **`README.md`:** the test of Safari and Firefox (`tests/site/engines.mjs`) is missing from the list of tests.
+
+## Links of terms, 30 December 2026
+
+The site owner wants useful AWS links kept and shown. Both hubs use the same rule for a term in a lesson: the page of the service, then a page about the term itself, then the main page of the glossary entry. AIF-C01: its PR 44.
+
+- Before, this hub hid the last kind: 259 of 627 terms in the lessons had a link. Now 525 have one. The other 102 have no glossary entry with exactly that meaning. The references of the whole lesson are at its end, as before.
+- No link was removed. For 49 glossary terms a better page is now first, for example Volume Gateway (before: S3 File Gateway) and Transactional email (before: Amazon Connect). Each of these pages was opened.
+- "Amazon S3" in a lesson now finds the service. Before, the short name was not recognized.
 
 ## Requests
 

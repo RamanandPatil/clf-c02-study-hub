@@ -75,17 +75,23 @@ test('a section links a name only to the item that means exactly this', () => {
   assert.deepEqual(match('Precision [BEYOND EXAM]')[0].url, page('metrics'));
 });
 
-test('a term gets the page of its service, or a page that is about the term itself', () => {
+test('a term gets the page of its service, then a page about the term, then the main page of the term', () => {
   const docs = 'https://docs.aws.amazon.com/';
-  const services = [{ name: 'AWS Direct Connect', sourceUrls: [`${docs}directconnect/latest/UserGuide/Welcome.html`] }];
+  const services = [
+    { name: 'AWS Direct Connect', sourceUrls: [`${docs}directconnect/latest/UserGuide/Welcome.html`] },
+    { name: 'Amazon Simple Storage Service (Amazon S3)', sourceUrls: [`${docs}AmazonS3/latest/userguide/Welcome.html`] },
+  ];
   const glossary = [
     { term: 'AWS Direct Connect', sourceUrls: [`${docs}connect/latest/adminguide/what-is-amazon-connect.html`] },
-    { term: 'Landing zone', sourceUrls: [`${docs}config/latest/developerguide/WhatIsConfig.html`] },
+    { term: 'Versioning (Amazon S3)', sourceUrls: [`${docs}AmazonS3/latest/userguide/Versioning.html`] },
     { term: 'Security group', sourceUrls: [`${docs}vpc/latest/userguide/what-is-amazon-vpc.html`, `${docs}vpc/latest/userguide/vpc-security-groups.html`] },
+    { term: 'Rehost', sourceUrls: [`${docs}prescriptive-guidance/latest/large-migration-guide/migration-strategies.html`] },
   ];
-  assert.deepEqual(termReferences(['AWS Direct Connect', 'Landing zone', 'Security group'], glossary, services), [
+  assert.deepEqual(termReferences(['AWS Direct Connect', 'Amazon S3', 'Security group', 'Rehost', 'Versioning'], glossary, services), [
     { url: services[0].sourceUrls[0], names: ['AWS Direct Connect'] },
+    { url: services[1].sourceUrls[0], names: ['Amazon S3'] },
     { url: glossary[2].sourceUrls[1], names: ['Security group'] },
+    { url: glossary[3].sourceUrls[0], names: ['Rehost'] },
   ]);
 });
 
@@ -97,5 +103,16 @@ test('glossary terms that once cited another product link to their own page', ()
   for (const [name, guide] of Object.entries(guides)) {
     const { sourceUrls } = files['glossary.json'].items.find(({ term }) => term === name);
     assert.ok(sourceUrls.length && sourceUrls.every((url) => url.includes(guide)), name);
+  }
+});
+
+test('glossary terms put the page that explains the term first', () => {
+  const first = {
+    'Volume Gateway': '/storagegateway/latest/vgw/', 'Virtual private gateway': '/vpn/latest/s2svpn/', 'Customer gateway device': '/vpn/latest/s2svpn/', 'MFA delete': '/AmazonS3/',
+    'Transactional email': '/ses/', 'Marketing email': '/ses/', SMB: '/fsx/', 'Trust policy': '/id_roles', 'Private offer': '/buyer-private-offers', 'Data warehouse': '/what-is/data-warehouse/',
+    'Business intelligence (BI)': '/what-is/business-intelligence/', 'Extract, transform, load (ETL)': '/what-is/etl/', Kubernetes: '/eks/', 'Virtual desktop': '/workspaces/',
+  };
+  for (const [name, part] of Object.entries(first)) {
+    assert.ok(files['glossary.json'].items.find(({ term }) => term === name).sourceUrls[0].includes(part), name);
   }
 });
