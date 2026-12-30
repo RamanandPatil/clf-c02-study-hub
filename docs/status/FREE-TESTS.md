@@ -20,7 +20,4 @@ Asked for by Ramanand on 2026-12-30.
 
 - The free tests do not count as an "outside practice exam" and do not count as mocks for the readiness check.
 - Results are shown as a percentage and per domain. No scaled score is given.
-
-## Open
-
-- Wording of the disclaimer: may it say that AI helped to write the questions? Ramanand decides.
+- Disclaimer, settled on 2026-12-30 (no personal name): "This is not an official AWS test. It was built by the site owner with the help of AI, and it reflects our own opinion of what the exam covers. The real test can be different, and a good score here does not guarantee a pass."
