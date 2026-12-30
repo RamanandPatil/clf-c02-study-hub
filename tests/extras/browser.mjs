@@ -143,11 +143,12 @@ add('references: a lesson opens without the glossary and the services list', asy
 
 add('very large text fits on a phone', async () => {
   const page = await open();
-  for (const hash of ['#/today', '#/compare', `#/compare/${files['comparisons.json'].items[0].id}`, '#/labs', '#/beyond', '#/final48', '#/search?q=lambda']) {
+  for (const hash of ['#/today', '#/learn', '#/progress', '#/compare', `#/compare/${files['comparisons.json'].items[0].id}`, '#/labs', '#/beyond', '#/final48', '#/search?q=lambda']) {
     await go(page, hash);
     for (const size of [150, 175, 200]) {
       const found = await page.evaluate((percent) => {
         document.documentElement.style.fontSize = `${percent}%`;
+        document.documentElement.style.setProperty('--font', '"DejaVu Sans", Verdana, sans-serif'); // the widest letters: phones have different fonts
         const [input, button] = ['#search-input', '#search-form button'].map((part) => document.querySelector(part).getBoundingClientRect());
         return { sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth, search: Math.abs(input.height - button.height), bar: document.querySelector('.topbar').offsetHeight };
       }, size);
