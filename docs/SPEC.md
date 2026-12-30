@@ -484,7 +484,7 @@ Questions also have: `type`, `difficulty`, `stem`, `options` (each with its own 
 - AWS has three tests on AWS Skill Builder: a free question set (20 questions), a pretest and a practice exam (65 questions each, with a paid subscription). The plan has the question set after the last lesson, the pretest before the last mock, and the practice exam after it.
 - The learner types in the results on Progress. A pretest that is 10 or more points below the last three mocks gives a warning. A passed practice exam ticks "Passed an outside practice exam". The other two never do.
 - This site has its own free version of the two paid tests (`pretests/`), on the Mock exam page. They always show the disclaimer: not an official AWS test, built by the site owner with the help of AI, no guarantee.
-- "I will not buy the subscription" puts the free versions in the plan. They never count as an outside exam or as a mock for the readiness gate, because the same authors wrote them.
+- "I will not buy the subscription" puts the free versions in the plan. They never count as an outside exam or as a mock for the readiness gate, because the same authors wrote them. So the plan then also asks for a full practice exam from another source, and does the same after a failed official practice exam.
 
 ## Memory system
 
