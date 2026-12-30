@@ -1013,7 +1013,8 @@
       "correct": [
         "a"
       ],
-      "clue": "\"All\" in the own building before, \"everything\" on AWS after."
+      "clue": "\"All\" in the own building before, \"everything\" on AWS after.",
+      "retired": true
     },
     {
       "id": "M3-Q24",
@@ -2607,7 +2608,8 @@
       "correct": [
         "d"
       ],
-      "clue": "Very many jobs, a queue, and no user who waits."
+      "clue": "Very many jobs, a queue, and no user who waits.",
+      "retired": true
     },
     {
       "id": "M3-Q58",
@@ -2970,6 +2972,92 @@
         "b"
       ],
       "clue": "The copy runs all year only because it is slow to build."
+    },
+    {
+      "id": "M3-Q68",
+      "objectiveIds": [
+        "3.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Which requirement is a good reason to choose AWS Outposts?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A website must open faster for visitors in many countries",
+          "explanation": "Amazon CloudFront keeps copies of content near the visitors."
+        },
+        {
+          "id": "b",
+          "text": "A factory needs AWS services inside its own building, with a very short delay",
+          "explanation": "AWS Outposts brings AWS infrastructure into the building of the customer. AWS manages it as a part of a Region."
+        },
+        {
+          "id": "c",
+          "text": "A company wants to stop using any hardware in its own building",
+          "explanation": "Then everything can run in an AWS Region. An Outpost would bring new hardware into the building."
+        },
+        {
+          "id": "d",
+          "text": "An office needs a private network line to an AWS Region",
+          "explanation": "AWS Direct Connect provides a private line. It brings no servers."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "Outposts brings AWS to you, not you to AWS."
+    },
+    {
+      "id": "M3-Q69",
+      "objectiveIds": [
+        "3.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/servicequotas/latest/userguide/intro.html",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A planetarium wants to start 30 more Amazon EC2 instances for a school project. AWS refuses the request, because the account has reached its limit for this type of instance in the Region. What should the planetarium do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Buy a Savings Plan for the 30 instances",
+          "explanation": "A Savings Plan lowers the price. It does not raise a limit of the account."
+        },
+        {
+          "id": "b",
+          "text": "Create a higher budget in AWS Budgets",
+          "explanation": "A budget watches costs. It has no effect on the limits of the account."
+        },
+        {
+          "id": "c",
+          "text": "Send a report to the AWS Trust and Safety team",
+          "explanation": "This team handles the abuse of AWS resources."
+        },
+        {
+          "id": "d",
+          "text": "Request a higher limit in Service Quotas",
+          "explanation": "Service Quotas shows the limits of the account and accepts requests for an increase."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "AWS calls a limit of the account a quota."
     }
   ]
 }

@@ -674,6 +674,50 @@
       "clue": "\"SQL queries that join all three\" decides, not the wish for scale."
     },
     {
+      "id": "Q-3.4.3-06",
+      "objectiveIds": [
+        "3.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/documentdb/latest/devguide/what-is.html",
+        "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A furniture studio runs a catalog application with MongoDB on its own servers. It wants a managed database on AWS and wants to keep the code and the drivers that it uses today. Which AWS service fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon DocumentDB",
+          "explanation": "It is a managed document database that is compatible with MongoDB, so the same drivers can be used."
+        },
+        {
+          "id": "b",
+          "text": "Amazon DynamoDB",
+          "explanation": "It is a managed NoSQL database too, but it has its own interface, so the code would change."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Neptune",
+          "explanation": "It is a graph database for highly connected data."
+        },
+        {
+          "id": "d",
+          "text": "Amazon RDS",
+          "explanation": "It offers relational databases, such as MySQL and PostgreSQL. MongoDB is not relational."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "One name in the text decides: MongoDB."
+    },
+    {
       "id": "Q-3.4.4-01",
       "objectiveIds": [
         "3.4.4"

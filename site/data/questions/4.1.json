@@ -1013,6 +1013,50 @@
       "clue": "The path has two parts: to CloudFront, and to the listener."
     },
     {
+      "id": "Q-4.1.4-07",
+      "objectiveIds": [
+        "4.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/s3/pricing/",
+        "https://aws.amazon.com/ec2/pricing/on-demand/",
+        "https://aws.amazon.com/blogs/architecture/overview-of-data-transfer-costs-for-common-architectures/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A genealogy service reads 20 TB each month from Amazon S3 with its EC2 instances. It can place the instances in the Region of the bucket or in another Region. How does this change the data transfer charge?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In the same Region it is free, from another Region it is charged per GB",
+          "explanation": "AWS does not charge for transfer between Amazon S3 and EC2 in the same Region. Transfer to another Region costs money."
+        },
+        {
+          "id": "b",
+          "text": "In the same Region it is charged per GB, from another Region it is free",
+          "explanation": "It is the other way round."
+        },
+        {
+          "id": "c",
+          "text": "It is free in both cases, because the data stays inside AWS",
+          "explanation": "Data that leaves a Region for another one is charged, although it stays inside AWS."
+        },
+        {
+          "id": "d",
+          "text": "It is the same charge in both cases, because the amount is the same",
+          "explanation": "The price depends on the way of the data too, not only on the amount."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Keep the servers near the data."
+    },
+    {
       "id": "Q-4.1.5-01",
       "objectiveIds": [
         "4.1.5"

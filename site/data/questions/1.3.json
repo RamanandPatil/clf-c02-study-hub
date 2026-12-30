@@ -439,6 +439,49 @@
       "clue": "Two jobs: the schema, and the data."
     },
     {
+      "id": "Q-1.3.2-06",
+      "objectiveIds": [
+        "1.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html",
+        "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "An online pharmacy compares two plans for moving its MySQL database to AWS. Plan 1: stop the shop, copy the data for ten hours, and start again. Plan 2: database replication, so that the shop stays open during the copy. The shop may be closed for 15 minutes at most. Which answer is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Plan 2, because changes are copied until the short switch",
+          "explanation": "The new database stays up to date, so the shop is closed only for the switch."
+        },
+        {
+          "id": "b",
+          "text": "Plan 1, because a database cannot be copied while it is in use",
+          "explanation": "AWS DMS can copy a database that is in use."
+        },
+        {
+          "id": "c",
+          "text": "Plan 1, because replication works only between two AWS Regions",
+          "explanation": "Replication also works from a database in an own building to AWS."
+        },
+        {
+          "id": "d",
+          "text": "Plan 2, because replication deletes the old database first",
+          "explanation": "The old database stays in use until the switch."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Compare the time that the shop may be closed with each plan."
+    },
+    {
       "id": "Q-1.3.3-01",
       "objectiveIds": [
         "1.3.3"

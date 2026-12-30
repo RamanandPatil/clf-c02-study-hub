@@ -226,6 +226,49 @@
       "clue": "WAF works with web requests and with rules."
     },
     {
+      "id": "Q-2.4.1-06",
+      "objectiveIds": [
+        "2.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/waf/latest/developerguide/fms-chapter.html",
+        "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A holding for sports clubs has 60 AWS accounts in AWS Organizations. Each account has its own AWS WAF rules, and some new accounts have none. The security team wants to define the rules once, for all accounts of today and of the future. Which AWS service fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Firewall Manager",
+          "explanation": "It applies protections, such as AWS WAF rules, to many accounts from one place, also when new accounts join."
+        },
+        {
+          "id": "b",
+          "text": "AWS Shield Standard",
+          "explanation": "It protects against common DDoS attacks. It does not manage the rules of other services."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Inspector",
+          "explanation": "It scans workloads for software vulnerabilities. It manages no firewall rules."
+        },
+        {
+          "id": "d",
+          "text": "AWS WAF alone",
+          "explanation": "It filters web requests, but somebody would still have to repeat the setup in each account."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "WAF is the filter. The question asks who manages many filters."
+    },
+    {
       "id": "Q-2.4.2-01",
       "objectiveIds": [
         "2.4.2"
@@ -665,6 +708,50 @@
         "b"
       ],
       "clue": "Check each pair by its type of content: answer, notice, article or report."
+    },
+    {
+      "id": "Q-2.4.3-06",
+      "objectiveIds": [
+        "2.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/security/",
+        "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html",
+        "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "A student has no AWS account and wants one website of AWS with an overview of cloud security: services, compliance and best practices. Which source fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The AWS Security Center",
+          "explanation": "It is a public website of AWS that brings its information about security together."
+        },
+        {
+          "id": "b",
+          "text": "AWS Security Hub",
+          "explanation": "It is a service that collects security findings in an AWS account."
+        },
+        {
+          "id": "c",
+          "text": "AWS Trusted Advisor",
+          "explanation": "It checks the resources in an account. The student has no account."
+        },
+        {
+          "id": "d",
+          "text": "Amazon GuardDuty",
+          "explanation": "It is a service that detects threats in an account."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "A website to read, not a service in an account."
     },
     {
       "id": "Q-2.4.4-01",

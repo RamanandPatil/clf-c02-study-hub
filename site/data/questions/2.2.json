@@ -899,6 +899,50 @@
       "clue": "\"No special rules about hardware\" and \"LEAST operational overhead\" decide between two key services."
     },
     {
+      "id": "Q-2.2.4-06",
+      "objectiveIds": [
+        "2.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html",
+        "https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.html",
+        "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "The certificate of a museum website expired twice, because nobody renewed it in time. The site runs behind an Elastic Load Balancing load balancer. Which AWS service can provide the TLS certificate and renew it automatically?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Certificate Manager (ACM)",
+          "explanation": "It provides TLS certificates for load balancers and can renew the certificates that it issued."
+        },
+        {
+          "id": "b",
+          "text": "AWS Key Management Service (AWS KMS)",
+          "explanation": "It manages keys for the encryption of data. It provides no certificates for websites."
+        },
+        {
+          "id": "c",
+          "text": "AWS Secrets Manager",
+          "explanation": "It stores and rotates secrets, such as database passwords."
+        },
+        {
+          "id": "d",
+          "text": "AWS Artifact",
+          "explanation": "It has the compliance certificates of AWS, not TLS certificates for your website."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "A TLS certificate is not an encryption key and not a compliance certificate."
+    },
+    {
       "id": "Q-2.2.5-01",
       "objectiveIds": [
         "2.2.5"

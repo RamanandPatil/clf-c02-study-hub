@@ -225,7 +225,8 @@
         "a",
         "d"
       ],
-      "clue": "Trust and Safety handles abuse that comes from AWS resources."
+      "clue": "Trust and Safety handles abuse that comes from AWS resources.",
+      "retired": true
     },
     {
       "id": "M5-Q06",
@@ -268,7 +269,8 @@
       "correct": [
         "c"
       ],
-      "clue": "Managed keys without own hardware means AWS KMS."
+      "clue": "Managed keys without own hardware means AWS KMS.",
+      "retired": true
     },
     {
       "id": "M5-Q07",
@@ -311,7 +313,8 @@
       "correct": [
         "b"
       ],
-      "clue": "Addresses, ports, accepted or rejected: this is network traffic, so VPC Flow Logs."
+      "clue": "Addresses, ports, accepted or rejected: this is network traffic, so VPC Flow Logs.",
+      "retired": true
     },
     {
       "id": "M5-Q08",
@@ -402,7 +405,8 @@
       "correct": [
         "d"
       ],
-      "clue": "Sensitive data in Amazon S3 means Macie."
+      "clue": "Sensitive data in Amazon S3 means Macie.",
+      "retired": true
     },
     {
       "id": "M5-Q10",
@@ -795,7 +799,8 @@
       "correct": [
         "c"
       ],
-      "clue": "A license per socket needs a view of the physical server: Dedicated Hosts."
+      "clue": "A license per socket needs a view of the physical server: Dedicated Hosts.",
+      "retired": true
     },
     {
       "id": "M5-Q19",
@@ -2882,6 +2887,231 @@
         "a"
       ],
       "clue": "Inspector: an open window. GuardDuty: a burglar."
+    },
+    {
+      "id": "M5-Q66",
+      "objectiveIds": [
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-instance.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A blood bank has two needs on Amazon EC2. (1) Its instances must not share hardware with other customers, but it does not need to see the physical server. (2) For a campaign of two weeks, the capacity for 20 instances in one Availability Zone must be reserved, without a long contract. Which options fit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(1) Spot Instances, (2) a three-year Savings Plan",
+          "explanation": "Spot Instances can be interrupted and do not separate customers. A Savings Plan reserves no capacity and is a long contract."
+        },
+        {
+          "id": "b",
+          "text": "(1) Dedicated Instances, (2) On-Demand Capacity Reservations",
+          "explanation": "Dedicated Instances run on hardware for one customer. A Capacity Reservation holds capacity in one zone for as long as it is needed."
+        },
+        {
+          "id": "c",
+          "text": "(1) On-Demand Capacity Reservations, (2) Dedicated Instances",
+          "explanation": "The two options are swapped. A reservation does not separate customers by itself."
+        },
+        {
+          "id": "d",
+          "text": "(1) Convertible Reserved Instances, (2) Spot Instances",
+          "explanation": "A Reserved Instance is a discount for a long term. Spot capacity is not reserved."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "Own hardware is one topic. Reserved capacity is another one."
+    },
+    {
+      "id": "M5-Q67",
+      "objectiveIds": [
+        "2.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html",
+        "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
+        "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "hard",
+      "stem": "Which requirement is a good reason to choose AWS CloudHSM instead of AWS Key Management Service (AWS KMS)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The files in Amazon S3 should be encrypted with the least effort",
+          "explanation": "S3 encrypts new objects by default and also works with AWS KMS. No own hardware module is needed."
+        },
+        {
+          "id": "b",
+          "text": "The company does not want to look after any key hardware",
+          "explanation": "This is a reason for AWS KMS, where AWS manages the hardware modules."
+        },
+        {
+          "id": "c",
+          "text": "The website should offer HTTPS to its visitors",
+          "explanation": "AWS Certificate Manager provides the certificate for this."
+        },
+        {
+          "id": "d",
+          "text": "The hardware modules with the keys must belong to this company alone",
+          "explanation": "CloudHSM provides single-tenant hardware security modules, and the company manages their users and keys."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "Only a special rule about the hardware makes CloudHSM necessary."
+    },
+    {
+      "id": "M5-Q68",
+      "objectiveIds": [
+        "2.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
+        "https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "How do Amazon GuardDuty and Amazon Detective work together?",
+      "options": [
+        {
+          "id": "a",
+          "text": "GuardDuty reports a possible threat, and Detective helps to find its cause",
+          "explanation": "GuardDuty detects suspicious activity. Detective shows the related activity over time, so that a team can investigate."
+        },
+        {
+          "id": "b",
+          "text": "GuardDuty finds the cause of a threat, and Detective blocks it",
+          "explanation": "The first task belongs to Detective, and Detective blocks nothing."
+        },
+        {
+          "id": "c",
+          "text": "GuardDuty encrypts the data, and Detective stores the keys",
+          "explanation": "Neither service encrypts data. AWS KMS manages encryption keys."
+        },
+        {
+          "id": "d",
+          "text": "GuardDuty scans for old software, and Detective installs the updates",
+          "explanation": "Amazon Inspector looks for vulnerable software, and AWS Systems Manager can install updates."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "First the alarm, then the investigation."
+    },
+    {
+      "id": "M5-Q69",
+      "objectiveIds": [
+        "2.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html",
+        "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A ferry port has used IAM users for many years. Now it wants one file that lists all IAM users of the account and shows when each password was last used. Which source gives this file directly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The IAM credential report",
+          "explanation": "It lists all IAM users of the account with the status of their passwords, access keys and MFA devices."
+        },
+        {
+          "id": "b",
+          "text": "The AWS CloudTrail event history",
+          "explanation": "It shows single events of the last 90 days. It is not a list of all users."
+        },
+        {
+          "id": "c",
+          "text": "A compliance report from AWS Artifact",
+          "explanation": "AWS Artifact has reports about AWS, not about the users of a customer."
+        },
+        {
+          "id": "d",
+          "text": "VPC Flow Logs of all networks",
+          "explanation": "Flow logs record IP traffic. They know nothing about IAM users and passwords."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "A list of users with their passwords and keys is an access report from IAM."
+    },
+    {
+      "id": "M5-Q70",
+      "objectiveIds": [
+        "4.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html",
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/aws-tags.html",
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/activating-tags.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "hard",
+      "stem": "Which TWO statements about tags for the analysis of AWS costs are correct? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS itself fills in the tag `aws:createdBy`",
+          "explanation": "This is an AWS-generated tag. It shows who created a resource, and it must be activated first."
+        },
+        {
+          "id": "b",
+          "text": "A new tag of the customer appears in the cost reports without any activation",
+          "explanation": "User-defined tags and AWS-generated tags must both be activated in the billing console."
+        },
+        {
+          "id": "c",
+          "text": "Only an engineer of AWS Support can activate a tag",
+          "explanation": "The customer activates tags in the billing console. No support case is needed."
+        },
+        {
+          "id": "d",
+          "text": "The customer chooses the key and the value of a user-defined tag",
+          "explanation": "A user-defined tag belongs to the customer, for example the key \"stage\" with the value \"test\"."
+        },
+        {
+          "id": "e",
+          "text": "Every tag lowers the price of its resource a little",
+          "explanation": "A tag is only a label. It groups costs, but it changes no price."
+        }
+      ],
+      "correct": [
+        "a",
+        "d"
+      ],
+      "clue": "Ask for each tag: who writes it? And what has to happen before it appears in a report?"
     }
   ]
 }
