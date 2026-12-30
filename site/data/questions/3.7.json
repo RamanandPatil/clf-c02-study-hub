@@ -223,6 +223,50 @@
       "clue": "\"Supplier, date and total\" are fields of a document, not only text in a picture."
     },
     {
+      "id": "Q-3.7.1-06",
+      "objectiveIds": [
+        "3.7.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/translate/latest/dg/what-is.html",
+        "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html",
+        "https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "easy",
+      "stem": "A hiking portal gets reports from its users in 14 languages. It wants to show every report in English and in Japanese, without own knowledge of machine learning. Which AWS service fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Translate",
+          "explanation": "It translates text between languages and needs no own model."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Transcribe",
+          "explanation": "It turns speech into text. The reports are already text."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Comprehend",
+          "explanation": "It finds the language, the mood and the topics of a text, but it does not translate."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Polly",
+          "explanation": "It turns text into speech."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Text in one language, text in another language."
+    },
+    {
       "id": "Q-3.7.2-01",
       "objectiveIds": [
         "3.7.2"

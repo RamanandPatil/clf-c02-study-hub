@@ -442,6 +442,50 @@
       "clue": "It is an open community."
     },
     {
+      "id": "Q-4.3.2-06",
+      "objectiveIds": [
+        "4.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/prescriptive-guidance/",
+        "https://aws.amazon.com/professional-services/",
+        "https://aws.amazon.com/about-aws/whats-new/2021/12/aws-repost-community-question-answer-service/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A team of a vegetable wholesaler will move 40 applications to AWS by itself. It looks for free, proven strategies, guides and patterns from AWS that it can follow step by step. Which source fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Prescriptive Guidance",
+          "explanation": "It is a free library with strategies, guides and patterns for cloud projects."
+        },
+        {
+          "id": "b",
+          "text": "AWS Professional Services",
+          "explanation": "These AWS consultants help in a paid project. The team wants to do the work by itself."
+        },
+        {
+          "id": "c",
+          "text": "AWS re:Post",
+          "explanation": "It is a place for questions and answers, not a library of complete migration guides."
+        },
+        {
+          "id": "d",
+          "text": "AWS Marketplace",
+          "explanation": "It is a catalog of software and services from other companies."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Free to read, and made for a complete project."
+    },
+    {
       "id": "Q-4.3.3-01",
       "objectiveIds": [
         "4.3.3"
@@ -747,6 +791,56 @@
       "clue": "The severity of the case decides the response time."
     },
     {
+      "id": "Q-4.3.3-08",
+      "objectiveIds": [
+        "4.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html",
+        "https://docs.aws.amazon.com/awssupport/latest/user/case-management.html",
+        "https://aws.amazon.com/about-aws/whats-new/2021/12/aws-repost-community-question-answer-service/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "A beekeeper has only Basic Support. Which TWO kinds of help from the exam guide can the beekeeper use without a paid plan? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Customer service for questions about the account and the bill",
+          "explanation": "This help is free for all AWS customers."
+        },
+        {
+          "id": "b",
+          "text": "Communities, such as AWS re:Post, for technical questions",
+          "explanation": "Everybody can read AWS re:Post, and the community answers questions there at no charge."
+        },
+        {
+          "id": "c",
+          "text": "A phone call with a cloud support engineer about a technical error",
+          "explanation": "Technical cases start with AWS Business Support+."
+        },
+        {
+          "id": "d",
+          "text": "A designated Technical Account Manager",
+          "explanation": "A TAM is a part of AWS Enterprise Support and AWS Unified Operations."
+        },
+        {
+          "id": "e",
+          "text": "A response within 30 minutes when a critical system is down",
+          "explanation": "This is a promise of AWS Business Support+ for critical cases."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Free help answers bills and public questions. Engineers for your systems cost money."
+    },
+    {
       "id": "Q-4.3.4-01",
       "objectiveIds": [
         "4.3.4"
@@ -964,6 +1058,50 @@
         "a"
       ],
       "clue": "It looks at resources and suggests improvements."
+    },
+    {
+      "id": "Q-4.3.4-06",
+      "objectiveIds": [
+        "4.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/health/latest/ug/health-api.html",
+        "https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html",
+        "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A payment service has AWS Business Support+. Its own monitoring program should read AWS events that affect the account, such as planned maintenance, and open a ticket automatically. What should the program use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The AWS Health API",
+          "explanation": "It gives programs access to AWS Health events. It needs AWS Business Support+ or a higher plan."
+        },
+        {
+          "id": "b",
+          "text": "The AWS Pricing Calculator",
+          "explanation": "It estimates the costs of a planned solution."
+        },
+        {
+          "id": "c",
+          "text": "The public service health page, read by an employee",
+          "explanation": "A person would have to look at it, and the page does not show events for only one account."
+        },
+        {
+          "id": "d",
+          "text": "The AWS Price List API",
+          "explanation": "It gives the prices of AWS services to programs, not events."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "A program needs an API. Which one knows the events?"
     },
     {
       "id": "Q-4.3.5-01",
@@ -2058,6 +2196,50 @@
         "a"
       ],
       "clue": "Independent, but experienced with AWS."
+    },
+    {
+      "id": "Q-4.3.9-06",
+      "objectiveIds": [
+        "4.3.9"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/professional-services/",
+        "https://docs.aws.amazon.com/awssupport/latest/user/case-management.html",
+        "https://aws.amazon.com/blogs/training-and-certification/engaging-a-solutions-architect/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A cheese factory is a customer of AWS. Before it builds its new ordering system, it wants to discuss the design with a technical expert of AWS. It does not need anybody who builds the system or repairs an error. Who fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An AWS solutions architect",
+          "explanation": "Solutions architects help customers to choose services and to design a good architecture."
+        },
+        {
+          "id": "b",
+          "text": "The AWS Trust and Safety team",
+          "explanation": "This team handles the abuse of AWS resources."
+        },
+        {
+          "id": "c",
+          "text": "AWS Professional Services",
+          "explanation": "These consultants work on paid projects and also build solutions. This is more than a talk about the design."
+        },
+        {
+          "id": "d",
+          "text": "AWS Support, with a case for an error",
+          "explanation": "A support case is for a problem in a running system. The new system does not exist yet."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The need is advice on a design, before anything is built."
     }
   ]
 }

@@ -748,7 +748,7 @@
         "https://docs.aws.amazon.com/marketplace/latest/buyerguide/private-marketplace-current.html",
         "https://docs.aws.amazon.com/license-manager/latest/userguide/granted-licenses.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "type": "multiple-response",
       "style": "recall",
@@ -758,7 +758,7 @@
         {
           "id": "a",
           "text": "Limit its users to third-party products that it has approved",
-          "explanation": "A Private Marketplace contains a catalog of approved products."
+          "explanation": "A Private Marketplace contains a catalog of approved products. The exam guide calls this governance."
         },
         {
           "id": "b",
@@ -778,7 +778,7 @@
         {
           "id": "e",
           "text": "Give other accounts the right to use a product that it has bought",
-          "explanation": "These rights are called entitlements and are shared with AWS License Manager."
+          "explanation": "The exam guide calls such a right an entitlement. The company shares it with AWS License Manager."
         }
       ],
       "correct": [
@@ -1051,7 +1051,8 @@
       "correct": [
         "a"
       ],
-      "clue": "Compare the two tag names letter by letter."
+      "clue": "Compare the two tag names letter by letter.",
+      "retired": true
     },
     {
       "id": "M4-Q24",
@@ -2246,7 +2247,7 @@
         "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html",
         "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "type": "multiple-choice",
       "style": "scenario",
@@ -2271,7 +2272,7 @@
         {
           "id": "d",
           "text": "Use AWS DMS with ongoing replication of changes until the switch",
-          "explanation": "AWS DMS copies the data and then keeps source and target in sync while the source is in use."
+          "explanation": "AWS DMS copies the data and then keeps source and target in sync while the source is in use. The exam guide calls this migration strategy database replication."
         }
       ],
       "correct": [
@@ -2896,6 +2897,50 @@
         "c"
       ],
       "clue": "One minute of errors is short, but it is not zero."
+    },
+    {
+      "id": "M4-Q66",
+      "objectiveIds": [
+        "4.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "The data team of a railway museum wants to load the AWS costs of every hour and every resource into its own database. New data should arrive every day without manual work. What should the team set up?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A graph in AWS Cost Explorer that is saved under a name",
+          "explanation": "A saved graph helps people to look at costs. It does not deliver files to the team."
+        },
+        {
+          "id": "b",
+          "text": "A budget in AWS Budgets that sends a report by email",
+          "explanation": "Such a report compares costs with the budget. It has no line for each hour and resource."
+        },
+        {
+          "id": "c",
+          "text": "An AWS Cost and Usage Report that goes to its Amazon S3 bucket",
+          "explanation": "This report has the most detailed cost data, and AWS updates the files in the bucket at least once a day. AWS now offers this data through AWS Data Exports too."
+        },
+        {
+          "id": "d",
+          "text": "An estimate in the AWS Pricing Calculator that is exported",
+          "explanation": "An estimate describes a plan. It knows nothing about the real costs."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "Every hour, every resource, as files: this is the most detailed source."
     }
   ]
 }
