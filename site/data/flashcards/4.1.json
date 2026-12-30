@@ -98,6 +98,37 @@
       "back": "On-Demand Instances: no commitment, and AWS does not reclaim them for spare capacity."
     },
     {
+      "id": "F-4.1.1-07",
+      "objectiveIds": [
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "kind": "difference",
+      "front": "Compute Savings Plans or EC2 Instance Savings Plans: which one is more flexible?",
+      "back": "Compute Savings Plans: any family and Region, also Fargate and Lambda, up to 66% off. EC2 Instance: one family in one Region, up to 72%."
+    },
+    {
+      "id": "F-4.1.1-08",
+      "objectiveIds": [
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html",
+        "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "kind": "definition",
+      "front": "What are the three payment options for Savings Plans and Reserved Instances?",
+      "back": "All Upfront, Partial Upfront and No Upfront. All Upfront has the lowest total price."
+    },
+    {
       "id": "F-4.1.2-01",
       "objectiveIds": [
         "4.1.2"
@@ -299,6 +330,21 @@
       "kind": "difference",
       "front": "Same Availability Zone or two zones: where is EC2 traffic with private IP addresses free?",
       "back": "In the same Availability Zone. Between zones there is a small charge per GB."
+    },
+    {
+      "id": "F-4.1.4-06",
+      "objectiveIds": [
+        "4.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/s3/pricing/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "kind": "scenario",
+      "front": "You copy files between two S3 buckets in the same Region. What does the data transfer cost?",
+      "back": "Nothing. Transfer between S3 buckets in one Region is free. Requests and storage are still charged."
     },
     {
       "id": "F-4.1.5-01",
