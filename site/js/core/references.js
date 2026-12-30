@@ -59,6 +59,13 @@ const NAMES = {
   '/aws-repost-community-question-answer-service': 'AWS re:Post, a community question and answer service', '/aws-re-post-includes-knowledge-center-articles': 'AWS re:Post includes Knowledge Center articles', '/userguide/howtogetcredentials': 'How to get credentials',
   '/userguide/permissionsetsconcept': 'Permission sets', '/USER_ReadRepl': 'Read replicas', '/USER_UpgradeDBInstance.Maintenance': 'Maintenance of a DB instance', '/US_AlarmAtThresholdEC2': 'CPU usage alarm for EC2', '/con-bill-blended-rates': 'Understanding consolidated bills',
   '/consolidatedbilling-other': 'Billing examples for specific services', '/consolidatedbilling-support': 'Consolidated billing: AWS Support charges', '/useconsolidatedbilling-effective': 'Effective billing date and volume discounts', '/support-plans-eos': 'End of support for older support plans',
+  '/cloudformation-overview': 'How CloudFormation works', '/using-cfn-stack-drift': 'Drift of a stack', '/UserGuide/AMIs': 'Amazon Machine Images', '/latest/UserGuide/concepts': 'What is Amazon EC2?',
+  '/HowCloudFrontWorks': 'How CloudFront delivers content', '/Concepts.MultiAZ': 'Multi-AZ deployments', '/MultiFactorAuthenticationDelete': 'MFA delete', '/id_credentials_mfa': 'Multi-factor authentication (MFA)',
+  '/id_credentials_access-keys': 'Access keys', '/id_roles': 'IAM roles', '/UserGuide/best-practices': 'Security best practices in IAM', '/manage-acct-closing': 'Close an AWS account',
+  '/control-access-billing': 'Access to the Billing and Cost Management console', '/cost-alloc-tags': 'Cost allocation tags', '/price-changes': 'Calling prices with the AWS Price List', '/how-sentiment': 'Sentiment',
+  '/buyer-private-offers': 'Private offers', '/private-marketplace-current': 'Private marketplaces', '/orgs_getting-started_concepts': 'AWS Organizations: terms and concepts',
+  '/savingsplans/latest/userguide/plan-types': 'Types of Savings Plans', '/privatelink/concepts': 'AWS PrivateLink concepts', '/s2svpn/how_it_works': 'How AWS Site-to-Site VPN works',
+  '/your-cgw': 'Customer gateway devices', '/what-is/etl': 'What is: ETL', '/sdkref/latest/guide/overview': 'AWS SDKs and Tools', '/vgw/WhatIsStorageGateway': 'What is Volume Gateway?',
   '/wsp-pools-end-of-support': 'WorkSpaces Pools: end of support', '/cloudtrail-user-guide': 'What is AWS CloudTrail?', '/unleashing-the-power-of-the-cloud-with-the-aws-cloud-value-framework-cvf-cost-savings-2-7': 'The AWS Cloud Value Framework: cost savings',
 };
 /** Collections of many books: the book is one folder deeper. */
@@ -178,7 +185,8 @@ const isShortForm = (text) => /[A-Z]\S*[A-Z]/.test(text);
 function namesOf(name) {
   const extra = inBrackets(name);
   if (!extra) return [plainName(name)];
-  return isShortForm(extra) ? [plainName(name), plainName(extra)] : [];
+  const brand = /^(AWS|Amazon) /; // "Amazon Simple Storage Service (Amazon S3)", but not "Versioning (Amazon S3)"
+  return isShortForm(extra) || (brand.test(name) && brand.test(extra)) ? [plainName(name), plainName(extra)] : [];
 }
 
 // These pages describe many services. A page about one service is a better reference.
@@ -193,14 +201,15 @@ function isAbout(url, names) {
 }
 
 /**
- * AWS pages for the names in a section. One entry for each page, with the names it is for.
+ * AWS pages for the names in a section. A page about the name itself comes first. Without one it is the
+ * main page of the item, which explains the name under another title, such as "Rehost" on "Migration
+ * strategies". One entry for each page, with the names it is for.
  * @param names  what the lesson calls them
  * @param items  glossary terms or services with sourceUrls
  * @param nameOf (item) => its name
- * @param strict true: only a page that is about the name itself. A glossary term can also have pages about something near it
  * @returns {{ url: string, names: string[] }[]}
  */
-export function matchReferences(names, items, nameOf, strict = false) {
+export function matchReferences(names, items, nameOf) {
   const known = new Map();
   for (const item of items) for (const name of namesOf(nameOf(item))) if (!known.has(name)) known.set(name, item);
   const pages = new Map();
@@ -209,7 +218,7 @@ export function matchReferences(names, items, nameOf, strict = false) {
     const urls = (item?.sourceUrls ?? []).filter((url) => describe(url).aws);
     const own = urls.filter((candidate) => !isGeneral(candidate));
     const about = (candidate) => isAbout(candidate, [name, ...namesOf(nameOf(item))]);
-    const url = own.find(about) ?? (strict ? urls.find(about) : own[0] ?? urls[0]);
+    const url = own.find(about) ?? own[0] ?? urls[0];
     if (url) pages.set(url, [...new Set([...(pages.get(url) ?? []), name])]);
   }
   return [...pages].map(([url, list]) => ({ url, names: list }));
@@ -219,7 +228,7 @@ export function matchReferences(names, items, nameOf, strict = false) {
 export function termReferences(names, glossary, services) {
   const found = matchReferences(names, services, (item) => item.name);
   const done = new Set(found.flatMap((match) => match.names));
-  return [...found, ...matchReferences(names.filter((name) => !done.has(name)), glossary, (item) => item.term, true)];
+  return [...found, ...matchReferences(names.filter((name) => !done.has(name)), glossary, (item) => item.term)];
 }
 
 /** The closed list under one section of a lesson. Null when no page fits. */

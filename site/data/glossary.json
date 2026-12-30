@@ -70,9 +70,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/control-access-billing.html",
         "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "Activate IAM access",
       "meaning": "The setting that allows IAM users and roles to open the Billing and Cost Management console, if their policy allows it too."
@@ -569,11 +570,12 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AMIs.html",
         "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
         "https://aws.amazon.com/ec2/instance-types/",
         "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "Amazon Machine Image (AMI)",
       "meaning": "A template with the operating system and software for a new instance."
@@ -936,9 +938,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html",
         "https://aws.amazon.com/about-aws/whats-new/2023/08/amazon-managed-service-apache-flink/"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "Apache Spark and Apache Hadoop",
       "meaning": "Open-source frameworks that split work on large data across many computers."
@@ -1131,9 +1134,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://aws.amazon.com/aup/",
         "https://docs.aws.amazon.com/abuse-signal/latest/userguide/what-is-service.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "AWS Acceptable Use Policy",
       "meaning": "The rules that say what nobody may do with AWS, for example spam, attacks or illegal content."
@@ -1981,10 +1985,11 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://docs.aws.amazon.com/managedservices/latest/userguide/what-is-ams.html",
         "https://aws.amazon.com/professional-services/",
         "https://docs.aws.amazon.com/general/latest/gr/sunset_services.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "AWS Managed Services",
       "meaning": "A team of AWS that operates your infrastructure for you, for a fee. It is not in the list of the exam guide. Its plan AMS Advanced ends on 30 June 2027."
@@ -2521,11 +2526,11 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://aws.amazon.com/aup/",
         "https://docs.aws.amazon.com/abuse-signal/latest/userguide/what-is-service.html",
+        "https://aws.amazon.com/aup/",
         "https://aws.amazon.com/security/vulnerability-reporting/"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "AWS Trust and Safety team",
       "meaning": "The AWS team that handles reports about the abuse of AWS resources."
@@ -2780,11 +2785,12 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html",
         "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html",
         "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor-check-reference.html",
         "https://docs.aws.amazon.com/awssupport/latest/user/security-checks.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "Best practice",
       "meaning": "A way of working that AWS recommends, because it proved itself with many customers."
@@ -2824,9 +2830,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://aws.amazon.com/what-is/block-storage/",
         "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "Block storage",
       "meaning": "Storage that is divided into small blocks. A server uses it like a disk and can change single blocks."
@@ -2913,11 +2920,12 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://aws.amazon.com/what-is/business-intelligence/",
         "https://docs.aws.amazon.com/athena/latest/ug/what-is.html",
         "https://docs.aws.amazon.com/athena/latest/ug/when-should-i-use-ate.html",
         "https://aws.amazon.com/athena/pricing/"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "Business intelligence (BI)",
       "meaning": "Tools that turn data into charts and reports for decisions."
@@ -2999,11 +3007,12 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://aws.amazon.com/what-is-cloud-computing/",
         "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
         "https://aws.amazon.com/pricing/",
         "https://aws.amazon.com/blogs/enterprise-strategy/the-digital-cfo/"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "Capital expense (CapEx)",
       "meaning": "Money for something you buy and keep for years, such as servers. Often called CapEx."
@@ -3250,9 +3259,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html",
         "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-container-service.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "Container image",
       "meaning": "The stored file from which containers are started."
@@ -3422,9 +3432,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://docs.aws.amazon.com/vpn/latest/s2svpn/your-cgw.html",
         "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "Customer gateway device",
       "meaning": "The router or software on your side of a Site-to-Site VPN connection."
@@ -3511,11 +3522,12 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://aws.amazon.com/what-is/data-warehouse/",
         "https://docs.aws.amazon.com/athena/latest/ug/what-is.html",
         "https://docs.aws.amazon.com/athena/latest/ug/when-should-i-use-ate.html",
         "https://aws.amazon.com/athena/pricing/"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "Data warehouse",
       "meaning": "A central store that keeps data from many systems in one format, for reports and analysis."
@@ -3527,9 +3539,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html",
         "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/databases-on-aws-how-to-choose.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "Database engine",
       "meaning": "The database software itself, for example MySQL, PostgreSQL or Oracle."
@@ -3541,11 +3554,11 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html",
         "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html",
         "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "Database replication",
       "meaning": "Copying a database and then sending each new change to the copy, so that both stay almost in sync until you switch."
@@ -3847,9 +3860,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://docs.aws.amazon.com/greengrass/v2/developerguide/what-is-iot-greengrass.html",
         "https://docs.aws.amazon.com/iot/latest/developerguide/iot-device-shadows.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "Edge device",
       "meaning": "A device that is outside the cloud, near the real world, such as a camera in a factory."
@@ -3937,9 +3951,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://docs.aws.amazon.com/workspaces/latest/adminguide/amazon-workspaces.html",
         "https://docs.aws.amazon.com/workspaces/latest/adminguide/wsp-pools-end-of-support.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "End-user computing",
       "meaning": "Services that give people a desktop, an application or a browser from the cloud."
@@ -4015,11 +4030,12 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://aws.amazon.com/what-is/etl/",
         "https://aws.amazon.com/kinesis/",
         "https://docs.aws.amazon.com/streams/latest/dev/introduction.html",
         "https://docs.aws.amazon.com/streams/latest/dev/kinesis-extended-retention.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "Extract, transform, load (ETL)",
       "meaning": "Take data out, change it into the right form, and put it into the target."
@@ -4183,11 +4199,12 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://aws.amazon.com/what-is/foundation-models/",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/canvas.html",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "Foundation model",
       "meaning": "A very large pretrained model that can do many tasks."
@@ -4319,11 +4336,12 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://aws.amazon.com/what-is/generative-ai/",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/canvas.html",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "Generative AI",
       "meaning": "Models that write, draw or program something new after a request. Amazon Bedrock offers such models."
@@ -4349,11 +4367,12 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://aws.amazon.com/about-aws/global-infrastructure/",
         "https://aws.amazon.com/compliance/shared-responsibility-model/",
         "https://aws.amazon.com/trust-center/data-center/our-controls/",
         "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "Global infrastructure",
       "meaning": "The Regions, Availability Zones and edge locations of AWS, and the network that connects them."
@@ -5002,11 +5021,11 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html",
         "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html",
+        "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html",
         "https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "Kubernetes",
       "meaning": "A popular open-source system that starts, spreads and replaces containers. It also runs outside AWS."
@@ -5183,9 +5202,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html",
         "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "Management account",
       "meaning": "The account that creates the organization and pays for all accounts."
@@ -5211,11 +5231,12 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://docs.aws.amazon.com/ses/latest/dg/Welcome.html",
         "https://docs.aws.amazon.com/connect/latest/adminguide/what-is-amazon-connect.html",
         "https://docs.aws.amazon.com/connect/latest/adminguide/amazon-lex.html",
         "https://aws.amazon.com/products/connect/customer/pricing/"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "Marketing email",
       "meaning": "An email to many customers, such as an offer or a newsletter."
@@ -5245,9 +5266,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html",
         "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "Member account",
       "meaning": "Any other account in the organization. It can see its own charges, not those of the others."
@@ -5305,11 +5327,12 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiFactorAuthenticationDelete.html",
         "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
         "https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-closing.html",
         "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/control-access-billing.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "MFA delete",
       "meaning": "An S3 setting that asks for MFA before somebody deletes an object version. Only the root user can turn it on."
@@ -5435,11 +5458,11 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html",
         "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html",
+        "https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html",
         "https://docs.aws.amazon.com/polly/latest/dg/what-is.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "Natural language processing (NLP)",
       "meaning": "Methods that let a computer handle texts that people write or say. Amazon Comprehend is an example."
@@ -5930,11 +5953,11 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://aws.amazon.com/aup/",
         "https://docs.aws.amazon.com/abuse-signal/latest/userguide/what-is-service.html",
+        "https://aws.amazon.com/aup/",
         "https://aws.amazon.com/security/vulnerability-reporting/"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "Phishing",
       "meaning": "A fake message or website that tries to steal passwords or payment data."
@@ -6004,11 +6027,12 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
         "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
         "https://docs.aws.amazon.com/IAM/latest/UserGuide/id.html",
         "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "Principle of least privilege",
       "meaning": "Start with few permissions and add more only when a task needs them."
@@ -6034,9 +6058,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://docs.aws.amazon.com/marketplace/latest/buyerguide/buyer-private-offers.html",
         "https://docs.aws.amazon.com/marketplace/latest/buyerguide/private-marketplace-current.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "Private offer",
       "meaning": "A special price and special terms from a seller for one buyer."
@@ -6078,9 +6103,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://aws.amazon.com/ebs/pricing/",
         "https://aws.amazon.com/s3/storage-classes/"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "Provisioned storage",
       "meaning": "Storage that you order in advance. You pay for its full size until you release it."
@@ -6252,11 +6278,12 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html",
         "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html",
         "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/",
         "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "Regional edge cache",
       "meaning": "A larger CloudFront cache between the edge locations and the source. It keeps content longer when it is less popular."
@@ -6897,11 +6924,12 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://docs.aws.amazon.com/comprehend/latest/dg/how-sentiment.html",
         "https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html",
         "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html",
         "https://docs.aws.amazon.com/polly/latest/dg/what-is.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "Sentiment",
       "meaning": "The mood of a text: positive, negative, neutral or mixed."
@@ -6928,11 +6956,12 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://aws.amazon.com/serverless/",
         "https://docs.aws.amazon.com/athena/latest/ug/what-is.html",
         "https://docs.aws.amazon.com/athena/latest/ug/when-should-i-use-ate.html",
         "https://aws.amazon.com/athena/pricing/"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "Serverless",
       "meaning": "You manage no servers. AWS provides and scales them."
@@ -7075,11 +7104,12 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html",
         "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
         "https://docs.aws.amazon.com/efs/latest/ug/how-it-works.html",
         "https://docs.aws.amazon.com/efs/latest/ug/features.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "SMB",
       "meaning": "Server Message Block: the usual protocol for shared files on Windows."
@@ -7119,11 +7149,12 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://docs.aws.amazon.com/sdkref/latest/guide/overview.html",
         "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/accessing-aws-services.html",
         "https://docs.aws.amazon.com/awsconsolehelpdocs/latest/gsg/what-is.html",
         "https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "Software development kit (SDK)",
       "meaning": "A library that lets code in one programming language use AWS services without building API requests by hand."
@@ -7221,11 +7252,11 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html",
         "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html",
         "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "Stateful",
       "meaning": "The firewall remembers a connection. The answer to allowed traffic is allowed automatically."
@@ -7237,11 +7268,11 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
         "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html",
-        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
-        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "Stateless",
       "meaning": "The firewall does not remember. Traffic in each direction needs its own rule."
@@ -7269,11 +7300,11 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
         "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html",
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
         "https://aws.amazon.com/global-accelerator/faqs/"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "Static IP address",
       "meaning": "An address that does not change. Customers can put it on the allow list of their firewall."
@@ -7347,9 +7378,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://aws.amazon.com/what-is/streaming-data/",
         "https://aws.amazon.com/about-aws/whats-new/2024/02/amazon-data-firehose-formerly-kinesis-data-firehose/"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "Streaming data",
       "meaning": "Data that many sources produce all the time, in small pieces, such as clicks or sensor values."
@@ -7511,9 +7543,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-overview.html",
         "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "Template and stack",
       "meaning": "The template is the text file with the description. The stack is the set of real resources that CloudFormation creates from it."
@@ -7525,9 +7558,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html",
         "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "Temporary credentials",
       "meaning": "Credentials that expire after minutes or hours. AWS Security Token Service (AWS STS) creates them."
@@ -7656,11 +7690,12 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://docs.aws.amazon.com/ses/latest/dg/Welcome.html",
         "https://docs.aws.amazon.com/connect/latest/adminguide/what-is-amazon-connect.html",
         "https://docs.aws.amazon.com/connect/latest/adminguide/amazon-lex.html",
         "https://aws.amazon.com/products/connect/customer/pricing/"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "Transactional email",
       "meaning": "An email that follows an action of one customer, such as an order confirmation."
@@ -7686,11 +7721,12 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
         "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html",
         "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html",
         "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_aws-accounts.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "Trust policy",
       "meaning": "The part of a role that says who may assume it."
@@ -7777,11 +7813,12 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://docs.aws.amazon.com/workspaces/latest/adminguide/amazon-workspaces.html",
         "https://docs.aws.amazon.com/appstream2/latest/developerguide/what-is-appstream.html",
         "https://aws.amazon.com/workspaces/applications/",
         "https://aws.amazon.com/workspaces/applications/pricing/"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "Virtual desktop",
       "meaning": "A computer desktop that runs on a server. You see and use it from another device."
@@ -7793,9 +7830,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://docs.aws.amazon.com/vpn/latest/s2svpn/how_it_works.html",
         "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "Virtual private gateway",
       "meaning": "The AWS side of a VPN connection between a VPC and your own network."
@@ -7823,11 +7861,12 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html",
         "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html",
         "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html",
         "https://aws.amazon.com/organizations/faqs/"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "Volume discount",
       "meaning": "A lower price per unit when you use more. With consolidated billing, the usage of all accounts counts together."
@@ -7839,9 +7878,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://docs.aws.amazon.com/storagegateway/latest/vgw/WhatIsStorageGateway.html",
         "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "Volume Gateway",
       "meaning": "Offers disks (block storage) for on-premises servers, with backups in AWS as EBS snapshots."
@@ -7853,9 +7893,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html",
         "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "term": "VPC endpoint",
       "meaning": "The entry point in your VPC for a private connection to a service. PrivateLink uses endpoints."
