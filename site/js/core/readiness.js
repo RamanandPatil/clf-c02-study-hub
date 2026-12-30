@@ -31,10 +31,15 @@ export function firstAttempts(mocks) {
 
 const passes = (mock, domains) => mock.percent >= MOCK_PASS && domains.every((domain) => (mock.byDomain?.[domain]?.percent ?? 0) >= DOMAIN_PASS);
 
+/** How many good mocks in a row are still missing. `first`: from firstAttempts(). */
+export function mocksNeeded(first, domains) {
+  const streak = [...first].reverse().findIndex((mock) => !passes(mock, domains));
+  return Math.max(0, MOCKS_NEEDED - (streak === -1 ? first.length : streak));
+}
+
 /** Says it when the mocks that are left can no longer give 3 good ones in a row. Else ''. */
 function moreMocks(first, domains) {
-  const streak = [...first].reverse().findIndex((mock) => !passes(mock, domains));
-  const needed = MOCKS_NEEDED - (streak === -1 ? first.length : streak);
+  const needed = mocksNeeded(first, domains);
   const left = Math.max(0, MOCK_NUMBERS.length - first.length);
   return needed <= left ? '' : ` You need ${needed} more in a row, and ${left ? `only ${left} new ${left === 1 ? 'mock is' : 'mocks are'}` : 'no new mock is'} left. Type new-mock in your Claude project to get another one.`;
 }

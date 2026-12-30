@@ -367,7 +367,7 @@ Several threads work on this repo at the same time, so the structure must preven
 |---|---|
 | **Today** (home) | Days to exam, reviews due now, next lesson, weakest objectives, readiness bar, date of the last AWS check. One big "Start today's session" button. |
 | **Diagnostic** | 20 questions weighted like the exam. Gives a starting score per domain and builds the study plan. |
-| **Plan** | Week-by-week plan from my exam date and weekly hours. Rebuilds when I change either one. Warns me if it is not realistic. |
+| **Plan** | Week-by-week plan from my exam date and weekly hours. Rebuilds when I change either one. Warns me if it is not realistic. Besides lessons it has comparisons, optional labs, domain tests and a weekly mixed quiz. Mocks after number 4 are a reserve. |
 | **Learn** | Domain > task > objective. Full lessons in the LESSON FORMAT, with a 3-question check at the end. |
 | **Notes** | Short revision notes per task, with my own notes box (saved on the device). |
 | **Flashcards** | Flip cards with Again / Hard / Good / Easy. Filter by domain, task or weak areas. Export to Anki as CSV. |

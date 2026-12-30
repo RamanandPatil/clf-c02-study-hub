@@ -1,12 +1,12 @@
 // Study goal, theme, and export, import or reset of progress.
-import { indexSyllabus, loadSyllabus } from '../core/data.js';
+import { loadSyllabus } from '../core/data.js';
 import { dayString } from '../core/dates.js';
 import { askToKeep, isKept } from '../core/keep.js';
 import { backupDue } from '../core/review.js';
 import { ProgressError, isMarkedBackup, store } from '../core/store.js';
 import { h, notice, pageHeader, toast } from '../core/ui.js';
 import { download } from './flashcards.js';
-import { goalForm } from './plan.js';
+import { goalForm, loadCourse } from './plan.js';
 import { choices, copyButton, save } from './quiz.js';
 import { progressText } from './today.js';
 
@@ -52,8 +52,7 @@ function keepBox() {
 }
 
 export async function render(root, { page }) {
-  const syllabus = await loadSyllabus();
-  const { objectives } = indexSyllabus(syllabus);
+  const [syllabus, course] = await Promise.all([loadSyllabus(), loadCourse()]);
   const redraw = () => { root.replaceChildren(); draw(); };
 
   function draw() {
@@ -108,7 +107,7 @@ export async function render(root, { page }) {
     const damaged = store.damagedCopy();
     root.append(heading,
       ...(store.problem ? [notice('warning', store.problem)] : []),
-      h('section', {}, h('h2', {}, 'Study goal'), goalForm(objectives, { onSaved: (saved) => { if (saved) toast('Saved. Your plan is up to date.'); } })),
+      h('section', {}, h('h2', {}, 'Study goal'), goalForm(course, { onSaved: (saved) => { if (saved) toast('Saved. Your plan is up to date.'); } })),
       h('section', {}, h('h2', {}, 'Look'), theme),
       h('section', {}, h('h2', {}, 'Your progress'),
         notice('info', 'Your progress is only in this browser on this device. If you clear the browser data, it is gone. Export it every 7 days.'),

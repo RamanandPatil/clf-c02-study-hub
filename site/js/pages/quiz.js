@@ -479,7 +479,7 @@ export async function render(root, { page, params, query, navigate, isCurrent })
       },
     },
     h('div', { class: 'field' }, h('label', { for: 'quiz-scope' }, 'Topic'), scope),
-    choices('Number of questions', 'count', [['5', '5'], ['10', '10'], ['20', '20'], ['40', '40']], '10', 'choices-row'),
+    choices('Number of questions', 'count', [['5', '5'], ['10', '10'], ['20', '20'], ['40', '40']], ['5', '20', '40'].includes(query.count) ? query.count : '10', 'choices-row'),
     h('div', { class: 'field' }, h('label', { for: 'quiz-difficulty' }, 'Difficulty'),
       h('select', { name: 'difficulty', id: 'quiz-difficulty' }, [['any', 'Any'], ['easy', 'Easy'], ['medium', 'Medium'], ['hard', 'Hard']]
         .map(([value, label]) => h('option', { value }, label)))),

@@ -8,7 +8,10 @@
 .page-plan .weeks { list-style: none; padding: 0; }
 .page-plan .weeks > li { padding: 1rem 0 .25rem; border-bottom: 1px solid var(--rule); }
 .page-plan .weeks ul, .page-plan section ul { list-style: none; padding: 0; margin: 0; }
-.page-plan .weeks ul a, .page-plan section ul a, .page-plan .plan-other { display: flex; align-items: center; min-height: var(--tap); }
+.page-plan .weeks ul a, .page-plan section ul a, .page-plan .plan-other { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .75rem; min-height: var(--tap); padding: .25rem 0; }
+.page-plan li a:has(.plan-note) { text-decoration: none; }
+.page-plan li a:has(.plan-note) > :first-child { text-decoration: underline; }
+.page-plan .plan-note { color: var(--pencil-soft); font-size: .875rem; }
 :is(.page-plan, .page-settings) .plan-hours { color: var(--pencil-soft); }
 @media (min-width: 40rem) {
   :is(.page-plan, .page-settings) .goal { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .75rem 1rem; }
