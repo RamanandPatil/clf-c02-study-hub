@@ -326,7 +326,7 @@ Drill these often:
 │       ├── lessons/<task>.json       e.g. 1.1.json
 │       ├── flashcards/<task>.json
 │       ├── questions/<task>.json     practice questions only
-│       ├── mocks/mock-1.json ... mock-4.json
+│       ├── mocks/mock-1.json ... mock-6.json
 │       ├── domain-tests/domain-1.json ... domain-4.json
 │       ├── diagnostic.json
 │       ├── services.json  comparisons.json  glossary.json
@@ -424,7 +424,7 @@ Make it installable on a phone and usable offline after the first visit. Fetch c
 | Lessons | 97 (one per objective) |
 | Flashcards | 4 per objective (388 or more) |
 | Practice questions | 5 per objective (485 or more) |
-| Mock exams | 4 x 65 = 260, never used anywhere else on the site |
+| Mock exams | 6 x 65 = 390, never used anywhere else on the site. Mocks 5 and 6 are a reserve |
 | Diagnostic questions | 20 (5 / 6 / 7 / 2 by domain), never used anywhere else |
 | Service pages | Every in-scope service (111) |
 | Comparisons | Every set in "Commonly confused sets" (34) |

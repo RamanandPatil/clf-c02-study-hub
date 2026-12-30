@@ -441,6 +441,7 @@ async function listPage(root, page) {
           file.complete && h('a', { class: `button${past.length ? ' button-quiet' : ''}`, href: `#/mock/${number}`, 'aria-label': `Open mock exam ${number}` }, past.length ? 'Repeat' : 'Open'),
           past.length > 0 && past[0].startedAt && h('a', { class: 'button button-quiet', href: reportHash(past.at(-1)), 'aria-label': `See the last report of mock exam ${number}` }, 'Last report')));
     })),
+    h('p', {}, 'Mock exams 5 and 6 are a reserve. You need them only when the first four do not give you three good results in a row.'),
     h('section', { class: 'mini' }, h('h2', {}, MINI.title),
       h('p', {}, '20 practice questions in 28 minutes, at exam speed. Take it as often as you like: it never uses questions of a full mock, and it does not count towards readiness.'),
       h('div', { class: 'row' }, h('a', { class: 'button button-quiet', href: mockHash(MINI.id) }, 'Open the mini-mock'))),
