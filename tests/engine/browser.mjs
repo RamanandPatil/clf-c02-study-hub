@@ -8,6 +8,7 @@ import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { BASE, createSiteServer } from '../../scripts/serve.mjs';
 import { realFiles } from '../helpers.mjs';
+import { checkLargeText } from '../large-text.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const shots = process.argv[2];
@@ -52,6 +53,7 @@ async function look(page, name) {
   }));
   if (found.sideways > 0) problems.push(`${name}: scrolls sideways by ${found.sideways} px`);
   for (const html of found.small) problems.push(`${name}: small tap target ${html}`);
+  await checkLargeText(page, name, problems);
   picture += 1;
   if (shots) await page.screenshot({ path: join(shots, `${String(picture).padStart(2, '0')}-${name}.png`), fullPage: true });
 }
@@ -353,6 +355,7 @@ await step('a practice quiz can be left and continued', async () => {
   await answer(page, { confidence: 'Guess' });
   await button(page, 'Check answer').click();
   await page.locator('.notice', { hasText: 'You guessed' }).waitFor();
+  await look(page, 'quiz-marked');
   await page.reload();
   await page.getByText('You have an unfinished quiz').waitFor();
   await look(page, 'quiz-unfinished');
@@ -375,8 +378,12 @@ await step('the menu link of the open page starts the page again, and loses no a
   await button(menu, 'Next question').click();
   await answer(menu);
   const before = (await saved(menu)).sessions.diagnostic;
+  await menu.locator('#menu-button').click();
+  await look(menu, 'menu-open');
+  await menu.locator('#menu-button').click();
   await tap('Diagnostic');
   await button(menu, 'Continue at question 2').waitFor();
+  await look(menu, 'diagnostic-unfinished');
   assert.equal(await menu.locator('#menu').isVisible(), false);
   assert.equal(await menu.evaluate(() => document.activeElement.tagName), 'H1');
   assert.deepEqual((await saved(menu)).sessions.diagnostic, before);
@@ -500,6 +507,7 @@ await step('another browser imports the file; a bad file changes nothing; reset 
     await look(laptop, `desktop-dark-${name.replace(/[/.]/g, '-')}`);
   }
   await button(laptop, 'Reset progress').click();
+  await look(laptop, 'reset-confirm');
   await button(laptop, 'Cancel').click();
   assert.notDeepEqual((await saved(laptop)).attempts, []);
   await button(laptop, 'Reset progress').click();
@@ -538,6 +546,7 @@ await step('a domain test: Today suggests it, it survives a refresh, and the fir
   await look(tester, 'domain-tests');
   await link(tester, 'Open test 1').click();
   await button(tester, 'Start the test').click();
+  await look(tester, 'domain-test-question');
   const run = async (wrong) => {
     for (let i = 0; i < 20; i += 1) {
       await answer(tester, { right: i >= wrong });

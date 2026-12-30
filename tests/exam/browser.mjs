@@ -7,6 +7,7 @@ import { mkdir } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { BASE, createSiteServer } from '../../scripts/serve.mjs';
+import { checkLargeText } from '../large-text.mjs';
 import { testMock } from './fixture.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -47,6 +48,7 @@ async function look(page, name, fullPage = true) {
   }));
   if (found.sideways > 0) problems.push(`${name}: scrolls sideways by ${found.sideways} px`);
   for (const html of found.small) problems.push(`${name}: small tap target ${html}`);
+  await checkLargeText(page, name, problems);
   picture += 1;
   if (shots) await page.screenshot({ path: join(shots, `${String(picture).padStart(2, '0')}-${name}.png`), fullPage });
 }
