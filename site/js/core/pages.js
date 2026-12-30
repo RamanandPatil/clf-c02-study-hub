@@ -11,6 +11,7 @@ export const PAGES = [
   { id: 'flashcards', title: 'Flashcards', group: 'Study', about: 'Flip cards with spaced review, and an export to Anki.' },
   { id: 'diagnostic', title: 'Diagnostic', group: 'Test yourself', about: '20 questions weighted like the exam, to find your starting point.' },
   { id: 'quiz', title: 'Quiz', group: 'Test yourself', about: 'Practice by topic and difficulty, with feedback after each question or at the end.' },
+  { id: 'domain-tests', title: 'Domain tests', group: 'Test yourself', about: '20 new questions after each domain, to see if you can go on.' },
   { id: 'mock', title: 'Mock exam', group: 'Test yourself', about: '65 questions in 90 minutes, with a navigator and flag for review.' },
   { id: 'mistakes', title: 'Mistakes', group: 'Test yourself', about: 'Every wrong or guessed answer with its fix, and a retest.' },
   { id: 'compare', title: 'Compare', group: 'Reference', about: 'Side-by-side tables for terms and services that are easy to confuse.' },

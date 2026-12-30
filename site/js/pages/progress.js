@@ -1,7 +1,7 @@
 // Readiness gate, mastery map, scores over time, mock history and study streak.
 import { indexSyllabus, loadChangelog, loadSyllabus } from '../core/data.js';
 import { addDays, dayString, daysBetween } from '../core/dates.js';
-import { beforeAndNow, ENOUGH_ANSWERS, LEVELS, confidenceReport, firstAnswers, firstAnswersByDomain, sureButWrong } from '../core/insight.js';
+import { beforeAndNow, domainTestScore, ENOUGH_ANSWERS, LEVELS, confidenceReport, firstAnswers, firstAnswersByDomain, sureButWrong } from '../core/insight.js';
 import { checkReadiness, firstAttempts, MOCK_PASS, SHOWN_POINTS } from '../core/readiness.js';
 import { countedAttempts, dueItems, goalOf, mastery } from '../core/review.js';
 import { clockText, percent } from '../core/scoring.js';
@@ -35,7 +35,7 @@ export function streaks(studyDays, today = dayString()) {
 export function weeklyScores(attempts, limit = COLUMNS) {
   const weeks = {};
   for (const attempt of attempts) {
-    if (!['check', 'practice', 'compare'].includes(attempt.source)) continue; // mocks have their own chart
+    if (!['check', 'practice', 'compare', 'domain-test'].includes(attempt.source)) continue; // mocks have their own chart
     const day = dayString(new Date(attempt.at));
     const monday = addDays(day, -((new Date(`${day}T00:00:00Z`).getUTCDay() + 6) % 7));
     const week = weeks[monday] ??= { week: monday, correct: 0, total: 0 };
@@ -98,6 +98,19 @@ function beforeSection(progress, syllabus) {
     h('ul', { class: 'plain' }, rows.map(({ domain, before, now }) => h('li', {},
       h('h3', {}, `D${domain} ${syllabus.domains.find((entry) => entry.id === `D${domain}`).title}`),
       h('dl', {}, part('Before', before), part('Now', now))))));
+}
+
+/** The first try of each domain test. */
+function domainTestSection(progress, syllabus) {
+  return h('section', { class: 'domain-tests' }, h('h2', {}, 'Domain tests'),
+    h('p', { class: 'soft' }, 'Your first try, with questions that you had never seen. 80% or more is solid.'),
+    h('ul', { class: 'domain-scores' }, syllabus.domains.map((domain) => {
+      const score = domainTestScore(progress.attempts, Number(domain.id.slice(1)));
+      return h('li', {}, h('span', {}, `${domain.id} ${domain.title}`),
+        h('span', { class: 'score-number' }, score ? `${score.first.correct} of ${score.first.total} (${score.first.percent}%)` : 'Not taken yet'),
+        h('span', { class: 'bar', 'aria-hidden': 'true' }, h('span', { style: `width:${score?.first.percent ?? 0}%` })));
+    })),
+    h('a', { class: 'link-row', href: '#/domain-tests' }, 'Open Domain tests'));
 }
 
 const CONFIDENCE_WORDS = { sure: 'Sure', unsure: 'Unsure', guess: 'Guess' };
@@ -238,6 +251,7 @@ export async function render(root, { page, isCurrent }) {
       h('p', { class: 'soft' }, 'All your first answers, with the diagnostic and the mocks.'),
       domainScores(firstAnswersByDomain(progress.attempts), syllabus))] : []),
     ...[beforeSection(progress, syllabus)].filter(Boolean),
+    domainTestSection(progress, syllabus),
     confidenceSection(progress, titles),
     h('section', {},
       h('h2', {}, 'Mock history'),

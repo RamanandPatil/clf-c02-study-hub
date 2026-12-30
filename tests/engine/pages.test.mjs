@@ -9,6 +9,7 @@ import { deeperPrompt, explainPrompt, redrawCheck, teachBackPrompt } from '../..
 import { chooseRetests } from '../../site/js/pages/mistakes.js';
 import { buildPlan, hoursFor, shortageText, targetDate, updateTarget } from '../../site/js/pages/plan.js';
 import { buildQuiz, challengePrompt, newSession, objectivesIn, seededRandom } from '../../site/js/pages/quiz.js';
+import { nextDomainTest } from '../../site/js/pages/domain-tests.js';
 import { progressText, sessionSteps } from '../../site/js/pages/today.js';
 import { question, realFiles } from '../helpers.mjs';
 
@@ -275,6 +276,19 @@ test('today: recall comes first, and each step can finish', () => {
   assert.deepEqual(steps({ recall: 5 }, progress), ['recall done', 'cards done', 'lesson done']);
   progress.daily.day = '2026-12-24';
   assert.deepEqual(steps({ recall: 5 }, progress), ['recall', 'lesson done']);
+});
+
+test('today: a domain test comes when the last lesson of the domain is done, until it is taken', () => {
+  const progress = emptyProgress();
+  const ids = syllabus.domains[0].tasks.flatMap((task) => task.objectives.map(({ id }) => id));
+  for (const id of ids.slice(1)) progress.lessons[id] = done;
+  assert.equal(nextDomainTest(syllabus, progress), null);
+  progress.lessons[ids[0]] = done;
+  const domainTest = nextDomainTest(syllabus, progress);
+  assert.equal(domainTest.id, 'D1');
+  assert.deepEqual(steps({ domainTest, hasDiagnostic: false, next: { id: '2.1.1', title: 'x' } }), ['domain-test', 'lesson']);
+  progress.attempts.push({ itemId: 'T1-Q01', objectiveId: '1.1.1', source: 'domain-test', correct: true, confidence: 'sure', at: '2026-12-20T10:00:00.000Z' });
+  assert.equal(nextDomainTest(syllabus, progress), null);
 });
 
 // --- Prompts ---

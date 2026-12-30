@@ -2,12 +2,13 @@
 import { active, indexSyllabus, loadChangelog, loadDiagnostic, loadLessons, loadMonitorStatus, loadSyllabus } from '../core/data.js';
 import { dayString, daysBetween } from '../core/dates.js';
 import { mainObjective } from '../core/ids.js';
-import { LEVELS, confidenceReport, firstAnswersByDomain, sureButWrong } from '../core/insight.js';
+import { LEVELS, confidenceReport, domainTestScore, firstAnswersByDomain, sureButWrong } from '../core/insight.js';
 import { backupDue, goalOf, mastery, weakObjectives } from '../core/review.js';
 import { checkReadiness, firstAttempts } from '../core/readiness.js';
 import { mockDeadline, percent } from '../core/scoring.js';
 import { store } from '../core/store.js';
 import { answerSheet, h, icon, notice, pageHeader } from '../core/ui.js';
+import { nextDomainTest } from './domain-tests.js';
 import { todaysCards } from './flashcards.js';
 import { mockHash, mockTitle, reportHash, runningAttempt, settleExpired } from './mock.js';
 import { longDay } from './plan.js';
@@ -29,10 +30,11 @@ export async function nextLesson(tasks, progress) {
 }
 
 /**
- * The steps of today's session, in order: recall first, then reviews, then a new lesson.
+ * The steps of today's session, in order: recall first, then reviews, then a domain test
+ * when the lessons of a domain are complete, then a new lesson.
  * @returns {{id: string, label: string, detail: string, href: string, done: boolean}[]}
  */
-export function sessionSteps({ progress, today, recall, questionsDue, cardsDue, cardsNew, next, hasDiagnostic }) {
+export function sessionSteps({ progress, today, recall, questionsDue, cardsDue, cardsNew, next, hasDiagnostic, domainTest = null }) {
   const done = progress.daily?.day === today ? progress.daily.done : [];
   const lessonToday = Object.values(progress.lessons).some(({ completedAt }) => completedAt && dayString(new Date(completedAt)) === today);
   const steps = [];
@@ -50,6 +52,9 @@ export function sessionSteps({ progress, today, recall, questionsDue, cardsDue, 
   const cards = cardsDue + cardsNew;
   if (cards || done.includes('cards')) {
     steps.push({ id: 'cards', label: 'Review flashcards', detail: cards ? `${cardsDue} due, ${cardsNew} new` : 'Done', href: '#/flashcards?session=today', done: !cards });
+  }
+  if (domainTest) {
+    steps.push({ id: 'domain-test', label: `Domain test ${domainTest.id}: ${domainTest.title}`, detail: '20 new questions. All lessons of this domain are complete', href: `#/domain-tests/${domainTest.id.slice(1)}`, done: false });
   }
   if (next) steps.push({ id: 'lesson', label: `Lesson ${next.id}: ${next.title}`, detail: lessonToday ? 'You finished a lesson today. This is the next one.' : 'About 40 minutes with its check', href: `#/learn/${next.id}`, done: lessonToday });
   return steps;
@@ -88,6 +93,8 @@ export function progressText({ progress, syllabus, today = dayString(), reviewsD
     `Plan start: ${startDate}. Exam target: ${examDate} (${daysBetween(today, examDate)} days${autoTarget ? ', calculated, not booked' : ''}). Study time: ${weeklyHours} hours a week. Days studied: ${progress.studyDays.length}.`,
     `Mastered: ${states.filter((s) => s.state === 'full').length} of ${objectives.length}. Lessons done: ${states.filter((s) => s.lessonDone).length}.${reviewsDue === null ? '' : ` Reviews due now: ${reviewsDue}.`}`,
     '', block('Scores by domain', domains), '', block('First answers only, so without repeated questions', Object.entries(first).map(([d, s]) => `- D${d}: ${s.percent}% of ${s.total}`)),
+    '', block('Domain tests, first try', syllabus.domains.map((domain) => [domain, domainTestScore(progress.attempts, Number(domain.id.slice(1)))]).filter(([, s]) => s)
+      .map(([domain, s]) => `- ${domain.id}: ${s.first.correct} of ${s.first.total} (${s.first.percent}%)`)),
     '', block('How often I was right', LEVELS.filter((level) => levels[level].total).map((level) => `- when I said ${level}: ${levels[level].percent}% of ${levels[level].total}`)),
     '', block('Sure but wrong, not fixed yet', sureWrong.map(({ id, count: n }) => `- ${id} ${objective.get(id).title}: ${n}`)),
     '', block('Weak objectives', weak), '', block(`Open mistakes (${openIds.length})`, mistakes), '', block('Mock exams', mocks),
@@ -148,6 +155,7 @@ export async function render(root, { page, isCurrent }) {
   const steps = sessionSteps({
     progress, today, recall: recall.length, questionsDue: questions.length, cardsDue: cards.due.length, cardsNew: cards.fresh.length,
     next, hasDiagnostic: active(diagnostic.items).length > 0,
+    domainTest: nextDomainTest(syllabus, progress),
   });
   const open = steps.find((step) => !step.done);
   const started = progress.daily?.day === today || progress.studyDays.includes(today);

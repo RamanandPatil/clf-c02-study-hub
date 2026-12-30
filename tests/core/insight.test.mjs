@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { beforeAndNow, confidenceReport, firstAnswers, firstAnswersByDomain, newQuestions, sureButWrong } from '../../site/js/core/insight.js';
+import { beforeAndNow, confidenceReport, domainTestScore, firstAnswers, firstAnswersByDomain, newQuestions, sureButWrong } from '../../site/js/core/insight.js';
 import { emptyProgress } from '../../site/js/core/store.js';
 import { newAndRepeated } from '../../site/js/pages/progress.js';
 
@@ -48,4 +48,15 @@ test('before and now: the diagnostic against the last 20 new answers after it', 
   assert.deepEqual(beforeAndNow(progress, [1, 2]), [{ domain: 1, before: { correct: 2, total: 5, percent: 40 }, now: null }, { domain: 2, before: null, now: null }]);
   progress.attempts.push(...many(20, 15, 'unsure').map((entry) => ({ ...entry, at: at(6) })));
   assert.deepEqual(beforeAndNow(progress, [1])[0].now, { correct: 15, total: 20, percent: 75 });
+});
+
+test('a domain test: the first try is the score, a repeat is only the last one', () => {
+  const tried = (id, day, correct, source = 'domain-test') => ({ itemId: id, objectiveId: '1.1.1', at: at(day), correct, confidence: 'sure', source });
+  const first = [tried('T1-Q01', 5, false), tried('T1-Q02', 5, true)];
+  assert.equal(domainTestScore([], 1), null);
+  assert.equal(domainTestScore(first, 2), null, 'another domain');
+  assert.equal(domainTestScore([tried('T1-Q01', 5, true, 'practice')], 1), null, 'a retest is not a try');
+  assert.deepEqual(domainTestScore([tried('T1-Q01', 9, true), tried('T1-Q02', 9, true), ...first, tried('T1-Q01', 6, true, 'practice')], 1), {
+    first: { correct: 1, total: 2, percent: 50 }, last: { correct: 2, total: 2, percent: 100 }, tries: 2, at: at(5),
+  });
 });

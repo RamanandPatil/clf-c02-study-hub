@@ -327,6 +327,7 @@ Drill these often:
 │       ├── flashcards/<task>.json
 │       ├── questions/<task>.json     practice questions only
 │       ├── mocks/mock-1.json ... mock-4.json
+│       ├── domain-tests/domain-1.json ... domain-4.json
 │       ├── diagnostic.json
 │       ├── services.json  comparisons.json  glossary.json
 │       ├── cheatsheets.json  mnemonics.json  labs.json  beyond.json
@@ -357,7 +358,7 @@ Several threads work on this repo at the same time, so the structure must preven
 - Every page is already registered in the router and menu. Content threads never touch page files.
 - Pages load only when opened. A page with no content yet shows "Coming soon" and never breaks the site.
 - Each lesson file has `"complete": true` or `false` for its task. Minimum amounts are enforced only when it is `true`.
-- Fixed ID patterns: lesson `L-1.1.1`, lesson check `C-1.1.1-01`, card `F-1.1.1-01`, practice question `Q-1.1.1-01`, diagnostic `DG-01`, mock `M1-Q01`.
+- Fixed ID patterns: lesson `L-1.1.1`, lesson check `C-1.1.1-01`, card `F-1.1.1-01`, practice question `Q-1.1.1-01`, diagnostic `DG-01`, mock `M1-Q01`, domain test `T1-Q01`.
 - The offline cache version is created from the commit ID during deploy, so nobody edits it by hand.
 
 ## Pages and features
@@ -510,6 +511,8 @@ These numbers are targets of this site. AWS does not publish how raw marks becom
 - **Confidence report.** How often Sure, Unsure and Guess were right, from first answers only. A verdict appears after 20 answers.
 - **Sure, but wrong.** Topics with an answer that was sure and wrong, until a retest fixes it. They come first.
 - **Before and now.** The diagnostic score of each domain next to the last 20 first answers after it.
+
+**Domain tests** (page Domain tests): 20 questions for each domain that are used nowhere else. Today suggests a test when all lessons of the domain are complete, and it can be opened earlier. No clock, answers at the end, and Sure, Unsure or Guess is asked. The first try is the score. 80% or more: solid, go on. Less: repeat the missed topics first.
 
 **Mini-mock** (on the Mock exam page): 20 practice questions in 28 minutes, split 5 / 6 / 7 / 2, never seen ones first. It never uses a question of a full mock and never counts towards readiness.
 
