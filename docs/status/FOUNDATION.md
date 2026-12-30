@@ -20,7 +20,7 @@ Status: done on 26 December 2026. Pushed to `main` directly, as Ramanand asked.
 | The monitor did not find the exam format, because this guide has it under "Exam Content" | That heading is read too |
 | Several AWS points can belong to one objective, and only the last text was kept | All texts are kept |
 | Each file from the saved copy doubled the wait before the next connection check. With more data files, "No connection" could stay for up to 60 seconds after the connection was back | Only a new try makes the wait longer |
-| The default study plan was made for 69 lessons | 241 days at 3 hours a week. A test checks it against the plan |
+| The default study plan was made for 69 lessons | 294 days at 3 hours a week (241 before the fuller plan of 30 December 2026). A test checks it against the plan |
 
 ## Decisions
 

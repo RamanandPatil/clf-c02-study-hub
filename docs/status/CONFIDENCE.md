@@ -8,6 +8,7 @@ Asked by Ramanand on 30 December 2026. Five improvements, one pull request each 
 - **Confidence report** and **score of new questions apart from repeats:** `site/js/core/insight.js`, shown on Progress, in quiz results, and in "Copy progress for Claude". The saved progress format did not change.
 - **Before and now, mini-mock, and pace in mocks:** three ideas from the AIF-C01 site, approved by Ramanand on 30 December 2026. The pace adds one optional field, `seconds`, to a mock attempt. The saved progress is now version 5. Migration 4 changes nothing, because old attempts stay valid without the field.
 - **Domain tests:** four tests with 20 new questions each, in `site/data/domain-tests/`, on their own page. Today suggests a test when the lessons of a domain are complete. Progress shows the first try. All 80 questions were solved again with the answers hidden: 0 differences.
+- **Fuller study plan:** comparisons, optional labs and domain tests come right after the last lesson they need. Every week has a mixed quiz (10% of the time). Finished work disappears. The target at 3 hours a week moved from 241 to 294 days after the start, because this work was not counted before.
 
 ## Decisions
 
@@ -19,4 +20,4 @@ Asked by Ramanand on 30 December 2026. Five improvements, one pull request each 
 
 ## Next
 
-Mocks 5 and 6, and the fuller study plan.
+Mocks 5 and 6. The plan already treats every mock after number 4 as a reserve: it appears only when 3 good mocks in a row are still missing.
