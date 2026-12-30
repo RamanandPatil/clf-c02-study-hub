@@ -46,6 +46,7 @@ const GUIDES = {
 };
 /** Pages whose address says too little, or says it badly. The key is the end of the address, without .html. */
 const NAMES = {
+  '/tgw/WhatIsStorageGateway': 'What is Tape Gateway?', '/how-control-tower-works': 'How AWS Control Tower works', '/xray-concepts': 'AWS X-Ray concepts', '/auto-scaling-benefits': 'Auto Scaling benefits for application architecture',
   '/IAM/latest/UserGuide/what-is-access-analyzer': 'What is IAM Access Analyzer?', '/IAM/latest/UserGuide/id': 'IAM identities', '/IAM/latest/UserGuide/id_credentials_temp': 'Temporary security credentials',
   '/IAM/latest/UserGuide/id_credentials_getting-report': 'Generate credential reports', '/plans/userguide/what-is-a-scaling-plan': 'What is a scaling plan?', '/ec2/userguide/what-is-amazon-ec2-auto-scaling': 'What is Amazon EC2 Auto Scaling?',
   '/instancetypes/ac': 'Accelerated computing instances', '/instancetypes/co': 'Compute optimized instances', '/instancetypes/gp': 'General purpose instances', '/instancetypes/mo': 'Memory optimized instances', '/instancetypes/so': 'Storage optimized instances',
