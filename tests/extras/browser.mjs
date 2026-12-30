@@ -8,6 +8,7 @@ import { mkdir, readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { BASE, createSiteServer } from '../../scripts/serve.mjs';
+import { checkLargeText } from '../large-text.mjs';
 import { PAGES } from '../../site/js/core/pages.js';
 import { realFiles } from '../helpers.mjs';
 
@@ -65,6 +66,7 @@ async function look(page, name) {
   }));
   if (found.sideways > 0) problems.push(`${name}: scrolls sideways by ${found.sideways} px`);
   for (const html of found.small) problems.push(`${name}: small tap target ${html}`);
+  await checkLargeText(page, name, problems);
   if (shots) await page.screenshot({ path: join(shots, `${name}.png`), fullPage: true });
 }
 const step = async (name, run) => { try { await run(); console.log(`ok   ${name}`); } catch (error) { problems.push(`${name}: ${error.message}`); console.log(`FAIL ${name}`); } };
