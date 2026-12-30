@@ -8,30 +8,30 @@ It follows AWS exam guide version 1.3. A script checks the official AWS exam pag
 
 ## What is inside
 
-All content is written and was audited once. Counts on 26 December 2026:
-
-| Part | On the site | Planned minimum |
-|---|---|---|
-| Lessons, one for each objective, with a 3-question check | 97 | 97 |
-| Flashcards with spaced review | 448 | 388 |
-| Practice questions | 491 | 485 |
-| Mock exams of 65 questions, 90 minutes | 6 | 6 |
-| Diagnostic test | 20 questions | 20 questions |
-| Domain tests | 4, each with 20 new questions | 4 |
-| Service pages | 111, and 9 legacy or unlisted | 111 |
-| Comparisons, each with 3 questions | 34 | 34 |
-| Cheat sheets, one A4 page each | 5 | 5 |
-| Glossary terms, memory aids, labs, topics beyond the exam | 540, 52, 10, 15 | |
+| Part | Amount |
+|---|---|
+| Lessons, one for each objective, with a 3-question check | 97 |
+| Flashcards with spaced review | More than 440 |
+| Practice questions | More than 490 |
+| Mock exams of 65 questions, 90 minutes | 6 |
+| Free pretests of 65 questions, in place of the paid AWS tests | 2 |
+| Domain tests of 20 questions, one after each domain | 4 |
+| Diagnostic test | 20 questions |
+| Services | 111 of the exam guide, and 9 legacy or unlisted |
+| Comparisons, each with 3 questions | 34 |
+| Cheat sheets, one A4 page each | 5 |
+| Glossary, memory aids, labs, topics beyond the exam | See the Reference menu |
 
 `npm run status` prints the exact counts. A yellow **Verify** badge marks a fact that could not be checked on an AWS page.
 
 ## How to study with it
 
-1. Open **Plan**. Set your start date, hours per week and exam date. The plan rebuilds each time.
+1. Open **Plan**. It starts with today and 3 hours a week, and calculates a target date. Change the start date or the hours, and the target moves. Exam booked? Turn off **Calculate the target date for me** and enter the date: the page then calculates the weekly hours, and you can change them. Press **Save** to rebuild the plan.
 2. Open **Today** each study day and press **Start today's session**. The first session offers the diagnostic.
-3. Take the first mock exam when all lessons are done. Only the first try of each mock counts.
-4. Open **Progress** to see what is missing before you book. In the last two days, use **Final 48 hours**.
-5. Open **Settings** every week and press **Export progress**. That file is your only backup.
+3. After the last lesson of a domain, take its **Domain test**. The first try is the score.
+4. Take the first mock exam when all lessons are done. Only the first try of each mock counts.
+5. Open **Progress** to see what is missing before you book. In the last two days, use **Final 48 hours**.
+6. Open **Settings** every week and press **Export progress**. That file is your only backup.
 
 On a phone, use **Add to Home Screen** (iPhone, in the Share menu) or **Install app** (Android). After the first visit the site also works offline, and a message tells you when you see the saved copy.
 
@@ -88,9 +88,11 @@ node tests/site/engines.mjs firefox    every address in Firefox. Or: safari, on 
 | `site/data/` | All content, as JSON files |
 | `scripts/` | Checks and tools |
 | `tests/` | Tests |
+| `monitor/` | The exam monitor: pages to watch, and the last saved text of each page |
+| `.github/workflows/` | Deploy, check of pull requests, exam monitor, link check, test in Safari and Firefox |
 | `docs/` | [Specification](docs/SPEC.md), [work plan](docs/WORK_PLAN.md), [content format](docs/CONTENT_SCHEMA.md), status of each package |
 
-To change content, edit the JSON file, run `npm run validate`, and open a pull request. Every pull request is checked. A merge to `main` publishes the site. If a check fails, the old site stays live. If you add a file to `site/`, add it to the list in `site/sw.js` too, or it is missing offline.
+To change content, edit the JSON file, run `npm run validate`, and open a pull request. Every pull request is checked, also in a browser. A merge to `main` publishes the site. If a check fails, the old site stays live. If you add a file to `site/`, add it to the list in `site/sw.js` too, or it is missing offline.
 
 ## When AWS changes the exam
 
@@ -100,7 +102,9 @@ The exam monitor opens a GitHub issue with the label `exam-update`, and the **Up
 
 The [AIF-C01 Study Hub](https://ramanandpatil.github.io/aif-c01-study-hub/) is on the same address, so both sites share one browser storage. This site uses its own names there (`clfc02...`), so the two never mix.
 
-Progress stays in one browser on one device. It is lost if you clear the browser data. Content updates do not touch it, because it is saved by content ID. To move to another device, use **Export** and **Import** in Settings. When both devices have progress, choose **Combine both** to keep the work of both, or **Replace it** to use only the file. The site refuses a backup that belongs to another exam, and warns when a file does not say which exam it is for.
+Progress stays in one browser on one device. It is lost if you clear the browser data. Content updates do not touch it, because it is saved by content ID. To move to another device, use **Export** and **Import** in Settings. The site refuses a backup that belongs to another exam, and warns when a file does not say which exam it is for.
+
+You study on a phone and a laptop? Export on the first, import the file on the second and choose **Combine both**. Then export on the second and combine on the first. Both now have all answers, lessons, reviews, notes and mock exams. Each device keeps its own study goal, and a mock exam that is still running is not copied. **Replace it** deletes the progress of the device and uses only the file.
 
 ## Disclaimer
 

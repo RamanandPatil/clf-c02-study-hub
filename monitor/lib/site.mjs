@@ -46,8 +46,10 @@ export function siteDifferences({ guide, domains, inScope }, { syllabus, objecti
   });
   if (inScope !== undefined) {
     const [aws, site] = [parseLists(inScope).map((item) => item.name), syllabus.inScopeServices.map((service) => service.name)];
-    found.push(...aws.filter((name) => !site.includes(name)).map((name) => `${name} is new in the in-scope list`));
-    found.push(...site.filter((name) => !aws.includes(name)).map((name) => `${name} is gone from the in-scope list`));
+    // AWS writes "Amazon Elastic Kubernetes Service (Amazon EKS)", the site may use the short name.
+    const short = (name) => name.match(/\(((?:Amazon|AWS) .+?)\)/)?.[1];
+    found.push(...aws.filter((name) => !site.includes(name) && !site.includes(short(name))).map((name) => `${name} is new in the in-scope list`));
+    found.push(...site.filter((name) => !aws.some((entry) => entry === name || short(entry) === name)).map((name) => `${name} is gone from the in-scope list`));
   }
   return found;
 }

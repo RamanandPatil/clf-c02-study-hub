@@ -39,7 +39,33 @@ Version 7. Older progress and backups are upgraded when they are read:
 | Storage names start with `clfc02` | `aifc01` | Both sites share one browser storage |
 | Version 7 of saved progress | Version 8 | Each hub has its own history of upgrades |
 | References of a term: the page of the service, or a page about the term itself | Every page of the glossary entry | Some entries here also cite pages about something near the term |
-| Monitor also reads issue comments of all owners, members, collaborators and bots | Only the owner and its own bot | Not visible on the site |
+| Results of the exam monitor on the branch `monitor-results` | On `main` | The rule on `main` here refuses direct commits |
+| The plan asks for a practice exam from another source when the learner does not buy the AWS subscription, or fails the AWS practice exam | It does not | See the list below |
+
+## Second check: 30 December 2026, for the final production review
+
+Compared with `main` of the AIF-C01 repo at `9f56508`, after its PRs 42 and 43.
+
+| Check | Result |
+|---|---|
+| Site code, styles, tests, scripts and workflows, file by file | Only content, exam names, counts and the points in the table above differ |
+| 43 addresses in both hubs, with a new, a halfway and a ready learner, on phone and desktop, light and dark: 516 screens for each hub | Same menus, page order, headings, labels, buttons, messages and styles. No console error |
+| Backup, combine, offline use, mocks, domain tests, free pretests | Same code and same browser tests. They pass here |
+
+Fixed in this check:
+
+- The plan ended without the outside practice exam that "Ready to book" needs, for a learner who does not buy the AWS subscription or who fails the AWS practice exam. It is now a step, and a calculated target moves with it.
+- The monitor trusts only issues and comments of the owner and of `github-actions[bot]`.
+- The monitor accepts a short service name, such as Amazon ECS, when AWS writes the long name with the short one in brackets.
+- `README.md`: the calculated target date, the domain tests, the free pretests and new counts. `CLAUDE.md`: the ID example `T1-Q01`.
+
+## For the AIF-C01 hub
+
+Not changed there. Better or fixed here:
+
+1. **Plan:** without the AWS subscription, or after a failed AWS practice exam, the plan ends but "Ready to book" still asks for an outside exam. No step says so. See `outsideSteps()` in `site/js/pages/plan.js` and `saveWithPlan()` in `site/js/pages/progress.js`.
+2. **References of a term in a lesson:** the first page of the glossary entry is shown, also when it is about something near the term. Here a page must be about the term itself, and the page of the service comes first. See `termReferences()` in `site/js/core/references.js`.
+3. **`README.md`:** the test of Safari and Firefox (`tests/site/engines.mjs`) is missing from the list of tests.
 
 ## Requests
 
