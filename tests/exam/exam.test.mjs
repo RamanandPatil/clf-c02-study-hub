@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { checkReadiness } from '../../site/js/core/readiness.js';
-import { answerState, clockText, secondsLeft, suggestReason } from '../../site/js/core/scoring.js';
+import { answerState, clockText, paceOfAttempt, secondsLeft, suggestReason } from '../../site/js/core/scoring.js';
 import { createStore, emptyProgress, normalize } from '../../site/js/core/store.js';
-import { mistakePattern, newAttempt, nextActions, questionsOf, runningAttempt, shortNames, submitAttempt, wrongAnswers } from '../../site/js/pages/mock.js';
+import { mistakePattern, MINI, newAttempt, nextActions, pickMini, questionsOf, runningAttempt, shortNames, submitAttempt, wrongAnswers } from '../../site/js/pages/mock.js';
 import { masteryGaps, streaks, weeklyScores } from '../../site/js/pages/progress.js';
 import { memoryStorage, question, realFiles } from '../helpers.mjs';
 import { testMock } from './fixture.mjs';
@@ -191,4 +191,37 @@ test('mastery gaps say what to do next', () => {
   progress.lessons['1.1.1'] = { completedAt: '2027-01-04T12:00:00.000Z' };
   assert.deepEqual(masteryGaps(progress, '1.1.1', '2027-01-05'), ['answer 5 more questions', 'answer one correctly on 11 Jan or later']);
   assert.match(masteryGaps(progress, '1.1.1', '2027-01-20')[1], /now/);
+});
+
+test('pace: slow questions first, and null when nothing was measured', () => {
+  assert.equal(paceOfAttempt({}, { a: true }), null);
+  assert.equal(paceOfAttempt({ seconds: {} }, { a: true }), null);
+  assert.deepEqual(paceOfAttempt({ seconds: { a: 30, b: 121, c: 300.4, gone: 900 } }, { a: true, b: true, c: false }),
+    { median: 121, slow: [{ id: 'c', seconds: 300, right: false }, { id: 'b', seconds: 121, right: true }], slowRight: 1 });
+});
+
+test('the times of a mock are saved with the result, and an old attempt has none', () => {
+  const progress = running(65);
+  progress.mockInProgress.seconds['M1-Q01'] = 42;
+  assert.equal(submit(progress).seconds['M1-Q01'], 42);
+  const old = running(65);
+  delete old.mockInProgress.seconds;
+  assert.equal(submit(old).seconds, undefined);
+  assert.deepEqual(normalize({ ...old, version: 4 }).mocks, old.mocks, 'a version 4 file keeps its mocks');
+});
+
+test('mini-mock: shares by domain, new questions first, never counts for readiness', () => {
+  const pool = [1, 2, 3, 4].flatMap((d) => Array.from({ length: 12 }, (_, i) => ({ ...question(`Q-${d}.1.1-${String(i + 1).padStart(2, '0')}`), objectiveIds: [`${d}.1.1`] })));
+  const progress = emptyProgress();
+  progress.attempts = pool.filter((q) => !/-0[1-7]$/.test(q.id)).map((q) => ({ itemId: q.id, objectiveId: q.objectiveIds[0], source: 'practice', correct: true, confidence: 'sure', at: '2027-01-01T10:00:00.000Z' }));
+  const picked = pickMini(pool, { 1: 5, 2: 6, 3: 7, 4: 2 }, progress);
+  assert.deepEqual([1, 2, 3, 4].map((d) => picked.filter((q) => q.objectiveIds[0].startsWith(`${d}.`)).length), [5, 6, 7, 2]);
+  assert.ok(picked.every((q) => /-0[1-7]$/.test(q.id)), 'seen questions are not needed');
+  const file = { ...MINI, items: picked };
+  progress.mockInProgress = newAttempt(file, start);
+  assert.ok(runningAttempt(progress));
+  const result = submitAttempt(progress, start.toISOString(), picked, later(20));
+  assert.deepEqual([result.mockId, result.total], ['mini', 20]);
+  assert.equal(progress.attempts.at(-1).source, 'practice');
+  assert.match(checkReadiness({ progress, objectiveIds: ['1.1.1'], changes: [] }).gates[0].detail, /0 of 3/);
 });

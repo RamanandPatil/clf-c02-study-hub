@@ -28,6 +28,13 @@
 .page-progress .is-reached .step-mark, .page-progress .is-now .step-mark { background: var(--pencil); border-color: var(--pencil); }
 .page-progress .levels .is-now { font-weight: 700; color: var(--ink); }
 
+.page-progress .before li { padding: .75rem 0; border-top: 1px solid var(--rule); }
+.page-progress .before h3, .page-progress .before dl, .page-progress .before dd { margin: 0; }
+.page-progress .before h3 { font-size: 1.0625rem; }
+.page-progress .before dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.page-progress .before dt { font-size: .9375rem; color: var(--pencil-soft); }
+.page-progress .before strong { font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+
 /* One series, so one ink. Every column carries its value. */
 .page-progress .chart { margin: 1.25rem 0 1.5rem; max-width: 34rem; }
 .page-progress figcaption { font-weight: 700; }

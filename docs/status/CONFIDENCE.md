@@ -6,8 +6,12 @@ Asked by Ramanand on 30 December 2026. Five improvements, one pull request each 
 
 - **On track:** a level between "Learning" and "Ready to book" on Progress and Today. The strict check did not change. Rules: `checkTrack()` in `site/js/core/readiness.js`.
 - **Confidence report** and **score of new questions apart from repeats:** `site/js/core/insight.js`, shown on Progress, in quiz results, and in "Copy progress for Claude". The saved progress format did not change.
+- **Before and now, mini-mock, and pace in mocks:** three ideas from the AIF-C01 site, approved by Ramanand on 30 December 2026. The pace adds one optional field, `seconds`, to a mock attempt. The saved progress is now version 5. Migration 4 changes nothing, because old attempts stay valid without the field.
 
 ## Decisions
+
+- A mini-mock is a mock attempt with the ID `mini`. It has 20 questions, so the readiness rules (65 questions) ignore it. Its answers count as practice.
+- Time runs only while the question is on the screen. The list of questions and a locked phone do not count for a question, but the exam clock goes on.
 
 - Percentages of Sure, Unsure and Guess use first answers only. "Sure, but wrong" uses all answers, and a topic leaves the list when a retest fixes the mistake.
 - Mock exams do not ask how sure you are, as in the real exam, so they are not in the confidence report.

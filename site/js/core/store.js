@@ -8,7 +8,7 @@ import { ID_PATTERNS } from './ids.js';
 import { GAPS } from './review.js';
 
 export const STORAGE_KEY = 'clfc02.progress';
-export const VERSION = 4;
+export const VERSION = 5;
 /** Only in backup files, never in the saved progress. The backup of another study site has the same form. */
 export const EXAM = 'CLF-C02';
 
@@ -30,8 +30,10 @@ export function emptyProgress() {
     sessions: {},       // unfinished question sets, so a refresh loses nothing: { quiz?, diagnostic? }.
                         // Also ticks and clues: { labs?: { [labId]: [text] }, memory?: { missed: [id] }, final48?: { done: [id] } }
     daily: null,        // { day, done: ['recall' | 'cards'] }, the steps of today's session
-    mocks: [],          // [{ mockId, startedAt, submittedAt, correct, total, percent, byDomain, answers }]
-    mockInProgress: null, // { mockId, startedAt, answers, flagged }
+    mocks: [],          // [{ mockId, startedAt, submittedAt, correct, total, percent, byDomain, answers, seconds? }]
+                        //   mockId: mock-<n>, or mini for a mini-mock
+                        //   seconds: { [questionId]: time on screen }. Missing in attempts from before version 5
+    mockInProgress: null, // { mockId, startedAt, answers, flagged, seconds? }
     notes: {},          // { [taskId]: text }
     studyDays: [],      // ['YYYY-MM-DD'], for the streak
     readChanges: [],    // [changeId]
@@ -63,6 +65,8 @@ const MIGRATIONS = {
       settings: old.plan.autoTarget && isDay(examDate) ? { ...old.settings, examDate: addDays(examDate, daysBetween(OLD_START, day)) } : old.settings,
     };
   },
+  // 5 adds `seconds` to new mock attempts, and mini-mocks. Old attempts stay as they are.
+  4: (old) => old,
 };
 
 export class ProgressError extends Error {}

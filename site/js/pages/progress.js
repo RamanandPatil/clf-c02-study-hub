@@ -1,13 +1,13 @@
 // Readiness gate, mastery map, scores over time, mock history and study streak.
 import { indexSyllabus, loadChangelog, loadSyllabus } from '../core/data.js';
 import { addDays, dayString, daysBetween } from '../core/dates.js';
-import { ENOUGH_ANSWERS, LEVELS, confidenceReport, firstAnswers, firstAnswersByDomain, sureButWrong } from '../core/insight.js';
+import { beforeAndNow, ENOUGH_ANSWERS, LEVELS, confidenceReport, firstAnswers, firstAnswersByDomain, sureButWrong } from '../core/insight.js';
 import { checkReadiness, firstAttempts, MOCK_PASS, SHOWN_POINTS } from '../core/readiness.js';
 import { countedAttempts, dueItems, goalOf, mastery } from '../core/review.js';
 import { clockText, percent } from '../core/scoring.js';
 import { store } from '../core/store.js';
 import { answerSheet, clear, h, icon, notice, pageHeader } from '../core/ui.js';
-import { mockTitle, reportHash, runningAttempt, settleExpired } from './mock.js';
+import { mockHash, mockTitle, reportHash, runningAttempt, settleExpired } from './mock.js';
 import { choice, copyButton, domainScores, save } from './quiz.js';
 import { progressText } from './today.js';
 import { markRead } from './updates.js';
@@ -86,6 +86,18 @@ function levelSteps(level) {
   const now = LEVEL_STEPS.findIndex(([id]) => id === level);
   return h('ol', { class: 'levels' }, LEVEL_STEPS.map(([, label], i) => h('li', { class: i < now ? 'is-reached' : i === now ? 'is-now' : '', 'aria-current': i === now ? 'step' : null },
     h('span', { class: 'step-mark', 'aria-hidden': 'true' }), label)));
+}
+
+/** The diagnostic next to the newest first answers in each domain. */
+function beforeSection(progress, syllabus) {
+  if (!progress.diagnostic) return null;
+  const rows = beforeAndNow(progress, syllabus.domains.map((domain) => Number(domain.id.slice(1))));
+  const part = (label, score) => h('div', {}, h('dt', {}, label), h('dd', {}, score ? [h('strong', {}, `${Math.floor(score.percent)}%`), ` ${score.correct} of ${score.total}`] : 'Not enough answers yet'));
+  return h('section', { class: 'before' }, h('h2', {}, 'Before and now'),
+    h('p', { class: 'soft' }, 'Before: your diagnostic. Now: your last 20 new questions in the domain, so no repeats. The diagnostic has only 2 to 7 questions for each domain, so read this as a hint.'),
+    h('ul', { class: 'plain' }, rows.map(({ domain, before, now }) => h('li', {},
+      h('h3', {}, `D${domain} ${syllabus.domains.find((entry) => entry.id === `D${domain}`).title}`),
+      h('dl', {}, part('Before', before), part('Now', now))))));
 }
 
 const CONFIDENCE_WORDS = { sure: 'Sure', unsure: 'Unsure', guess: 'Guess' };
@@ -194,7 +206,7 @@ export async function render(root, { page, isCurrent }) {
 
   const mocks = [...progress.mocks].sort((a, b) => a.submittedAt.localeCompare(b.submittedAt));
   const counted = new Set(firstAttempts(progress.mocks));
-  const mockBars = mocks.slice(-COLUMNS).map((mock) => ({
+  const mockBars = mocks.filter((mock) => mock.mockId !== 'mini').slice(-COLUMNS).map((mock) => ({
     percent: mock.percent ?? 0, hollow: !counted.has(mock), tick: `M${mock.mockId.replace('mock-', '')}`,
     title: `${mockTitle(mock.mockId)}, ${fullDay(dayString(new Date(mock.submittedAt)))}: ${mock.percent}%`,
   }));
@@ -205,7 +217,7 @@ export async function render(root, { page, isCurrent }) {
 
   root.append(pageHeader(page.title, page.about),
     ...problems.map((text) => notice('warning', text)),
-    ...(running ? [notice('info', h('span', {}, `${mockTitle(running.mockId)} is running. `, h('a', { href: `#/mock/${running.mockId.replace('mock-', '')}` }, 'Go back to it'), '.'))] : []),
+    ...(running ? [notice('info', h('span', {}, `${mockTitle(running.mockId)} is running. `, h('a', { href: mockHash(running.mockId) }, 'Go back to it'), '.'))] : []),
     h('dl', { class: 'facts' },
       fact('Mastered', total('full'), `of ${objectives.length}`),
       fact('Study streak', streak.current, streak.current === 1 ? 'day' : 'days'),
@@ -213,7 +225,7 @@ export async function render(root, { page, isCurrent }) {
     gateBox,
     h('section', {},
       h('h2', {}, 'Scores over time'),
-      mocks.length ? columns(`Mock exams, oldest first${mocks.length > COLUMNS ? `, last ${COLUMNS}` : ''}`, mockBars, MOCK_PASS)
+      mockBars.length ? columns(`Mock exams, oldest first${mockBars.length === COLUMNS ? `, last ${COLUMNS}` : ''}`, mockBars, MOCK_PASS)
         : h('p', {}, 'Your mock scores appear here after the first mock exam.'),
       mockBars.some((bar) => bar.hollow) && h('p', { class: 'soft' }, 'Filled: a first attempt, which counts. Outline: a repeat, which does not.'),
       fresh.length ? [
@@ -225,6 +237,7 @@ export async function render(root, { page, isCurrent }) {
       h('h2', {}, 'New questions by domain'),
       h('p', { class: 'soft' }, 'All your first answers, with the diagnostic and the mocks.'),
       domainScores(firstAnswersByDomain(progress.attempts), syllabus))] : []),
+    ...[beforeSection(progress, syllabus)].filter(Boolean),
     confidenceSection(progress, titles),
     h('section', {},
       h('h2', {}, 'Mock history'),

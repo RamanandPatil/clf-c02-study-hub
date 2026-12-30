@@ -80,3 +80,17 @@ export function sureButWrong(progress, objectiveIds) {
   }
   return Object.values(found).sort((a, b) => b.count - a.count || b.last.localeCompare(a.last)).map(({ id, count }) => ({ id, count }));
 }
+
+/** Compare only when a domain has this many new answers after the diagnostic. */
+export const ENOUGH_NOW = 10;
+const NOW_ANSWERS = 20;
+
+/** For each domain: the diagnostic score, and the score of the newest first answers after it (null when there are too few). */
+export function beforeAndNow(progress, domains) {
+  const { byDomain, completedAt } = progress.diagnostic;
+  const later = firstAnswers(progress.attempts).filter((attempt) => attempt.source !== 'diagnostic' && !(completedAt && attempt.at < completedAt));
+  return domains.map((domain) => {
+    const now = later.filter(({ objectiveId }) => domainOf(objectiveId) === domain).slice(-NOW_ANSWERS);
+    return { domain, before: byDomain[domain] ?? null, now: now.length >= ENOUGH_NOW ? score(now) : null };
+  });
+}

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { confidenceReport, firstAnswers, firstAnswersByDomain, newQuestions, sureButWrong } from '../../site/js/core/insight.js';
+import { beforeAndNow, confidenceReport, firstAnswers, firstAnswersByDomain, newQuestions, sureButWrong } from '../../site/js/core/insight.js';
 import { emptyProgress } from '../../site/js/core/store.js';
 import { newAndRepeated } from '../../site/js/pages/progress.js';
 
@@ -39,4 +39,13 @@ test('sure but wrong: open mistakes only, each question one time, most first', (
   for (const { itemId, objectiveId } of progress.attempts) progress.mistakes[itemId] = { objectiveId, addedAt: at(5), resolvedAt: null };
   progress.mistakes['Q-1.1.3-01'].resolvedAt = at(9);
   assert.deepEqual(sureButWrong(progress, ['1.1.1', '1.1.2', '1.1.3', '1.2.1']), [{ id: '1.1.2', count: 2 }, { id: '1.1.1', count: 1 }]);
+});
+
+test('before and now: the diagnostic against the last 20 new answers after it', () => {
+  const progress = emptyProgress();
+  progress.diagnostic = { completedAt: at(4), byDomain: { 1: { correct: 2, total: 5, percent: 40 } } };
+  progress.attempts = [answer('DG-1.1.1', 4, false, 'sure', 'diagnostic'), ...many(9, 9, 'sure')];
+  assert.deepEqual(beforeAndNow(progress, [1, 2]), [{ domain: 1, before: { correct: 2, total: 5, percent: 40 }, now: null }, { domain: 2, before: null, now: null }]);
+  progress.attempts.push(...many(20, 15, 'unsure').map((entry) => ({ ...entry, at: at(6) })));
+  assert.deepEqual(beforeAndNow(progress, [1])[0].now, { correct: 15, total: 20, percent: 75 });
 });
