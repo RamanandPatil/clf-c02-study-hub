@@ -7,9 +7,11 @@ const LABELS = {
   'monitor-broken': { color: 'fbca04', description: 'The exam monitor cannot read an AWS page' },
 };
 
-const isTrusted = (comment) => comment.user?.type === 'Bot' || ['OWNER', 'MEMBER', 'COLLABORATOR'].includes(comment.author_association);
-
 export function createGitHub({ fetch, repo, token, assignee }) {
+  // The repo is public, so anyone can write a comment. Only texts of the monitor and of the
+  // owner count, or a stranger could make it believe that a change was already reported.
+  const trusted = ({ user }) => user?.login === 'github-actions[bot]' || user?.login?.toLowerCase() === assignee.toLowerCase();
+
   async function call(method, path, body, allowed = []) {
     const response = await fetch(`https://api.github.com/repos/${repo}${path}`, {
       method,
@@ -36,15 +38,12 @@ export function createGitHub({ fetch, repo, token, assignee }) {
       const { status } = await call('GET', `/labels/${encodeURIComponent(name)}`, undefined, [404]);
       if (status === 404) await call('POST', '/labels', { name, ...LABELS[name] });
     },
-    /**
-     * Newest first. `texts` holds the issue text and the comments of this monitor or of the owner's team.
-     * The repository is public, so anyone can comment, and a stranger could claim that a change was already reported.
-     */
+    /** Newest first. `texts` holds the issue text and its comments, without those of strangers. */
     async openIssues(label) {
-      const issues = (await all(`/issues?state=open&labels=${encodeURIComponent(label)}`)).filter((issue) => !issue.pull_request);
+      const issues = (await all(`/issues?state=open&labels=${encodeURIComponent(label)}`)).filter((issue) => !issue.pull_request && trusted(issue));
       return Promise.all(issues.map(async (issue) => ({
         number: issue.number, url: issue.html_url, title: issue.title,
-        texts: [issue.body ?? '', ...(issue.comments ? (await all(`/issues/${issue.number}/comments`)).filter(isTrusted).map((comment) => comment.body ?? '') : [])],
+        texts: [issue.body ?? '', ...(issue.comments ? (await all(`/issues/${issue.number}/comments`)).filter(trusted).map((comment) => comment.body ?? '') : [])],
       })));
     },
     async createIssue({ title, body, label }) {
