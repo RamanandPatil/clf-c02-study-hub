@@ -375,12 +375,18 @@ const darkTheme = ([size, viewport]) =>
         }));
       });
     });
+    await go(dark, '#/today');
+    await dark.reload();
+    await dark.getByRole('link', { name: 'See what is missing' }).waitFor();
     await go(dark, '#/progress');
     await dark.getByText('1 still open').waitFor();
     await look(dark, `progress-dark-${size}-change`);
     await button(dark, 'I have read this').click();
     await dark.locator('h2:focus', { hasText: 'Ready to book' }).waitFor();
     await look(dark, `progress-dark-${size}-ready`);
+    await go(dark, '#/today');
+    await dark.getByRole('link', { name: 'See the checks' }).waitFor();
+    assert.equal(await dark.getByText('See what is missing').count(), 0);
     await go(dark, '#/mock/2');
     await button(dark, 'Repeat mock exam 2').click();
     await dark.locator('.options .choice').first().click();
