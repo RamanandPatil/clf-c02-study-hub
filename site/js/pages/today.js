@@ -3,6 +3,7 @@ import { active, indexSyllabus, loadChangelog, loadDiagnostic, loadLessons, load
 import { dayString, daysBetween } from '../core/dates.js';
 import { mainObjective } from '../core/ids.js';
 import { LEVELS, confidenceReport, domainTestScore, firstAnswersByDomain, sureButWrong } from '../core/insight.js';
+import { OFFICIAL_TESTS, officialResult } from '../core/official.js';
 import { backupDue, goalOf, mastery, weakObjectives } from '../core/review.js';
 import { checkReadiness, firstAttempts } from '../core/readiness.js';
 import { mockDeadline, percent } from '../core/scoring.js';
@@ -86,7 +87,7 @@ export function progressText({ progress, syllabus, today = dayString(), reviewsD
     .sort(([, a], [, b]) => b.length - a.length).slice(0, 10)
     .map(([id, list]) => `- ${id} ${objective.get(id)?.title ?? ''}: ${list.map(([item, m]) => `${item}${m.kind === 'guess' ? ' (guess)' : ''}`).join(', ')}`);
   const counted = new Set(firstAttempts(progress.mocks));
-  const mocks = progress.mocks.map((m) => `- ${m.mockId}, ${m.submittedAt.slice(0, 10)}: ${m.percent}%${counted.has(m) ? '' : m.mockId === 'mini' ? ' (mini-mock, 20 questions)' : ' (repeat, does not count)'}${m.byDomain ? ` (${Object.entries(m.byDomain).map(([d, s]) => `D${d} ${s.percent}%`).join(', ')})` : ''}`);
+  const mocks = progress.mocks.map((m) => `- ${m.mockId}, ${m.submittedAt.slice(0, 10)}: ${m.percent}%${counted.has(m) ? '' : m.mockId === 'mini' ? ' (mini-mock, 20 questions)' : m.mockId.startsWith('pretest-') ? ' (free test of this site, not by AWS, does not count)' : ' (repeat, does not count)'}${m.byDomain ? ` (${Object.entries(m.byDomain).map(([d, s]) => `D${d} ${s.percent}%`).join(', ')})` : ''}`);
   const block = (title, lines) => `${title}\n${lines.length ? lines.join('\n') : '- none'}`;
   return [
     'coach', '', `My CLF-C02 progress on ${today}`,
@@ -98,6 +99,10 @@ export function progressText({ progress, syllabus, today = dayString(), reviewsD
     '', block('How often I was right', LEVELS.filter((level) => levels[level].total).map((level) => `- when I said ${level}: ${levels[level].percent}% of ${levels[level].total}`)),
     '', block('Sure but wrong, not fixed yet', sureWrong.map(({ id, count: n }) => `- ${id} ${objective.get(id).title}: ${n}`)),
     '', block('Weak objectives', weak), '', block(`Open mistakes (${openIds.length})`, mistakes), '', block('Mock exams', mocks),
+    '', block('Official AWS tests', OFFICIAL_TESTS.filter(({ id }) => progress.officialTests[id]).map(({ id, title }) => {
+      const { score, text } = officialResult(id, progress.officialTests[id]);
+      return `- ${title}, ${progress.officialTests[id].day}: ${score}${text ? `. ${text}` : ''}`;
+    })),
     '', 'Find the patterns and give me the next 3 actions.',
   ].join('\n');
 }

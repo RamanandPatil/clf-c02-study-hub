@@ -2,6 +2,7 @@
 //   #/mock             all mocks
 //   #/mock/1           the start page, or the exam itself while it runs
 //   #/mock/mini        a mini-mock: 20 practice questions in 28 minutes, new ones first
+//   #/mock/pretest-1   our free version of the AWS pretest. pretest-2: of the AWS practice exam
 //   #/mock/1/<time>    the report of one attempt. <time> is its start in milliseconds
 //
 // The running exam lives in progress.mockInProgress:
@@ -9,15 +10,16 @@
 //     seconds: {[id]: time on screen} }
 // It is saved after every answer, so a refresh or a closed tab loses nothing. The clock
 // keeps running while the page is closed, as in the real exam.
-import { active, indexSyllabus, loadMock, loadQuestions, loadSyllabus, MOCK_NUMBERS } from '../core/data.js';
+import { active, FREE_TEST_NUMBERS, indexSyllabus, loadFreeTest, loadMock, loadQuestions, loadSyllabus, MOCK_NUMBERS } from '../core/data.js';
 import { domainOf, mainObjective } from '../core/ids.js';
+import { DISCLAIMER, OFFICIAL_TESTS } from '../core/official.js';
 import { DOMAIN_PASS, firstAttempts, MOCK_PASS, MOCK_QUESTIONS, mockTitle } from '../core/readiness.js';
 import { interleave, recordAnswer } from '../core/review.js';
 import {
   answerState, clockText, isCorrect, mockDeadline, paceOfAttempt, scoreQuestions, secondsLeft, shuffle, SLOW_SECONDS, suggestReason,
 } from '../core/scoring.js';
 import { store } from '../core/store.js';
-import { clear, emptyState, h, icon, inline, notice, pageHeader } from '../core/ui.js';
+import { clear, emptyState, external, h, icon, inline, notice, pageHeader } from '../core/ui.js';
 import { choice, choices, domainScores, findQuestions, loadForObjectives, questionReview, reviewFlags, save, seededRandom } from './quiz.js';
 
 const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
@@ -26,7 +28,7 @@ export { mockTitle };
 /** The link to the report of a saved attempt. */
 export const reportHash = (attempt) => `#/mock/${attempt.mockId.replace(/^mock-/, '')}/${Date.parse(attempt.startedAt)}`;
 
-/** The page of a mock: '1', or 'mini'. */
+/** The page of a mock: '1', 'mini' or 'pretest-1'. */
 export const mockHash = (mockId) => `#/mock/${mockId.replace(/^mock-/, '')}`;
 
 // --- The attempt: no page code here -----------------------------------------------------
@@ -48,8 +50,12 @@ export function pickMini(pool, quotas, progress, random = Math.random) {
   return interleave(shuffle(picked, random));
 }
 
+/** Our own free version of an AWS test. It never counts towards readiness. */
+const isFree = (mockId) => FREE_TEST_NUMBERS.some((n) => mockId === `pretest-${n}`);
+
 /** The file of a mock. A mini-mock has no file: its questions are in the attempt. */
 async function fileOf({ mockId, ids }) {
+  if (isFree(mockId)) return loadFreeTest(mockId.replace('pretest-', ''));
   if (mockId !== MINI.id) return loadMock(mockId.replace('mock-', ''));
   const { found, errors } = await findQuestions(ids ?? []);
   if (errors.length) throw errors[0];
@@ -66,7 +72,7 @@ export function newAttempt(mock, now = new Date()) {
 /** The running attempt, or null. A damaged one, for example from an edited backup, is null too. */
 export function runningAttempt(progress) {
   const attempt = progress.mockInProgress;
-  const usable = attempt && (attempt.mockId === MINI.id || MOCK_NUMBERS.some((n) => attempt.mockId === `mock-${n}`)) && !Number.isNaN(Date.parse(attempt.startedAt))
+  const usable = attempt && (attempt.mockId === MINI.id || isFree(attempt.mockId) || MOCK_NUMBERS.some((n) => attempt.mockId === `mock-${n}`)) && !Number.isNaN(Date.parse(attempt.startedAt))
     && attempt.minutes > 0 && Array.isArray(attempt.ids) && Array.isArray(attempt.flagged)
     && attempt.answers && Object.values(attempt.answers).every(Array.isArray);
   return usable ? attempt : null;
@@ -442,18 +448,37 @@ async function listPage(root, page) {
           past.length > 0 && past[0].startedAt && h('a', { class: 'button button-quiet', href: reportHash(past.at(-1)), 'aria-label': `See the last report of mock exam ${number}` }, 'Last report')));
     })),
     h('p', {}, 'Mock exams 5 and 6 are a reserve. You need them only when the first four do not give you three good results in a row.'),
+    freeSection(progress),
     h('section', { class: 'mini' }, h('h2', {}, MINI.title),
       h('p', {}, '20 practice questions in 28 minutes, at exam speed. Take it as often as you like: it never uses questions of a full mock, and it does not count towards readiness.'),
       h('div', { class: 'row' }, h('a', { class: 'button button-quiet', href: mockHash(MINI.id) }, 'Open the mini-mock'))),
     h('p', {}, h('a', { class: 'link-row', href: '#/progress' }, 'See your mock history and what is missing before you book')));
 }
 
-function startPage(root, { number, file, onStart }) {
+/** Each paid AWS test next to our free version, so that the learner can choose. */
+function freeSection(progress) {
+  return h('section', { class: 'free-tests' }, h('h2', {}, 'AWS pretest and practice exam, or our free versions'),
+    h('p', {}, 'AWS has two full tests for this exam. They need a paid AWS Skill Builder subscription. Without it, take the free versions that we built. You can also take both.'),
+    notice('warning', DISCLAIMER),
+    h('ul', { class: 'mocks' }, OFFICIAL_TESTS.filter(({ free }) => free).map(({ title, url, free }) => {
+      const past = attemptsOf(progress, free);
+      return h('li', {}, h('h3', {}, title),
+        h('p', {}, past.length ? `Free version, first attempt: ${past[0].percent}% on ${showTime(past[0].submittedAt)}.` : `${MOCK_QUESTIONS} questions in 90 minutes, in both versions.`),
+        h('div', { class: 'row' },
+          h('a', { class: `button${past.length ? ' button-quiet' : ''}`, href: mockHash(free) }, `${past.length ? 'Repeat' : 'Open'} the ${mockTitle(free).toLowerCase()}`),
+          past.length > 0 && h('a', { class: 'button button-quiet', href: reportHash(past.at(-1)), 'aria-label': `See the last report of the ${mockTitle(free).toLowerCase()}` }, 'Last report'),
+          external(url, `Official ${title.toLowerCase()} on AWS (paid)`)));
+    })),
+    h('p', {}, h('a', { class: 'link-row', href: '#/progress/official' }, 'Enter an official result, or choose the free versions for your plan')));
+}
+
+function startPage(root, { file, onStart }) {
+  const free = isFree(file.id);
   const past = attemptsOf(store.get(), file.id);
   const running = runningAttempt(store.get());
   root.append(pageHeader(file.title),
     ...(running ? [runningNotice(running)] : []),
-    ...(past.length ? [notice('info', h('span', {}, `You took this mock ${count(past.length, 'time')}. A repeat does not count towards readiness, because you remember the questions. `,
+    ...(past.length ? [notice('info', h('span', {}, `You took this ${free ? 'test' : 'mock'} ${count(past.length, 'time')}. ${free ? 'The first score is the honest one' : 'A repeat does not count towards readiness'}, because you remember the questions. `,
       past.at(-1).startedAt && h('a', { href: reportHash(past.at(-1)) }, 'See the last report')))] : []));
   if (!file.complete || !active(file.items).length) {
     root.append(emptyState({
@@ -462,14 +487,16 @@ function startPage(root, { number, file, onStart }) {
     }));
     return;
   }
+  if (free) root.append(notice('warning', DISCLAIMER));
   root.append(
     h('ul', {},
       h('li', {}, `${count(active(file.items).length, 'question')} in ${file.minutes} minutes. You see no feedback until the end.`),
       h('li', {}, h('strong', {}, 'The clock never stops'), ', also when you lock the phone or close the page. At the end your answers are submitted for you.'),
       h('li', {}, 'You can move freely, change answers and flag questions. Everything is saved after each tap.'),
       h('li', {}, 'A blank counts as wrong. There is no penalty for a guess.'),
-      !past.length && h('li', {}, `Only this first attempt counts towards readiness. The target is ${MOCK_PASS}%, and ${DOMAIN_PASS}% in each domain.`)),
-    ...(running ? [] : [h('button', { type: 'button', class: 'button', onclick: onStart }, past.length ? `Repeat mock exam ${number}` : 'Start the exam')]));
+      free ? h('li', {}, 'The questions are used nowhere else on this site. The score does not count towards readiness.')
+        : !past.length && h('li', {}, `Only this first attempt counts towards readiness. The target is ${MOCK_PASS}%, and ${DOMAIN_PASS}% in each domain.`)),
+    ...(running ? [] : [h('button', { type: 'button', class: 'button', onclick: onStart }, past.length ? `Repeat ${free ? 'the ' : ''}${mockTitle(file.id).toLowerCase()}` : 'Start the exam')]));
 }
 
 /** The start page of a mini-mock. The questions are chosen when it starts. */
@@ -584,7 +611,8 @@ async function reportPage(root, { file, time, syllabus }) {
     h('p', { class: 'score' }, h('strong', {}, `${attempt.correct} of ${attempt.total}`), ` correct (${attempt.percent}%)`),
     h('p', { class: 'target' }, icon(attempt.percent >= MOCK_PASS ? 'check' : 'info'),
       h('span', {}, attempt.percent >= MOCK_PASS ? `You reached the ${MOCK_PASS}% target of this site.` : `The target of this site is ${MOCK_PASS}%.`,
-        counts ? '' : ' This attempt does not count towards readiness, because only a full first attempt does.')),
+        counts ? '' : isFree(file.id) ? ' The free tests do not count towards readiness.' : ' This attempt does not count towards readiness, because only a full first attempt does.')),
+    ...(isFree(file.id) ? [notice('warning', DISCLAIMER)] : []),
     h('p', {}, `Time used: ${clockText(seconds)} of ${clockText((attempt.minutes ?? file.minutes) * 60)} minutes${questions.length ? `, about ${Math.round(seconds / questions.length)} seconds for each question` : ''}.`),
     h('p', { class: 'soft' }, 'This is a raw percentage. AWS does not publish how marks become the scaled score of 100 to 1,000, so it is not converted.'),
     h('h2', {}, 'Score by domain'), domainScores(attempt.byDomain ?? {}, syllabus),
@@ -605,7 +633,8 @@ export async function render(root, { page, params, isCurrent }) {
   if (!params.length) { await listPage(root, page); return undefined; }
   const mini = params[0] === MINI.id;
   const number = MOCK_NUMBERS.find((n) => String(n) === params[0]);
-  if (!number && !mini) {
+  const free = isFree(params[0]);
+  if (!number && !mini && !free) {
     root.append(emptyState({ title: 'There is no such mock', action: h('a', { class: 'button', href: '#/mock' }, 'See all mocks') }));
     root.prepend(h('h1', {}, page.title));
     return undefined;
@@ -613,7 +642,7 @@ export async function render(root, { page, params, isCurrent }) {
   const time = params[1] ? Number(params[1]) : null;
   const wanted = time === null ? runningAttempt(store.get()) : store.get().mocks.find((mock) => mock.mockId === MINI.id && Date.parse(mock.startedAt) === time);
   const [file, syllabus] = await Promise.all([
-    mini ? fileOf({ mockId: MINI.id, ids: wanted?.mockId === MINI.id ? wanted.ids : [] }) : loadMock(number), loadSyllabus()]);
+    mini ? fileOf({ mockId: MINI.id, ids: wanted?.mockId === MINI.id ? wanted.ids : [] }) : free ? fileOf({ mockId: params[0] }) : loadMock(number), loadSyllabus()]);
   if (!isCurrent()) return undefined;
   if (time !== null) { await reportPage(root, { file, time, syllabus }); return undefined; }
 
@@ -640,7 +669,7 @@ export async function render(root, { page, params, isCurrent }) {
   else if (mini) miniPage(root, syllabus, (questions) => { file.items = questions; begin(); });
   else {
     startPage(root, {
-      number, file, onStart: begin,
+      file, onStart: begin,
     });
   }
   return () => stop();

@@ -3,7 +3,7 @@
 
 import { ID_PATTERNS, domainOf, mainObjective, taskOf } from '../../site/js/core/ids.js';
 import { addDays, dayString, isDay } from '../../site/js/core/dates.js';
-import { DOMAIN_TEST_FILES, DOMAIN_TEST_QUESTIONS, MOCK_FILES, TASK_KINDS, activeItems, itemsOf, shortfalls } from './content.mjs';
+import { DOMAIN_TEST_FILES, DOMAIN_TEST_QUESTIONS, FREE_TEST_FILES, MOCK_FILES, TASK_KINDS, activeItems, itemsOf, shortfalls } from './content.mjs';
 
 const LETTER = /\b(?:[Oo]ption|[Aa]nswer|[Cc]hoice)s?\s+\(?[A-F]\b(?!')/;
 const NUMBER_WORDS = { 2: 'TWO', 3: 'THREE', 4: 'FOUR' };
@@ -272,19 +272,22 @@ export function validateData(files, { today = dayString() } = {}) {
     if (wrong) error(path, `questions by domain are ${have.join(' / ')}, expected ${want.join(' / ')}`);
   }
 
-  for (const path of Object.keys(files).filter((name) => name.startsWith('mocks/'))) {
-    const number = path.match(/mock-(\d+)\.json$/)?.[1];
-    if (files[path]?.id !== `mock-${number}`) error(path, `"id" must be "mock-${number}"`);
-    if (files[path]?.minutes !== 90) error(path, '"minutes" must be 90');
-    openFile(path).forEach((item, i) => {
-      const where = at(path, item, i);
-      uniqueId(where, item.id, ID_PATTERNS.mock);
-      if (item.id?.match?.(ID_PATTERNS.mock)?.[1] !== number) error(where, `the ID must start with M${number}-`);
-      checkQuestion(where, item, path, { mock: true });
-    });
-    checkSplit(path, 'mockQuestions');
+  // Our free versions of the two paid AWS tests are built like a mock.
+  for (const [folder, name, letter, pattern] of [['mocks', 'mock', 'M', ID_PATTERNS.mock], ['pretests', 'pretest', 'P', ID_PATTERNS.freeTest]]) {
+    for (const path of Object.keys(files).filter((file) => file.startsWith(`${folder}/`))) {
+      const number = path.match(/-(\d+)\.json$/)?.[1];
+      if (files[path]?.id !== `${name}-${number}`) error(path, `"id" must be "${name}-${number}"`);
+      if (files[path]?.minutes !== 90) error(path, '"minutes" must be 90');
+      openFile(path).forEach((item, i) => {
+        const where = at(path, item, i);
+        uniqueId(where, item.id, pattern);
+        if (item.id?.match?.(pattern)?.[1] !== number) error(where, `the ID must start with ${letter}${number}-`);
+        checkQuestion(where, item, path, { mock: true });
+      });
+      checkSplit(path, 'mockQuestions');
+    }
   }
-  for (const path of MOCK_FILES) if (!files[path]) error(path, 'the file is missing');
+  for (const path of [...MOCK_FILES, ...FREE_TEST_FILES]) if (!files[path]) error(path, 'the file is missing');
 
   for (const path of DOMAIN_TEST_FILES) {
     const number = path.match(/domain-(\d)\.json$/)[1];

@@ -17,16 +17,17 @@ export const TRACK_DOMAIN_PASS = 70;
 /** `detail` names this many weak domains. `missing` has all of them. */
 export const SHOWN_POINTS = 3;
 
-export const mockTitle = (mockId) => (mockId === 'mini' ? 'Mini-mock' : mockId.replace(/^mock-/, 'Mock exam '));
+const OTHER_TITLES = { mini: 'Mini-mock', 'pretest-1': 'Free pretest', 'pretest-2': 'Free practice exam' };
+export const mockTitle = (mockId) => OTHER_TITLES[mockId] ?? mockId.replace(/^mock-/, 'Mock exam ');
 const mockName = (mock) => mockTitle(mock.mockId);
 
-/** The first full attempt of each mock, oldest first. Only these count. */
+/** The first full attempt of each mock, oldest first. Only these count. Mini-mocks and the free tests never do. */
 export function firstAttempts(mocks) {
   const seen = new Set();
   return [...mocks]
     .sort((a, b) => a.submittedAt.localeCompare(b.submittedAt))
     .filter((mock) => !seen.has(mock.mockId) && seen.add(mock.mockId))
-    .filter((mock) => mock.total === MOCK_QUESTIONS);
+    .filter((mock) => mock.mockId.startsWith('mock-') && mock.total === MOCK_QUESTIONS);
 }
 
 const passes = (mock, domains) => mock.percent >= MOCK_PASS && domains.every((domain) => (mock.byDomain?.[domain]?.percent ?? 0) >= DOMAIN_PASS);
@@ -125,7 +126,9 @@ export function checkReadiness({ progress, objectiveIds, changes }) {
     },
     {
       id: 'outside', label: 'Passed an outside practice exam', passed: Boolean(progress.outsideExamPassedAt),
-      detail: progress.outsideExamPassedAt ? 'Ticked.' : 'Take the official practice exam on AWS Skill Builder, then tick this.',
+      detail: progress.outsideExamPassedAt ? 'Ticked.' : progress.noSubscription
+        ? 'Take a full practice exam from another source, then tick this. The free tests of this site do not count here, because they can have the same blind spots as the mocks.'
+        : 'Take the official practice exam on AWS Skill Builder and enter the result below, or tick this for another outside exam.',
       missing: [],
     },
     {

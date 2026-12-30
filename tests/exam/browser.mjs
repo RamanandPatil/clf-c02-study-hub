@@ -233,10 +233,82 @@ async function learner() {
     await look(page, 'mock-list-with-mini');
   });
 
+  await step('free pretest: disclaimer, attempt, report, and no effect on readiness', async () => {
+    const before = (await saved(page)).mocks.length;
+    await go(page, '#/mock');
+    await page.locator('.free-tests', { hasText: 'This is not an official AWS test.' }).waitFor();
+    await page.getByRole('link', { name: 'Open the free pretest' }).click();
+    await page.locator('main h1', { hasText: 'Free pretest' }).waitFor();
+    await page.getByText('This is not an official AWS test.').waitFor();
+    await look(page, 'free-start');
+    await button(page, 'Start the exam').click();
+    await page.locator('.question-count', { hasText: 'Question 1 of 65' }).waitFor();
+    await page.locator('.options .choice').first().click();
+    await page.reload();
+    await button(page, 'All questions').click();
+    await button(page, 'Submit exam').click();
+    await button(page, 'Submit now').click();
+    await page.getByText('The free tests do not count towards readiness.').waitFor();
+    await page.getByText('This is not an official AWS test.').waitFor();
+    await look(page, 'free-report', false);
+    const { mocks } = await saved(page);
+    assert.equal(mocks.length, before + 1);
+    assert.equal(mocks.at(-1).mockId, 'pretest-1');
+    await go(page, '#/mistakes'); // its questions are found again for a retest
+    assert.doesNotMatch(await page.locator('main').innerText(), /could not/);
+    await go(page, '#/mock');
+    await page.getByRole('link', { name: 'Repeat the free pretest' }).waitFor();
+    await look(page, 'mock-list-with-free');
+  });
+
+  await step('official tests: enter, refuse, correct and remove a result, and choose the free versions', async () => {
+    await go(page, '#/progress/official');
+    await page.locator('#official-title:focus').waitFor();
+    await look(page, 'official-empty');
+    const row = (id) => page.locator(`[data-test="${id}"]`);
+    await row('questionSet').getByRole('button').click();
+    await page.getByLabel('Correct answers, out of 20').fill('21');
+    await button(page, 'Save').click();
+    await page.getByText('Enter a whole number from 0 to 20.').waitFor();
+    await page.getByLabel('Correct answers, out of 20').fill('15');
+    await look(page, 'official-form');
+    await button(page, 'Save').click();
+    await row('questionSet').getByText('15 of 20').waitFor();
+    await row('pretest').getByRole('button').click();
+    await page.getByLabel('Your score in percent').fill('5');
+    await button(page, 'Save').click();
+    await page.getByText(/Your AWS score is \d+ points below your mocks here/).waitFor();
+    await row('practiceExam').getByRole('button').click();
+    await page.getByLabel('Not passed').check();
+    await page.getByLabel(/Scaled score/).fill('720');
+    await button(page, 'Save').click();
+    await page.getByText('AWS needs 700 for a pass.').waitFor();
+    await page.getByLabel('Passed', { exact: true }).check();
+    await button(page, 'Save').click();
+    await page.getByText('Ticked.').waitFor();
+    await look(page, 'official-full');
+    assert.deepEqual((await saved(page)).officialTests.practiceExam, { day: '2027-01-11', passed: true, score: 720 });
+    await row('practiceExam').getByRole('button').click();
+    await button(page, 'Remove').click();
+    await row('practiceExam').getByRole('button', { name: /Enter my result/ }).waitFor();
+    assert.equal((await saved(page)).outsideExamPassedAt, null);
+    await page.getByLabel(/I will not buy the subscription/).check();
+    await page.getByText(/free tests of this site do not count here/).waitFor();
+    await go(page, '#/plan');
+    await page.getByRole('link', { name: /Free practice exam/ }).waitFor();
+    assert.equal(await page.getByRole('link', { name: /Free pretest|Official AWS/ }).count(), 0, 'the pretest and the question set are done');
+    await look(page, 'plan-free');
+    await page.evaluate(async () => { (await import('./js/core/store.js')).store.update((p) => { p.noSubscription = false; p.officialTests = {}; }); });
+    await go(page, '#/progress');
+    await go(page, '#/plan');
+    assert.equal(await page.getByRole('link', { name: /Official AWS/ }).count(), 3);
+    await look(page, 'plan-official');
+  });
+
   await step('progress: gate, outside exam, history, charts and map', async () => {
     await go(page, '#/progress');
     await page.locator('h2', { hasText: 'Not ready to book yet' }).waitFor();
-    assert.equal(await page.locator('.gate-list:not(.track-list) > li').count(), 6);
+    assert.equal(await page.locator('.readiness .gate-list:not(.track-list) > li').count(), 6);
     assert.equal(await page.locator('.levels [aria-current]').innerText(), 'Learning');
     assert.doesNotMatch(await page.locator('main').innerText(), /^(false|null|undefined)$/m);
     const box = page.getByLabel('I passed one');

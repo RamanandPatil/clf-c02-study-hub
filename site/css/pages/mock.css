@@ -56,3 +56,5 @@ html:has(.page-mock .exam-bar) { scroll-padding-top: 132px; }
   .page-mock .navigator .bubble[aria-current] { outline: 3px solid Highlight; outline-offset: -3px; }
   .page-mock .flag-button[aria-pressed="true"] { border: 3px solid Highlight; }
 }
+.page-mock .free-tests .row { align-items: center; margin-top: .5rem; }
+.page-mock .free-tests h3 { margin: 0; }
