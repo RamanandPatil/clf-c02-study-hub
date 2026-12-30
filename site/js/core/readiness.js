@@ -4,13 +4,20 @@
 import { MOCK_NUMBERS } from './data.js';
 import { domainOf } from './ids.js';
 import { countedAttempts, goalOf } from './review.js';
+import { percent } from './scoring.js';
 
 export const MOCKS_NEEDED = 3;
 export const MOCK_QUESTIONS = 65;
 export const MOCK_PASS = 90;
 export const DOMAIN_PASS = 85;
+/** The level between "learning" and "ready": the last 2 new mocks, with their domains counted together. */
+export const TRACK_MOCKS = 2;
+export const TRACK_PASS = 80;
+export const TRACK_DOMAIN_PASS = 70;
 /** `detail` names this many weak domains. `missing` has all of them. */
 export const SHOWN_POINTS = 3;
+
+const mockName = (mock) => mock.mockId.replace(/^mock-/, 'Mock exam ');
 
 /** The first full attempt of each mock, oldest first. Only these count. */
 export function firstAttempts(mocks) {
@@ -31,6 +38,34 @@ function moreMocks(first, domains) {
   return needed <= left ? '' : ` You need ${needed} more in a row, and ${left ? `only ${left} new ${left === 1 ? 'mock is' : 'mocks are'}` : 'no new mock is'} left. Type new-mock in your Claude project to get another one.`;
 }
 
+/**
+ * "On track": good enough to be calm, not yet the strict check. One mock has only 8 questions
+ * on Domain 4, so one mock says little about a domain. Two mocks together say more.
+ * @returns {{passed: boolean, checks: {label: string, passed: boolean, detail: string}[]}}
+ */
+export function checkTrack(mocks, domains) {
+  const recent = firstAttempts(mocks).slice(-TRACK_MOCKS);
+  const enough = recent.length === TRACK_MOCKS;
+  const taken = `${recent.length} of ${TRACK_MOCKS} mocks taken.`;
+  const low = recent.filter((mock) => mock.percent < TRACK_PASS);
+  const together = (domain) => {
+    const sum = (key) => recent.reduce((total, mock) => total + (mock.byDomain?.[domain]?.[key] ?? 0), 0);
+    return percent(sum('correct'), sum('total'));
+  };
+  const weak = enough ? domains.map((domain) => [domain, together(domain)]).filter(([, value]) => value < TRACK_DOMAIN_PASS) : [];
+  const checks = [
+    {
+      label: `Your last ${TRACK_MOCKS} new mocks at ${TRACK_PASS}% or higher`, passed: enough && low.length === 0,
+      detail: `${enough ? '' : `${taken} `}${low.length ? `Below ${TRACK_PASS}%: ${low.map((mock) => `${mockName(mock)}, ${mock.percent}%`).join('; ')}.` : enough ? 'Both reached it.' : ''}`.trim(),
+    },
+    {
+      label: `Every domain at ${TRACK_DOMAIN_PASS}% or higher in both mocks together`, passed: enough && domains.length > 0 && weak.length === 0,
+      detail: !enough ? taken : weak.length ? `Below ${TRACK_DOMAIN_PASS}%: ${weak.map(([domain, value]) => `D${domain}, ${value}%`).join('; ')}.` : 'All of them reached it.',
+    },
+  ];
+  return { passed: checks.every((check) => check.passed), checks };
+}
+
 /** An unread exam change that is, or may be, live by the exam date. */
 export function blockingChanges(changes, readChanges, examDate) {
   return changes.filter((change) => change.kind === 'exam'
@@ -42,18 +77,17 @@ export function blockingChanges(changes, readChanges, examDate) {
  * @param progress     the saved progress (store.get())
  * @param objectiveIds all objective IDs in the syllabus
  * @param changes      `entries` from changelog.json
- * @returns {{ready:boolean, gates:{id:string, label:string, passed:boolean, detail:string, missing:string[]}[]}}
+ * @returns {{ready:boolean, level:'learning'|'on-track'|'ready', track:object, gates:{id:string, label:string, passed:boolean, detail:string, missing:string[]}[]}}
  *   missing: every open point of the gate, for the Progress page. Objective IDs for 'coverage', change IDs for 'changes'.
  */
 export function checkReadiness({ progress, objectiveIds, changes }) {
   const first = firstAttempts(progress.mocks);
   const recent = first.slice(-MOCKS_NEEDED);
   const good = recent.filter((mock) => mock.percent >= MOCK_PASS).length;
-  const name = (mock) => mock.mockId.replace(/^mock-/, 'Mock exam ');
   const domains = [...new Set(objectiveIds.map(domainOf))];
   const weak = recent.flatMap((mock) => domains
     .filter((domain) => (mock.byDomain?.[domain]?.percent ?? 0) < DOMAIN_PASS)
-    .map((domain) => `${name(mock)}, D${domain}: ${mock.byDomain?.[domain]?.percent ?? 0}%`));
+    .map((domain) => `${mockName(mock)}, D${domain}: ${mock.byDomain?.[domain]?.percent ?? 0}%`));
   const untouched = objectiveIds.filter((id) =>
     !progress.lessons[id]?.completedAt || countedAttempts(progress, id).length === 0);
   // A mistake on an objective that AWS removed can never be retested, so it must not block.
@@ -66,7 +100,7 @@ export function checkReadiness({ progress, objectiveIds, changes }) {
     {
       id: 'mocks', label: '3 new full mocks in a row at 90% or higher', passed: enough && good === MOCKS_NEEDED,
       detail: `${enough ? `${good} of your last 3 first attempts reached 90%.` : `${recent.length} of 3 mocks taken.`}${moreMocks(first, domains)}`,
-      missing: recent.filter((mock) => mock.percent < MOCK_PASS).map((mock) => `${name(mock)}: ${mock.percent}%`),
+      missing: recent.filter((mock) => mock.percent < MOCK_PASS).map((mock) => `${mockName(mock)}: ${mock.percent}%`),
     },
     {
       id: 'domains', label: 'No domain below 85% in those mocks', passed: enough && weak.length === 0,
@@ -94,5 +128,7 @@ export function checkReadiness({ progress, objectiveIds, changes }) {
       missing: unread.map((change) => change.id),
     },
   ];
-  return { ready: gates.every((gate) => gate.passed), gates };
+  const ready = gates.every((gate) => gate.passed);
+  const track = checkTrack(progress.mocks, domains);
+  return { ready, level: ready ? 'ready' : track.passed ? 'on-track' : 'learning', track, gates };
 }

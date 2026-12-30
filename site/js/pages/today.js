@@ -2,6 +2,7 @@
 import { active, indexSyllabus, loadChangelog, loadDiagnostic, loadLessons, loadMonitorStatus, loadSyllabus } from '../core/data.js';
 import { dayString, daysBetween } from '../core/dates.js';
 import { mainObjective } from '../core/ids.js';
+import { LEVELS, confidenceReport, firstAnswersByDomain, sureButWrong } from '../core/insight.js';
 import { backupDue, goalOf, mastery, weakObjectives } from '../core/review.js';
 import { checkReadiness, firstAttempts } from '../core/readiness.js';
 import { mockDeadline, percent } from '../core/scoring.js';
@@ -71,6 +72,9 @@ export function progressText({ progress, syllabus, today = dayString(), reviewsD
   });
   const weak = weakObjectives(progress, objectives.map((o) => o.id)).slice(0, 10)
     .map(({ id, strength }) => `- ${id} ${objective.get(id).title}: ${Math.round(strength * 100)}% strong in the last answers`);
+  const first = firstAnswersByDomain(progress.attempts);
+  const { levels } = confidenceReport(progress.attempts);
+  const sureWrong = sureButWrong(progress, objectives.map((o) => o.id)).slice(0, 10);
   const byObjective = {};
   for (const entry of openIds) (byObjective[entry[1].objectiveId] ??= []).push(entry);
   const mistakes = Object.entries(byObjective)
@@ -83,17 +87,21 @@ export function progressText({ progress, syllabus, today = dayString(), reviewsD
     'coach', '', `My CLF-C02 progress on ${today}`,
     `Plan start: ${startDate}. Exam target: ${examDate} (${daysBetween(today, examDate)} days${autoTarget ? ', calculated, not booked' : ''}). Study time: ${weeklyHours} hours a week. Days studied: ${progress.studyDays.length}.`,
     `Mastered: ${states.filter((s) => s.state === 'full').length} of ${objectives.length}. Lessons done: ${states.filter((s) => s.lessonDone).length}.${reviewsDue === null ? '' : ` Reviews due now: ${reviewsDue}.`}`,
-    '', block('Scores by domain', domains), '', block('Weak objectives', weak), '', block(`Open mistakes (${openIds.length})`, mistakes), '', block('Mock exams', mocks),
+    '', block('Scores by domain', domains), '', block('First answers only, so without repeated questions', Object.entries(first).map(([d, s]) => `- D${d}: ${s.percent}% of ${s.total}`)),
+    '', block('How often I was right', LEVELS.filter((level) => levels[level].total).map((level) => `- when I said ${level}: ${levels[level].percent}% of ${levels[level].total}`)),
+    '', block('Sure but wrong, not fixed yet', sureWrong.map(({ id, count: n }) => `- ${id} ${objective.get(id).title}: ${n}`)),
+    '', block('Weak objectives', weak), '', block(`Open mistakes (${openIds.length})`, mistakes), '', block('Mock exams', mocks),
     '', 'Find the patterns and give me the next 3 actions.',
   ].join('\n');
 }
 
 function readinessBar(result) {
   const passed = result.gates.filter((gate) => gate.passed).length;
+  const checks = `${passed} of ${result.gates.length} checks passed.`;
   return h('section', {}, h('h2', {}, 'Readiness'),
     h('div', { class: 'gates', role: 'img', 'aria-label': `${passed} of ${result.gates.length} readiness checks passed` },
       [...result.gates].sort((a, b) => b.passed - a.passed).map((gate) => h('span', { class: gate.passed ? 'passed' : '' }))),
-    h('p', {}, result.ready ? 'All checks passed: ready to book.' : `${passed} of ${result.gates.length} checks passed. Not ready to book yet.`),
+    h('p', {}, result.ready ? 'All checks passed: ready to book.' : result.level === 'on-track' ? `You are on track. ${checks} Not ready to book yet.` : `${checks} Not ready to book yet.`),
     h('a', { class: 'link-row', href: '#/progress' }, 'See what is missing'));
 }
 

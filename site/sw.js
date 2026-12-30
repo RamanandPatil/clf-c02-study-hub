@@ -116,6 +116,7 @@ const FILES = [
   'js/core/data.js',
   'js/core/dates.js',
   'js/core/ids.js',
+  'js/core/insight.js',
   'js/core/keep.js',
   'js/core/pages.js',
   'js/core/readiness.js',

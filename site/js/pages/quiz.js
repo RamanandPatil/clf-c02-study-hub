@@ -7,10 +7,11 @@ import {
 } from '../core/data.js';
 import { dayString } from '../core/dates.js';
 import { ID_PATTERNS, mainObjective, taskOf } from '../core/ids.js';
+import { newQuestions } from '../core/insight.js';
 import {
   dueItems, goalOf, interleave, mixingStarted, olderObjectives, pickQuestions, recordAnswer, weakObjectives,
 } from '../core/review.js';
-import { isCorrect, scoreQuestions, shuffle } from '../core/scoring.js';
+import { isCorrect, percent, scoreQuestions, shuffle } from '../core/scoring.js';
 import { sourceName } from '../core/sources.js';
 import { store } from '../core/store.js';
 import { clear, copyText, emptyState, external, h, icon, inline, notice, pageHeader, toast, verifyBadge } from '../core/ui.js';
@@ -332,9 +333,12 @@ export function playQuestions(host, { questions, session, mode, source, flags = 
 export function resultView(result, { title = 'Result', syllabus, flags = [], actions = [], message = null }) {
   const { score, questions, answers, session } = result;
   const guesses = questions.filter((q) => score.results[q.id] && answers[q.id].confidence === 'guess').length;
+  const fresh = newQuestions(store.get().attempts, questions.map((q) => q.id));
+  const freshRight = fresh.filter((id) => score.results[id]).length;
   const heading = h('h2', { tabindex: '-1' }, title);
   const view = h('section', { class: 'result' }, heading,
     h('p', { class: 'score' }, h('strong', {}, `${score.correct} of ${score.total}`), ` correct (${score.percent}%)`),
+    fresh.length > 0 && fresh.length < questions.length && h('p', {}, `New to you: ${freshRight} of ${fresh.length} correct (${percent(freshRight, fresh.length)}%). You had seen the others before.`),
     guesses > 0 && h('p', {}, `${guesses} of the correct answers ${guesses === 1 ? 'was a guess, so it counts' : 'were guesses, so they count'} as weak.`),
     message,
     Object.keys(score.byDomain).length > 1 && domainScores(score.byDomain, syllabus),
