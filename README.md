@@ -13,10 +13,11 @@ All content is written and was audited once. Counts on 26 December 2026:
 | Part | On the site | Planned minimum |
 |---|---|---|
 | Lessons, one for each objective, with a 3-question check | 97 | 97 |
-| Flashcards with spaced review | 445 | 388 |
+| Flashcards with spaced review | 448 | 388 |
 | Practice questions | 491 | 485 |
-| Mock exams of 65 questions, 90 minutes | 4 | 4 |
+| Mock exams of 65 questions, 90 minutes | 6 | 6 |
 | Diagnostic test | 20 questions | 20 questions |
+| Domain tests | 4, each with 20 new questions | 4 |
 | Service pages | 111, and 9 legacy or unlisted | 111 |
 | Comparisons, each with 3 questions | 34 | 34 |
 | Cheat sheets, one A4 page each | 5 | 5 |

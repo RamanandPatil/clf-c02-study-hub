@@ -13,7 +13,7 @@ checked by the package that owns them. For the **quality** to match, read object
 2. [ID patterns](#id-patterns)
 3. [Fields on every item](#fields-on-every-item)
 4. [Lessons](#lessons), [Flashcards](#flashcards), [Questions](#questions)
-5. [Mocks](#mocks), [Diagnostic](#diagnostic)
+5. [Mocks](#mocks), [Domain tests](#domain-tests), [Diagnostic](#diagnostic)
 6. [Services](#services), [Comparisons](#comparisons), [Glossary](#glossary), [Cheat sheets](#cheat-sheets), [Mnemonics](#mnemonics), [Labs](#labs), [Beyond](#beyond)
 7. [Changelog](#changelog), [Review flags](#review-flags), [Monitor status](#monitor-status)
 8. [Syllabus](#syllabus)
@@ -635,6 +635,63 @@ File: `mocks/mock-<n>.json`. 65 questions split 16 / 19 / 22 / 8 by domain, in m
         "a"
       ],
       "clue": "The bank refuses a loan, so a large first payment is not possible."
+    }
+  ]
+}
+```
+
+## Domain tests
+
+Files: `domain-tests/domain-1.json` to `domain-4.json`. 20 questions each, used nowhere else. The ID starts with the domain: `T1-Q01`. The main objective must belong to that domain. The first try is the score, so replace a wrong question with a new ID and set `"retired": true` on the old one.
+
+<!-- example: domain-tests/domain-1.json -->
+```json
+{
+  "schemaVersion": 1,
+  "id": "domain-1",
+  "complete": false,
+  "items": [
+    {
+      "id": "T1-Q01",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "easy",
+      "stem": "A small film club closes its server room and rents nothing in its place, because all systems now run on AWS. Which work does the club lose?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replacing broken hardware",
+          "explanation": "AWS runs the data centers, so this work is gone."
+        },
+        {
+          "id": "b",
+          "text": "Deciding who may see its data",
+          "explanation": "Access to the data stays with the customer."
+        },
+        {
+          "id": "c",
+          "text": "Choosing which applications it needs",
+          "explanation": "This is a decision about its own goals, not about hardware."
+        },
+        {
+          "id": "d",
+          "text": "Paying for the resources that it uses",
+          "explanation": "The club still pays, but only for what it uses."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The server room is gone, so ask what happened only there."
     }
   ]
 }

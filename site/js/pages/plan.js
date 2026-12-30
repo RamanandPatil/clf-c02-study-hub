@@ -1,16 +1,22 @@
 // The study plan. It is calculated from today every time, never saved, so it always
 // fits the start date, the target date, the weekly hours and the lessons that are left.
-import { indexSyllabus, loadSyllabus, MOCK_NUMBERS } from '../core/data.js';
+import { active, indexSyllabus, loadComparisons, loadLabs, loadSyllabus, MOCK_NUMBERS } from '../core/data.js';
 import { addDays, dayString, daysBetween, isDay } from '../core/dates.js';
+import { domainTestScore } from '../core/insight.js';
+import { firstAttempts, mocksNeeded } from '../core/readiness.js';
 import { goalOf } from '../core/review.js';
 import { store } from '../core/store.js';
 import { h, icon, notice, pageHeader } from '../core/ui.js';
+import { setResult } from './compare.js';
+import { labState } from './labs.js';
 import { choice, save } from './quiz.js';
 
 /** Minutes of work. Estimates: they are shown to the learner on the page. */
-export const MINUTES = { lesson: 40, mock: 150, outsideExam: 150, finalReview: 180 };
-export const MOCKS = MOCK_NUMBERS.length;
+export const MINUTES = { lesson: 40, comparison: 5, domainTest: 45, mock: 150, outsideExam: 150, finalReview: 180 };
+const MAIN_MOCKS = 4;     // every learner takes these. The others are a reserve: only when 3 good ones in a row are still missing
 const REVIEW_SHARE = 0.2; // daily recall and card reviews
+const MIXED_SHARE = 0.1;  // one mixed quiz each week
+const QUIZ_MINUTES = 1.5; // one question with its explanation
 const MAX_HOURS = 80;     // a week
 const SPARE_DAYS = 7;     // in a calculated target date, so that one missed week is not a problem
 const MASTERY_DAYS = 7;   // an objective is mastered 7 or more days after its lesson
@@ -21,51 +27,102 @@ export const paceOf = (percent) => (percent === undefined ? 1 : percent < 50 ? 1
 export const longDay = (day) => new Date(`${day}T00:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const shortDay = (day) => new Date(`${day}T00:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 
-/** The work that is left, in order, and the days it takes. */
-function workload({ objectives, progress, weeklyHours }) {
-  const items = objectives.filter(({ id }) => !progress.lessons[id]?.completedAt).map(({ id, title, domainId }) => ({
-    type: 'lesson', id, title, minutes: Math.round(MINUTES.lesson * paceOf(progress.diagnostic?.byDomain[Number(domainId.slice(1))]?.percent)),
-  }));
-  const lessonsLeft = items.length;
-  const lessonMinutes = items.reduce((sum, item) => sum + item.minutes, 0);
+/** Everything that the plan needs from the content files. */
+export async function loadCourse() {
+  const [syllabus, comparisons, labs] = await Promise.all([loadSyllabus(), loadComparisons(), loadLabs()]);
+  return { objectives: indexSyllabus(syllabus).objectives, comparisons: active(comparisons.items), labs: active(labs.items) };
+}
+
+/** Items by the last of their lessons, because that is when the learner knows enough for them. */
+function byLastLesson(items, objectives) {
+  const position = new Map(objectives.map(({ id }, i) => [id, i]));
+  const found = new Map();
+  for (const item of items) {
+    const last = Math.max(...item.objectiveIds.map((id) => position.get(id) ?? -1));
+    found.set(last, [...(found.get(last) ?? []), item]);
+  }
+  return found;
+}
+
+/**
+ * The work that is left, in order: [{ type, id?, title, note?, minutes, href?, optional? }].
+ * An optional item counts no time, and the plan is realistic without it.
+ */
+function workload({ objectives, comparisons, labs }, progress) {
+  const items = [];
+  const setsAfter = byLastLesson(comparisons.filter((set) => {
+    const { answered, total } = setResult(set, progress);
+    return answered < total;
+  }), objectives);
+  const labsAfter = byLastLesson(labs.filter((lab) => labState(lab, progress) !== 'clean'), objectives);
+  objectives.forEach(({ id, title, domainId }, i) => {
+    const domain = Number(domainId.slice(1));
+    if (!progress.lessons[id]?.completedAt) {
+      items.push({ type: 'lesson', id, title: `${id} ${title}`, href: `#/learn/${id}`, minutes: Math.round(MINUTES.lesson * paceOf(progress.diagnostic?.byDomain[domain]?.percent)) });
+    }
+    for (const set of setsAfter.get(i) ?? []) {
+      items.push({ type: 'comparison', id: set.id, title: `Compare: ${set.title}`, note: `${MINUTES.comparison} minutes`, href: `#/compare/${set.id}`, minutes: MINUTES.comparison });
+    }
+    for (const lab of labsAfter.get(i) ?? []) {
+      items.push({ type: 'lab', id: lab.id, title: `Optional lab: ${lab.title}`, note: `${lab.minutes} minutes`, href: `#/labs/${lab.id}`, minutes: 0, optional: true });
+    }
+    if (objectives[i + 1]?.domainId !== domainId && !domainTestScore(progress.attempts, domain)) {
+      items.push({ type: 'domain-test', id: domainId, title: `Domain test ${domainId}`, note: '20 new questions, and a review of every mistake', href: `#/domain-tests/${domain}`, minutes: MINUTES.domainTest });
+    }
+  });
   const taken = new Set(progress.mocks.map((mock) => mock.mockId));
-  for (let n = 1; n <= MOCKS; n += 1) {
-    if (!taken.has(`mock-${n}`)) items.push({ type: 'mock', title: `Mock exam ${n}, and a review of every mistake`, minutes: MINUTES.mock });
+  const fresh = MOCK_NUMBERS.filter((n) => !taken.has(`mock-${n}`));
+  const main = fresh.filter((n) => n <= MAIN_MOCKS).length;
+  const missing = mocksNeeded(firstAttempts(progress.mocks), [...new Set(objectives.map(({ domainId }) => domainId.slice(1)))]);
+  for (const n of fresh.slice(0, Math.max(main, missing))) {
+    items.push({ type: 'mock', id: `mock-${n}`, title: `Mock exam ${n}, and a review of every mistake`, href: '#/mock', minutes: MINUTES.mock });
   }
   if (!progress.outsideExamPassedAt) items.push({ type: 'outside', title: 'Official practice exam on AWS Skill Builder', minutes: MINUTES.outsideExam });
   items.push({ type: 'final', title: 'Final review: cheat sheets, weak areas, open mistakes', minutes: MINUTES.finalReview });
-
-  const needed = items.reduce((sum, item) => sum + item.minutes, 0);
-  const perDay = (weeklyHours * 60 * (1 - REVIEW_SHARE)) / 7;
-  const daysNeeded = Math.max(Math.ceil(needed / perDay), lessonsLeft ? Math.ceil(lessonMinutes / perDay) + MASTERY_DAYS : 0);
-  return { items, lessonsLeft, needed, perDay, daysNeeded };
+  return items;
 }
+
+const minutesOf = (items) => items.reduce((sum, item) => sum + item.minutes, 0);
+
+/** The minutes for this work in one day, and the days that it takes. */
+function timing(items, weeklyHours) {
+  const needed = minutesOf(items);
+  const perDay = (weeklyHours * 60 * (1 - REVIEW_SHARE - MIXED_SHARE)) / 7;
+  const lastLesson = items.findLastIndex(({ type }) => type === 'lesson');
+  const untilLastLesson = minutesOf(items.slice(0, lastLesson + 1));
+  const daysNeeded = Math.max(Math.ceil(needed / perDay), lastLesson >= 0 ? Math.ceil(untilLastLesson / perDay) + MASTERY_DAYS : 0);
+  return { needed, perDay, daysNeeded };
+}
+
+/** The number of questions in the mixed quiz of a week: 10, 20 and so on, as the hours allow. */
+const quizLength = (weeklyHours) => Math.min(40, Math.max(10, Math.floor((weeklyHours * 60 * MIXED_SHARE) / QUIZ_MINUTES / 10) * 10));
 
 /** The first day to study: the start date, or today when the start is in the past. */
 const firstDay = (startDate, today) => (startDate > today ? startDate : today);
 
 /** The target date for a start date and weekly hours: the work that is left, plus one spare week. */
-export function targetDate({ objectives, progress, startDate, weeklyHours, today = dayString() }) {
-  return addDays(firstDay(startDate, today), workload({ objectives, progress, weeklyHours }).daysNeeded + SPARE_DAYS);
+export function targetDate({ course, progress, startDate, weeklyHours, today = dayString() }) {
+  return addDays(firstDay(startDate, today), timing(workload(course, progress), weeklyHours).daysNeeded + SPARE_DAYS);
 }
 
 /**
  * The other way round: the weekly hours for a date the learner chose, in steps of half an hour.
  * Keeps up to one spare week. 80 when even 80 hours a week are not enough: the plan then warns.
  */
-export function hoursFor({ objectives, progress, startDate, examDate, today = dayString() }) {
+export function hoursFor({ course, progress, startDate, examDate, today = dayString() }) {
+  const items = workload(course, progress);
   const days = daysBetween(firstDay(startDate, today), examDate);
   const spare = Math.min(SPARE_DAYS, Math.floor(days / 10));
   let weeklyHours = 0.5;
-  while (weeklyHours < MAX_HOURS && workload({ objectives, progress, weeklyHours }).daysNeeded > days - spare) weeklyHours += 0.5;
+  while (weeklyHours < MAX_HOURS && timing(items, weeklyHours).daysNeeded > days - spare) weeklyHours += 0.5;
   return weeklyHours;
 }
 
 /** Saves a new target after the amount of work changed, unless the learner chose the date. */
-export function updateTarget(progress, objectives, today = dayString()) {
+export function updateTarget(progress, course, today = dayString()) {
   const goal = goalOf(progress, today);
   const { startDate, weeklyHours } = goal;
-  if (goal.autoTarget) saveGoal(progress, { ...goal, examDate: targetDate({ objectives, progress, startDate, weeklyHours, today }) });
+  if (goal.autoTarget) saveGoal(progress, { ...goal, examDate: targetDate({ course, progress, startDate, weeklyHours, today }) });
 }
 
 function saveGoal(progress, { startDate, weeklyHours, examDate, autoTarget, entered }) {
@@ -74,18 +131,19 @@ function saveGoal(progress, { startDate, weeklyHours, examDate, autoTarget, ente
 }
 
 /**
- * @param {{objectives: {id, title, domainId}[], progress: object, today?: string}} input
- * @returns { weeks: [{ start, end, minutes, items: [{ type, id?, title, minutes }] }], left: items that do not fit,
+ * @param {{course: {objectives, comparisons, labs}, progress: object, today?: string}} input `course` is from loadCourse()
+ * @returns { weeks: [{ start, end, minutes, items }], left: items that do not fit, without the optional ones,
  *     started, realistic, neededHours, availableHours, earliestDate, lessonsLeft, lessonsShort: lessons that do not fit,
  *     hoursPerWeekNeeded: enough for this date, or null when the plan is realistic or no number of hours is enough }
  *   or { past: true } when the target date is not after today
  */
-export function buildPlan({ objectives, progress, today = dayString() }) {
+export function buildPlan({ course, progress, today = dayString() }) {
   const { startDate, weeklyHours, examDate } = goalOf(progress, today);
   const from = firstDay(startDate, today);
   const days = daysBetween(from, examDate); // study days: up to the day before the exam
   if (days < 1) return { weeks: [], left: [], realistic: false, past: true };
-  const { items, lessonsLeft, needed, perDay, daysNeeded } = workload({ objectives, progress, weeklyHours });
+  const items = workload(course, progress);
+  const { needed, perDay, daysNeeded } = timing(items, weeklyHours);
   const available = perDay * days;
 
   // An item goes in the week in which it is finished.
@@ -99,18 +157,19 @@ export function buildPlan({ objectives, progress, today = dayString() }) {
   for (const item of items) {
     used += item.minutes;
     const week = weeks.find(({ last }) => used <= perDay * last + 0.001);
-    if (week) { week.items.push(item); week.minutes += item.minutes; } else left.push(item);
+    if (week) { week.items.push(item); week.minutes += item.minutes; } else if (!item.optional) left.push(item);
   }
   const realistic = daysNeeded <= days;
   // The same hours that the form fills in for a chosen date.
-  const enough = realistic ? null : hoursFor({ objectives, progress, startDate, examDate, today });
+  const enough = realistic ? null : hoursFor({ course, progress, startDate, examDate, today });
+  const lessons = (list) => list.filter(({ type }) => type === 'lesson').length;
   return {
-    weeks, left, lessonsLeft, started: startDate <= today, realistic,
-    lessonsShort: left.filter(({ type }) => type === 'lesson').length,
+    weeks, left, lessonsLeft: lessons(items), started: startDate <= today, realistic,
+    lessonsShort: lessons(left),
     tooLateForMastery: needed <= available && daysNeeded > days,
-    neededHours: Math.ceil(needed / (1 - REVIEW_SHARE) / 60),
+    neededHours: Math.ceil(needed / (1 - REVIEW_SHARE - MIXED_SHARE) / 60),
     availableHours: Math.floor((weeklyHours * days) / 7),
-    hoursPerWeekNeeded: enough && workload({ objectives, progress, weeklyHours: enough }).daysNeeded <= days ? enough : null,
+    hoursPerWeekNeeded: enough && timing(items, enough).daysNeeded <= days ? enough : null,
     hoursPerDay: Math.round((weeklyHours / 7) * 10) / 10,
     earliestDate: addDays(from, daysNeeded),
   };
@@ -122,10 +181,10 @@ const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 export function shortageText(plan) {
   const advice = `${plan.hoursPerWeekNeeded ? `Study ${count(plan.hoursPerWeekNeeded, 'hour')} a week, or move` : `Even ${MAX_HOURS} hours a week are not enough. Move`} the exam to ${longDay(plan.earliestDate)} or later.`;
   if (plan.tooLateForMastery) return `The hours fit, but the lessons end less than ${MASTERY_DAYS} days before the exam. That is too late to prove that you remember them. ${advice}`;
-  const other = plan.left.length - plan.lessonsShort; // mocks, the official practice exam, the final review
+  const other = plan.left.length - plan.lessonsShort; // comparisons, domain tests, mocks, the official practice exam, the final review
   const missing = [
     plan.lessonsShort && `${plan.lessonsShort} of ${count(plan.lessonsLeft, 'lesson')}`,
-    other && `${count(other, 'other step')} (mock exams, final review)`,
+    other && `${count(other, 'other step')} (such as mock exams and the final review)`,
   ].filter(Boolean).join(' and ');
   return `Not enough time. You are about ${count(plan.neededHours - plan.availableHours, 'hour')} short: the work takes about ${plan.neededHours} hours, and you have about ${plan.availableHours}. ${missing} ${plan.left.length === 1 ? 'does' : 'do'} not fit before the exam. ${advice}`;
 }
@@ -144,7 +203,7 @@ function withGoal(goal) {
  * When the time is too short it warns, and saving is still possible.
  * onChange gets the goal on screen, not saved yet, or null when it is not complete.
  */
-export function goalForm(objectives, { onSaved = () => {}, onChange = () => {} } = {}) {
+export function goalForm(course, { onSaved = () => {}, onChange = () => {} } = {}) {
   const goal = goalOf(store.get());
   const entered = { ...goal.entered };
   const problem = h('p', { class: 'form-problem', role: 'alert' });
@@ -170,7 +229,7 @@ export function goalForm(objectives, { onSaved = () => {}, onChange = () => {} }
   function recalculate() {
     problem.textContent = '';
     if (isDay(start.value)) {
-      const input = { objectives, progress: store.get(), startDate: start.value };
+      const input = { course, progress: store.get(), startDate: start.value };
       if (automatic.checked && hoursOk()) target.value = targetDate({ ...input, weeklyHours: Number(hours.value) });
       if (!automatic.checked && !entered.keepHours && targetOk()) hours.value = hoursFor({ ...input, examDate: target.value });
     }
@@ -193,7 +252,7 @@ export function goalForm(objectives, { onSaved = () => {}, onChange = () => {} }
   }
   function preview() {
     const goal = isDay(start.value) && hoursOk() && targetOk() ? values() : null;
-    const plan = goal && buildPlan({ objectives, progress: withGoal(goal) });
+    const plan = goal && buildPlan({ course, progress: withGoal(goal) });
     status.textContent = goal ? `${resultText(goal)}${savedText(goal)}` : '';
     warning.replaceChildren(...(plan && !plan.realistic ? [notice('warning', shortageText(plan))] : []));
     onChange(goal);
@@ -258,9 +317,9 @@ export function goalForm(objectives, { onSaved = () => {}, onChange = () => {} }
   return form;
 }
 
-function itemRow(item) {
-  if (item.type === 'lesson') return h('li', {}, h('a', { href: `#/learn/${item.id}` }, `${item.id} ${item.title}`));
-  return h('li', {}, h('span', { class: 'plan-other' }, item.title));
+function itemRow({ href, title, note }) {
+  const text = [h('span', {}, title), note && h('span', { class: 'plan-note' }, note)];
+  return h('li', {}, href ? h('a', { href }, text) : h('span', { class: 'plan-other' }, text));
 }
 
 const hoursText = (minutes) => { const hours = Math.round(minutes / 6) / 10; return `${hours} ${hours === 1 ? 'hour' : 'hours'}`; };
@@ -272,29 +331,32 @@ function planView(plan, progress) {
   // When it does not fit, the form above says so.
   const verdict = plan.realistic
     && h('p', { class: 'verdict' }, icon('check'), h('span', {}, `This plan fits. The work that is left takes about ${plan.neededHours} hours. With ${weeklyHours} hours a week you have about ${plan.availableHours}.${plan.hoursPerDay > 2 ? ` That is ${plan.hoursPerDay} hours every day, so check that you really have the time.` : ''}`));
+  const questions = quizLength(weeklyHours);
   return h('div', {}, verdict,
     !progress.diagnostic && h('p', {}, h('a', { href: '#/diagnostic' }, 'Take the diagnostic'), ' to give your weaker domains more time in this plan.'),
     progress.diagnostic && h('p', {}, 'Lessons in domains below 50% in your diagnostic get more time. Domains at 80% or higher get less.'),
-    h('ol', { class: 'weeks' }, plan.weeks.map((week, i) => h('li', {},
-      h('h2', {}, i === 0 && plan.started ? 'This week' : `Week ${i + 1}`, h('span', { class: 'sheet-weight' }, ` ${shortDay(week.start)} to ${shortDay(week.end)}`)),
-      week.items.length
-        ? h('ul', {}, week.items.map(itemRow))
-        : h('p', {}, plan.weeks.slice(i).every(({ items }) => !items.length) && !plan.left.length
-          ? 'Spare time. Take mixed quizzes, clear your mistakes and retake weak topics.' : 'Continue the work of the week before. It finishes later.'),
-      h('p', { class: 'plan-hours' }, week.items.length ? `${hoursText(week.minutes)} of new work, and about ${hoursText(weeklyHours * 60 * REVIEW_SHARE)} of daily reviews.` : '')))),
+    h('ol', { class: 'weeks' }, plan.weeks.map((week, i) => {
+      const quizRow = itemRow({ href: `#/quiz/lessons?count=${questions}`, title: 'Mixed quiz', note: `${questions} questions from all your finished lessons` });
+      const restIsFree = plan.weeks.slice(i).every(({ items }) => !items.length) && !plan.left.length;
+      return h('li', {},
+        h('h2', {}, i === 0 && plan.started ? 'This week' : `Week ${i + 1}`, h('span', { class: 'sheet-weight' }, ` ${shortDay(week.start)} to ${shortDay(week.end)}`)),
+        !week.items.length && h('p', {}, restIsFree ? 'Spare time. Clear your mistakes and retake weak topics.' : 'Continue the work of the week before. It finishes later.'),
+        h('ul', {}, week.items.map(itemRow), quizRow),
+        h('p', { class: 'plan-hours' }, week.items.length ? `${hoursText(week.minutes)} of new work, and about ${hoursText(weeklyHours * 60 * REVIEW_SHARE)} of daily reviews.` : ''));
+    })),
     plan.left.length > 0 && h('section', {}, h('h2', {}, `Does not fit before the exam (${plan.left.length})`), h('ul', {}, plan.left.map(itemRow))),
     h('details', { class: 'sources' }, h('summary', {}, 'How this is calculated'),
-      h('p', {}, `One lesson with its check, cards and practice questions: ${MINUTES.lesson} minutes. One mock with its review: ${hoursText(MINUTES.mock)}. The official practice exam: ${hoursText(MINUTES.outsideExam)}. The final review: ${hoursText(MINUTES.finalReview)}. Daily reviews take ${REVIEW_SHARE * 100}% of your time. A calculated target date also has one spare week. These are estimates, not AWS numbers.`)));
+      h('p', {}, `One lesson with its check, cards and practice questions: ${MINUTES.lesson} minutes. One comparison: ${MINUTES.comparison} minutes. One domain test with its review: ${MINUTES.domainTest} minutes. One mock with its review: ${hoursText(MINUTES.mock)}. The official practice exam: ${hoursText(MINUTES.outsideExam)}. The final review: ${hoursText(MINUTES.finalReview)}. Daily reviews take ${REVIEW_SHARE * 100}% of your time, and the weekly mixed quiz ${MIXED_SHARE * 100}%. Labs are optional, so their time is not counted. Mock exams after number ${MAIN_MOCKS} are a reserve: they appear only when you still need good results in a row. A calculated target date also has one spare week. These are estimates, not AWS numbers.`)));
 }
 
 export async function render(root, { page }) {
-  const { objectives } = indexSyllabus(await loadSyllabus());
+  const course = await loadCourse();
   const result = h('div', { class: 'plan' });
   /** Draws the plan for the saved goal, or for the goal in the form while it changes. */
   const draw = (goal) => {
     const progress = goal ? withGoal(goal) : store.get();
-    result.replaceChildren(planView(goal === null ? null : buildPlan({ objectives, progress }), progress));
+    result.replaceChildren(planView(goal === null ? null : buildPlan({ course, progress }), progress));
   };
   draw(); // first, because the form draws again when it calculates a new goal
-  root.append(pageHeader(page.title, page.about), goalForm(objectives, { onSaved: () => draw(), onChange: draw }), result);
+  root.append(pageHeader(page.title, page.about), goalForm(course, { onSaved: () => draw(), onChange: draw }), result);
 }

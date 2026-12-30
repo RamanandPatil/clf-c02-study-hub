@@ -326,7 +326,8 @@ Drill these often:
 │       ├── lessons/<task>.json       e.g. 1.1.json
 │       ├── flashcards/<task>.json
 │       ├── questions/<task>.json     practice questions only
-│       ├── mocks/mock-1.json ... mock-4.json
+│       ├── mocks/mock-1.json ... mock-6.json
+│       ├── domain-tests/domain-1.json ... domain-4.json
 │       ├── diagnostic.json
 │       ├── services.json  comparisons.json  glossary.json
 │       ├── cheatsheets.json  mnemonics.json  labs.json  beyond.json
@@ -357,7 +358,7 @@ Several threads work on this repo at the same time, so the structure must preven
 - Every page is already registered in the router and menu. Content threads never touch page files.
 - Pages load only when opened. A page with no content yet shows "Coming soon" and never breaks the site.
 - Each lesson file has `"complete": true` or `false` for its task. Minimum amounts are enforced only when it is `true`.
-- Fixed ID patterns: lesson `L-1.1.1`, lesson check `C-1.1.1-01`, card `F-1.1.1-01`, practice question `Q-1.1.1-01`, diagnostic `DG-01`, mock `M1-Q01`.
+- Fixed ID patterns: lesson `L-1.1.1`, lesson check `C-1.1.1-01`, card `F-1.1.1-01`, practice question `Q-1.1.1-01`, diagnostic `DG-01`, mock `M1-Q01`, domain test `T1-Q01`.
 - The offline cache version is created from the commit ID during deploy, so nobody edits it by hand.
 
 ## Pages and features
@@ -366,7 +367,7 @@ Several threads work on this repo at the same time, so the structure must preven
 |---|---|
 | **Today** (home) | Days to exam, reviews due now, next lesson, weakest objectives, readiness bar, date of the last AWS check. One big "Start today's session" button. |
 | **Diagnostic** | 20 questions weighted like the exam. Gives a starting score per domain and builds the study plan. |
-| **Plan** | Week-by-week plan from my exam date and weekly hours. Rebuilds when I change either one. Warns me if it is not realistic. |
+| **Plan** | Week-by-week plan from my exam date and weekly hours. Rebuilds when I change either one. Warns me if it is not realistic. Besides lessons it has comparisons, optional labs, domain tests and a weekly mixed quiz. Mocks after number 4 are a reserve. |
 | **Learn** | Domain > task > objective. Full lessons in the LESSON FORMAT, with a 3-question check at the end. |
 | **Notes** | Short revision notes per task, with my own notes box (saved on the device). |
 | **Flashcards** | Flip cards with Again / Hard / Good / Easy. Filter by domain, task or weak areas. Export to Anki as CSV. |
@@ -423,7 +424,7 @@ Make it installable on a phone and usable offline after the first visit. Fetch c
 | Lessons | 97 (one per objective) |
 | Flashcards | 4 per objective (388 or more) |
 | Practice questions | 5 per objective (485 or more) |
-| Mock exams | 4 x 65 = 260, never used anywhere else on the site |
+| Mock exams | 6 x 65 = 390, never used anywhere else on the site. Mocks 5 and 6 are a reserve |
 | Diagnostic questions | 20 (5 / 6 / 7 / 2 by domain), never used anywhere else |
 | Service pages | Every in-scope service (111) |
 | Comparisons | Every set in "Commonly confused sets" (34) |
@@ -510,6 +511,8 @@ These numbers are targets of this site. AWS does not publish how raw marks becom
 - **Confidence report.** How often Sure, Unsure and Guess were right, from first answers only. A verdict appears after 20 answers.
 - **Sure, but wrong.** Topics with an answer that was sure and wrong, until a retest fixes it. They come first.
 - **Before and now.** The diagnostic score of each domain next to the last 20 first answers after it.
+
+**Domain tests** (page Domain tests): 20 questions for each domain that are used nowhere else. Today suggests a test when all lessons of the domain are complete, and it can be opened earlier. No clock, answers at the end, and Sure, Unsure or Guess is asked. The first try is the score. 80% or more: solid, go on. Less: repeat the missed topics first.
 
 **Mini-mock** (on the Mock exam page): 20 practice questions in 28 minutes, split 5 / 6 / 7 / 2, never seen ones first. It never uses a question of a full mock and never counts towards readiness.
 

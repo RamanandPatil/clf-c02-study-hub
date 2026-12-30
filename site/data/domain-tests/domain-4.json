@@ -1,0 +1,903 @@
+{
+  "schemaVersion": 1,
+  "id": "domain-4",
+  "complete": true,
+  "items": [
+    {
+      "id": "T4-Q01",
+      "objectiveIds": [
+        "4.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/about-aws/whats-new/2023/03/aws-re-post-includes-knowledge-center-articles/",
+        "https://aws.amazon.com/blogs/aws/aws-repost-a-reimagined-qa-experience-for-the-aws-community/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "An engineer at a call center gets an error message that many AWS customers have seen before. Which TWO sources can help at no charge? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "The AWS Knowledge Center",
+          "explanation": "It has articles from AWS about frequent problems, and today it is a part of AWS re:Post."
+        },
+        {
+          "id": "b",
+          "text": "AWS re:Post",
+          "explanation": "The community and AWS employees answer technical questions there."
+        },
+        {
+          "id": "c",
+          "text": "AWS Marketplace",
+          "explanation": "It is a catalog of third-party software and services."
+        },
+        {
+          "id": "d",
+          "text": "A designated Technical Account Manager (TAM)",
+          "explanation": "A TAM is a part of the higher support plans, which cost money."
+        },
+        {
+          "id": "e",
+          "text": "AWS Pricing Calculator",
+          "explanation": "It estimates costs. It does not explain errors."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Public articles, and public questions and answers."
+    },
+    {
+      "id": "T4-Q02",
+      "objectiveIds": [
+        "4.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "An organization in AWS Organizations uses consolidated billing. An employee works in one member account and may open the billing pages there. Which costs can the employee see?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No costs, because only the management account receives a bill",
+          "explanation": "The management account pays, but a member account can still see its own costs."
+        },
+        {
+          "id": "b",
+          "text": "The costs of all accounts of the organization",
+          "explanation": "Only the management account sees the charges of all accounts."
+        },
+        {
+          "id": "c",
+          "text": "Only the costs of services that use Reserved Instances",
+          "explanation": "The view is not limited to these services."
+        },
+        {
+          "id": "d",
+          "text": "The costs of this member account",
+          "explanation": "A member account sees its own charges, and the management account sees everything."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "Who pays, and who sees what?"
+    },
+    {
+      "id": "T4-Q03",
+      "objectiveIds": [
+        "4.1.1",
+        "4.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-types.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A music school network runs on Amazon EC2 today. In the next three years it wants to move parts to AWS Lambda and AWS Fargate. It wants a discount for the complete time. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A Standard Reserved Instance for EC2 also lowers the price of AWS Lambda.",
+          "explanation": "EC2 Reserved Instances lower only the cost of matching EC2 usage."
+        },
+        {
+          "id": "b",
+          "text": "A Compute Savings Plan lowers the price of EC2, Fargate and Lambda usage.",
+          "explanation": "The promise is an amount of money per hour, and it applies to all three services."
+        },
+        {
+          "id": "c",
+          "text": "A Dedicated Host moves the applications to AWS Lambda without extra cost.",
+          "explanation": "A Dedicated Host is a physical server for one customer. It moves nothing."
+        },
+        {
+          "id": "d",
+          "text": "Spot Instances give a fixed discount for three years.",
+          "explanation": "Spot prices change, and there is no fixed term."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "The discount must follow the move to other compute services."
+    },
+    {
+      "id": "T4-Q04",
+      "objectiveIds": [
+        "4.3.1",
+        "4.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/",
+        "https://aws.amazon.com/whitepapers/",
+        "https://aws.amazon.com/prescriptive-guidance/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "easy",
+      "stem": "A developer wants to read how to configure one setting of Amazon S3, step by step, directly from AWS and at no charge. Which source is the BEST first choice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An AWS whitepaper about security",
+          "explanation": "Whitepapers explain larger topics. They do not describe each setting."
+        },
+        {
+          "id": "b",
+          "text": "AWS Artifact",
+          "explanation": "It has compliance reports and agreements."
+        },
+        {
+          "id": "c",
+          "text": "AWS documentation",
+          "explanation": "The user guide of each service describes its settings step by step."
+        },
+        {
+          "id": "d",
+          "text": "AWS Professional Services",
+          "explanation": "This is paid help for projects."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "One service, one setting: look in its guide."
+    },
+    {
+      "id": "T4-Q05",
+      "objectiveIds": [
+        "4.3.6",
+        "4.3.9"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/partners/work-with-partners/",
+        "https://aws.amazon.com/professional-services/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A furniture designer wants a company that takes care of its AWS environment every day: monitoring, patches and incidents. It has no own IT team. Whom should it look for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An AWS Partner that works as a managed service provider",
+          "explanation": "Such a partner runs the environment for the customer."
+        },
+        {
+          "id": "b",
+          "text": "An AWS solutions architect",
+          "explanation": "Solutions architects from AWS advise on the design. They do not run the environment of a customer."
+        },
+        {
+          "id": "c",
+          "text": "The AWS Trust and Safety team",
+          "explanation": "It handles reports about the abuse of AWS resources."
+        },
+        {
+          "id": "d",
+          "text": "An independent software vendor (ISV)",
+          "explanation": "An ISV makes and sells a software product."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Running a system every day is a service, not a product."
+    },
+    {
+      "id": "T4-Q06",
+      "objectiveIds": [
+        "4.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/cloudfront/pricing/",
+        "https://aws.amazon.com/ec2/pricing/on-demand/",
+        "https://aws.amazon.com/blogs/architecture/overview-of-data-transfer-costs-for-common-architectures/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A satellite company stores pictures in Amazon S3 in one Region. EC2 instances in the same Region read them. Customers on the internet download them through Amazon CloudFront. Which part of the data transfer is charged after the free monthly amount?",
+      "options": [
+        {
+          "id": "a",
+          "text": "From Amazon S3 to the EC2 instances in the same Region",
+          "explanation": "AWS does not charge this transfer inside a Region."
+        },
+        {
+          "id": "b",
+          "text": "From Amazon CloudFront to the customers",
+          "explanation": "Data that goes out to the internet is charged per GB."
+        },
+        {
+          "id": "c",
+          "text": "From Amazon S3 to Amazon CloudFront",
+          "explanation": "The transfer from an AWS origin to CloudFront is free."
+        },
+        {
+          "id": "d",
+          "text": "From the internet into Amazon S3, when new pictures arrive",
+          "explanation": "AWS does not charge for data that comes in from the internet."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "Look for the step that leaves AWS."
+    },
+    {
+      "id": "T4-Q07",
+      "objectiveIds": [
+        "4.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html",
+        "https://aws.amazon.com/pricing/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "easy",
+      "stem": "A wedding planner wants to know what a new website with two servers and a database would cost each month. The planner has no AWS account yet. Which tool fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Pricing Calculator",
+          "explanation": "It is free, needs no account, and estimates the cost of planned solutions."
+        },
+        {
+          "id": "b",
+          "text": "AWS Budgets",
+          "explanation": "It watches the costs of an existing account."
+        },
+        {
+          "id": "c",
+          "text": "AWS Billing Conductor",
+          "explanation": "It creates own versions of bills for groups of accounts."
+        },
+        {
+          "id": "d",
+          "text": "AWS Cost Explorer",
+          "explanation": "It needs an account with real usage."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "A plan, no account and no usage."
+    },
+    {
+      "id": "T4-Q08",
+      "objectiveIds": [
+        "4.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-controls.html",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A video game team wants an email as soon as the FORECAST says that the AWS costs of this month will be higher than USD 2,000. What should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Cost Explorer with a saved graph",
+          "explanation": "It can show a forecast, but somebody must look at the graph."
+        },
+        {
+          "id": "b",
+          "text": "The AWS Price List API",
+          "explanation": "It gives the prices of services to programs. It does not know your monthly costs."
+        },
+        {
+          "id": "c",
+          "text": "The AWS Pricing Calculator with a limit",
+          "explanation": "It estimates planned solutions. It does not watch the costs of an account."
+        },
+        {
+          "id": "d",
+          "text": "AWS Budgets with an alert for forecasted costs",
+          "explanation": "A budget can send an alert for actual and for forecasted costs."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "A limit, a forecast and a message."
+    },
+    {
+      "id": "T4-Q09",
+      "objectiveIds": [
+        "4.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/aup/",
+        "https://docs.aws.amazon.com/abuse-signal/latest/userguide/what-is-service.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "The mail server of a law firm receives thousands of spam messages. All of them come from an IP address that belongs to AWS. The firm is not an AWS customer. What should it do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Write a question on AWS re:Post and wait for an answer",
+          "explanation": "The community cannot stop another customer."
+        },
+        {
+          "id": "b",
+          "text": "Buy an AWS Support plan, because only customers can contact AWS",
+          "explanation": "An abuse report needs no support plan and no account."
+        },
+        {
+          "id": "c",
+          "text": "Report it to the AWS Trust and Safety team with the IP address, the time and the logs",
+          "explanation": "This team handles the abuse of AWS resources, and everybody can report it."
+        },
+        {
+          "id": "d",
+          "text": "Report a security weakness in Amazon EC2",
+          "explanation": "The service has no weakness. Somebody uses it in a wrong way."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "Somebody misuses AWS resources, so it is abuse."
+    },
+    {
+      "id": "T4-Q10",
+      "objectiveIds": [
+        "4.3.7",
+        "4.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html",
+        "https://aws.amazon.com/partners/",
+        "https://aws.amazon.com/partners/training/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A small IT consultancy wants to join the AWS Partner Network. Which TWO benefits can it expect as an AWS Partner? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Access to partner events",
+          "explanation": "The exam guide names events as a partner benefit."
+        },
+        {
+          "id": "b",
+          "text": "A guaranteed number of new customers each year",
+          "explanation": "AWS helps with programs, but it does not guarantee sales."
+        },
+        {
+          "id": "c",
+          "text": "Access to training and support for certifications",
+          "explanation": "The exam guide names training and certification as a partner benefit."
+        },
+        {
+          "id": "d",
+          "text": "AWS certifications without an exam",
+          "explanation": "Each person must pass the exam."
+        },
+        {
+          "id": "e",
+          "text": "Free use of all AWS services",
+          "explanation": "Partners also pay for their usage. Some programs have credits under conditions."
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "clue": "Help and access are possible. Guarantees and free gifts are not."
+    },
+    {
+      "id": "T4-Q11",
+      "objectiveIds": [
+        "4.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ri-turn-off.html",
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ri-behavior.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A group of companies uses AWS Organizations, and Reserved Instances are shared between all accounts. One company must pay its full own price for legal reasons, so its account should not take part in the sharing. Who can change this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The management account, in its billing preferences",
+          "explanation": "Only the management account controls which accounts take part in the sharing."
+        },
+        {
+          "id": "b",
+          "text": "AWS Support, after a request from each member account",
+          "explanation": "This is a normal setting. No support case is needed."
+        },
+        {
+          "id": "c",
+          "text": "The root user of this member account",
+          "explanation": "A member account cannot switch the sharing on or off."
+        },
+        {
+          "id": "d",
+          "text": "Nobody, because sharing is always active for all accounts",
+          "explanation": "The sharing can be turned off for single accounts."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Who controls the bill of an organization?"
+    },
+    {
+      "id": "T4-Q12",
+      "objectiveIds": [
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html",
+        "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A translation start-up launches a new service. It does not know how much traffic will come, the servers must not be interrupted, and it does not want a contract yet. Which EC2 purchasing option fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dedicated Hosts",
+          "explanation": "They are for special license or compliance needs and cost more."
+        },
+        {
+          "id": "b",
+          "text": "A three-year Savings Plan",
+          "explanation": "It needs a promise about the spend per hour, but the need is not known."
+        },
+        {
+          "id": "c",
+          "text": "Spot Instances",
+          "explanation": "AWS can take them back with a short notice, so the service could be interrupted."
+        },
+        {
+          "id": "d",
+          "text": "On-Demand Instances",
+          "explanation": "The start-up pays for the time it uses, without a contract, and AWS does not interrupt the instances for other customers."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "No forecast, no contract, no interruption."
+    },
+    {
+      "id": "T4-Q13",
+      "objectiveIds": [
+        "4.3.8"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html",
+        "https://aws.amazon.com/marketplace/features"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A biotech company wants to use a third-party tool for data analysis. It wants to find it in a catalog, start it quickly on AWS, and see the cost on its AWS bill. Where should it look?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Service Catalog",
+          "explanation": "It holds products that the company itself has approved for its teams."
+        },
+        {
+          "id": "b",
+          "text": "AWS re:Post",
+          "explanation": "It is a website for questions and answers."
+        },
+        {
+          "id": "c",
+          "text": "AWS Marketplace",
+          "explanation": "It is a catalog of third-party software, data and services, and the charges appear on the AWS bill."
+        },
+        {
+          "id": "d",
+          "text": "AWS Partner Central",
+          "explanation": "It is the portal for companies that are AWS Partners."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "Software from other companies, on one AWS bill."
+    },
+    {
+      "id": "T4-Q14",
+      "objectiveIds": [
+        "4.2.1",
+        "4.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "Two people at a hotel booking start-up have a question. Anna wants graphs of the costs of the last six months. Ben wants the most detailed cost data as files, for his own analysis. Which tools fit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Anna: AWS Budgets. Ben: AWS Cost Explorer.",
+          "explanation": "Budgets is for limits and alerts, and Cost Explorer is not the most detailed source."
+        },
+        {
+          "id": "b",
+          "text": "Anna: AWS Cost Explorer. Ben: AWS Cost and Usage Reports.",
+          "explanation": "Cost Explorer shows graphs. The report has the most detailed data and is saved to Amazon S3. AWS now offers this through AWS Data Exports."
+        },
+        {
+          "id": "c",
+          "text": "Anna: AWS Pricing Calculator. Ben: AWS Budgets.",
+          "explanation": "The calculator is for planned solutions, and Budgets does not export detailed cost data."
+        },
+        {
+          "id": "d",
+          "text": "Anna: AWS Cost and Usage Reports. Ben: AWS Pricing Calculator.",
+          "explanation": "The report has raw data without graphs, and the calculator knows no real costs."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "Graphs for one person, raw data for the other one."
+    },
+    {
+      "id": "T4-Q15",
+      "objectiveIds": [
+        "4.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html",
+        "https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html",
+        "https://docs.aws.amazon.com/health/latest/ug/aws-health-dashboard-status.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A web agency has two questions. (1) \"Does AWS plan maintenance that affects our servers?\" (2) \"Do we have resources in our account that we pay for but hardly use?\" Which services answer them?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(1) AWS Health Dashboard, (2) AWS Trusted Advisor",
+          "explanation": "Health shows events at AWS that affect you. Trusted Advisor has checks for saving money. They need AWS Business Support+ or a higher plan."
+        },
+        {
+          "id": "b",
+          "text": "(1) Amazon CloudWatch, (2) AWS Artifact",
+          "explanation": "CloudWatch shows metrics of your resources, and Artifact has compliance documents."
+        },
+        {
+          "id": "c",
+          "text": "(1) AWS Trusted Advisor, (2) AWS Health Dashboard",
+          "explanation": "This is the wrong way round."
+        },
+        {
+          "id": "d",
+          "text": "(1) AWS Config, (2) AWS CloudTrail",
+          "explanation": "Config records settings, and CloudTrail records actions."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "What happens at AWS, and what is wrong in your account."
+    },
+    {
+      "id": "T4-Q16",
+      "objectiveIds": [
+        "4.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html",
+        "https://aws.amazon.com/premiumsupport/plans/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A payment start-up wants to pay as little as possible, but it needs technical help from AWS engineers by phone and chat at any time of the day. Which AWS Support plan fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Enterprise Support",
+          "explanation": "It includes this too, but it costs more and adds a designated Technical Account Manager."
+        },
+        {
+          "id": "b",
+          "text": "AWS Business Support+",
+          "explanation": "It is the lowest plan with technical help 24 hours a day."
+        },
+        {
+          "id": "c",
+          "text": "AWS Unified Operations",
+          "explanation": "It is the highest plan, for systems that need the fastest response."
+        },
+        {
+          "id": "d",
+          "text": "Basic Support",
+          "explanation": "It has no technical cases. It covers account and billing questions."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "The cheapest plan with the needed feature."
+    },
+    {
+      "id": "T4-Q17",
+      "objectiveIds": [
+        "4.2.3",
+        "4.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html",
+        "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html",
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A telecom company has one AWS account for four products. It wants to see the costs of each product in the billing reports, and it does not want to create new accounts. What should it do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Create an organizational unit (OU) for each product",
+          "explanation": "An OU groups accounts, and here is only one account."
+        },
+        {
+          "id": "b",
+          "text": "Create an IAM group for each product",
+          "explanation": "IAM groups give permissions to users. They do not separate costs."
+        },
+        {
+          "id": "c",
+          "text": "Buy a Savings Plan for each product",
+          "explanation": "This lowers prices. It does not separate the costs of products."
+        },
+        {
+          "id": "d",
+          "text": "Tag the resources with the product name and activate the cost allocation tag",
+          "explanation": "After the activation, the cost reports can show the costs for each value of the tag."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "One account, so the resources need labels."
+    },
+    {
+      "id": "T4-Q18",
+      "objectiveIds": [
+        "4.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-types.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ri-convertible-exchange.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ri-market-general.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A company bought a three-year Standard Reserved Instance for an instance type that it does not need any more. Which TWO statements are correct? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS pays the rest of the money back when the instance is stopped.",
+          "explanation": "The promise stays valid for the complete term. Stopping an instance does not end it."
+        },
+        {
+          "id": "b",
+          "text": "A Convertible Reserved Instance could have been exchanged for another instance family.",
+          "explanation": "The exchange is the benefit of the convertible type, for a smaller discount."
+        },
+        {
+          "id": "c",
+          "text": "It can try to sell the Reserved Instance in the Reserved Instance Marketplace.",
+          "explanation": "Standard Reserved Instances can be offered there to other customers."
+        },
+        {
+          "id": "d",
+          "text": "It can exchange the Standard Reserved Instance for AWS Lambda usage.",
+          "explanation": "Standard Reserved Instances cannot be exchanged, and not for another service."
+        },
+        {
+          "id": "e",
+          "text": "The discount moves to any other instance family automatically.",
+          "explanation": "A Standard Reserved Instance stays in its instance family."
+        }
+      ],
+      "correct": [
+        "b",
+        "c"
+      ],
+      "clue": "Standard: sell. Convertible: exchange."
+    },
+    {
+      "id": "T4-Q19",
+      "objectiveIds": [
+        "4.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+        "https://aws.amazon.com/s3/pricing/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A tax advisor must keep old documents for ten years. If an authority asks, the advisor has two days to deliver a document. This happens almost never. The price for storage must be as low as possible. Which Amazon S3 storage class fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "S3 Intelligent-Tiering with the default settings",
+          "explanation": "It is good for unknown use. Here the use is known: almost never."
+        },
+        {
+          "id": "b",
+          "text": "S3 Standard-IA",
+          "explanation": "The files open at once, but the storage price is much higher than for an archive class."
+        },
+        {
+          "id": "c",
+          "text": "S3 Glacier Deep Archive",
+          "explanation": "It has the lowest storage price, and a standard retrieval within about 12 hours is fast enough."
+        },
+        {
+          "id": "d",
+          "text": "S3 Standard",
+          "explanation": "It is made for data that is used often and has a higher storage price."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "Two days of time and almost no use allow the coldest class."
+    },
+    {
+      "id": "T4-Q20",
+      "objectiveIds": [
+        "4.2.5",
+        "4.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awssupport/latest/user/case-management.html",
+        "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A bakery has an AWS account with Basic Support. It finds a charge on its bill that it does not understand. What should it do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ask the AWS Trust and Safety team",
+          "explanation": "This team handles the abuse of AWS resources, such as spam."
+        },
+        {
+          "id": "b",
+          "text": "Upgrade to a paid plan first, because Basic Support has no cases",
+          "explanation": "Account and billing cases are possible with each plan."
+        },
+        {
+          "id": "c",
+          "text": "Open an account and billing case with AWS Support at no charge",
+          "explanation": "Help with account and billing questions is free for all customers."
+        },
+        {
+          "id": "d",
+          "text": "Book AWS Professional Services",
+          "explanation": "These consultants work on projects and cost money."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "A billing question is free for everyone."
+    }
+  ]
+}

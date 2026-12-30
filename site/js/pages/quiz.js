@@ -3,7 +3,7 @@
 // them with @import url("quiz.css"); as the first line of its own css file.
 
 import {
-  active, indexSyllabus, loadComparisons, loadDiagnostic, loadLessons, loadMock, loadQuestions, loadReviewFlags, loadSyllabus,
+  active, indexSyllabus, loadComparisons, loadDiagnostic, loadDomainTest, loadLessons, loadMock, loadQuestions, loadReviewFlags, loadSyllabus,
 } from '../core/data.js';
 import { dayString } from '../core/dates.js';
 import { ID_PATTERNS, mainObjective, taskOf } from '../core/ids.js';
@@ -101,6 +101,7 @@ const FILE_OF = [
   [ID_PATTERNS.check, (m) => `C${taskOf(m[1])}`, (m) => loadLessons(taskOf(m[1])).then((file) => file.items.flatMap((lesson) => lesson.check))],
   [ID_PATTERNS.diagnostic, () => 'DG', () => loadDiagnostic().then((file) => file.items)],
   [ID_PATTERNS.mock, (m) => `M${m[1]}`, (m) => loadMock(m[1]).then((file) => file.items)],
+  [ID_PATTERNS.domainTest, (m) => `T${m[1]}`, (m) => loadDomainTest(m[1]).then((file) => file.items)],
   [ID_PATTERNS.comparisonQuestion, () => 'CQ', () => loadComparisons().then((file) => file.items.flatMap((set) => set.questions))],
 ];
 
@@ -478,7 +479,7 @@ export async function render(root, { page, params, query, navigate, isCurrent })
       },
     },
     h('div', { class: 'field' }, h('label', { for: 'quiz-scope' }, 'Topic'), scope),
-    choices('Number of questions', 'count', [['5', '5'], ['10', '10'], ['20', '20'], ['40', '40']], '10', 'choices-row'),
+    choices('Number of questions', 'count', [['5', '5'], ['10', '10'], ['20', '20'], ['40', '40']], ['5', '20', '40'].includes(query.count) ? query.count : '10', 'choices-row'),
     h('div', { class: 'field' }, h('label', { for: 'quiz-difficulty' }, 'Difficulty'),
       h('select', { name: 'difficulty', id: 'quiz-difficulty' }, [['any', 'Any'], ['easy', 'Easy'], ['medium', 'Medium'], ['hard', 'Hard']]
         .map(([value, label]) => h('option', { value }, label)))),

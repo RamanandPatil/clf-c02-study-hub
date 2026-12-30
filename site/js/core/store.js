@@ -22,12 +22,12 @@ export function emptyProgress() {
     plan: null,         // { startDate, autoTarget, entered? }. null: the default goal. Read it with goalOf() in review.js
     lessons: {},        // { [objectiveId]: { completedAt } }
     attempts: [],       // [{ itemId, objectiveId, source, correct, confidence, at }]
-                        //   source: check | practice | diagnostic | mock | compare | beyond
+                        //   source: check | practice | diagnostic | domain-test | mock | compare | beyond
                         //   confidence: sure | unsure | guess | null
     reviews: {},        // { [itemId]: { step, due, last, lapses } }, see review.js
     mistakes: {},       // { [itemId]: { objectiveId, addedAt, resolvedAt, kind?: wrong | guess, selected? } }
     diagnostic: null,   // { completedAt, correct, total, percent, byDomain }
-    sessions: {},       // unfinished question sets, so a refresh loses nothing: { quiz?, diagnostic? }.
+    sessions: {},       // unfinished question sets, so a refresh loses nothing: { quiz?, diagnostic?, domain1? to domain4? }.
                         // Also ticks and clues: { labs?: { [labId]: [text] }, memory?: { missed: [id] }, final48?: { done: [id] } }
     daily: null,        // { day, done: ['recall' | 'cards'] }, the steps of today's session
     mocks: [],          // [{ mockId, startedAt, submittedAt, correct, total, percent, byDomain, answers, seconds? }]
@@ -100,6 +100,7 @@ const isQuestionSet = (set) => isTextList(set.ids) && set.ids.length > 0 && isTe
 const SESSION_RULES = {
   quiz: isQuestionSet,
   diagnostic: isQuestionSet,
+  domain1: isQuestionSet, domain2: isQuestionSet, domain3: isQuestionSet, domain4: isQuestionSet,
   labs: (labs) => Object.values(labs).every(isTextList),
   memory: (memory) => isTextList(memory.missed),
   final48: (final48) => isTextList(final48.done),
