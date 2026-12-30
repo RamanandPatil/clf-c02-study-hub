@@ -2,13 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { addDays } from '../../site/js/core/dates.js';
 import { indexSyllabus } from '../../site/js/core/data.js';
-import { DEFAULT_GOAL, goalOf } from '../../site/js/core/review.js';
+import { DEFAULT_GOAL, goalOf, recordCard } from '../../site/js/core/review.js';
 import { emptyProgress } from '../../site/js/core/store.js';
 import { ankiCsv, cardQueue } from '../../site/js/pages/flashcards.js';
 import { deeperPrompt, explainPrompt, redrawCheck, teachBackPrompt } from '../../site/js/pages/learn.js';
 import { chooseRetests } from '../../site/js/pages/mistakes.js';
-import { buildPlan, hoursFor, shortageText, targetDate, updateTarget } from '../../site/js/pages/plan.js';
-import { buildQuiz, challengePrompt, newSession, objectivesIn, seededRandom } from '../../site/js/pages/quiz.js';
+import { buildPlan, hoursFor, quizLength, shortageText, targetDate, updateTarget } from '../../site/js/pages/plan.js';
+import { buildQuiz, challengePrompt, newSession, objectivesIn, QUIZ_LENGTHS, seededRandom } from '../../site/js/pages/quiz.js';
 import { nextDomainTest } from '../../site/js/pages/domain-tests.js';
 import { progressText, sessionSteps } from '../../site/js/pages/today.js';
 import { question, realFiles } from '../helpers.mjs';
@@ -244,6 +244,13 @@ test('plan: the diagnostic moves time to weak domains', () => {
 });
 
 // --- Quiz ---
+test('plan: the mixed quiz has a length that the Quiz page offers', () => {
+  for (let hours = 0.5; hours <= 80; hours += 0.5) {
+    assert.ok(QUIZ_LENGTHS.includes(quizLength(hours)), `${hours} hours a week: ${quizLength(hours)} questions`);
+  }
+  assert.deepEqual([1, 3, 5, 7.5, 9.5, 10, 80].map(quizLength), [10, 10, 20, 30, 30, 40, 40]);
+});
+
 test('quiz: scopes', () => {
   const progress = emptyProgress();
   assert.equal(objectivesIn('all', objectives, progress).length, 97);
@@ -316,6 +323,23 @@ test('cards: due ones first, then new ones up to the limit', () => {
   assert.deepEqual(queue.due.map((card) => card.id), [cards[2].id], 'a card that no longer exists is skipped');
   assert.equal(queue.fresh.length, 1);
   assert.equal(queue.newLeft, 1);
+});
+
+test('cards: the limit for new cards counts the whole day, not one session', () => {
+  const progress = emptyProgress();
+  const many = Array.from({ length: 45 }, (_, i) => ({ id: `F-1.1.1-${String(i + 1).padStart(2, '0')}` }));
+  const morning = new Date(2026, 11, 25, 9);
+  const left = (day = today) => cardQueue(many, progress, { today: day }).fresh.length;
+  progress.reviews[many[44].id] = { step: 0, due: today, last: '2026-12-24', lapses: 0 };
+  recordCard(progress, many[44].id, 'good', morning);
+  assert.equal(left(), 20, 'a review of an old card is not a new card');
+  for (const card of many.slice(0, 15)) recordCard(progress, card.id, 'good', morning);
+  recordCard(progress, many[0].id, 'again', morning);
+  assert.equal(left(), 5, 'also when a session stopped halfway');
+  for (const card of many.slice(15, 22)) recordCard(progress, card.id, 'easy', morning);
+  assert.equal(left(), 0);
+  assert.equal(cardQueue(many, progress, { today }).newLeft, 22);
+  assert.equal(left('2026-12-26'), 20, 'the next day starts again');
 });
 
 test('Anki export: header, quoting, HTML and tags', () => {

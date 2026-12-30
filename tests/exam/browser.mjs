@@ -325,6 +325,15 @@ async function learner() {
     await box.check();
     await page.getByText('Ticked.').waitFor();
     assert.ok((await saved(page)).outsideExamPassedAt);
+    // An exam that is passed is no longer planned, so a calculated target moves with the tick.
+    const target = async () => (await saved(page)).settings.examDate;
+    await page.evaluate(async () => { (await import('./js/core/store.js')).store.update((p) => { p.plan = { startDate: '2026-12-01', autoTarget: true, entered: { hours: 3, date: null, keepHours: false } }; p.settings.weeklyHours = 3; }); });
+    await box.uncheck();
+    await page.getByText('Ticked.').waitFor({ state: 'detached' });
+    const open = await target();
+    await box.check();
+    await page.getByText('Ticked.').waitFor();
+    assert.ok(await target() < open, `the target stayed at ${open}`);
     assert.equal(await page.locator('.column').count(), 5, '4 mocks, and the week of the mini-mock');
     assert.equal(await page.locator('.column.hollow').count(), 1);
     await look(page, 'progress');

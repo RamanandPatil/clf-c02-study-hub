@@ -37,7 +37,7 @@ Version 7. Older progress and backups are upgraded when they are read:
 | This hub | AIF-C01 hub | Reason |
 |---|---|---|
 | Storage names start with `clfc02` | `aifc01` | Both sites share one browser storage |
-| Version 7 of saved progress | Version 8 | Each hub has its own history of upgrades |
+| Version 8 of saved progress (7 until FINAL-PASS) | Version 8 | Each hub has its own history of upgrades |
 | Results of the exam monitor on the branch `monitor-results` | On `main` | The rule on `main` here refuses direct commits |
 | The plan asks for a practice exam from another source when the learner does not buy the AWS subscription, or fails the AWS practice exam | It does not | See the list below |
 
