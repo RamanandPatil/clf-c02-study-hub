@@ -180,7 +180,7 @@ test('plan: the warning says how many hours and lessons are short', () => {
   assert.equal(allLessonsDone.lessonsShort, 0);
   assert.ok(!shortageText(allLessonsDone).includes('lesson'));
   assert.match(shortageText(planFor(3, 5)), /Even 80 hours a week are not enough\. Move the exam to/);
-  assert.match(shortageText(planFor(11, 80)), /too late to prove/);
+  assert.match(shortageText(planFor(12, 80)), /too late to prove/);
 });
 
 test('plan: mocks 5 and 6 appear only when three good mocks in a row are still missing', () => {
@@ -192,6 +192,24 @@ test('plan: mocks 5 and 6 appear only when three good mocks in a row are still m
   assert.deepEqual(mocksAfter(60, 95, 95, 95), []);
   assert.deepEqual(mocksAfter(95, 60, 95, 95), ['mock-5']);
   assert.deepEqual(mocksAfter(95, 95, 95, 60), ['mock-5', 'mock-6']);
+});
+
+test('plan: the official AWS tests come after the last lesson, before the last mock and after it', () => {
+  const tail = (change) => itemsOf(planFor(300, 10, change)).filter(({ type }) => !['lesson', 'comparison', 'lab', 'domain-test'].includes(type)).map(({ id, type }) => id ?? type);
+  const mocks = (...ids) => ids.map((mockId, i) => ({ mockId, submittedAt: `2026-12-1${i}T10:00:00.000Z`, total: 65, percent: 60 }));
+  assert.deepEqual(tail(), ['questionSet', 'mock-1', 'mock-2', 'mock-3', 'pretest', 'mock-4', 'practiceExam', 'final']);
+  assert.deepEqual(tail((p) => { p.officialTests = { questionSet: { day: today, correct: 15 }, pretest: { day: today, percent: 80 } }; }),
+    ['mock-1', 'mock-2', 'mock-3', 'mock-4', 'practiceExam', 'final']);
+  assert.deepEqual(tail((p) => { p.mocks = mocks('mock-1', 'mock-2', 'mock-3', 'mock-4'); }), ['questionSet', 'pretest', 'mock-5', 'mock-6', 'practiceExam', 'final'], 'also when only the reserve is left');
+  assert.deepEqual(tail((p) => { p.mocks = mocks('mock-1', 'mock-2', 'mock-3', 'mock-4', 'mock-5', 'mock-6'); }), ['questionSet', 'pretest', 'practiceExam', 'final']);
+  assert.deepEqual(tail((p) => { p.noSubscription = true; }), ['questionSet', 'mock-1', 'mock-2', 'mock-3', 'pretest-1', 'mock-4', 'pretest-2', 'final'], 'the free versions take their place');
+  assert.deepEqual(tail((p) => { p.noSubscription = true; p.mocks = mocks('pretest-1'); }), ['questionSet', 'mock-1', 'mock-2', 'mock-3', 'mock-4', 'pretest-2', 'final']);
+  assert.ok(tail((p) => { p.mocks = mocks('pretest-1'); }).includes('pretest'), 'the free version does not replace the paid test for a subscriber');
+});
+
+test('plan: the choice of paid or free tests does not move the target date', () => {
+  const target = (noSubscription) => targetDate({ course, progress: { ...emptyProgress(), noSubscription }, startDate: today, weeklyHours: 3, today });
+  assert.equal(target(true), target(false));
 });
 
 test('plan: hours alone are not enough, mastery needs a week', () => {
@@ -358,5 +376,5 @@ test('progress text: scores, weak objectives, mistakes, reviews and mocks', () =
   for (const part of ['30 days', '8 hours a week', 'Reviews due now: 3', '50% of 2 answers correct, 1 of them guessed', '1.1.1 Value of the AWS Cloud: 0% strong', 'Open mistakes (1)', 'mock-1, 2026-12-21: 72.3% (D1 60%)']) {
     assert.ok(text.includes(part), part);
   }
-  assert.match(progressText({ progress: emptyProgress(), syllabus, today }), /Plan start: 2026-12-25\. Exam target: 2027-10-15 \(294 days, calculated, not booked\)\. Study time: 3 hours a week/);
+  assert.match(progressText({ progress: emptyProgress(), syllabus, today }), /Plan start: 2026-12-25\. Exam target: 2027-10-26 \(305 days, calculated, not booked\)\. Study time: 3 hours a week/);
 });

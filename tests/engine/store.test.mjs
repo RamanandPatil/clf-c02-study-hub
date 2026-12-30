@@ -19,10 +19,11 @@ const VERSION_1 = {
 test('version 1 progress is upgraded and nothing is lost', () => {
   const store = createStore(memoryStorage({ [STORAGE_KEY]: JSON.stringify(VERSION_1) }));
   assert.equal(store.problem, null);
-  const { version, reviews, diagnostic, sessions, daily, plan, ...rest } = store.get();
+  const { version, reviews, diagnostic, sessions, daily, plan, officialTests, noSubscription, ...rest } = store.get();
   assert.equal(version, VERSION);
   assert.deepEqual(reviews, { 'Q-1.1.1-01': { step: 0, due: '2026-12-21', last: '2026-12-20', lapses: 0 } });
   assert.deepEqual([diagnostic, sessions, daily, plan], [null, {}, null, null]);
+  assert.deepEqual([officialTests, noSubscription], [{}, false]);
   const { version: _, reviews: __, ...before } = VERSION_1;
   assert.deepEqual(rest, before);
 });

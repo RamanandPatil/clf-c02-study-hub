@@ -1,14 +1,15 @@
 // Readiness gate, mastery map, scores over time, mock history and study streak.
 import { indexSyllabus, loadChangelog, loadSyllabus } from '../core/data.js';
-import { addDays, dayString, daysBetween } from '../core/dates.js';
+import { addDays, dayString, daysBetween, isDay } from '../core/dates.js';
 import { beforeAndNow, domainTestScore, ENOUGH_ANSWERS, LEVELS, confidenceReport, firstAnswers, firstAnswersByDomain, sureButWrong } from '../core/insight.js';
+import { comparePretest, DISCLAIMER, OFFICIAL_TESTS, officialResult, PASS_SCORE, QUESTION_SET_SIZE, setOfficialResult } from '../core/official.js';
 import { checkReadiness, firstAttempts, MOCK_PASS, SHOWN_POINTS } from '../core/readiness.js';
 import { countedAttempts, dueItems, goalOf, mastery } from '../core/review.js';
 import { clockText, percent } from '../core/scoring.js';
 import { store } from '../core/store.js';
-import { answerSheet, clear, h, icon, notice, pageHeader } from '../core/ui.js';
+import { answerSheet, clear, external, h, icon, notice, pageHeader } from '../core/ui.js';
 import { mockHash, mockTitle, reportHash, runningAttempt, settleExpired } from './mock.js';
-import { choice, copyButton, domainScores, save } from './quiz.js';
+import { choice, choices, copyButton, domainScores, save } from './quiz.js';
 import { progressText } from './today.js';
 import { markRead } from './updates.js';
 
@@ -139,6 +140,106 @@ function confidenceSection(progress, titles) {
     ]);
 }
 
+/** The fields for the result of one official test, and how to read them. `read` returns the result, or the problem as text. */
+function resultFields(id, saved) {
+  const number = (name, label, value, attributes) => {
+    const input = h('input', { type: 'number', id: `result-${name}`, name, value: value ?? '', step: '1', inputmode: 'numeric', ...attributes });
+    return { input, field: h('div', { class: 'field' }, h('label', { for: input.id }, label), input) };
+  };
+  const between = (input, low, high) => input.value !== '' && Number(input.value) >= low && Number(input.value) <= high;
+  if (id === 'questionSet') {
+    const { input, field } = number('correct', `Correct answers, out of ${QUESTION_SET_SIZE}`, saved?.correct, { min: 0, max: QUESTION_SET_SIZE });
+    return { fields: [field], read: () => (between(input, 0, QUESTION_SET_SIZE) && Number.isInteger(Number(input.value)) ? { correct: Number(input.value) } : [input, `Enter a whole number from 0 to ${QUESTION_SET_SIZE}.`]) };
+  }
+  if (id === 'pretest') {
+    const { input, field } = number('percent', 'Your score in percent', saved?.percent, { min: 0, max: 100, step: 'any', inputmode: 'decimal' });
+    return { fields: [field], read: () => (between(input, 0, 100) ? { percent: Number(input.value) } : [input, 'Enter a number from 0 to 100.']) };
+  }
+  const passed = choices('Result', 'result-passed', [['yes', 'Passed'], ['no', 'Not passed']], saved ? (saved.passed ? 'yes' : 'no') : undefined);
+  const { input, field } = number('score', 'Scaled score, 100 to 1,000 (optional)', saved?.score, { min: 100, max: 1000 });
+  return {
+    fields: [passed, field],
+    read() {
+      const picked = passed.querySelector('input:checked')?.value;
+      if (!picked) return [passed.querySelector('input'), 'Choose Passed or Not passed.'];
+      if (input.value === '' && !input.validity.badInput) return { passed: picked === 'yes' };
+      if (!between(input, 100, 1000)) return [input, 'Enter a score from 100 to 1,000, or leave it empty.'];
+      if ((Number(input.value) >= PASS_SCORE) !== (picked === 'yes')) return [input, `AWS needs ${PASS_SCORE} for a pass. Check the score and the result.`];
+      return { passed: picked === 'yes', score: Number(input.value) };
+    },
+  };
+}
+
+/** The official AWS tests: links, results, and our free versions. `onChange` runs after each saved change. */
+function officialSection(onChange) {
+  const box = h('section', { class: 'official' });
+  function form(test) {
+    const saved = store.get().officialTests[test.id];
+    const { fields, read } = resultFields(test.id, saved);
+    const day = h('input', { type: 'date', id: 'result-day', name: 'day', value: saved?.day ?? dayString(), max: dayString() });
+    const problem = h('p', { class: 'form-problem', role: 'alert' });
+    const keep = (result) => {
+      save((progress) => setOfficialResult(progress, test.id, result));
+      draw(null, test.id);
+      onChange();
+    };
+    return h('form', {
+      class: 'official-form', novalidate: true,
+      onsubmit(event) {
+        event.preventDefault();
+        const result = read();
+        const [field, text] = Array.isArray(result) ? result : isDay(day.value) && day.value <= dayString() ? [] : [day, 'Choose the day of the test, today or earlier.'];
+        if (field) { problem.textContent = text; field.focus(); return; }
+        keep({ day: day.value, ...result });
+      },
+    }, fields, h('div', { class: 'field' }, h('label', { for: 'result-day' }, 'Date'), day), problem,
+    h('div', { class: 'row' },
+      h('button', { type: 'submit', class: 'button' }, 'Save'),
+      h('button', { type: 'button', class: 'button button-quiet', onclick: () => draw(null, test.id) }, 'Cancel'),
+      saved && h('button', { type: 'button', class: 'button button-quiet', onclick: () => keep(null) }, 'Remove')));
+  }
+  /** `editing`: the test whose form is open. `focus`: the test whose button gets the focus. */
+  function draw(editing = null, focus = null) {
+    const progress = store.get();
+    const compared = comparePretest(progress);
+    clear(box).append(
+      h('h2', { id: 'official-title', tabindex: '-1' }, 'Official AWS tests'),
+      h('p', {}, 'AWS wrote these questions, so they show whether this site prepares you well. Enter the result of your first try: AWS repeats the same questions.'),
+      h('ul', { class: 'gate-list' }, OFFICIAL_TESTS.map((test) => {
+        const result = progress.officialTests[test.id];
+        const shown = result && officialResult(test.id, result);
+        const own = test.free && progress.mocks.filter((mock) => mock.mockId === test.free).sort((a, b) => a.submittedAt.localeCompare(b.submittedAt))[0];
+        const text = shown && [shown.text, test.id === 'pretest' && compared && `Your last ${compared.mocks === 1 ? 'mock' : `${compared.mocks} mocks`} on this site: ${compared.average}%.`, `Taken on ${fullDay(result.day)}.`].filter(Boolean).join(' ');
+        return h('li', { class: shown ? 'is-passed' : 'is-todo', 'data-test': test.id },
+          shown ? icon(test.id === 'practiceExam' && !result.passed ? 'info' : 'check') : h('span', { class: 'ring', 'aria-hidden': 'true' }),
+          h('div', {},
+            h('div', { class: 'history-head' }, h('h3', {}, test.title), shown && h('strong', {}, shown.score)),
+            h('p', {}, text || test.about),
+            own && h('p', {}, `Free version of this site: ${own.percent}%, first attempt.`),
+            editing === test.id ? form(test) : h('div', { class: 'row' },
+              h('button', { type: 'button', class: `button${shown ? ' button-quiet' : ''}`, 'aria-label': `${shown ? 'Change' : 'Enter'} my result: ${test.title}`, onclick: () => draw(test.id) }, shown ? 'Change' : 'Enter my result'),
+              !shown && external(test.url, 'Open on AWS'),
+              test.free && h('a', { class: 'link-row', href: mockHash(test.free) }, mockTitle(test.free)))));
+      })),
+      ...(compared?.warning ? [notice('warning', `Your AWS score is ${compared.gap} points below your mocks here. Trust the lower number, and study the topics that AWS marked wrong before you go on.`)] : []),
+      choice({
+        type: 'checkbox', name: 'noSubscription', value: 'yes', checked: progress.noSubscription,
+        onchange(event) {
+          const { checked } = event.target;
+          save((next) => { next.noSubscription = checked; });
+          draw();
+          onChange();
+          box.querySelector('input[name="noSubscription"]').focus();
+        },
+      }, 'I will not buy the subscription. Put the free versions of this site in my plan.'),
+      h('details', {}, h('summary', {}, 'About the free versions'), h('p', {}, DISCLAIMER)));
+    if (editing) box.querySelector('form input').focus();
+    if (focus) box.querySelector(`[data-test="${focus}"] button`).focus();
+  }
+  draw();
+  return box;
+}
+
 function gateLinks(gate, { titles, changes, onRead }) {
   if (gate.passed) return null;
   if (gate.id === 'coverage') {
@@ -158,7 +259,7 @@ function gateLinks(gate, { titles, changes, onRead }) {
   return [details, href && h('a', { class: 'link-row', href }, text)];
 }
 
-export async function render(root, { page, isCurrent }) {
+export async function render(root, { page, params, isCurrent }) {
   const [syllabus, changelog] = await Promise.all([loadSyllabus(), loadChangelog()]);
   const problems = [];
   // An exam whose time ran out while the page was closed counts now.
@@ -219,7 +320,7 @@ export async function render(root, { page, isCurrent }) {
 
   const mocks = [...progress.mocks].sort((a, b) => a.submittedAt.localeCompare(b.submittedAt));
   const counted = new Set(firstAttempts(progress.mocks));
-  const mockBars = mocks.filter((mock) => mock.mockId !== 'mini').slice(-COLUMNS).map((mock) => ({
+  const mockBars = mocks.filter((mock) => mock.mockId.startsWith('mock-')).slice(-COLUMNS).map((mock) => ({
     percent: mock.percent ?? 0, hollow: !counted.has(mock), tick: `M${mock.mockId.replace('mock-', '')}`,
     title: `${mockTitle(mock.mockId)}, ${fullDay(dayString(new Date(mock.submittedAt)))}: ${mock.percent}%`,
   }));
@@ -236,6 +337,7 @@ export async function render(root, { page, isCurrent }) {
       fact('Study streak', streak.current, streak.current === 1 ? 'day' : 'days'),
       fact('Days studied', streak.total, streak.best > 1 ? `best row ${streak.best}` : '')),
     gateBox,
+    officialSection(() => drawGates()),
     h('section', {},
       h('h2', {}, 'Scores over time'),
       mockBars.length ? columns(`Mock exams, oldest first${mockBars.length === COLUMNS ? `, last ${COLUMNS}` : ''}`, mockBars, MOCK_PASS)
@@ -279,4 +381,11 @@ export async function render(root, { page, isCurrent }) {
     copyButton('Copy progress for Claude', () => progressText({
       progress: store.get(), syllabus, today, reviewsDue: dueItems(store.get().reviews, today, goalOf(store.get()).examDate).length,
     })));
+  // The plan links to this section. The router first goes to the top, so this runs after it.
+  if (params[0] === 'official') {
+    setTimeout(() => {
+      const heading = root.isConnected && root.querySelector('#official-title');
+      if (heading) { heading.scrollIntoView(); heading.focus({ preventScroll: true }); }
+    });
+  }
 }

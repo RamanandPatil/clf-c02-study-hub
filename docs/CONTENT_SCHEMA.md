@@ -13,7 +13,7 @@ checked by the package that owns them. For the **quality** to match, read object
 2. [ID patterns](#id-patterns)
 3. [Fields on every item](#fields-on-every-item)
 4. [Lessons](#lessons), [Flashcards](#flashcards), [Questions](#questions)
-5. [Mocks](#mocks), [Domain tests](#domain-tests), [Diagnostic](#diagnostic)
+5. [Mocks](#mocks), [Free tests](#free-tests), [Domain tests](#domain-tests), [Diagnostic](#diagnostic)
 6. [Services](#services), [Comparisons](#comparisons), [Glossary](#glossary), [Cheat sheets](#cheat-sheets), [Mnemonics](#mnemonics), [Labs](#labs), [Beyond](#beyond)
 7. [Changelog](#changelog), [Review flags](#review-flags), [Monitor status](#monitor-status)
 8. [Syllabus](#syllabus)
@@ -40,6 +40,7 @@ An ID is permanent, because saved progress uses it. Never rename one, and never 
 | Practice question | `Q-<objective>-NN` | `Q-1.1.1-01` |
 | Diagnostic | `DG-NN` | `DG-01` |
 | Mock question | `M<mock>-QNN` | `M1-Q01` |
+| Free test question | `P<test>-QNN` | `P1-Q01` |
 | Service | `S-<name>`, from `syllabus.json` | `S-bedrock` |
 | Comparison | `CMP-<name>`, from `syllabus.json` | `CMP-inference-types` |
 | Comparison question | `CQ-<comparison name>-NN` | `CQ-inference-types-01` |
@@ -635,6 +636,66 @@ File: `mocks/mock-<n>.json`. 65 questions split 16 / 19 / 22 / 8 by domain, in m
         "a"
       ],
       "clue": "The bank refuses a loan, so a large first payment is not possible."
+    }
+  ]
+}
+```
+
+## Free tests
+
+Files: `pretests/pretest-1.json` (our free version of the official AWS pretest) and `pretest-2.json` (of the official practice exam). Same format and same rules as a mock. The questions are our own and used nowhere else. The site always shows a disclaimer with them.
+
+<!-- example: pretests/pretest-1.json -->
+```json
+{
+  "schemaVersion": 1,
+  "id": "pretest-1",
+  "title": "Free pretest",
+  "minutes": 90,
+  "complete": false,
+  "items": [
+    {
+      "id": "P1-Q01",
+      "objectiveIds": [
+        "3.6.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+        "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "easy",
+      "stem": "A drone company for farms collects millions of photos. It wants to store them as objects, read them over the internet from any place and never plan disk space. Which AWS service fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon EBS",
+          "explanation": "It is block storage. A volume has a chosen size and is attached to EC2 instances."
+        },
+        {
+          "id": "b",
+          "text": "Amazon S3",
+          "explanation": "It is object storage with almost unlimited space, and it is reached over the internet with web requests."
+        },
+        {
+          "id": "c",
+          "text": "Amazon EFS",
+          "explanation": "It is a shared file system that servers mount. It does not store data as objects."
+        },
+        {
+          "id": "d",
+          "text": "Amazon EC2 instance store",
+          "explanation": "It is temporary block storage on the host of an instance."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "\"As objects\" and \"never plan disk space\"."
     }
   ]
 }

@@ -8,7 +8,7 @@ import { ID_PATTERNS } from './ids.js';
 import { GAPS } from './review.js';
 
 export const STORAGE_KEY = 'clfc02.progress';
-export const VERSION = 5;
+export const VERSION = 6;
 /** Only in backup files, never in the saved progress. The backup of another study site has the same form. */
 export const EXAM = 'CLF-C02';
 
@@ -31,13 +31,15 @@ export function emptyProgress() {
                         // Also ticks and clues: { labs?: { [labId]: [text] }, memory?: { missed: [id] }, final48?: { done: [id] } }
     daily: null,        // { day, done: ['recall' | 'cards'] }, the steps of today's session
     mocks: [],          // [{ mockId, startedAt, submittedAt, correct, total, percent, byDomain, answers, seconds? }]
-                        //   mockId: mock-<n>, or mini for a mini-mock
+                        //   mockId: mock-<n>, mini for a mini-mock, or pretest-1 and pretest-2 for the free tests
                         //   seconds: { [questionId]: time on screen }. Missing in attempts from before version 5
     mockInProgress: null, // { mockId, startedAt, answers, flagged, seconds? }
     notes: {},          // { [taskId]: text }
     studyDays: [],      // ['YYYY-MM-DD'], for the streak
     readChanges: [],    // [changeId]
     outsideExamPassedAt: null,
+    officialTests: {},  // { questionSet?: { day, correct }, pretest?: { day, percent }, practiceExam?: { day, passed, score? } }, see official.js
+    noSubscription: false, // true: the plan has the free tests of this site, and not the two paid ones of AWS
   };
 }
 
@@ -67,6 +69,8 @@ const MIGRATIONS = {
   },
   // 5 adds `seconds` to new mock attempts, and mini-mocks. Old attempts stay as they are.
   4: (old) => old,
+  // 6 adds `officialTests` and `noSubscription`, which start with their defaults, and the free tests in `mocks`.
+  5: (old) => old,
 };
 
 export class ProgressError extends Error {}
@@ -92,6 +96,13 @@ const ENTRY_RULES = {
   notes: (entry) => typeof entry === 'string',
   studyDays: isDay,
   readChanges: (entry) => typeof entry === 'string',
+};
+
+const inRange = (value, low, high) => typeof value === 'number' && value >= low && value <= high;
+const OFFICIAL_RULES = {
+  questionSet: ({ correct }) => Number.isInteger(correct) && inRange(correct, 0, 20),
+  pretest: ({ percent }) => inRange(percent, 0, 100),
+  practiceExam: ({ passed, score }) => typeof passed === 'boolean' && (score === undefined || inRange(score, 100, 1000)),
 };
 
 const isTextList = (value) => Array.isArray(value) && value.every((entry) => typeof entry === 'string');
@@ -135,6 +146,11 @@ export function normalize(data, migrations = MIGRATIONS, version = VERSION) {
   for (const [key, isValid] of Object.entries(SESSION_RULES)) {
     if (current.sessions[key] !== undefined && !isValid(current.sessions[key])) delete current.sessions[key];
   }
+  for (const [key, isValid] of Object.entries(OFFICIAL_RULES)) {
+    const result = current.officialTests[key];
+    if (result !== undefined && !(isObject(result) && isDay(result.day) && isValid(result))) throw new ProgressError('The progress file is damaged: an entry in "officialTests" has the wrong form.');
+  }
+  current.noSubscription = current.noSubscription === true;
   current.settings = { ...defaults.settings, ...current.settings };
   const { examDate, weeklyHours } = current.settings;
   if ((examDate !== null && !isDay(examDate)) || (weeklyHours !== null && !(weeklyHours > 0))

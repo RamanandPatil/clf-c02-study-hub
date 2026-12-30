@@ -327,6 +327,7 @@ Drill these often:
 │       ├── flashcards/<task>.json
 │       ├── questions/<task>.json     practice questions only
 │       ├── mocks/mock-1.json ... mock-6.json
+│       ├── pretests/pretest-1.json, pretest-2.json
 │       ├── domain-tests/domain-1.json ... domain-4.json
 │       ├── diagnostic.json
 │       ├── services.json  comparisons.json  glossary.json
@@ -358,7 +359,7 @@ Several threads work on this repo at the same time, so the structure must preven
 - Every page is already registered in the router and menu. Content threads never touch page files.
 - Pages load only when opened. A page with no content yet shows "Coming soon" and never breaks the site.
 - Each lesson file has `"complete": true` or `false` for its task. Minimum amounts are enforced only when it is `true`.
-- Fixed ID patterns: lesson `L-1.1.1`, lesson check `C-1.1.1-01`, card `F-1.1.1-01`, practice question `Q-1.1.1-01`, diagnostic `DG-01`, mock `M1-Q01`, domain test `T1-Q01`.
+- Fixed ID patterns: lesson `L-1.1.1`, lesson check `C-1.1.1-01`, card `F-1.1.1-01`, practice question `Q-1.1.1-01`, diagnostic `DG-01`, mock `M1-Q01`, free test `P1-Q01`, domain test `T1-Q01`.
 - The offline cache version is created from the commit ID during deploy, so nobody edits it by hand.
 
 ## Pages and features
@@ -478,6 +479,13 @@ Questions also have: `type`, `difficulty`, `stem`, `options` (each with its own 
 - Raw percentages only. AWS does not publish how raw marks become the scaled score, so do not convert.
 - Only the first attempt of each mock counts towards readiness.
 
+## Official AWS tests, and our free versions
+
+- AWS has three tests on AWS Skill Builder: a free question set (20 questions), a pretest and a practice exam (65 questions each, with a paid subscription). The plan has the question set after the last lesson, the pretest before the last mock, and the practice exam after it.
+- The learner types in the results on Progress. A pretest that is 10 or more points below the last three mocks gives a warning. A passed practice exam ticks "Passed an outside practice exam". The other two never do.
+- This site has its own free version of the two paid tests (`pretests/`), on the Mock exam page. They always show the disclaimer: not an official AWS test, built by the site owner with the help of AI, no guarantee.
+- "I will not buy the subscription" puts the free versions in the plan. They never count as an outside exam or as a mock for the readiness gate, because the same authors wrote them.
+
 ## Memory system
 
 - **Recall first:** each daily session starts with 5 questions on older topics.
@@ -493,7 +501,7 @@ Show "Ready to book" only when all of these are true:
 - No domain below 85% in any of those mocks
 - Every objective taught and tested at least once
 - Every item in Mistakes answered correctly on a later retest
-- I have ticked "Passed an outside practice exam", ideally the official one on AWS Skill Builder, because questions written by an AI can share its blind spots
+- I have ticked "Passed an outside practice exam", ideally the official one on AWS Skill Builder, because questions written by an AI can share its blind spots. A passed official practice exam ticks it
 - No unread exam change that affects my exam date
 
 If something is missing, show exactly what.

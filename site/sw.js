@@ -127,6 +127,7 @@ const FILES = [
   'js/core/ids.js',
   'js/core/insight.js',
   'js/core/keep.js',
+  'js/core/official.js',
   'js/core/pages.js',
   'js/core/readiness.js',
   'js/core/review.js',

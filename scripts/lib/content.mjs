@@ -11,6 +11,7 @@ export const DATA_DIR = fileURLToPath(new URL('../../site/data/', import.meta.ur
 export const MINIMUM = { lessons: 1, flashcards: 4, questions: 5 };
 export const TASK_KINDS = ['lessons', 'flashcards', 'questions'];
 export const MOCK_FILES = [1, 2, 3, 4, 5, 6].map((n) => `mocks/mock-${n}.json`);
+export const FREE_TEST_FILES = [1, 2].map((n) => `pretests/pretest-${n}.json`);
 export const DOMAIN_TEST_FILES = [1, 2, 3, 4].map((n) => `domain-tests/domain-${n}.json`);
 export const DOMAIN_TEST_QUESTIONS = 20;
 
