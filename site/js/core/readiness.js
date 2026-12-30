@@ -17,7 +17,8 @@ export const TRACK_DOMAIN_PASS = 70;
 /** `detail` names this many weak domains. `missing` has all of them. */
 export const SHOWN_POINTS = 3;
 
-const mockName = (mock) => mock.mockId.replace(/^mock-/, 'Mock exam ');
+export const mockTitle = (mockId) => (mockId === 'mini' ? 'Mini-mock' : mockId.replace(/^mock-/, 'Mock exam '));
+const mockName = (mock) => mockTitle(mock.mockId);
 
 /** The first full attempt of each mock, oldest first. Only these count. */
 export function firstAttempts(mocks) {

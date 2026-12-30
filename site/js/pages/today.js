@@ -9,7 +9,7 @@ import { mockDeadline, percent } from '../core/scoring.js';
 import { store } from '../core/store.js';
 import { answerSheet, h, icon, notice, pageHeader } from '../core/ui.js';
 import { todaysCards } from './flashcards.js';
-import { mockTitle, reportHash, runningAttempt, settleExpired } from './mock.js';
+import { mockHash, mockTitle, reportHash, runningAttempt, settleExpired } from './mock.js';
 import { longDay } from './plan.js';
 import { RECALL_COUNT, copyButton, dueQuestions, recallQuestions } from './quiz.js';
 
@@ -81,7 +81,7 @@ export function progressText({ progress, syllabus, today = dayString(), reviewsD
     .sort(([, a], [, b]) => b.length - a.length).slice(0, 10)
     .map(([id, list]) => `- ${id} ${objective.get(id)?.title ?? ''}: ${list.map(([item, m]) => `${item}${m.kind === 'guess' ? ' (guess)' : ''}`).join(', ')}`);
   const counted = new Set(firstAttempts(progress.mocks));
-  const mocks = progress.mocks.map((m) => `- ${m.mockId}, ${m.submittedAt.slice(0, 10)}: ${m.percent}%${counted.has(m) ? '' : ' (repeat, does not count)'}${m.byDomain ? ` (${Object.entries(m.byDomain).map(([d, s]) => `D${d} ${s.percent}%`).join(', ')})` : ''}`);
+  const mocks = progress.mocks.map((m) => `- ${m.mockId}, ${m.submittedAt.slice(0, 10)}: ${m.percent}%${counted.has(m) ? '' : m.mockId === 'mini' ? ' (mini-mock, 20 questions)' : ' (repeat, does not count)'}${m.byDomain ? ` (${Object.entries(m.byDomain).map(([d, s]) => `D${d} ${s.percent}%`).join(', ')})` : ''}`);
   const block = (title, lines) => `${title}\n${lines.length ? lines.join('\n') : '- none'}`;
   return [
     'coach', '', `My CLF-C02 progress on ${today}`,
@@ -110,7 +110,7 @@ function mockNotice(running, ended) {
   const box = (title, text, href, label) => h('section', { class: 'state running-mock' }, h('h2', {}, title), h('p', {}, text), h('a', { class: 'button', href }, label));
   if (ended) return box(`${mockTitle(ended.mockId)} is over`, 'The time ran out while you were away, so your answers were submitted for you.', reportHash(ended), 'See the report');
   const end = new Date(mockDeadline(running)).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-  return box(`${mockTitle(running.mockId)} is running`, `The clock does not stop. The exam ends at ${end}.`, `#/mock/${running.mockId.replace('mock-', '')}`, 'Go back to the exam');
+  return box(`${mockTitle(running.mockId)} is running`, `The clock does not stop. The exam ends at ${end}.`, mockHash(running.mockId), 'Go back to the exam');
 }
 
 function awsCheck(status, today) {

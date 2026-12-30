@@ -203,6 +203,36 @@ async function learner() {
     await other.close();
   });
 
+  await step('mini-mock: 20 practice questions, a clock of 28 minutes, and the pace in the report', async () => {
+    const before = (await saved(page)).mocks.length;
+    await go(page, '#/mock/mini');
+    await look(page, 'mini-start');
+    await button(page, 'Start the mini-mock').click();
+    await page.locator('.question-count', { hasText: 'Question 1 of 20' }).waitFor();
+    assert.match(await page.locator('.time').innerText(), /^2[78]:/);
+    await page.clock.runFor(150_000);
+    await page.locator('.options .choice').first().click();
+    await button(page, 'Next').click();
+    await page.clock.runFor(20_000);
+    await page.reload();
+    await page.locator('.question-count', { hasText: 'Question 2 of 20' }).waitFor();
+    await button(page, 'All questions').click();
+    await page.clock.runFor(60_000); // the list of questions is not a question
+    await button(page, 'Submit exam').click();
+    await button(page, 'Submit now').click();
+    await page.locator('.score', { hasText: 'of 20' }).waitFor();
+    await page.getByText('1 question took longer than 2 minutes').waitFor();
+    await look(page, 'mini-report');
+    const { mocks, mockInProgress } = await saved(page);
+    assert.equal(mockInProgress, null);
+    assert.equal(mocks.length, before + 1);
+    const times = Object.values(mocks.at(-1).seconds);
+    assert.ok(times[0] >= 149 && times[0] < 160, `first question: ${times[0]} s`);
+    assert.ok(times.length <= 2 && (times[1] ?? 0) < 30, `second question: ${times[1]} s`);
+    await go(page, '#/mock');
+    await look(page, 'mock-list-with-mini');
+  });
+
   await step('progress: gate, outside exam, history, charts and map', async () => {
     await go(page, '#/progress');
     await page.locator('h2', { hasText: 'Not ready to book yet' }).waitFor();
@@ -213,7 +243,7 @@ async function learner() {
     await box.check();
     await page.getByText('Ticked.').waitFor();
     assert.ok((await saved(page)).outsideExamPassedAt);
-    assert.equal(await page.locator('.column').count(), 4);
+    assert.equal(await page.locator('.column').count(), 5, '4 mocks, and the week of the mini-mock');
     assert.equal(await page.locator('.column.hollow').count(), 1);
     await look(page, 'progress');
     await page.getByRole('link', { name: /Open the report of Mock exam 1/ }).last().click();

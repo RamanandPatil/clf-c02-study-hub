@@ -509,6 +509,11 @@ These numbers are targets of this site. AWS does not publish how raw marks becom
 - **New and repeated questions apart.** The first answer to a question is the main score. A repeat may only test the memory of the question.
 - **Confidence report.** How often Sure, Unsure and Guess were right, from first answers only. A verdict appears after 20 answers.
 - **Sure, but wrong.** Topics with an answer that was sure and wrong, until a retest fixes it. They come first.
+- **Before and now.** The diagnostic score of each domain next to the last 20 first answers after it.
+
+**Mini-mock** (on the Mock exam page): 20 practice questions in 28 minutes, split 5 / 6 / 7 / 2, never seen ones first. It never uses a question of a full mock and never counts towards readiness.
+
+**Pace** (in every mock report): the time on screen of each question, and the questions that took longer than 2 minutes.
 
 # EXAM UPDATE MONITOR
 
