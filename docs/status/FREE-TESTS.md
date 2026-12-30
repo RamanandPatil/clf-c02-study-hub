@@ -5,9 +5,9 @@ Asked for by Ramanand on 2026-12-30.
 ## Done
 
 - 130 new questions: `site/data/pretests/pretest-1.json` (P1-Q01 to P1-Q65) and `pretest-2.json` (P2-Q01 to P2-Q65). Domain split 16/19/22/8 in each.
-- Every question was solved again with the answers hidden and the options shuffled: 0 mismatches. The check was done by the same author, so it is not an independent review.
-- All 184 source links open.
-- Compared with the 1,064 questions that were on `main` at commit e6e5738: near-duplicates rewritten.
+- Every question was solved again (9 later rewrites were checked one by one) with the answers hidden and the options shuffled: 0 mismatches. The check was done by the same author, so it is not an independent review.
+- All source links open.
+- Compared with the 1,144 questions on `main` (commit e6e5738) and in the domain tests of PR 28: near-duplicates rewritten.
 
 ## Next
 

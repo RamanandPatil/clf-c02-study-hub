@@ -283,40 +283,40 @@
       "status": "verified",
       "sourceUrls": [
         "https://docs.aws.amazon.com/abuse-signal/latest/userguide/what-is-service.html",
-        "https://aws.amazon.com/aup/"
+        "https://docs.aws.amazon.com/awssupport/latest/user/case-management.html"
       ],
       "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "type": "multiple-choice",
-      "style": "scenario",
+      "style": "comparison",
       "difficulty": "medium",
-      "stem": "A small shipping agency receives thousands of spam messages. The headers show that they come from an IP address of AWS. The agency has no AWS account. Whom should it contact?",
+      "stem": "A football club has a paid AWS Support plan and two problems. Problem 1: its own database on Amazon RDS answers very slowly since yesterday. Problem 2: an unknown server on AWS tries thousands of passwords on the email system in the office of the club. Whom should it contact?",
       "options": [
         {
           "id": "a",
-          "text": "The AWS Trust and Safety team",
-          "explanation": "It handles reports about abuse of AWS resources, such as spam, also from people without an AWS account."
+          "text": "Problem 1: the AWS Support Center. Problem 2: the AWS Trust and Safety team",
+          "explanation": "A technical case is for problems with the own resources. Trust and Safety handles abuse that comes from AWS resources."
         },
         {
           "id": "b",
-          "text": "An AWS Technical Account Manager",
-          "explanation": "This person supports customers with certain paid support plans."
+          "text": "Problem 1: the AWS Trust and Safety team. Problem 2: the AWS Support Center",
+          "explanation": "It is the other way around. A slow database is not abuse."
         },
         {
           "id": "c",
-          "text": "An AWS Partner that sells email software",
-          "explanation": "A partner cannot stop the abuse of AWS resources by another customer."
+          "text": "Problem 1: AWS Marketplace. Problem 2: AWS Artifact",
+          "explanation": "The first sells software, and the second offers compliance reports. Neither is a contact for these problems."
         },
         {
           "id": "d",
-          "text": "The AWS Support Center with a technical case",
-          "explanation": "A technical case is for customers with a paid plan and problems with their own resources."
+          "text": "Problem 1: AWS Budgets. Problem 2: AWS Professional Services",
+          "explanation": "The first watches costs, and the second does paid project work."
         }
       ],
       "correct": [
         "a"
       ],
-      "clue": "Somebody misuses AWS, and the victim is not a customer."
+      "clue": "In one of the two problems, somebody misuses AWS."
     },
     {
       "id": "P2-Q08",
@@ -853,41 +853,41 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
-        "https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html"
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-encryption-faq.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html"
       ],
       "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "type": "multiple-choice",
       "style": "scenario",
       "difficulty": "hard",
-      "stem": "A satellite operator must keep its encryption keys in hardware security modules (HSMs) that only it uses and that it manages itself. Which AWS service fits this requirement?",
+      "stem": "A satellite operator uploads new images to Amazon S3. Nobody has ever changed an encryption setting of the bucket. An auditor asks whether these new images are encrypted at rest. Which answer is correct?",
       "options": [
         {
           "id": "a",
-          "text": "AWS CloudHSM",
-          "explanation": "It provides HSMs for a single customer, and the customer manages the keys and the users of the HSM."
+          "text": "Yes, Amazon S3 encrypts every new object automatically at no extra cost",
+          "explanation": "Server-side encryption with keys that Amazon S3 manages (SSE-S3) is the default for all new objects."
         },
         {
           "id": "b",
-          "text": "AWS Secrets Manager",
-          "explanation": "It stores secrets such as passwords. It offers no HSM for one customer."
+          "text": "No, the operator must first buy an HSM in AWS CloudHSM",
+          "explanation": "CloudHSM is for special rules about key hardware. S3 encryption does not need it."
         },
         {
           "id": "c",
-          "text": "AWS Certificate Manager (ACM)",
-          "explanation": "It manages TLS certificates for websites and applications."
+          "text": "Yes, but only if the images were uploaded over HTTPS",
+          "explanation": "HTTPS protects the data on its way (in transit). It does not decide about encryption at rest."
         },
         {
           "id": "d",
-          "text": "AWS Key Management Service (AWS KMS) with AWS managed keys",
-          "explanation": "KMS also protects keys with HSMs, but AWS operates them for many customers."
+          "text": "No, the operator must first turn on encryption for the bucket",
+          "explanation": "This was true in the past. Since January 2023, S3 encrypts all new objects by default."
         }
       ],
       "correct": [
         "a"
       ],
-      "clue": "\"Only it uses\" and \"manages itself\" go beyond the usual key service."
+      "clue": "\"New\" images and \"never changed a setting\" ask for the default."
     },
     {
       "id": "P2-Q21",

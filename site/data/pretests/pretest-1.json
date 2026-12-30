@@ -98,7 +98,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/performance-efficiency.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html"
       ],
       "lastVerified": "2026-12-30",
@@ -106,33 +106,33 @@
       "type": "multiple-choice",
       "style": "scenario",
       "difficulty": "medium",
-      "stem": "A power grid operator tests every month if its control application recovers from a failed server without help from people. Which pillar of the AWS Well-Architected Framework does this activity support MOST directly?",
+      "stem": "Twice a year, a power grid operator runs its forecast program on the newest Amazon EC2 instance types, measures the calculation time and changes to the type that suits the program best. Which pillar of the AWS Well-Architected Framework does this activity support MOST directly?",
       "options": [
         {
           "id": "a",
-          "text": "Sustainability",
-          "explanation": "This pillar is about the environmental impact of the workload."
+          "text": "Operational excellence",
+          "explanation": "This pillar is about running and improving operations, for example with small changes and lessons from problems."
         },
         {
           "id": "b",
-          "text": "Performance efficiency",
-          "explanation": "This pillar is about efficient use of computing resources, not about recovery from failures."
+          "text": "Security",
+          "explanation": "This pillar is about protecting data and systems. The test does not look at protection."
         },
         {
           "id": "c",
-          "text": "Reliability",
-          "explanation": "This pillar covers automatic recovery from failure and the testing of recovery procedures."
+          "text": "Performance efficiency",
+          "explanation": "This pillar is about using computing resources efficiently and keeping this up when technology changes."
         },
         {
           "id": "d",
-          "text": "Cost optimization",
-          "explanation": "The test does not aim at a lower bill or at better use of money."
+          "text": "Reliability",
+          "explanation": "This pillar is about working correctly and recovering from failures. The test does not look at failures."
         }
       ],
       "correct": [
         "c"
       ],
-      "clue": "\"Recovers from a failed server\" is the core of one pillar."
+      "clue": "The operator measures time and picks a better resource."
     },
     {
       "id": "P1-Q04",
@@ -1084,35 +1084,35 @@
       "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "type": "multiple-choice",
-      "style": "recall",
+      "style": "scenario",
       "difficulty": "easy",
-      "stem": "Why can AWS offer lower variable costs than most companies can reach on their own?",
+      "stem": "AWS lowers the price of a service that a fish farm uses. The farm has not changed its usage and has signed no contract. How can AWS do this while more and more customers join?",
       "options": [
         {
           "id": "a",
-          "text": "AWS charges every customer the same amount each month",
-          "explanation": "Customers pay for what they use, so the amounts differ."
+          "text": "The new customers pay a higher price than the old customers",
+          "explanation": "AWS publishes the same standard prices for new and old customers."
         },
         {
           "id": "b",
-          "text": "AWS combines the usage of a very large number of customers",
-          "explanation": "This is the advantage of economies of scale, which leads to lower pay-as-you-go prices."
+          "text": "The growing total usage lowers the cost for each unit, and AWS can pass this on",
+          "explanation": "This is the effect of economies of scale, one of the advantages of cloud computing."
         },
         {
           "id": "c",
-          "text": "AWS uses only hardware that other companies no longer need",
-          "explanation": "This is not true and is not a reason that AWS gives."
+          "text": "The farm now has to do more tasks itself",
+          "explanation": "The usage and the tasks of the farm have not changed."
         },
         {
           "id": "d",
-          "text": "AWS asks all customers to sign a contract for several years",
-          "explanation": "Most services can be used without a long-term contract."
+          "text": "Each customer gets a slower service than before",
+          "explanation": "Lower prices do not come from a worse service. They come from the size of the provider."
         }
       ],
       "correct": [
         "b"
       ],
-      "clue": "The size of the provider is the reason."
+      "clue": "What changes when a provider becomes larger?"
     },
     {
       "id": "P1-Q26",
@@ -1983,41 +1983,41 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
-        "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html"
+        "https://docs.aws.amazon.com/vpc/latest/userguide/creating-security-groups.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
       ],
       "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "type": "multiple-choice",
       "style": "scenario",
       "difficulty": "hard",
-      "stem": "The security group of a web server allows incoming HTTPS requests. An administrator deletes all outbound rules, but visitors of the website still get their pages. Why?",
+      "stem": "A vineyard creates a new security group for its VPC, adds no rules and gives it to a new Amazon EC2 instance. Nothing else controls the traffic. What happens?",
       "options": [
         {
           "id": "a",
-          "text": "Changes to a security group take effect only after a restart of the server",
-          "explanation": "Changes apply automatically, without a restart."
+          "text": "AWS opens the ports that the programs on the instance need",
+          "explanation": "AWS does not choose rules for the customer. The customer must add them."
         },
         {
           "id": "b",
-          "text": "Security groups are stateful, so answers to allowed requests may leave",
-          "explanation": "The security group remembers the connection. Outbound rules matter only for connections that the server starts itself."
+          "text": "The instance can start connections to other computers, but nobody can start a connection to it",
+          "explanation": "A new security group has no inbound rules, so it lets nothing in. It has one outbound rule that allows all outgoing traffic."
         },
         {
           "id": "c",
-          "text": "Security groups check only incoming traffic and have no outbound rules",
-          "explanation": "They have both kinds of rules. Outbound rules limit new connections from the server."
+          "text": "Nobody can start a connection to the instance, and it cannot start any connection",
+          "explanation": "The first half is true. But a new security group allows all outgoing traffic until somebody removes this rule."
         },
         {
           "id": "d",
-          "text": "The network ACL of the subnet replaces the missing outbound rules",
-          "explanation": "A network ACL is an additional filter for the subnet. It never adds permissions to a security group."
+          "text": "Everybody can start a connection to the instance, because no rule denies it",
+          "explanation": "Security groups have only allow rules. What is not allowed is blocked."
         }
       ],
       "correct": [
         "b"
       ],
-      "clue": "The server answers. It does not start the connection."
+      "clue": "Look at each direction on its own."
     },
     {
       "id": "P1-Q47",
@@ -2069,7 +2069,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html",
+        "https://docs.aws.amazon.com/sdkref/latest/guide/overview.html",
         "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/accessing-aws-services.html"
       ],
       "lastVerified": "2026-12-30",
@@ -2077,33 +2077,33 @@
       "type": "multiple-choice",
       "style": "scenario",
       "difficulty": "medium",
-      "stem": "An administrator of an energy supplier wants to list all Amazon EC2 instances every morning with a short shell script. Which way to access AWS fits this task BEST?",
+      "stem": "An energy supplier writes an invoice program in Python. The program itself should save each finished invoice in Amazon S3, and the developers want ready-made functions for this in their programming language. What should they use?",
       "options": [
         {
           "id": "a",
-          "text": "AWS Management Console",
-          "explanation": "It is a website for work by hand. A shell script cannot use it in a practical way."
+          "text": "The AWS Management Console",
+          "explanation": "It is a website for work by hand. A program cannot use it in a practical way."
         },
         {
           "id": "b",
-          "text": "AWS Artifact",
-          "explanation": "It provides compliance documents. It does not list EC2 instances."
+          "text": "AWS CloudTrail",
+          "explanation": "It records calls to AWS. It does not help a program to make them."
         },
         {
           "id": "c",
           "text": "AWS Direct Connect",
-          "explanation": "It is a private network connection to AWS. It gives no commands."
+          "explanation": "It is a private network connection to AWS. It contains no functions for programs."
         },
         {
           "id": "d",
-          "text": "AWS Command Line Interface (AWS CLI)",
-          "explanation": "It runs AWS commands in a terminal and in shell scripts."
+          "text": "An AWS SDK",
+          "explanation": "It offers functions for AWS services in many programming languages, such as Python."
         }
       ],
       "correct": [
         "d"
       ],
-      "clue": "\"Shell script\" is the deciding word."
+      "clue": "The call comes from inside the program code."
     },
     {
       "id": "P1-Q49",
@@ -2731,41 +2731,47 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html",
-        "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html"
+        "https://docs.aws.amazon.com/vpc/latest/userguide/configure-your-vpc.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html"
       ],
       "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
-      "type": "multiple-choice",
-      "style": "scenario",
+      "type": "multiple-response",
+      "style": "recall",
       "difficulty": "medium",
-      "stem": "A water company has one VPC for billing and one VPC for its meters. Servers in the two VPCs must exchange data with private IP addresses. There are only these two networks, and no other connection is planned. Which solution fits BEST?",
+      "stem": "A water company draws its first network plan for AWS. Which TWO statements in the plan are correct? (Choose TWO.)",
       "options": [
         {
           "id": "a",
-          "text": "A VPC peering connection between the two VPCs",
-          "explanation": "It connects two VPCs, so that their resources can communicate with private IP addresses."
+          "text": "A VPC belongs to one edge location",
+          "explanation": "Edge locations deliver content to users. A VPC is a network in a Region."
         },
         {
           "id": "b",
-          "text": "An internet gateway in each of the two VPCs",
-          "explanation": "The traffic would use public addresses. The company wants private ones."
+          "text": "A VPC belongs to one AWS Region",
+          "explanation": "A VPC covers all Availability Zones of one Region. Another Region needs its own VPC."
         },
         {
           "id": "c",
-          "text": "An AWS Direct Connect line for each of the two VPCs",
-          "explanation": "Direct Connect links a location of a customer with AWS, not two VPCs with each other."
+          "text": "A subnet belongs to one Availability Zone",
+          "explanation": "A subnet lies completely in one zone. For two zones, the company needs at least two subnets."
         },
         {
           "id": "d",
-          "text": "One security group that is used in both VPCs",
-          "explanation": "A security group filters traffic. It creates no connection between networks."
+          "text": "All AWS customers of a Region share one VPC",
+          "explanation": "A VPC is a separate virtual network of one AWS account."
+        },
+        {
+          "id": "e",
+          "text": "A subnet can cover several AWS Regions",
+          "explanation": "A subnet cannot even cover two Availability Zones."
         }
       ],
       "correct": [
-        "a"
+        "b",
+        "c"
       ],
-      "clue": "Two networks inside AWS, and private addresses."
+      "clue": "Region, zone, edge location: which size belongs to which part?"
     },
     {
       "id": "P1-Q64",
@@ -2786,8 +2792,8 @@
       "options": [
         {
           "id": "a",
-          "text": "It costs an extra fee for each sign-in",
-          "explanation": "The root user has no fee. The reason is security."
+          "text": "It has complete access, and IAM policies in the account cannot limit it",
+          "explanation": "A mistake or a stolen password would therefore affect everything in the account."
         },
         {
           "id": "b",
@@ -2796,17 +2802,17 @@
         },
         {
           "id": "c",
-          "text": "It has complete access, and IAM policies in the account cannot limit it",
-          "explanation": "A mistake or a stolen password would therefore affect everything in the account."
+          "text": "It stops working 90 days after the account was created",
+          "explanation": "The root user exists as long as the account exists."
         },
         {
           "id": "d",
-          "text": "It stops working 90 days after the account was created",
-          "explanation": "The root user exists as long as the account exists."
+          "text": "It costs an extra fee for each sign-in",
+          "explanation": "The root user has no fee. The reason is security."
         }
       ],
       "correct": [
-        "c"
+        "a"
       ],
       "clue": "The reason is its power."
     },
@@ -2829,27 +2835,27 @@
       "options": [
         {
           "id": "a",
-          "text": "S3 One Zone-IA, because the files are not important for a long time",
-          "explanation": "It has the same two problems: a retrieval charge and a minimum of 30 days."
-        },
-        {
-          "id": "b",
-          "text": "S3 Standard, because it has no retrieval charge and no minimum storage time",
-          "explanation": "The files are opened often and deleted early, so these two points matter more than the storage price."
-        },
-        {
-          "id": "c",
           "text": "S3 Standard-IA, because the storage price per gigabyte decides the total cost",
           "explanation": "Each retrieval would cost money, and AWS charges for at least 30 days of storage."
         },
         {
-          "id": "d",
+          "id": "b",
+          "text": "S3 One Zone-IA, because the files are not important for a long time",
+          "explanation": "It has the same two problems: a retrieval charge and a minimum of 30 days."
+        },
+        {
+          "id": "c",
           "text": "S3 Glacier Instant Retrieval, because it opens files within milliseconds",
           "explanation": "It is made for files that are opened about once a quarter, and it charges for at least 90 days."
+        },
+        {
+          "id": "d",
+          "text": "S3 Standard, because it has no retrieval charge and no minimum storage time",
+          "explanation": "The files are opened often and deleted early, so these two points matter more than the storage price."
         }
       ],
       "correct": [
-        "b"
+        "d"
       ],
       "clue": "\"Many times a day\" and \"five days\" are both against the cheaper storage price."
     }
