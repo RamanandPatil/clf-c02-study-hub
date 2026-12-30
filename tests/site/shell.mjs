@@ -1,5 +1,5 @@
 // The frame around the pages, in a real browser: node tests/site/shell.mjs
-// Links to AWS, Windows high contrast, a tab that stays open for days, a new version of the
+// Windows high contrast, a tab that stays open for days, a new version of the
 // site, and a start that is slow or fails. Needs Playwright, like browser.mjs.
 
 import assert from 'node:assert/strict';
@@ -31,42 +31,6 @@ async function visit(options, run) {
 const wake = (page) => page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
 
 const tests = {
-  'every study page shows its AWS sources, by name and with the address': () => visit({}, async ({ page, go }) => {
-    const check = async (where) => {
-      const links = page.locator('main .source-links a:visible');
-      assert.ok(await links.count() > 0, `${where}: no source`);
-      for (const link of await links.all()) {
-        assert.match(await link.innerText(), /^AWS/, where);
-        assert.equal(await link.getAttribute('target'), '_blank');
-        assert.ok((await link.boundingBox()).height >= 44, `${where}: small link`);
-        assert.equal(await link.locator('xpath=following-sibling::span').innerText(), (await link.getAttribute('href')).replace('https://', ''));
-      }
-      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${where}: too wide`);
-    };
-    const open = () => page.locator('main .sources > summary:visible').first().click();
-    await go('#/learn/1.1.1');
-    await check('lesson');
-    assert.ok(await page.evaluate(() => {
-      const [text, more, exam] = ['.lesson', '.read-more', '.check'].map((name) => document.querySelector(name));
-      return (text.compareDocumentPosition(more) & 4) && (more.compareDocumentPosition(exam) & 4);
-    }), 'the sources come after the text and before the check');
-    for (const hash of ['#/notes/1.1', '#/memory', '#/search?q=region', '#/services/S-ec2']) { await go(hash); await open(); await check(hash); }
-    await go('#/search');
-    await page.locator('.letter > summary').first().click();
-    await open();
-    await check('glossary');
-    await go('#/memory');
-    await page.getByRole('button', { name: /^Start/ }).click();
-    await page.getByRole('button', { name: 'Show the answer' }).click();
-    assert.ok(await page.locator('.clue-answer .sources').count(), 'clue word');
-    await go('#/flashcards/1.1.1');
-    await page.getByRole('button', { name: 'Start', exact: true }).click();
-    assert.equal(await page.locator('.sources').count(), 0, 'no source before the answer');
-    await page.getByRole('button', { name: 'Show answer' }).click();
-    await open();
-    await check('card');
-  }),
-
   'high contrast: a chosen answer looks different from the others': () => visit({ forcedColors: 'active' }, async ({ page, go }) => {
     await go('#/settings');
     const colour = (value) => page.locator(`input[name=theme][value=${value}]`).evaluate((input) => getComputedStyle(input, '::before').backgroundColor);
@@ -152,8 +116,8 @@ const tests = {
     await go('#/today');
     await page.evaluate(() => localStorage.setItem('clfc02.progress', '{oops'));
     await go('#/settings');
-    const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download the damaged copy' }).click()]);
-    assert.equal(file.suggestedFilename(), 'clf-c02-damaged-progress.txt');
+    const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download the unreadable copy' }).click()]);
+    assert.match(file.suggestedFilename(), /^clf-c02-unreadable-/);
   }),
 };
 

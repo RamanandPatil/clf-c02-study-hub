@@ -1,9 +1,10 @@
 // One printable A4 page for each domain, and one for the whole exam.
 // #/cheatsheets/CS-D1 is one sheet, #/cheatsheets/all is all of them, one per printed page.
 import { active, loadCheatsheets } from '../core/data.js';
+import { sourceList } from '../core/references.js';
 import { h, inline, pageHeader, verifyBadge } from '../core/ui.js';
 import { crumb, linkList, notFound, nothingYet, pager } from './compare.js';
-import { reviewFlags, sourceList } from './quiz.js';
+import { reviewFlags } from './quiz.js';
 
 const printButton = (label) => h('button', { type: 'button', class: 'button no-print', onclick: () => window.print() }, label);
 

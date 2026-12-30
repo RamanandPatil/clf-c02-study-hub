@@ -35,6 +35,25 @@ const saved = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('clf
 const main = (page, role, name) => page.locator('main').getByRole(role, { name });
 
 const tests = {
+  'a target date in the year 9999 is refused and freezes nothing': () => visit(async ({ page, go }) => {
+    await go('#/plan');
+    await page.getByLabel('Calculate the target date for me').uncheck();
+    await page.locator('#exam-date').fill('9999-12-31');
+    await main(page, 'button', 'Save').click();
+    await page.getByText('within 5 years from today').waitFor();
+    assert.equal(await saved(page), null);
+  }),
+
+  'a change that is not saved is reported on every page, and the message goes away': () => visit(async ({ page, go }) => {
+    await go('#/flashcards');
+    await page.evaluate(() => { window.realSet = Storage.prototype.setItem; Storage.prototype.setItem = () => { throw new Error('quota'); }; });
+    await page.locator('#theme-button').click();
+    await page.locator('#notices').getByText('was not saved').waitFor();
+    await page.evaluate(() => { Storage.prototype.setItem = window.realSet; });
+    await page.locator('#theme-button').click();
+    await page.locator('#notices').getByText('was not saved').waitFor({ state: 'detached' });
+  }),
+
   'a content update keeps every answer, review, lesson, note and score': () => visit(async ({ page, go, state }) => {
     await go('#/today');
     await page.evaluate(async () => {

@@ -1,5 +1,6 @@
 // Offline use. Online, every file comes from the network, so old content is never shown.
-// The saved copy is used only when the network fails.
+// The saved copy is used only when the network fails. It is written only by 'install', so it
+// always holds one complete version: single newer files in it could break its other pages.
 // deploy.yml replaces __BUILD_ID__ with the commit ID and the run ID. Do not edit it by hand.
 const BUILD_ID = '__BUILD_ID__';
 const CACHE_NAME = `clfc02-${BUILD_ID}`;
@@ -127,13 +128,14 @@ const FILES = [
   'js/core/ids.js',
   'js/core/insight.js',
   'js/core/keep.js',
+  'js/core/merge.js',
   'js/core/official.js',
   'js/core/pages.js',
   'js/core/readiness.js',
+  'js/core/references.js',
   'js/core/review.js',
   'js/core/router.js',
   'js/core/scoring.js',
-  'js/core/sources.js',
   'js/core/store.js',
   'js/core/theme-init.js',
   'js/core/ui.js',
@@ -194,10 +196,11 @@ async function tell(event, savedCopy) {
 async function networkFirst(event) {
   const { request } = event;
   // Routes are hashes, so every page of the site is index.html.
-  const key = request.mode === 'navigate' ? self.registration.scope : request.url;
+  const home = self.registration.scope;
+  const [address] = request.url.split(/[?#]/);
+  const key = address === home || address === `${home}index.html` ? home : request.url;
   const saved = async () => (await caches.open(CACHE_NAME)).match(key, { ignoreSearch: true });
   let timer;
-  let written; // the new copy. The browser must not stop this worker before it is saved.
   // Without a saved copy there is nothing better to do than wait, so this never ends.
   const tooSlow = new Promise((resolve) => {
     timer = setTimeout(async () => { const copy = await saved(); if (copy) { silent = true; tell(event, true); resolve(copy); } }, silent ? SILENT_TIMEOUT : NETWORK_TIMEOUT);
@@ -205,16 +208,13 @@ async function networkFirst(event) {
   // 'no-cache' asks the server, because GitHub Pages lets browsers keep files for 10 minutes.
   const online = fetch(request, { cache: 'no-cache' }).then(async (response) => {
     silent = false;
-    if (response.ok) {
-      const copy = response.clone();
-      written = caches.open(CACHE_NAME).then((cache) => cache.put(key, copy)).catch(() => {});
-    }
     // A missing file must look missing. A server problem is like being offline.
     const copy = response.status >= 500 ? await saved() : null;
     tell(event, Boolean(copy));
     return copy ?? response;
   });
-  event.waitUntil(online.then(() => written, () => {}));
+  // Avoid an unhandled rejection if `tooSlow` wins the race and `online` fails later.
+  online.catch(() => {});
   try {
     return await Promise.race([online, tooSlow]);
   } catch (error) {

@@ -13,13 +13,14 @@
 import { active, FREE_TEST_NUMBERS, indexSyllabus, loadFreeTest, loadMock, loadQuestions, loadSyllabus, MOCK_NUMBERS } from '../core/data.js';
 import { domainOf, mainObjective } from '../core/ids.js';
 import { DISCLAIMER, OFFICIAL_TESTS } from '../core/official.js';
-import { DOMAIN_PASS, firstAttempts, MOCK_PASS, MOCK_QUESTIONS, mockTitle } from '../core/readiness.js';
+import { DOMAIN_PASS, firstAttempts, MOCK_PASS, MOCK_QUESTIONS, mocksNeeded, mockTitle } from '../core/readiness.js';
 import { interleave, recordAnswer } from '../core/review.js';
 import {
   answerState, clockText, isCorrect, mockDeadline, paceOfAttempt, scoreQuestions, secondsLeft, shuffle, SLOW_SECONDS, suggestReason,
 } from '../core/scoring.js';
 import { store } from '../core/store.js';
 import { clear, emptyState, external, h, icon, inline, notice, pageHeader } from '../core/ui.js';
+import { MAIN_MOCKS } from './plan.js';
 import { choice, choices, domainScores, findQuestions, loadForObjectives, questionReview, reviewFlags, save, seededRandom } from './quiz.js';
 
 const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
@@ -161,7 +162,7 @@ export function nextActions({ attempt, wrong, objectives, nextMock = null }) {
     actions.push({ text: `Study ${worst[0]} ${title} again. You missed ${count(worst[1], 'question')} on it.`, href: `#/learn/${worst[0]}`, link: `Open lesson ${worst[0]}` });
   }
   if (domain && domain[1].percent < DOMAIN_PASS) {
-    actions.push({ text: `Practise D${domain[0]}, your lowest domain at ${domain[1].percent}%. You need ${DOMAIN_PASS}%.`, href: `#/quiz/D${domain[0]}`, link: `Take a D${domain[0]} quiz` });
+    actions.push({ text: `Practise D${domain[0]}, your lowest domain at ${domain[1].percent}%. You need ${DOMAIN_PASS}% over 3 mocks.`, href: `#/quiz/D${domain[0]}`, link: `Take a D${domain[0]} quiz` });
   }
   if (n.confused >= 2) actions.push({ text: `You confused similar services or terms ${n.confused} times. Read what separates them.`, href: '#/compare', link: 'Open Compare' });
   if (n.misread >= 2) actions.push({ text: `You misread ${n.misread} questions. Read the last sentence first, and look for words such as MOST, LEAST and NOT.`, href: '#/quiz', link: 'Practise slowly' });
@@ -193,7 +194,7 @@ function runExam(root, { items, onEnd }) {
   const questions = questionsOf({ ids }, items);
   const attempt = () => runningAttempt(store.get());
   const isMine = (progress) => runningAttempt(progress)?.startedAt === startedAt;
-  let index = Math.min(Math.max(Number(attempt().index) || 0, 0), questions.length - 1);
+  let index = Math.min(Math.max(Math.trunc(Number(attempt().index)) || 0, 0), questions.length - 1); // a damaged place never stops the exam
   let ended = false;
   let announced = Infinity;
 
@@ -444,8 +445,8 @@ async function listPage(root, page) {
         h('p', {}, past.length ? `First attempt: ${past[0].percent}% on ${showTime(past[0].submittedAt)}.${past.length > 1 ? ` ${count(past.length - 1, 'repeat')}.` : ''}`
           : file.complete ? 'Not taken yet.' : `Not ready yet: ${active(file.items).length} of ${MOCK_QUESTIONS} questions are written.`),
         h('div', { class: 'row' },
-          file.complete && h('a', { class: `button${past.length ? ' button-quiet' : ''}`, href: `#/mock/${number}`, 'aria-label': `Open mock exam ${number}` }, past.length ? 'Repeat' : 'Open'),
-          past.length > 0 && past[0].startedAt && h('a', { class: 'button button-quiet', href: reportHash(past.at(-1)), 'aria-label': `See the last report of mock exam ${number}` }, 'Last report')));
+          file.complete && h('a', { class: `button${past.length ? ' button-quiet' : ''}`, href: `#/mock/${number}`, 'aria-label': `${past.length ? 'Repeat' : 'Open'} mock exam ${number}` }, past.length ? 'Repeat' : 'Open'),
+          past.length > 0 && past[0].startedAt && h('a', { class: 'button button-quiet', href: reportHash(past.at(-1)), 'aria-label': `Last report of mock exam ${number}` }, 'Last report')));
     })),
     h('p', {}, 'Mock exams 5 and 6 are a reserve. You need them only when the first four do not give you three good results in a row.'),
     freeSection(progress),
@@ -466,7 +467,7 @@ function freeSection(progress) {
         h('p', {}, past.length ? `Free version, first attempt: ${past[0].percent}% on ${showTime(past[0].submittedAt)}.` : `${MOCK_QUESTIONS} questions in 90 minutes, in both versions.`),
         h('div', { class: 'row' },
           h('a', { class: `button${past.length ? ' button-quiet' : ''}`, href: mockHash(free) }, `${past.length ? 'Repeat' : 'Open'} the ${mockTitle(free).toLowerCase()}`),
-          past.length > 0 && h('a', { class: 'button button-quiet', href: reportHash(past.at(-1)), 'aria-label': `See the last report of the ${mockTitle(free).toLowerCase()}` }, 'Last report'),
+          past.length > 0 && h('a', { class: 'button button-quiet', href: reportHash(past.at(-1)), 'aria-label': `Last report of the ${mockTitle(free).toLowerCase()}` }, 'Last report'),
           external(url, `Official ${title.toLowerCase()} on AWS (paid)`)));
     })),
     h('p', {}, h('a', { class: 'link-row', href: '#/progress/official' }, 'Enter an official result, or choose the free versions for your plan')));
@@ -495,7 +496,7 @@ function startPage(root, { file, onStart }) {
       h('li', {}, 'You can move freely, change answers and flag questions. Everything is saved after each tap.'),
       h('li', {}, 'A blank counts as wrong. There is no penalty for a guess.'),
       free ? h('li', {}, 'The questions are used nowhere else on this site. The score does not count towards readiness.')
-        : !past.length && h('li', {}, `Only this first attempt counts towards readiness. The target is ${MOCK_PASS}%, and ${DOMAIN_PASS}% in each domain.`)),
+        : !past.length && h('li', {}, `Only this first attempt counts towards readiness. The target is ${MOCK_PASS}%, and ${DOMAIN_PASS}% in each domain over your last 3 mocks.`)),
     ...(running ? [] : [h('button', { type: 'button', class: 'button', onclick: onStart }, past.length ? `Repeat ${free ? 'the ' : ''}${mockTitle(file.id).toLowerCase()}` : 'Start the exam')]));
 }
 
@@ -548,7 +549,9 @@ async function reportPage(root, { file, time, syllabus }) {
   const names = shortNames(syllabus);
   const counts = firstAttempts(store.get().mocks).includes(attempt);
   const taken = new Set(store.get().mocks.map((mock) => mock.mockId));
-  const nextMock = MOCK_NUMBERS.find((n) => !taken.has(`mock-${n}`)) ?? null;
+  // Mocks after the main ones are a reserve: suggest one only when it is needed.
+  const reserveNeeded = mocksNeeded(firstAttempts(store.get().mocks), syllabus.domains.map((domain) => Number(domain.id.slice(1)))) > 0;
+  const nextMock = MOCK_NUMBERS.find((n) => !taken.has(`mock-${n}`) && (n <= MAIN_MOCKS || reserveNeeded)) ?? null;
   const seconds = Math.round((Date.parse(attempt.submittedAt) - Date.parse(attempt.startedAt)) / 1000);
   const missing = (attempt.total ?? questions.length) - questions.length;
   const summary = h('div', {});

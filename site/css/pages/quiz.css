@@ -52,10 +52,11 @@
 .is-wrong .icon, .is-wrong .marked-tag { color: var(--wrong); }
 .marked-tag { font-weight: 700; font-size: .9375rem; }
 .sources summary { display: list-item; align-content: center; min-height: var(--tap); cursor: pointer; }
-.source-links { list-style: none; padding: 0; }
-.source-links li { margin-bottom: .5rem; overflow-wrap: anywhere; }
-.source-links a { display: inline-block; min-height: var(--tap); padding-block: .5rem .25rem; }
-.source-links .address { display: block; margin-top: -.375rem; font-size: .875rem; line-height: 1.4; color: var(--pencil-soft); }
+.sources ul { margin-top: .25rem; }
+.sources li { padding: .125rem 0; overflow-wrap: anywhere; }
+.sources a { display: inline-flex; align-items: center; min-width: var(--tap); min-height: var(--tap); }
+.sources small { display: block; margin-top: -.25rem; font-size: .9375rem; color: var(--pencil-soft); }
+.sources .sources-other { margin: 1rem 0 .25rem; font-size: 1rem; font-weight: 700; }
 
 /* --- Result --- */
 .score { font-size: 1.3rem; }

@@ -151,10 +151,10 @@ await step('the plan rebuilds when the date or the hours change, and warns', asy
   await hours.fill(advised);
   assert.equal(await warning.count(), 0, 'the advice in the warning works');
   await target.fill('2027-05-01');
-  await hours.fill('8');
+  await hours.fill('10');
   await button(page, 'Save').click();
   await page.locator('.verdict', { hasText: 'This plan fits' }).waitFor();
-  assert.deepEqual((await saved(page)).plan, { startDate: '2027-01-04', autoTarget: false, entered: { hours: 8, date: '2027-05-01', keepHours: true } });
+  assert.deepEqual((await saved(page)).plan, { startDate: '2027-01-04', autoTarget: false, entered: { hours: 10, date: '2027-05-01', keepHours: true } });
   await look(page, 'plan');
 });
 
@@ -219,7 +219,7 @@ await step('switching the target calculation on and off keeps every value I ente
     const goal = async () => [await start.inputValue(), await hours.inputValue(), await target.inputValue()];
     const box = early.getByText('Calculate the target date for me');
     const first = await goal();
-    assert.deepEqual(first, ['2026-12-26', '3', '2027-10-27'], 'the default: today, 3 hours');
+    assert.deepEqual(first, ['2026-12-26', '3', '2027-12-16'], 'the default: today, 3 hours');
     await box.click();
     assert.deepEqual(await goal(), first, 'nothing entered, nothing changed');
     await target.fill('2027-04-01');
@@ -410,10 +410,25 @@ await step('another browser imports the file; a bad file changes nothing; reset 
   await look(laptop, 'import-other');
   await input.setInputFiles(backup);
   await laptop.getByText('This file does not say which exam it is for').waitFor({ state: 'detached' });
-  await laptop.getByText('Replace the progress on this device?').waitFor();
+  await laptop.getByText('Import this progress?').waitFor();
   await look(laptop, 'import-confirm');
   await button(laptop, 'Cancel').click();
   assert.equal(await saved(laptop), null);
+  // Work on the laptop first: now the file can be combined with it.
+  await laptop.evaluate(async () => {
+    const { store } = await import('./js/core/store.js');
+    const { completeLesson } = await import('./js/core/review.js');
+    store.update((p) => { completeLesson(p, '4.3.9'); p.notes['4.3'] = 'from the laptop'; });
+  });
+  await input.setInputFiles(backup);
+  await laptop.getByText('Combine the two, or replace').waitFor();
+  await look(laptop, 'import-confirm');
+  await button(laptop, 'Combine both').click();
+  await laptop.locator('#toast', { hasText: 'Combined. This device now has' }).waitFor();
+  const [both, phone] = [await saved(laptop), await saved(page)];
+  assert.deepEqual(both.attempts, phone.attempts);
+  assert.deepEqual(Object.keys(both.lessons).sort(), [...Object.keys(phone.lessons), '4.3.9'].sort());
+  assert.equal(both.notes['4.3'], 'from the laptop');
   await input.setInputFiles(backup);
   await button(laptop, 'Replace it').click();
   await laptop.locator('#toast', { hasText: 'Progress imported' }).waitFor();

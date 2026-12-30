@@ -41,7 +41,7 @@ On a phone, use **Add to Home Screen** (iPhone, in the Share menu) or **Install 
 2. **Turn on GitHub Pages.** Open **Settings > Pages**. Under **Build and deployment > Source**, choose **GitHub Actions**.
 3. **Publish the site.** Open **Actions > Deploy > Run workflow**, and wait until the run is green. Then open the live site. After this, every merge to `main` publishes the site.
 4. **Save the starting snapshots.** Open **Actions > Exam monitor > Run workflow**.
-5. **Check the links.** Open **Actions > Link check > Run workflow**, and read the list of links that do not work.
+5. **Check the links.** Open **Actions > Link check > Run workflow**, and read the list of links that do not work. It also runs by itself on the first day of each month, and opens an issue with the label `dead-link` when a page is gone.
 6. **Turn on alerts.** Choose **Watch > All activity** on the repo page, or check **Settings > Notifications** in your GitHub account. This way you hear about exam change issues.
 
 If the Deploy run fails at the "deploy" step, check step 2 first. Then open the failed run and choose **Re-run jobs**.
@@ -50,7 +50,7 @@ If the Deploy run fails at the "deploy" step, check step 2 first. Then open the 
 
 You can. The exam monitor never writes to `main`. It saves its results on the branch `monitor-results`, and Deploy adds them to the site. Do not protect or delete that branch.
 
-Some rules stop every normal merge, so leave them off: **Restrict updates**, **Require deployments to succeed** (the site deploys only after a merge), and **Require approvals** when you work alone (GitHub does not let you approve your own pull request). With them, only people and apps on the bypass list can merge. Good rules are: require a pull request, require the check `validate`, block force pushes, and restrict deletions.
+Some rules stop every normal merge, so leave them off: **Restrict updates**, **Require deployments to succeed** (the site deploys only after a merge), and **Require approvals** when you work alone (GitHub does not let you approve your own pull request). With them, only people and apps on the bypass list can merge. Good rules are: require a pull request, require the checks `validate` and `browser`, block force pushes, and restrict deletions.
 
 Before you update the site after an exam change, run `node scripts/monitor-results.mjs load`. It brings the new changelog entry, the flags and the map into your folder. Commit them together with your update. From then on, the files on `main` count for that change.
 
@@ -64,10 +64,11 @@ npm test            run the tests
 npm run validate    check all content files
 npm run status      count content against the minimum amounts
 npm run smoke       open every page in a browser (needs Playwright)
+npm run links       open every outside link, and list the ones that do not work
 npm run monitor -- --dry-run    check the AWS exam pages, and save nothing
 ```
 
-These tests use the site like a learner. They also need Playwright:
+These tests use the site like a learner. They also need Playwright. The Validate workflow runs them on every pull request, except the last one:
 
 ```
 node tests/site/browser.mjs      every address: phone, desktop, light, dark, keyboard
@@ -75,7 +76,7 @@ node tests/site/flows.mjs        content updates, running mock, exam changes, of
 node tests/engine/browser.mjs    the first days of a learner
 node tests/exam/browser.mjs      a full mock exam
 node tests/extras/browser.mjs    reference pages, printing, offline use
-node tests/site/shell.mjs        source links, high contrast, a tab that stays open, a slow or failed start
+node tests/site/shell.mjs        high contrast, a tab that stays open, a slow or failed start
 node tests/site/engines.mjs firefox    every address in Firefox. Or: safari, on a Mac. The Browsers workflow runs both
 ```
 
@@ -99,7 +100,7 @@ The exam monitor opens a GitHub issue with the label `exam-update`, and the **Up
 
 The [AIF-C01 Study Hub](https://ramanandpatil.github.io/aif-c01-study-hub/) is on the same address, so both sites share one browser storage. This site uses its own names there (`clfc02...`), so the two never mix.
 
-Progress stays in one browser on one device. It is lost if you clear the browser data. Content updates do not touch it, because it is saved by content ID. To move to another device, use **Export** and **Import** in Settings. An import replaces all progress on the device. The site refuses a backup that belongs to another exam, and warns when a file does not say which exam it is for.
+Progress stays in one browser on one device. It is lost if you clear the browser data. Content updates do not touch it, because it is saved by content ID. To move to another device, use **Export** and **Import** in Settings. When both devices have progress, choose **Combine both** to keep the work of both, or **Replace it** to use only the file. The site refuses a backup that belongs to another exam, and warns when a file does not say which exam it is for.
 
 ## Disclaimer
 

@@ -30,12 +30,28 @@ export function firstAttempts(mocks) {
     .filter((mock) => mock.mockId.startsWith('mock-') && mock.total === MOCK_QUESTIONS);
 }
 
-const passes = (mock, domains) => mock.percent >= MOCK_PASS && domains.every((domain) => (mock.byDomain?.[domain]?.percent ?? 0) >= DOMAIN_PASS);
+/**
+ * The domains below the minimum when the mocks are added together. One mock has only
+ * 8 questions in Domain 4: 2 mistakes there give 75%, too few to judge alone.
+ * A mock without saved numbers for a domain counts as not passed.
+ */
+function weakDomains(mocks, domains) {
+  return mocks.length === 0 ? [] : domains.flatMap((domain) => {
+    const scores = mocks.map((mock) => mock.byDomain?.[domain]);
+    const unknown = scores.findIndex((score) => !Number.isFinite(score?.correct) || !(score.total > 0));
+    if (unknown >= 0) return [`D${domain}: no saved result in ${mockName(mocks[unknown])}`];
+    const sum = (key) => scores.reduce((all, score) => all + score[key], 0);
+    const [correct, total] = [sum('correct'), sum('total')];
+    return percent(correct, total) < DOMAIN_PASS ? [`D${domain}: ${percent(correct, total)}% (${correct} of ${total})`] : [];
+  });
+}
 
-/** How many good mocks in a row are still missing. `first`: from firstAttempts(). */
+/** The fewest new mocks that can still pass both mock checks: 3 for a new learner, 0 when they pass. `first`: from firstAttempts(). */
 export function mocksNeeded(first, domains) {
-  const streak = [...first].reverse().findIndex((mock) => !passes(mock, domains));
-  return Math.max(0, MOCKS_NEEDED - (streak === -1 ? first.length : streak));
+  const recent = first.slice(-MOCKS_NEEDED);
+  const row = recent.length - 1 - recent.findLastIndex((mock) => !(mock.percent >= MOCK_PASS));
+  if (row < MOCKS_NEEDED) return MOCKS_NEEDED - row;
+  return weakDomains(recent, domains).length ? 1 : 0;
 }
 
 /** Says it when the mocks that are left can no longer give 3 good ones in a row. Else ''. */
@@ -92,9 +108,7 @@ export function checkReadiness({ progress, objectiveIds, changes }) {
   const recent = first.slice(-MOCKS_NEEDED);
   const good = recent.filter((mock) => mock.percent >= MOCK_PASS).length;
   const domains = [...new Set(objectiveIds.map(domainOf))];
-  const weak = recent.flatMap((mock) => domains
-    .filter((domain) => (mock.byDomain?.[domain]?.percent ?? 0) < DOMAIN_PASS)
-    .map((domain) => `${mockName(mock)}, D${domain}: ${mock.byDomain?.[domain]?.percent ?? 0}%`));
+  const weak = weakDomains(recent, domains);
   const untouched = objectiveIds.filter((id) =>
     !progress.lessons[id]?.completedAt || countedAttempts(progress, id).length === 0);
   // A mistake on an objective that AWS removed can never be retested, so it must not block.
@@ -110,8 +124,8 @@ export function checkReadiness({ progress, objectiveIds, changes }) {
       missing: recent.filter((mock) => mock.percent < MOCK_PASS).map((mock) => `${mockName(mock)}: ${mock.percent}%`),
     },
     {
-      id: 'domains', label: 'No domain below 85% in those mocks', passed: enough && weak.length === 0,
-      detail: weak.length ? `Below 85%: ${weak.slice(0, SHOWN_POINTS).join('; ')}${weak.length > SHOWN_POINTS ? `; and ${weak.length - SHOWN_POINTS} more` : ''}.` : enough ? 'Every domain is at 85% or higher.' : `${recent.length} of 3 mocks taken.`,
+      id: 'domains', label: 'No domain below 85% in those 3 mocks together', passed: enough && weak.length === 0,
+      detail: weak.length ? `${enough ? '' : `${recent.length} of 3 mocks taken. `}Below 85%${enough ? '' : ' so far'}: ${weak.slice(0, SHOWN_POINTS).join('; ')}${weak.length > SHOWN_POINTS ? `; and ${weak.length - SHOWN_POINTS} more` : ''}.` : enough ? 'Every domain is at 85% or higher.' : `${recent.length} of 3 mocks taken.`,
       missing: weak,
     },
     {

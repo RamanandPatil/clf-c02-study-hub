@@ -1,8 +1,9 @@
 // One search over lessons, services, glossary terms and cards. The box is in the top bar.
 import { active, indexSyllabus, loadFlashcards, loadGlossary, loadLessons, loadServices, loadSyllabus } from '../core/data.js';
 import { mainObjective } from '../core/ids.js';
+import { sourceList } from '../core/references.js';
 import { emptyState, h, inline, notice, pageHeader, verifyBadge } from '../core/ui.js';
-import { reviewFlags, sourceList } from './quiz.js';
+import { reviewFlags } from './quiz.js';
 
 const SHOWN = 5;
 
@@ -12,13 +13,17 @@ const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /**
  * One pattern for each word. Long words match anywhere, so "vector" finds "pgvector".
  * Words of 1 to 3 letters must be whole words, or "ai" would find "train". A plural
- * also finds the singular.
+ * also finds the singular, also of short words: "VPCs" finds "VPC".
  */
 export function searchPatterns(query) {
   const words = [...new Set(plain(query).split(/[\s,;:"“”?!()]+/).filter((word) => /[\p{L}\p{N}]/u.test(word)))];
   return words.map((word) => {
+    const whole = (text) => `(?<![\\p{L}\\p{N}])${escape(text)}s?(?![\\p{L}\\p{N}])`;
+    const plural = word.length > 2 && /[^s]s$/.test(word);
+    if (word.length <= 3) return new RegExp(plural ? `${whole(word)}|${whole(word.slice(0, -1))}` : whole(word), 'u');
+    if (word.length === 4 && plural) return new RegExp(`${escape(word)}|${whole(word.slice(0, -1))}`, 'u');
     const stem = word.length > 4 && word.endsWith('s') && !word.endsWith('ss') ? word.slice(0, -1) : word;
-    return new RegExp(word.length <= 3 ? `(?<![\\p{L}\\p{N}])${escape(word)}s?(?![\\p{L}\\p{N}])` : escape(stem), 'u');
+    return new RegExp(escape(stem), 'u');
   });
 }
 
@@ -62,12 +67,12 @@ export const lessonText = (lesson) => ({
 /** The glossary by first letter, for people who do not know the word yet. Digits and signs come first, under "0-9". */
 export function byLetter(items) {
   const sorted = [...items].sort((a, b) => a.term.localeCompare(b.term, 'en', { sensitivity: 'base' }));
-  const letters = new Map(); // Map.groupBy is missing in Safari before 17.4
+  const groups = new Map(); // not Map.groupBy: iPhones before iOS 17.4 do not have it
   for (const item of sorted) {
     const letter = /^[a-z]/i.test(item.term) ? item.term[0].toUpperCase() : '0-9';
-    letters.set(letter, [...(letters.get(letter) ?? []), item]);
+    groups.set(letter, [...(groups.get(letter) ?? []), item]);
   }
-  return letters;
+  return groups;
 }
 
 async function browse(root) {
@@ -129,7 +134,7 @@ export async function render(root, { page, query }) {
   if (errors.length && !lessons.length && !services.length && !glossary.length && !cards.length) throw errors[0];
 
   const lessonLink = (item) => h('a', { class: 'link-row', href: `#/learn/${mainObjective(item)}` }, `Lesson ${mainObjective(item)}`);
-  const entry = (title, text, links, sources) => h('li', {}, h('h3', {}, title), h('p', {}, text), h('div', { class: 'found-links' }, links), sourceList(sources));
+  const entry = (title, text, links, sources) => h('li', {}, h('h3', {}, title), h('p', {}, text), h('div', { class: 'found-links' }, links), sources && sourceList(sources));
   const groups = [
     group('Lessons', find(lessons, wanted, lessonText), (lesson) => entry(
       h('a', { href: `#/learn/${mainObjective(lesson)}` }, `${mainObjective(lesson)} ${lesson.title}`), inline(lesson.oneSentence), [verifyBadge(lesson, flags)])),

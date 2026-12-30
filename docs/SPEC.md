@@ -348,7 +348,7 @@ Drill these often:
     ├── deploy.yml
     ├── validate.yml
     ├── exam-monitor.yml
-    └── link-check.yml            opens every outside link, started by hand
+    └── link-check.yml            opens every outside link, monthly and by hand
 ```
 
 ## Built for parallel work
@@ -368,7 +368,7 @@ Several threads work on this repo at the same time, so the structure must preven
 |---|---|
 | **Today** (home) | Days to exam, reviews due now, next lesson, weakest objectives, readiness bar, date of the last AWS check. One big "Start today's session" button. |
 | **Diagnostic** | 20 questions weighted like the exam. Gives a starting score per domain and builds the study plan. |
-| **Plan** | Week-by-week plan from my exam date and weekly hours. Rebuilds when I change either one. Warns me if it is not realistic. Besides lessons it has comparisons, optional labs, domain tests and a weekly mixed quiz. Mocks after number 4 are a reserve. |
+| **Plan** | Week-by-week plan from my exam date and weekly hours. Rebuilds when I change either one. Warns me if it is not realistic. It keeps 40% of the time for reviews: 30% daily and 10% for the weekly mixed quiz. Besides lessons it has comparisons, optional labs, domain tests and a weekly mixed quiz. Mocks after number 4 are a reserve. |
 | **Learn** | Domain > task > objective. Full lessons in the LESSON FORMAT, with a 3-question check at the end. |
 | **Notes** | Short revision notes per task, with my own notes box (saved on the device). |
 | **Flashcards** | Flip cards with Again / Hard / Good / Easy. Filter by domain, task or weak areas. Export to Anki as CSV. |
@@ -400,7 +400,7 @@ The AIF site also grew these after its first specification. Keep them: a "Glossa
 
 - Save progress in the browser (`localStorage`), with a version number and safe upgrades when the format changes.
 - Tell me clearly on the Settings page that progress stays on that one device and browser, and is lost if I clear browser data.
-- **Export / Import** as a JSON file, so I can move between phone and laptop and keep backups. Remind me to export every 7 days.
+- **Export / Import** as a JSON file, so I can move between phone and laptop and keep backups. An import can combine the two devices or replace the progress on this one. Remind me to export every 7 days.
 - Track progress by stable content ID, so content updates never wipe my history. Never reuse an ID for different content.
 
 ## Working with Claude from the site
@@ -498,7 +498,7 @@ Questions also have: `type`, `difficulty`, `stem`, `options` (each with its own 
 Show "Ready to book" only when all of these are true:
 
 - 3 new full mocks in a row at 90% or higher
-- No domain below 85% in any of those mocks
+- No domain below 85% when those 3 mocks are added together
 - Every objective taught and tested at least once
 - Every item in Mistakes answered correctly on a later retest
 - I have ticked "Passed an outside practice exam", ideally the official one on AWS Skill Builder, because questions written by an AI can share its blind spots. A passed official practice exam ticks it
