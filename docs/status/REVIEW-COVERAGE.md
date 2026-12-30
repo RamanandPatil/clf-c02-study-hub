@@ -32,3 +32,33 @@ Each page was downloaded. A script compared the words and numbers of the stateme
 ## Not verified
 
 - calculator.aws and skillbuilder.aws: the review environment cannot open them.
+
+# Final production review, 2026-12-30
+
+Exam guide: still version 1.3, read again on the AWS site on this day.
+
+## Checked
+
+- Every domain, task and point of the guide, and all 111 in-scope services, against lessons, flashcards, questions and mocks. Every objective has a lesson with 3 checks, at least 4 flashcards, 5 practice questions and 1 mock question. Every in-scope service has a service page.
+- All 97 lessons were read. The prices, limits, support plans, Free Tier rules and closed or renamed services in all content files were compared with AWS pages.
+- All 700 AWS addresses in the content were opened. All answered without a redirect, except `calculator.aws`, which this environment cannot open.
+- The three AWS lifecycle lists (maintenance, sunset, full shutdown) against every service that the site names.
+- The study plan was simulated for 4, 10 and 25 hours a week, with and without the AWS subscription. All lessons, comparisons, labs, domain tests, mocks 1 to 4, the official tests or the free ones, and the final review are in it. A learner who passes every check reaches "Ready to book".
+
+## Fixed
+
+- Lesson 4.1.1 did not teach the difference between Compute Savings Plans and EC2 Instance Savings Plans, although questions test it. It now does, and it also has the three payment options and the 7-day return rule.
+- 5 flashcards: F-3.3.1-06, F-3.3.1-07, F-4.1.1-07, F-4.1.1-08, F-4.1.4-06.
+- 2 glossary terms, and one line on the cheat sheet of Domain 4.
+- The AWS link of the glossary term AWS STS opened an almost empty page. It now opens the page about temporary credentials.
+
+## Requests
+
+- Question thread: points and services that no question or mock tests as the right answer. The list was sent on 2026-12-30.
+- Site code: without the AWS subscription, the plan has no step for the outside practice exam that "Ready to book" needs.
+- README: flashcards 453, glossary terms 543.
+
+## Not verified
+
+- `calculator.aws`.
+- A few prices sit in tables that AWS loads with a script. They were compared with the pricing examples on the same page.

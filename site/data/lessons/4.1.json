@@ -25,12 +25,13 @@
         "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html",
         "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
         "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html",
-        "https://docs.aws.amazon.com/license-manager/latest/userguide/license-manager.html"
+        "https://docs.aws.amazon.com/license-manager/latest/userguide/license-manager.html",
+        "https://aws.amazon.com/savingsplans/faqs/"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.3",
       "title": "Compute purchasing options",
-      "minutes": 12,
+      "minutes": 14,
       "oneSentence": "The same EC2 server can cost very different amounts, because you choose **how you buy it**: pay as you go, promise to use it for years, take spare capacity, or rent a whole physical server.",
       "whyItMatters": "Most engineers know EC2 well and still lose points here. The exam does not ask how to start an instance. It describes a workload in two lines and asks for the cheapest option that still fits.\n\nThree questions give the answer nearly every time. **How long** will it run? **Can it be interrupted?** Is there a **license or hardware rule**?",
       "howItWorks": {
@@ -42,6 +43,14 @@
           {
             "title": "Is the usage steady for a year or more? Commit",
             "text": "With **Savings Plans** you promise to spend an amount per hour for 1 or 3 years. With **Reserved Instances** you promise an instance configuration for 1 or 3 years. Both save up to 72% compared with On-Demand. AWS pages: [What are Savings Plans?](https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html), [Reserved Instances for Amazon EC2 overview](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html)"
+          },
+          {
+            "title": "Which Savings Plan? Flexible or cheapest",
+            "text": "**Compute Savings Plans** save up to 66%. They follow you to any instance family, size, operating system and Region, and also cover AWS Fargate and AWS Lambda. **EC2 Instance Savings Plans** save up to 72%, but you stay with one instance family in one Region. AWS page: [Savings Plans types](https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html)"
+          },
+          {
+            "title": "How much do you pay at the start?",
+            "text": "Savings Plans and Reserved Instances have three payment options: **All Upfront**, **Partial Upfront** and **No Upfront**. The more you pay at the start, the lower the total price. AWS page: [Reserved Instances for Amazon EC2 overview](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html)"
           },
           {
             "title": "Can the work be interrupted? Use Spot",
@@ -91,6 +100,14 @@
         {
           "term": "Savings Plans",
           "meaning": "A lower price in return for a promise to spend a fixed amount per hour (for example USD 10 per hour) for 1 or 3 years."
+        },
+        {
+          "term": "Compute Savings Plans",
+          "meaning": "The flexible type: up to 66% off, for any instance family and Region, and also for AWS Fargate and AWS Lambda."
+        },
+        {
+          "term": "EC2 Instance Savings Plans",
+          "meaning": "The type with the biggest discount: up to 72% off, for one instance family in one Region."
         },
         {
           "term": "Reserved Instances",
@@ -153,7 +170,7 @@
         },
         {
           "aspect": "risk",
-          "text": "A commitment cannot be cancelled. If you stop your servers after three months, you still pay for the rest of the term."
+          "text": "A commitment is a contract. If you stop your servers after three months, you still pay for the rest of the term. There is one small way out: a Savings Plan of up to USD 100 per hour can be returned within 7 days, in the same calendar month. AWS page: [Savings Plans FAQs](https://aws.amazon.com/savingsplans/faqs/)"
         },
         {
           "aspect": "speed",
@@ -177,6 +194,14 @@
           {
             "clue": "\"commit to an amount per hour\"",
             "pointsTo": "Savings Plans"
+          },
+          {
+            "clue": "\"also Lambda and Fargate\", \"may change the instance family or Region\"",
+            "pointsTo": "Compute Savings Plans"
+          },
+          {
+            "clue": "\"same instance family in one Region\", \"biggest discount\"",
+            "pointsTo": "EC2 Instance Savings Plans or Standard Reserved Instances"
           },
           {
             "clue": "\"per-socket\" or \"per-core\" license",
@@ -217,8 +242,8 @@
       "memoryHook": "**Spot can stop. Plans are promises. Hosts have sockets.** Three short sentences for the three most common clues: interruption, commitment and licenses. If none of them is in the question, think of On-Demand first.",
       "rememberThis": [
         "Spot: up to 90% off, two-minute notice, only for work that can stop.",
-        "Savings Plans and Reserved Instances: 1 or 3 years, up to 72% off.",
-        "Savings Plans promise money per hour. Reserved Instances promise a configuration.",
+        "Savings Plans promise money per hour, Reserved Instances a configuration. Both: 1 or 3 years, up to 72% off.",
+        "Compute Savings Plans: flexible, up to 66%, also Fargate and Lambda. EC2 Instance Savings Plans: one family in one Region, up to 72%.",
         "Per-socket and per-core licenses need Dedicated Hosts.",
         "A Capacity Reservation guarantees capacity but gives no discount."
       ],
