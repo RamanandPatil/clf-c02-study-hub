@@ -7,8 +7,8 @@ import { emptyProgress } from '../../site/js/core/store.js';
 import { ankiCsv, cardQueue } from '../../site/js/pages/flashcards.js';
 import { deeperPrompt, explainPrompt, redrawCheck, teachBackPrompt } from '../../site/js/pages/learn.js';
 import { chooseRetests } from '../../site/js/pages/mistakes.js';
-import { buildPlan, hoursFor, shortageText, targetDate, updateTarget } from '../../site/js/pages/plan.js';
-import { buildQuiz, challengePrompt, newSession, objectivesIn, seededRandom } from '../../site/js/pages/quiz.js';
+import { buildPlan, hoursFor, quizLength, shortageText, targetDate, updateTarget } from '../../site/js/pages/plan.js';
+import { buildQuiz, challengePrompt, newSession, objectivesIn, QUIZ_LENGTHS, seededRandom } from '../../site/js/pages/quiz.js';
 import { nextDomainTest } from '../../site/js/pages/domain-tests.js';
 import { progressText, sessionSteps } from '../../site/js/pages/today.js';
 import { question, realFiles } from '../helpers.mjs';
@@ -244,6 +244,13 @@ test('plan: the diagnostic moves time to weak domains', () => {
 });
 
 // --- Quiz ---
+test('plan: the mixed quiz has a length that the Quiz page offers', () => {
+  for (let hours = 0.5; hours <= 80; hours += 0.5) {
+    assert.ok(QUIZ_LENGTHS.includes(quizLength(hours)), `${hours} hours a week: ${quizLength(hours)} questions`);
+  }
+  assert.deepEqual([1, 3, 5, 7.5, 9.5, 10, 80].map(quizLength), [10, 10, 20, 30, 30, 40, 40]);
+});
+
 test('quiz: scopes', () => {
   const progress = emptyProgress();
   assert.equal(objectivesIn('all', objectives, progress).length, 97);

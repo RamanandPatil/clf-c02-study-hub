@@ -312,6 +312,13 @@ await step('Mistakes: a retest with a different question fixes a mistake', async
   await page.getByText(hasRetest ? '1 of 1 mistakes fixed.' : '0 of 1 mistakes fixed.').waitFor();
 });
 
+await step('the mixed quiz opens with the number of questions that the plan promises', async () => {
+  for (const n of ['5', '10', '20', '30', '40']) {
+    await go(page, `#/quiz/lessons?count=${n}`);
+    assert.equal(await page.locator('input[name=count]:checked').inputValue(), n);
+  }
+});
+
 await step('a practice quiz can be left and continued', async () => {
   await go(page, '#/quiz/1.1.1');
   await look(page, 'quiz-setup');
