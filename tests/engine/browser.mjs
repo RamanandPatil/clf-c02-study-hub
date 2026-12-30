@@ -20,6 +20,7 @@ const browser = await chromium.launch();
 const files = realFiles();
 const all = [
   ...files['diagnostic.json'].items,
+  ...files['domain-tests/domain-1.json'].items,
   ...Object.entries(files).filter(([path]) => path.startsWith('questions/')).flatMap(([, file]) => file.items),
   ...Object.entries(files).filter(([path]) => path.startsWith('lessons/')).flatMap(([, file]) => file.items.flatMap((lesson) => lesson.check)),
 ];
@@ -443,6 +444,52 @@ await step('keyboard only: a question can be answered', async () => {
   await keys.keyboard.press('Tab');
   await keys.keyboard.press('Enter');
   await keys.locator('.marked').waitFor();
+});
+
+await step('a domain test: Today suggests it, it survives a refresh, and the first try stays the score', async () => {
+  const tester = await open();
+  await go(tester, '#/today');
+  const lessons = files['syllabus.json'].domains[0].tasks.flatMap((task) => task.objectives.map(({ id }) => id));
+  await tester.evaluate(async (ids) => {
+    const { store } = await import('./js/core/store.js');
+    store.update((p) => { for (const id of ids) p.lessons[id] = { completedAt: new Date(Date.now() - 864e5).toISOString() }; });
+  }, lessons);
+  await tester.reload();
+  await tester.locator('.session a', { hasText: 'Domain test D1' }).first().waitFor();
+  await look(tester, 'today-domain-test');
+  await go(tester, '#/domain-tests');
+  await look(tester, 'domain-tests');
+  await link(tester, 'Open test 1').click();
+  await button(tester, 'Start the test').click();
+  const run = async (wrong) => {
+    for (let i = 0; i < 20; i += 1) {
+      await answer(tester, { right: i >= wrong });
+      await button(tester, i === 19 ? 'Finish' : 'Next question').click();
+      if (i === 4 && wrong) {
+        await tester.reload();
+        await button(tester, 'Continue at question 6').click();
+      }
+    }
+  };
+  await run(6);
+  await tester.locator('.score', { hasText: '14 of 20' }).waitFor();
+  await tester.getByText('Repeat the topics below first').waitFor();
+  assert.ok(await tester.locator('.missed a').count() >= 4);
+  await look(tester, 'domain-test-result');
+  await go(tester, '#/domain-tests');
+  await link(tester, 'Take test 1 again').click();
+  await button(tester, 'Take it again').click();
+  await run(0);
+  await tester.getByText('Your first try was 14 of 20 (70%)').waitFor();
+  await tester.getByText('Solid. You can go on').waitFor();
+  await go(tester, '#/progress');
+  await tester.locator('.domain-tests', { hasText: '14 of 20 (70%)' }).waitFor();
+  await go(tester, '#/domain-tests');
+  await tester.getByText('Last try: 20 of 20 (100%)').waitFor();
+  await go(tester, '#/domain-tests/7');
+  await tester.getByText('There is no test for this domain').waitFor();
+  const now = await saved(tester);
+  assert.deepEqual([now.sessions.domain1, now.reviews], [undefined, {}]);
 });
 
 await step('missing content: lessons, quiz and one broken file on Today', async () => {

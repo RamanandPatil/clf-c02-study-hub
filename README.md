@@ -17,6 +17,7 @@ All content is written and was audited once. Counts on 26 December 2026:
 | Practice questions | 491 | 485 |
 | Mock exams of 65 questions, 90 minutes | 4 | 4 |
 | Diagnostic test | 20 questions | 20 questions |
+| Domain tests | 4, each with 20 new questions | 4 |
 | Service pages | 111, and 9 legacy or unlisted | 111 |
 | Comparisons, each with 3 questions | 34 | 34 |
 | Cheat sheets, one A4 page each | 5 | 5 |

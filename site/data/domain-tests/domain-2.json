@@ -1,0 +1,899 @@
+{
+  "schemaVersion": 1,
+  "id": "domain-2",
+  "complete": true,
+  "items": [
+    {
+      "id": "T2-Q01",
+      "objectiveIds": [
+        "2.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html",
+        "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html",
+        "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/what_is.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A company for wedding photos has 40 employees who work in 12 AWS accounts, and 80,000 customers who sign in to its mobile app. Which services fit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Employees: AWS Directory Service. Customers: AWS Directory Service.",
+          "explanation": "It runs Microsoft Active Directory for workloads. It is not a sign-in for app customers."
+        },
+        {
+          "id": "b",
+          "text": "Employees: AWS IAM Identity Center. Customers: Amazon Cognito.",
+          "explanation": "Identity Center gives employees one sign-in for many accounts. Cognito manages the users of an app."
+        },
+        {
+          "id": "c",
+          "text": "Employees: Amazon Cognito. Customers: AWS IAM Identity Center.",
+          "explanation": "This is the wrong way round. Cognito is for the users of an app."
+        },
+        {
+          "id": "d",
+          "text": "Employees: IAM users in each account. Customers: IAM users in one account.",
+          "explanation": "Each employee would have 12 users, and IAM users are not made for the customers of an app."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "People who work for you, or people who use your app."
+    },
+    {
+      "id": "T2-Q02",
+      "objectiveIds": [
+        "2.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/hipaa-compliance/",
+        "https://aws.amazon.com/compliance/programs/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A start-up in the United States builds a video call app for doctors and patients. The app stores health information of the patients. Which rule for the protection of this data must the start-up look at FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Payment Card Industry Data Security Standard (PCI DSS)",
+          "explanation": "It protects card data. The story names no payments."
+        },
+        {
+          "id": "b",
+          "text": "FedRAMP",
+          "explanation": "It is for cloud services that federal agencies of the United States use."
+        },
+        {
+          "id": "c",
+          "text": "General Data Protection Regulation (GDPR)",
+          "explanation": "It protects the personal data of people in the European Union. The story names only the United States."
+        },
+        {
+          "id": "d",
+          "text": "Health Insurance Portability and Accountability Act (HIPAA)",
+          "explanation": "This law of the United States protects health information."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "Two facts decide: the country and the type of data."
+    },
+    {
+      "id": "T2-Q03",
+      "objectiveIds": [
+        "2.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_close.html",
+        "https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-closing.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A media holding has 14 member accounts in AWS Organizations, with all features turned on. One of them is not needed any more, and nobody knows the password of its root user. How can the holding close this account in the simplest way?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The management account of the organization closes the member account.",
+          "explanation": "AWS Organizations lets the management account close member accounts, so the root password is not needed."
+        },
+        {
+          "id": "b",
+          "text": "The holding deletes all resources, and the account then closes by itself.",
+          "explanation": "An empty account stays open until somebody closes it."
+        },
+        {
+          "id": "c",
+          "text": "An IAM user with administrator permissions in the member account closes it.",
+          "explanation": "An IAM user cannot close its own account in this way."
+        },
+        {
+          "id": "d",
+          "text": "It is not possible, because only the root user can close any account.",
+          "explanation": "This is true for a standalone account. Here, the account belongs to an organization."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Standalone account or member of an organization?"
+    },
+    {
+      "id": "T2-Q04",
+      "objectiveIds": [
+        "2.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/update-management.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A construction company runs a planning tool on Amazon EC2. Which TWO tasks belong to the company? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Writing the rules of the security groups",
+          "explanation": "AWS provides the firewall, and the customer decides which traffic is allowed."
+        },
+        {
+          "id": "b",
+          "text": "Installing security updates of the guest operating system",
+          "explanation": "On Amazon EC2, the customer manages the guest operating system."
+        },
+        {
+          "id": "c",
+          "text": "Replacing a broken power supply in the server rack",
+          "explanation": "Hardware in AWS data centers belongs to AWS."
+        },
+        {
+          "id": "d",
+          "text": "Protecting the cables between the Availability Zones",
+          "explanation": "The physical network belongs to AWS."
+        },
+        {
+          "id": "e",
+          "text": "Updating the software that creates the virtual servers on the host",
+          "explanation": "The virtualization layer belongs to AWS."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "On a virtual server, everything from the guest operating system upwards is yours."
+    },
+    {
+      "id": "T2-Q05",
+      "objectiveIds": [
+        "2.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html",
+        "https://docs.aws.amazon.com/artifact/latest/ug/managing-agreements.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "What can a company do with AWS Artifact Agreements?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Let AWS check if its own policies follow the law",
+          "explanation": "AWS Artifact does not check the documents of customers."
+        },
+        {
+          "id": "b",
+          "text": "Sign contracts with sellers in AWS Marketplace",
+          "explanation": "The contracts for third-party software are in AWS Marketplace."
+        },
+        {
+          "id": "c",
+          "text": "Review and accept agreements with AWS, such as the Business Associate Addendum (BAA)",
+          "explanation": "This part of AWS Artifact manages agreements for special legal needs."
+        },
+        {
+          "id": "d",
+          "text": "Agree on lower prices with AWS for several years",
+          "explanation": "Prices and commitments are not a part of AWS Artifact."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "Reports are one part of the service, legal agreements are the other part."
+    },
+    {
+      "id": "T2-Q06",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html",
+        "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html",
+        "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A ticket reseller has two values to store for its application: the password of a database, which must change automatically every 30 days, and the number of items on each page. Which places fit BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The password in AWS Secrets Manager, the number in Parameter Store",
+          "explanation": "Secrets Manager can rotate secrets automatically. Parameter Store is a simple place for settings."
+        },
+        {
+          "id": "b",
+          "text": "The password in the application code, the number in Parameter Store",
+          "explanation": "A password in code can be read by everybody who can open the code."
+        },
+        {
+          "id": "c",
+          "text": "Both in AWS Key Management Service (AWS KMS)",
+          "explanation": "AWS KMS manages encryption keys. It is not a store for passwords and settings."
+        },
+        {
+          "id": "d",
+          "text": "The password in Parameter Store, the number in AWS Secrets Manager",
+          "explanation": "Parameter Store has no automatic rotation, and a normal setting needs no paid secret store."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Only one of the two values needs rotation."
+    },
+    {
+      "id": "T2-Q07",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A fitness studio chain hires an external tester for one week. The tester only needs to read the test results in one Amazon S3 bucket. Which TWO decisions follow the principle of least privilege? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Give the tester administrator access, because it is only for one week",
+          "explanation": "The time is short, but the permissions are far too large."
+        },
+        {
+          "id": "b",
+          "text": "Allow only reading, and only in this bucket",
+          "explanation": "These are exactly the permissions that the task needs."
+        },
+        {
+          "id": "c",
+          "text": "Allow all actions in Amazon S3, so that no request is refused",
+          "explanation": "The tester could then also delete files and open other buckets."
+        },
+        {
+          "id": "d",
+          "text": "Remove the access after the week",
+          "explanation": "Access that nobody needs any more should not stay."
+        },
+        {
+          "id": "e",
+          "text": "Let the tester use the IAM user of an employee",
+          "explanation": "Shared users hide who did what, and the employee may have more permissions."
+        }
+      ],
+      "correct": [
+        "b",
+        "d"
+      ],
+      "clue": "Only the needed actions, on the needed resource, for the needed time."
+    },
+    {
+      "id": "T2-Q08",
+      "objectiveIds": [
+        "2.4.4",
+        "2.4.3",
+        "2.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html",
+        "https://docs.aws.amazon.com/awssupport/latest/user/security-checks.html",
+        "https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A small web agency wants a service that looks at its AWS account and says, for example, that a security group allows access to a port from everywhere. Which source gives this information?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Marketplace",
+          "explanation": "It is a catalog of software and services. It does not check your settings by itself."
+        },
+        {
+          "id": "b",
+          "text": "The AWS Knowledge Center",
+          "explanation": "It answers frequent questions in articles. It does not look into your account."
+        },
+        {
+          "id": "c",
+          "text": "AWS Trusted Advisor",
+          "explanation": "It compares the resources in the account with best practices, and open ports are one of its security checks."
+        },
+        {
+          "id": "d",
+          "text": "The AWS Security Blog",
+          "explanation": "It has news and how-to articles for everybody. It does not know your account."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "Only one of the four looks at your own settings."
+    },
+    {
+      "id": "T2-Q09",
+      "objectiveIds": [
+        "2.2.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/services-in-scope/",
+        "https://aws.amazon.com/compliance/hipaa-eligible-services-reference/",
+        "https://aws.amazon.com/compliance/programs/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A biotech company must follow a compliance program for one application. An engineer wants to use a very new AWS service. What should the team check FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "If the service runs in more than one Region",
+          "explanation": "This helps with availability. It does not show the scope of the program."
+        },
+        {
+          "id": "b",
+          "text": "If the service is on the AWS list of services in scope for this program",
+          "explanation": "The scope is different for each program, and a new service may not be included yet."
+        },
+        {
+          "id": "c",
+          "text": "If AWS Trusted Advisor shows a green result for the service",
+          "explanation": "Trusted Advisor checks settings in the account, not the scope of a compliance program."
+        },
+        {
+          "id": "d",
+          "text": "If the service is available at no charge",
+          "explanation": "The price does not show if a service is in the scope of a program."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "Not every service is a part of every program."
+    },
+    {
+      "id": "T2-Q10",
+      "objectiveIds": [
+        "2.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
+        "https://docs.aws.amazon.com/config/latest/developerguide/evaluate-config.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A legal services company wants a list of all Amazon EBS volumes that are not encrypted. New volumes without encryption should also be marked automatically as \"not compliant\". Which AWS service does this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Macie",
+          "explanation": "It finds sensitive data in Amazon S3."
+        },
+        {
+          "id": "b",
+          "text": "Amazon CloudWatch",
+          "explanation": "It collects metrics and logs. It does not check the settings of volumes against a rule."
+        },
+        {
+          "id": "c",
+          "text": "AWS CloudTrail",
+          "explanation": "It records who did what. It does not rate the settings of a resource."
+        },
+        {
+          "id": "d",
+          "text": "AWS Config",
+          "explanation": "It records the configuration of resources and checks it against rules."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "The question is about the state of a setting and a rule."
+    },
+    {
+      "id": "T2-Q11",
+      "objectiveIds": [
+        "2.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/enable-mfa-for-root.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "The root user of a small brewery is protected with MFA. The only MFA device was the phone of the owner, and the phone is lost. Now nobody can sign in as the root user in the normal way. What would have prevented this problem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The same password for the root user and the administrators",
+          "explanation": "This makes the account less safe and does not replace the lost device."
+        },
+        {
+          "id": "b",
+          "text": "Access keys for the root user",
+          "explanation": "They create a new risk with full access. AWS recommends that you do not create them."
+        },
+        {
+          "id": "c",
+          "text": "A second MFA device that is registered for the root user",
+          "explanation": "AWS allows several MFA devices and recommends more than one, so that one lost device is not a problem."
+        },
+        {
+          "id": "d",
+          "text": "A longer password for the root user",
+          "explanation": "The password still works. The second proof is missing."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "One device can get lost, so one is not enough."
+    },
+    {
+      "id": "T2-Q12",
+      "objectiveIds": [
+        "2.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://aws.amazon.com/trust-center/data-center/our-controls/",
+        "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "An external auditor of a law firm asks to see the door controls and cameras in an AWS data center. What should the firm do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Book a visit to the data center for the auditor",
+          "explanation": "AWS gives access only to approved people with a business reason. Audits of customers use reports."
+        },
+        {
+          "id": "b",
+          "text": "Give the auditor the AWS compliance reports from AWS Artifact",
+          "explanation": "AWS is responsible for physical security, and independent auditors have checked it. The reports are the proof."
+        },
+        {
+          "id": "c",
+          "text": "Tell the auditor that physical security cannot be proven",
+          "explanation": "The reports of independent auditors are accepted proof."
+        },
+        {
+          "id": "d",
+          "text": "Install its own cameras near its servers",
+          "explanation": "Customers cannot install anything in AWS data centers."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "AWS owns this control, so AWS gives the proof."
+    },
+    {
+      "id": "T2-Q13",
+      "objectiveIds": [
+        "2.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
+        "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
+        "https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A software start-up asks three questions. (1) \"Why did this security finding happen, and what else did the attacker do?\" (2) \"Is somebody behaving suspiciously in our account right now?\" (3) \"Can we block web requests from certain countries?\" Which order of services is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(1) Amazon Detective, (2) Amazon GuardDuty, (3) AWS WAF",
+          "explanation": "Detective helps to find the root cause, GuardDuty detects threats, and AWS WAF filters web requests."
+        },
+        {
+          "id": "b",
+          "text": "(1) Amazon GuardDuty, (2) Amazon Detective, (3) AWS WAF",
+          "explanation": "The first two are the wrong way round."
+        },
+        {
+          "id": "c",
+          "text": "(1) Amazon Macie, (2) Amazon GuardDuty, (3) AWS WAF",
+          "explanation": "Macie finds sensitive data in Amazon S3. It does not investigate an attack."
+        },
+        {
+          "id": "d",
+          "text": "(1) Amazon Detective, (2) Amazon Inspector, (3) AWS Shield",
+          "explanation": "Inspector looks for weaknesses, not for behavior, and Shield is for DDoS attacks."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Investigate, detect, filter: three different jobs."
+    },
+    {
+      "id": "T2-Q14",
+      "objectiveIds": [
+        "2.1.4",
+        "2.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A pharma company uses Amazon EC2. It sorts three tasks: (1) patching the hosts below its instances, (2) patching the guest operating systems, (3) fire protection of the building. Who is responsible?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(1) customer, (2) customer, (3) AWS",
+          "explanation": "The host belongs to AWS. The customer has no access to it."
+        },
+        {
+          "id": "b",
+          "text": "(1) AWS, (2) AWS, (3) AWS",
+          "explanation": "AWS does not patch the guest operating system of an EC2 instance for the customer."
+        },
+        {
+          "id": "c",
+          "text": "(1) shared, (2) shared, (3) shared",
+          "explanation": "\"Shared\" means that each side has its own layer. When the layer is named, there is one owner."
+        },
+        {
+          "id": "d",
+          "text": "(1) AWS, (2) customer, (3) AWS",
+          "explanation": "Patching is a shared control, and each side patches its own layer. Physical controls are inherited from AWS."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "Read the layer in each task before you decide."
+    },
+    {
+      "id": "T2-Q15",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A dating app runs on Amazon EC2. An attacker enters the application with the password \"admin123\" of an employee. The managers say: \"AWS must pay, because its cloud was not safe.\" What is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nobody is responsible, because attacks from the internet cannot be prevented.",
+          "explanation": "A strong password and MFA would have made this attack much harder."
+        },
+        {
+          "id": "b",
+          "text": "The company is responsible, because it controls the access to its application.",
+          "explanation": "Passwords and access to an application are security in the cloud."
+        },
+        {
+          "id": "c",
+          "text": "AWS is responsible, because the servers are in its data centers.",
+          "explanation": "AWS protects the data centers and the hardware. The weak password is not a part of them."
+        },
+        {
+          "id": "d",
+          "text": "Both are responsible, because access control is always a shared control.",
+          "explanation": "Access to the application of the customer belongs to the customer alone."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "Who created the password and controls the access?"
+    },
+    {
+      "id": "T2-Q16",
+      "objectiveIds": [
+        "2.2.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "Eight months ago, someone deleted an IAM role in the account of a hotel. The hotel never changed the default settings of AWS CloudTrail. Can it still see the event in the CloudTrail event history today?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, because CloudTrail keeps all events without a time limit",
+          "explanation": "The event history has a time limit."
+        },
+        {
+          "id": "b",
+          "text": "Yes, but only if the hotel has a paid support plan",
+          "explanation": "The support plan does not change how long the events are kept."
+        },
+        {
+          "id": "c",
+          "text": "No, because CloudTrail does not record changes to IAM roles",
+          "explanation": "It records them as management events. The problem is only the age."
+        },
+        {
+          "id": "d",
+          "text": "No, because the event history covers only the last 90 days",
+          "explanation": "To keep events longer, the hotel must create a trail that saves them to Amazon S3."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "Compare the age of the event with the default storage time."
+    },
+    {
+      "id": "T2-Q17",
+      "objectiveIds": [
+        "2.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://docs.aws.amazon.com/lambda/latest/dg/lambda-security.html",
+        "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A photo printing shop thinks about three ways to run the same small job: on Amazon EC2, in containers on AWS Fargate, or as an AWS Lambda function. Which TWO tasks stay with the shop in ALL three cases? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Selecting an instance type for the servers",
+          "explanation": "This is needed for Amazon EC2, but not for Fargate or Lambda."
+        },
+        {
+          "id": "b",
+          "text": "Deciding who may read the photos of the customers",
+          "explanation": "Data and access always belong to the customer."
+        },
+        {
+          "id": "c",
+          "text": "Replacing servers that have a hardware fault",
+          "explanation": "AWS does this in all three cases."
+        },
+        {
+          "id": "d",
+          "text": "Patching the operating system of the servers",
+          "explanation": "This is true only for Amazon EC2. AWS does it for Fargate and Lambda."
+        },
+        {
+          "id": "e",
+          "text": "Writing the code of the job without security mistakes",
+          "explanation": "AWS runs the platform. The code comes from the customer in all three cases."
+        }
+      ],
+      "correct": [
+        "b",
+        "e"
+      ],
+      "clue": "Data, access and your own code never move to AWS."
+    },
+    {
+      "id": "T2-Q18",
+      "objectiveIds": [
+        "2.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
+        "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html",
+        "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A mobile game company wants two things. First: find known software vulnerabilities in its EC2 instances and container images. Second: see the security findings of several AWS services in one place. Which services fit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "First: AWS Shield. Second: AWS Security Hub.",
+          "explanation": "Shield protects against DDoS attacks. It does not search for vulnerabilities."
+        },
+        {
+          "id": "b",
+          "text": "First: Amazon Inspector. Second: AWS Artifact.",
+          "explanation": "The first part is right, but AWS Artifact contains compliance documents, not findings."
+        },
+        {
+          "id": "c",
+          "text": "First: Amazon Inspector. Second: AWS Security Hub.",
+          "explanation": "Inspector scans for known vulnerabilities. Security Hub brings findings together. AWS now calls the service with the security checks AWS Security Hub CSPM."
+        },
+        {
+          "id": "d",
+          "text": "First: Amazon GuardDuty. Second: Amazon Inspector.",
+          "explanation": "GuardDuty looks for suspicious behavior, and Inspector does not collect the findings of other services."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "Known weaknesses first, then one list for all findings."
+    },
+    {
+      "id": "T2-Q19",
+      "objectiveIds": [
+        "2.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
+        "https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A telecom company must keep its encryption keys in hardware security modules (HSMs) that only this company uses, and it wants to manage the users of these modules itself. Which AWS service fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS CloudHSM",
+          "explanation": "It provides single-tenant hardware security modules, and the customer controls the users and keys."
+        },
+        {
+          "id": "b",
+          "text": "AWS Key Management Service (AWS KMS)",
+          "explanation": "It is the normal choice for keys, but its HSMs are managed by AWS and are not for one customer alone."
+        },
+        {
+          "id": "c",
+          "text": "AWS Secrets Manager",
+          "explanation": "It stores passwords and other secrets and can rotate them."
+        },
+        {
+          "id": "d",
+          "text": "AWS Certificate Manager (ACM)",
+          "explanation": "It manages TLS certificates for encrypted connections."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Only this company uses the hardware\" is a special rule."
+    },
+    {
+      "id": "T2-Q20",
+      "objectiveIds": [
+        "2.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html",
+        "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A restaurant chain turns on MFA for all employees. After a password, they must use a second proof. Which second proof makes this real multi-factor authentication?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The email address of the employee",
+          "explanation": "Other people can know it. It is not a proof."
+        },
+        {
+          "id": "b",
+          "text": "The name of the first pet of the employee",
+          "explanation": "This is something that the person knows, like the password."
+        },
+        {
+          "id": "c",
+          "text": "A code from an app on the phone of the employee",
+          "explanation": "The phone is something that the person has. The password is something that the person knows."
+        },
+        {
+          "id": "d",
+          "text": "A second password that is longer than the first",
+          "explanation": "Two passwords are the same type of proof."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "The second proof must be of another type."
+    }
+  ]
+}

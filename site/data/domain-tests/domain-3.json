@@ -1,0 +1,900 @@
+{
+  "schemaVersion": 1,
+  "id": "domain-3",
+  "complete": true,
+  "items": [
+    {
+      "id": "T3-Q01",
+      "objectiveIds": [
+        "3.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html",
+        "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/elasticache-use-cases.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A quiz app shows a list of the 100 best players. Every second, 20,000 phones ask for the same list, and the database becomes slow. Which AWS service lowers the load BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Storage Gateway",
+          "explanation": "It connects applications on-premises with storage in AWS."
+        },
+        {
+          "id": "b",
+          "text": "AWS Database Migration Service (AWS DMS)",
+          "explanation": "It moves databases. It does not make repeated reads faster."
+        },
+        {
+          "id": "c",
+          "text": "Amazon ElastiCache",
+          "explanation": "It keeps the list in memory, so most requests do not reach the database."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Athena",
+          "explanation": "It runs SQL queries on files in Amazon S3."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "The same answer, read again and again, belongs in memory."
+    },
+    {
+      "id": "T3-Q02",
+      "objectiveIds": [
+        "3.3.2",
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-container-service.html",
+        "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html",
+        "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A new employee of a telecom start-up asks: \"Why does our architecture show Amazon ECS AND AWS Fargate? Do they not do the same?\" Which answer is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ECS is for test systems, and Fargate is for production.",
+          "explanation": "Both are used for all kinds of systems."
+        },
+        {
+          "id": "b",
+          "text": "ECS manages the containers, and Fargate provides the computing power for them.",
+          "explanation": "ECS decides what runs and replaces failed containers. Fargate runs them without servers that the team must manage."
+        },
+        {
+          "id": "c",
+          "text": "ECS runs containers with Kubernetes, and Fargate runs them without Kubernetes.",
+          "explanation": "Kubernetes belongs to Amazon EKS. Fargate works with ECS and with EKS."
+        },
+        {
+          "id": "d",
+          "text": "ECS stores the container images, and Fargate builds them.",
+          "explanation": "Images are stored in Amazon ECR. Fargate does not build images."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "One is the manager, the other is the place where the work runs."
+    },
+    {
+      "id": "T3-Q03",
+      "objectiveIds": [
+        "3.7.1",
+        "3.7.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html",
+        "https://docs.aws.amazon.com/polly/latest/dg/what-is.html",
+        "https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A clinic for animals wants to add two functions to its app: (1) owners talk with a bot that books an appointment, and (2) the app reads the appointment aloud for people who cannot see well. Which services fit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(1) Amazon Polly, (2) Amazon Lex",
+          "explanation": "This is the wrong way round."
+        },
+        {
+          "id": "b",
+          "text": "(1) Amazon Rekognition, (2) Amazon Textract",
+          "explanation": "They work with pictures and with documents."
+        },
+        {
+          "id": "c",
+          "text": "(1) Amazon Comprehend, (2) Amazon Transcribe",
+          "explanation": "Comprehend finds the meaning and mood of text. Transcribe turns speech into text."
+        },
+        {
+          "id": "d",
+          "text": "(1) Amazon Lex, (2) Amazon Polly",
+          "explanation": "Lex builds bots that hold a conversation. Polly turns text into speech."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "A conversation, and then a voice."
+    },
+    {
+      "id": "T3-Q04",
+      "objectiveIds": [
+        "3.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/business-continuity-plan-bcp.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A game publisher chooses between a backup in a second Region and a full second system that runs there all the time. It can wait eight hours after a disaster, and it wants to pay as little as possible. Which answer is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The backup, because eight hours is enough time to restore the system",
+          "explanation": "Backup and restore is the cheapest approach, and the long waiting time is accepted here."
+        },
+        {
+          "id": "b",
+          "text": "The full second system, because each disaster recovery plan needs one",
+          "explanation": "The plan depends on how long the business can wait and how much it wants to pay."
+        },
+        {
+          "id": "c",
+          "text": "Neither, because AWS copies all data to a second Region automatically",
+          "explanation": "AWS does not copy the data of customers to other Regions by itself."
+        },
+        {
+          "id": "d",
+          "text": "The full second system, because a backup cannot be used in another Region",
+          "explanation": "Backups can be copied to another Region and restored there."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "A long accepted waiting time allows the cheapest plan."
+    },
+    {
+      "id": "T3-Q05",
+      "objectiveIds": [
+        "3.6.2",
+        "3.6.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "An audio book publisher keeps 400 TB of recordings in Amazon S3. Some files are used every day for months, others suddenly become popular after two years. Nobody can predict which ones. Each file must open at once. What costs the LEAST effort and avoids paying too much?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An S3 Lifecycle rule that moves all files to S3 Glacier Deep Archive after 60 days",
+          "explanation": "Files that become popular again would need many hours before they open."
+        },
+        {
+          "id": "b",
+          "text": "A weekly manual check that moves files between classes",
+          "explanation": "This works, but it needs much effort."
+        },
+        {
+          "id": "c",
+          "text": "The storage class S3 One Zone-IA for all files",
+          "explanation": "Files that are used every day would cause retrieval fees, and the data is in one zone only."
+        },
+        {
+          "id": "d",
+          "text": "The storage class S3 Intelligent-Tiering",
+          "explanation": "It moves each file between access levels by its real use, and the files still open at once."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "The use cannot be predicted, and nobody wants to do it by hand."
+    },
+    {
+      "id": "T3-Q06",
+      "objectiveIds": [
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/accessing-aws-services.html",
+        "https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/security-creds-programmatic-access.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A system administrator of a hosting company wants to stop all test servers each evening with a small shell script on a laptop. Which way to access AWS fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The AWS Health Dashboard",
+          "explanation": "It shows events at AWS. It does not stop servers."
+        },
+        {
+          "id": "b",
+          "text": "The AWS Command Line Interface (AWS CLI)",
+          "explanation": "A shell script can call its commands directly."
+        },
+        {
+          "id": "c",
+          "text": "An AWS SDK for a mobile app",
+          "explanation": "An SDK is for the code of an application in a programming language. Here, a shell script is enough."
+        },
+        {
+          "id": "d",
+          "text": "The AWS Management Console",
+          "explanation": "It is made for a person who clicks in a browser. A script cannot use it in a simple way."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "The word \"shell script\" points to commands."
+    },
+    {
+      "id": "T3-Q07",
+      "objectiveIds": [
+        "3.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html",
+        "https://docs.aws.amazon.com/neptune/latest/userguide/intro.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "easy",
+      "stem": "A social network stores people and their connections: who knows whom, and who follows whom. It often asks questions such as \"Which friends of my friends live in Rome?\" Which AWS database is made for this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon ElastiCache",
+          "explanation": "It is an in-memory cache for fast repeated reads."
+        },
+        {
+          "id": "b",
+          "text": "Amazon RDS for MySQL",
+          "explanation": "Relational tables can store this, but many steps over connections are slow and complicated."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Neptune",
+          "explanation": "It is a graph database for highly connected data."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Redshift",
+          "explanation": "It is a data warehouse for reports over large data sets."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "The connections between the records are the important part."
+    },
+    {
+      "id": "T3-Q08",
+      "objectiveIds": [
+        "3.5.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/what-is.html",
+        "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html",
+        "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "Sixty lawyers of a law firm work from home with laptops. Each of them needs an encrypted connection to private servers in the VPC of the firm. Which service fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Client VPN",
+          "explanation": "It connects single persons and their devices to a VPC over an encrypted connection."
+        },
+        {
+          "id": "b",
+          "text": "AWS Direct Connect",
+          "explanation": "It is a physical line for a data center or an office, not for sixty homes."
+        },
+        {
+          "id": "c",
+          "text": "AWS Transit Gateway",
+          "explanation": "It is a central point for many networks. It is not made for single laptops."
+        },
+        {
+          "id": "d",
+          "text": "AWS Site-to-Site VPN",
+          "explanation": "It connects a complete network, such as an office, with the VPC."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Persons with devices, or a complete network?"
+    },
+    {
+      "id": "T3-Q09",
+      "objectiveIds": [
+        "3.2.4",
+        "3.5.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+        "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A podcast company delivers the same audio files to listeners on five continents. Its origin server is overloaded, and listeners far away wait too long. Which TWO improvements does Amazon CloudFront bring? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "The origin server gets fewer requests",
+          "explanation": "Files that are in the cache do not have to be read from the origin each time."
+        },
+        {
+          "id": "b",
+          "text": "Listeners get the files from a location near them",
+          "explanation": "Edge locations are close to the users, so the delay is lower."
+        },
+        {
+          "id": "c",
+          "text": "The origin server moves to a new Region automatically",
+          "explanation": "CloudFront delivers content. It does not move servers."
+        },
+        {
+          "id": "d",
+          "text": "The files are converted from speech to text",
+          "explanation": "This is the job of Amazon Transcribe."
+        },
+        {
+          "id": "e",
+          "text": "The company no longer needs a place for the original files",
+          "explanation": "An origin, such as an Amazon S3 bucket, still holds the original files."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "A cache near the users helps both sides."
+    },
+    {
+      "id": "T3-Q10",
+      "objectiveIds": [
+        "3.8.1",
+        "3.8.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/sns-or-sqs-or-eventbridge.html",
+        "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
+        "https://docs.aws.amazon.com/sns/latest/dg/welcome.html",
+        "https://docs.aws.amazon.com/codebuild/latest/userguide/welcome.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A food delivery app must tell three other systems about each new order at the same moment: the kitchen, the invoice system and the statistics. Each system should get its own copy. Which AWS service sends one message to many receivers?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS X-Ray",
+          "explanation": "It follows requests through an application, so that developers can find slow parts."
+        },
+        {
+          "id": "b",
+          "text": "One standard queue in Amazon SQS that all three systems read",
+          "explanation": "In a queue, one worker takes a message and deletes it. The other systems would not get their own copy."
+        },
+        {
+          "id": "c",
+          "text": "AWS CodePipeline",
+          "explanation": "It automates the release of software."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Simple Notification Service (Amazon SNS)",
+          "explanation": "One message to a topic is pushed to all subscribers."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "One message, many receivers, at the same time."
+    },
+    {
+      "id": "T3-Q11",
+      "objectiveIds": [
+        "3.5.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A software company has one VPC for its product and one VPC for its internal tools, both in the same Region. The servers in both networks should talk to each other with private IP addresses, not over the internet. There are only these two VPCs. What is the simplest solution?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon CloudFront between the two VPCs",
+          "explanation": "CloudFront delivers content to users from edge locations."
+        },
+        {
+          "id": "b",
+          "text": "An internet gateway in each VPC",
+          "explanation": "It connects a VPC to the internet. The company wants to avoid this way."
+        },
+        {
+          "id": "c",
+          "text": "A VPC peering connection",
+          "explanation": "It connects two VPCs, and the traffic uses private IP addresses."
+        },
+        {
+          "id": "d",
+          "text": "A NAT gateway in each VPC",
+          "explanation": "It lets private servers reach the internet. It does not connect two VPCs."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "Two networks, private addresses, one direct link."
+    },
+    {
+      "id": "T3-Q12",
+      "objectiveIds": [
+        "3.6.3",
+        "3.6.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html",
+        "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A 3D animation company has two needs. (1) One EC2 instance needs a disk for its database that stays when the instance stops. (2) Forty Linux instances must work with the same folder at the same time. Which services fit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(1) Instance store, (2) Amazon S3 Glacier Deep Archive",
+          "explanation": "Instance store loses its data when the instance stops, and an archive is not a shared folder."
+        },
+        {
+          "id": "b",
+          "text": "(1) Amazon EBS, (2) Amazon EFS",
+          "explanation": "EBS is a persistent disk for an instance. EFS is a shared file system for many Linux instances."
+        },
+        {
+          "id": "c",
+          "text": "(1) Amazon S3, (2) Amazon EBS",
+          "explanation": "S3 is object storage and not a disk, and EBS is normally the disk of one instance."
+        },
+        {
+          "id": "d",
+          "text": "(1) Amazon EFS, (2) instance store",
+          "explanation": "Instance store is temporary and cannot be shared between instances."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "A disk for one, a folder for many."
+    },
+    {
+      "id": "T3-Q13",
+      "objectiveIds": [
+        "3.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/ec2/instance-types/",
+        "https://docs.aws.amazon.com/ec2/latest/instancetypes/co.html",
+        "https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A visual effects studio has two jobs. Job 1 needs graphics processors (GPUs). Job 2 is a small internal website with equal needs for processor and memory. Which EC2 instance families fit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Job 1: accelerated computing. Job 2: general purpose.",
+          "explanation": "Accelerated computing has GPUs. General purpose has a balance of processor, memory and network."
+        },
+        {
+          "id": "b",
+          "text": "Job 1: memory optimized. Job 2: compute optimized.",
+          "explanation": "Much memory does not replace a GPU, and the website has no heavy calculations."
+        },
+        {
+          "id": "c",
+          "text": "Job 1: general purpose. Job 2: memory optimized.",
+          "explanation": "General purpose has no GPUs, and a small website does not need much memory."
+        },
+        {
+          "id": "d",
+          "text": "Job 1: storage optimized. Job 2: accelerated computing.",
+          "explanation": "Storage optimized is for very fast local disks, and a small website needs no GPU."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "GPUs name one family. \"Equal needs\" names the other one."
+    },
+    {
+      "id": "T3-Q14",
+      "objectiveIds": [
+        "3.5.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A security group of a web server has one inbound rule: allow HTTPS. A developer deleted all outbound rules. Visitors still receive the web pages. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The network ACL ignores the security group.",
+          "explanation": "Both are checked. Neither of them switches the other one off."
+        },
+        {
+          "id": "b",
+          "text": "A security group has no outbound rules at all.",
+          "explanation": "It has inbound and outbound rules."
+        },
+        {
+          "id": "c",
+          "text": "The security group is stateful, so it allows the answers to a permitted request.",
+          "explanation": "It remembers the connection. Outbound rules matter only for connections that the server starts itself."
+        },
+        {
+          "id": "d",
+          "text": "An empty list of rules means that all traffic is allowed.",
+          "explanation": "Without a rule, a security group allows no new connection in this direction."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "Which of the two firewalls remembers a connection?"
+    },
+    {
+      "id": "T3-Q15",
+      "objectiveIds": [
+        "3.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html",
+        "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/",
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A ticket office system runs on one EC2 instance. The owner wants it to stay available when a data center loses power. The budget is small, and all customers live in one city. What is the BEST first step?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Run a second copy in a Region on another continent",
+          "explanation": "This costs more and helps when a whole Region fails. The story names one data center."
+        },
+        {
+          "id": "b",
+          "text": "Change to an instance type with twice the memory",
+          "explanation": "One larger server still stops when its data center has no power."
+        },
+        {
+          "id": "c",
+          "text": "Put Amazon CloudFront in front of the instance",
+          "explanation": "Copies at the edge help with speed. The application itself still runs on one server."
+        },
+        {
+          "id": "d",
+          "text": "Run instances in two Availability Zones behind a load balancer",
+          "explanation": "The zones have separate power, and the load balancer sends users to the healthy instance."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "One data center fails: use separate zones, not another continent."
+    },
+    {
+      "id": "T3-Q16",
+      "objectiveIds": [
+        "3.4.1",
+        "3.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/databases-on-aws-how-to-choose.html",
+        "https://aws.amazon.com/rds/pricing/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A hotel chain runs a PostgreSQL database on EC2 instances. Two employees spend most of their time with patches, backups and failover tests. The chain wants to keep PostgreSQL and lose this work. Which TWO services are possible targets? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon DynamoDB",
+          "explanation": "It is a NoSQL database, so the data model and the queries must change."
+        },
+        {
+          "id": "b",
+          "text": "Amazon RDS for PostgreSQL",
+          "explanation": "AWS manages patches, backups and failover for the same database engine."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Redshift",
+          "explanation": "It is a data warehouse for analysis. It is not the normal database of an application."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Aurora PostgreSQL-Compatible Edition",
+          "explanation": "It is a managed relational database that works with PostgreSQL applications."
+        },
+        {
+          "id": "e",
+          "text": "PostgreSQL on larger EC2 instances",
+          "explanation": "The employees would still do the same work."
+        }
+      ],
+      "correct": [
+        "b",
+        "d"
+      ],
+      "clue": "Same engine, but AWS does the routine work."
+    },
+    {
+      "id": "T3-Q17",
+      "objectiveIds": [
+        "3.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html",
+        "https://aws.amazon.com/outposts/rack/",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A hospital robot maker wants to use AWS services with very short delay inside its own building, and it wants AWS to own and maintain the hardware. The other systems run in an AWS Region. Which answer describes this BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Outposts in a hybrid deployment",
+          "explanation": "AWS brings its hardware into the building and manages it, and it works together with the Region."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Lightsail in a cloud deployment",
+          "explanation": "Lightsail runs in AWS Regions, not in the building of the customer."
+        },
+        {
+          "id": "c",
+          "text": "AWS Outposts in an on-premises (private cloud) deployment without AWS",
+          "explanation": "An Outpost is connected to an AWS Region, so a part of the system is in the cloud."
+        },
+        {
+          "id": "d",
+          "text": "AWS Direct Connect in a cloud deployment",
+          "explanation": "Direct Connect is a network line. It brings no AWS hardware for computing into the building."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "AWS hardware in your own building, connected to the cloud."
+    },
+    {
+      "id": "T3-Q18",
+      "objectiveIds": [
+        "3.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/points-of-presence.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "easy",
+      "stem": "A trainee writes four sentences about the global infrastructure of AWS. Which one is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "\"AWS has fewer edge locations than Regions.\"",
+          "explanation": "There are many more edge locations than Regions."
+        },
+        {
+          "id": "b",
+          "text": "\"Each Availability Zone has one or more data centers with their own power.\"",
+          "explanation": "The zones of a Region are separated, so one problem should not reach all of them."
+        },
+        {
+          "id": "c",
+          "text": "\"Edge locations are the rooms inside an Availability Zone.\"",
+          "explanation": "Edge locations are separate sites, in many more cities than the Regions."
+        },
+        {
+          "id": "d",
+          "text": "\"An Availability Zone contains several Regions.\"",
+          "explanation": "It is the other way round. A Region contains Availability Zones."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "Region, then zone, then data center."
+    },
+    {
+      "id": "T3-Q19",
+      "objectiveIds": [
+        "3.3.4",
+        "3.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A web shop for toys has two problems. (1) Some servers are overloaded while others have nothing to do. (2) On Saturdays, all servers together are not enough. Which features solve them?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(1) Elastic Load Balancing, (2) Amazon EC2 Auto Scaling",
+          "explanation": "The load balancer shares the requests, and Auto Scaling adds servers when they are needed."
+        },
+        {
+          "id": "b",
+          "text": "(1) AWS Trusted Advisor, (2) AWS Compute Optimizer",
+          "explanation": "Both give recommendations. They do not share requests or add servers."
+        },
+        {
+          "id": "c",
+          "text": "(1) Amazon EC2 Auto Scaling, (2) Elastic Load Balancing",
+          "explanation": "This is the wrong way round. A load balancer starts no new servers."
+        },
+        {
+          "id": "d",
+          "text": "(1) Amazon Route 53, (2) Amazon CloudWatch",
+          "explanation": "Route 53 answers DNS requests, and CloudWatch shows numbers. Neither adds servers by itself."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Sharing the work is one task, adding servers is another one."
+    },
+    {
+      "id": "T3-Q20",
+      "objectiveIds": [
+        "3.1.2",
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html",
+        "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A software company must build the same network, servers and database in eight countries. Each copy must be equal, and changes should be reviewed like code. Which AWS service should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Systems Manager Parameter Store",
+          "explanation": "It stores settings and values, not a complete environment."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Machine Images (AMIs)",
+          "explanation": "An AMI is a template for one server. It does not describe the network and the database."
+        },
+        {
+          "id": "c",
+          "text": "AWS Service Quotas",
+          "explanation": "It shows the limits of an account and takes requests for increases."
+        },
+        {
+          "id": "d",
+          "text": "AWS CloudFormation",
+          "explanation": "A template describes all resources, and each stack from it is built in the same way."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "Equal copies of a complete environment come from a template."
+    }
+  ]
+}
