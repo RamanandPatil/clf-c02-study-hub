@@ -116,14 +116,14 @@ test('plan: a target that is not after today gives no plan', () => {
 });
 
 test('plan: every item is planned once, in order, inside the time', () => {
-  const plan = planFor(98, 10);
+  const plan = planFor(112, 10);
   assert.equal(plan.realistic, true);
-  assert.equal(plan.weeks.length, 14);
+  assert.equal(plan.weeks.length, 16);
   assert.deepEqual(plan.left, []);
   assert.deepEqual(itemsOf(plan).filter((item) => item.type === 'lesson').map((item) => item.id), objectives.map((o) => o.id));
   assert.equal(itemsOf(plan).filter((item) => item.type === 'mock').length, 4);
   assert.equal(itemsOf(plan).at(-1).type, 'final');
-  assert.equal(plan.weeks.at(-1).end, addDays(today, 97), 'the last study day is the day before the exam');
+  assert.equal(plan.weeks.at(-1).end, addDays(today, 111), 'the last study day is the day before the exam');
 });
 
 test('plan: comparisons, labs and domain tests come right after the last lesson they need', () => {
@@ -180,11 +180,11 @@ test('plan: the warning says how many hours and lessons are short', () => {
   assert.equal(allLessonsDone.lessonsShort, 0);
   assert.ok(!shortageText(allLessonsDone).includes('lesson'));
   assert.match(shortageText(planFor(3, 5)), /Even 80 hours a week are not enough\. Move the exam to/);
-  assert.match(shortageText(planFor(12, 80)), /too late to prove/);
+  assert.match(shortageText(planFor(14, 80)), /too late to prove/);
 });
 
 test('plan: mocks 5 and 6 appear only when three good mocks in a row are still missing', () => {
-  const byDomain = (percent) => Object.fromEntries([1, 2, 3, 4].map((d) => [d, { percent }]));
+  const byDomain = (percent) => Object.fromEntries([1, 2, 3, 4].map((d) => [d, { correct: percent, total: 100, percent }]));
   const mocksAfter = (...scores) => itemsOf(planFor(200, 10, (p) => {
     p.mocks = scores.map((percent, i) => ({ mockId: `mock-${i + 1}`, submittedAt: `2026-12-1${i}T10:00:00.000Z`, total: 65, percent, byDomain: byDomain(percent) }));
   })).filter((item) => item.type === 'mock').map((item) => item.id);
@@ -192,6 +192,7 @@ test('plan: mocks 5 and 6 appear only when three good mocks in a row are still m
   assert.deepEqual(mocksAfter(60, 95, 95, 95), []);
   assert.deepEqual(mocksAfter(95, 60, 95, 95), ['mock-5']);
   assert.deepEqual(mocksAfter(95, 95, 95, 60), ['mock-5', 'mock-6']);
+  assert.deepEqual(mocksAfter(92, 70), ['mock-3', 'mock-4', 'mock-5'], 'as many as are needed');
 });
 
 test('plan: the official AWS tests come after the last lesson, before the last mock and after it', () => {
@@ -212,13 +213,18 @@ test('plan: the choice of paid or free tests does not move the target date', () 
   assert.equal(target(true), target(false));
 });
 
+test('plan: a target in the year 9999 cannot freeze the page', () => {
+  const plan = buildPlan({ course, today, progress: { ...emptyProgress(), settings: { examDate: '9999-12-31', weeklyHours: 3 } } });
+  assert.ok(plan.weeks.length <= 261);
+});
+
 test('plan: hours alone are not enough, mastery needs a week', () => {
   const plan = planFor(5, 80);
   assert.equal(plan.realistic, false);
 });
 
 test('plan: finished work is not planned again', () => {
-  const plan = planFor(84, 10, (p) => {
+  const plan = planFor(112, 10, (p) => {
     p.lessons['1.1.1'] = done;
     p.mocks = [{ mockId: 'mock-2', submittedAt: '2026-12-20T10:00:00.000Z' }];
     p.outsideExamPassedAt = '2026-12-20T10:00:00.000Z';
@@ -376,5 +382,5 @@ test('progress text: scores, weak objectives, mistakes, reviews and mocks', () =
   for (const part of ['30 days', '8 hours a week', 'Reviews due now: 3', '50% of 2 answers correct, 1 of them guessed', '1.1.1 Value of the AWS Cloud: 0% strong', 'Open mistakes (1)', 'mock-1, 2026-12-21: 72.3% (D1 60%)']) {
     assert.ok(text.includes(part), part);
   }
-  assert.match(progressText({ progress: emptyProgress(), syllabus, today }), /Plan start: 2026-12-25\. Exam target: 2027-10-26 \(305 days, calculated, not booked\)\. Study time: 3 hours a week/);
+  assert.match(progressText({ progress: emptyProgress(), syllabus, today }), /Plan start: 2026-12-25\. Exam target: 2027-12-15 \(355 days, calculated, not booked\)\. Study time: 3 hours a week/);
 });

@@ -2,11 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { comparePretest, DISCLAIMER, OFFICIAL_TESTS, officialResult, setOfficialResult } from '../../site/js/core/official.js';
 import { checkReadiness, firstAttempts, mocksNeeded, mockTitle } from '../../site/js/core/readiness.js';
+import { mergeProgress } from '../../site/js/core/merge.js';
 import { createStore, emptyProgress, normalize, ProgressError, VERSION } from '../../site/js/core/store.js';
 
 const attempt = (mockId, day, percent) => ({
-  mockId, submittedAt: `2026-12-${day}T10:00:00.000Z`, total: 65, percent,
-  byDomain: Object.fromEntries([1, 2, 3, 4].map((id) => [id, { percent }])),
+  mockId, submittedAt: `2026-12-${day}T10:00:00.000Z`, total: 65, percent, correct: 60,
+  byDomain: Object.fromEntries([1, 2, 3, 4].map((id) => [id, { correct: percent, total: 100, percent }])),
 });
 const withResult = (id, result, change = () => {}) => {
   const progress = emptyProgress();
@@ -81,4 +82,15 @@ test('saved results: old progress is upgraded, a backup keeps them, a damaged on
   for (const bad of [{ questionSet: { day: '2026-12-20', correct: 21 } }, { pretest: { day: 'x', percent: 50 } }, { pretest: { day: '2026-12-20', percent: 101 } }, { practiceExam: { day: '2026-12-20', passed: 'yes' } }, { pretest: null }, []]) {
     assert.throws(() => normalize({ ...emptyProgress(), officialTests: bad }), ProgressError, JSON.stringify(bad));
   }
+});
+
+test('combining two devices keeps the results of both, and the newest of one test', () => {
+  const phone = withResult('questionSet', { day: '2026-12-20', correct: 12 }, (p) => setOfficialResult(p, 'practiceExam', { day: '2026-12-24', passed: true, score: 780 }));
+  const laptop = withResult('questionSet', { day: '2026-12-21', correct: 14 }, (p) => { p.noSubscription = true; });
+  const both = mergeProgress(phone, laptop);
+  assert.deepEqual(both.officialTests, { questionSet: { day: '2026-12-21', correct: 14 }, practiceExam: { day: '2026-12-24', passed: true, score: 780 } });
+  assert.equal(both.noSubscription, true);
+  assert.deepEqual(mergeProgress(laptop, phone).officialTests, both.officialTests);
+  assert.deepEqual(mergeProgress(both, laptop).officialTests, both.officialTests);
+  assert.equal(both.outsideExamPassedAt, phone.outsideExamPassedAt);
 });

@@ -14,11 +14,13 @@ import { choice, save } from './quiz.js';
 
 /** Minutes of work. Estimates: they are shown to the learner on the page. */
 export const MINUTES = { lesson: 40, comparison: 5, domainTest: 45, questionSet: 45, mock: 150, outsideExam: 150, finalReview: 180 };
-const MAIN_MOCKS = 4;     // every learner takes these. The others are a reserve: only when 3 good ones in a row are still missing
-const REVIEW_SHARE = 0.2; // daily recall and card reviews
+export const MAIN_MOCKS = 4;     // every learner takes these. The others are a reserve: only when 3 good ones in a row are still missing
+// Together 40% of the time for reviews. From a simulation of every study day, December 2026.
+const REVIEW_SHARE = 0.3; // daily recall and card reviews
 const MIXED_SHARE = 0.1;  // one mixed quiz each week
 const QUIZ_MINUTES = 1.5; // one question with its explanation
 const MAX_HOURS = 80;     // a week
+const MAX_DAYS = 5 * 365; // a target like the year 9999 would freeze the page
 const SPARE_DAYS = 7;     // in a calculated target date, so that one missed week is not a problem
 const MASTERY_DAYS = 7;   // an objective is mastered 7 or more days after its lesson
 
@@ -167,7 +169,7 @@ function saveGoal(progress, { startDate, weeklyHours, examDate, autoTarget, ente
 export function buildPlan({ course, progress, today = dayString() }) {
   const { startDate, weeklyHours, examDate } = goalOf(progress, today);
   const from = firstDay(startDate, today);
-  const days = daysBetween(from, examDate); // study days: up to the day before the exam
+  const days = Math.min(daysBetween(from, examDate), MAX_DAYS); // study days: up to the day before the exam
   if (days < 1) return { weeks: [], left: [], realistic: false, past: true };
   const items = workload(course, progress);
   const { needed, perDay, daysNeeded } = timing(items, weeklyHours);
@@ -243,7 +245,8 @@ export function goalForm(course, { onSaved = () => {}, onChange = () => {} } = {
   const status = h('p', { class: 'goal-status', role: 'status' });
   const warning = h('div', { class: 'goal-warning', role: 'status' });
   const hoursOk = () => !hours.validity.badInput && Number(hours.value) >= 0.5 && Number(hours.value) <= MAX_HOURS;
-  const targetOk = () => isDay(target.value) && target.value > dayString() && target.value > start.value;
+  const tooFar = () => target.value > addDays(dayString(), MAX_DAYS);
+  const targetOk = () => isDay(target.value) && target.value > dayString() && target.value > start.value && !tooFar();
   const calculated = {}; // what each mode showed last, to show the same again
 
   function showMode() {
@@ -312,6 +315,7 @@ export function goalForm(course, { onSaved = () => {}, onChange = () => {} } = {
       if (automatic.checked) recalculate();
       if (!isDay(target.value) || target.value <= dayString()) { refuse(target, 'Choose a target date after today.'); return; }
       if (target.value <= start.value) { refuse(target, 'The target date must be after the start date.'); return; }
+      if (tooFar()) { refuse(automatic.checked ? start : target, 'The target date must be within 5 years from today.'); return; }
       problem.textContent = '';
       const saved = save((progress) => saveGoal(progress, values()));
       showMode();
@@ -352,7 +356,7 @@ function itemRow({ href, title, note }) {
 const hoursText = (minutes) => { const hours = Math.round(minutes / 6) / 10; return `${hours} ${hours === 1 ? 'hour' : 'hours'}`; };
 
 function planView(plan, progress) {
-  if (!plan) return notice('info', 'Enter a start date, your weekly hours and an exam date after both today and the start date. The plan appears here.');
+  if (!plan) return notice('info', 'Enter a start date, your weekly hours and an exam date after both today and the start date, within 5 years. The plan appears here.');
   if (plan.past) return notice('warning', 'Your target date is today or in the past. Enter a new date above, or press Save to calculate it again.');
   const { weeklyHours } = goalOf(progress);
   // When it does not fit, the form above says so.

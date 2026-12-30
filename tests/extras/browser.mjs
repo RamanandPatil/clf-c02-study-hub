@@ -8,6 +8,7 @@ import { mkdir, readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { BASE, createSiteServer } from '../../scripts/serve.mjs';
+import { PAGES } from '../../site/js/core/pages.js';
 import { realFiles } from '../helpers.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -17,11 +18,13 @@ if (shots) await mkdir(shots, { recursive: true });
 // The same site, but it can play a new deploy, a server problem or a dead connection.
 const site = createSiteServer();
 const changed = new Map(); // path -> (text) => text
+const failing = new Set(); // paths that answer with an error
 let mode = 'ok';
 const server = createServer(async (request, response) => {
   if (mode === 'broken') { response.writeHead(503).end('Service unavailable'); return; }
   if (mode === 'silent') return;
   const path = new URL(request.url, 'http://x').pathname.slice(BASE.length);
+  if (failing.has(path)) { response.writeHead(503).end(); return; }
   if (changed.has(path)) {
     const text = await readFile(new URL(`../../site/${path}`, import.meta.url), 'utf8');
     response.writeHead(200, { 'content-type': path.endsWith('.js') ? 'text/javascript' : 'application/json', 'cache-control': 'max-age=600' }).end(changed.get(path)(text));
@@ -84,6 +87,57 @@ add('every detail page opens on a phone, and fits', async () => {
     if (name) await look(page, `detail-${name}`);
     else assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), `${hash} scrolls sideways`);
   }
+  await page.context().close();
+});
+
+add('references: lessons, sections, notes, cards, clues and glossary link to AWS', async () => {
+  const page = await open();
+  const links = (selector) => page.locator(`${selector} a[target="_blank"]`);
+  await go(page, '#/learn/1.1.1');
+  const list = page.getByRole('region', { name: 'Official AWS references' });
+  assert.match(await list.locator('a').first().getAttribute('href'), /cloud-practitioner-02-domain1\.html$/);
+  assert.equal(await list.locator('a').count(), files['lessons/1.1.json'].items[0].sourceUrls.length + 1);
+  for (const name of ['terms', 'services']) await page.locator('summary', { hasText: `AWS references for these ${name}` }).click();
+  assert.ok(await links('.lesson .sources').count() >= 4);
+  await look(page, 'references-lesson');
+  await go(page, '#/learn/2.1');
+  assert.match(await links('main').first().getAttribute('href'), /domain2\.html$/);
+  await look(page, 'references-task');
+  await go(page, '#/learn');
+  assert.equal(await links('main').count(), 4);
+  await go(page, '#/notes/1.1');
+  assert.equal(await page.locator('.note .sources').count(), 3);
+  await page.locator('.note .sources summary').first().click();
+  await look(page, 'references-notes');
+  await go(page, '#/flashcards/1.1.1');
+  await button(page, 'Start').click();
+  assert.equal(await page.locator('.sources').count(), 0, 'nothing before the answer');
+  await button(page, 'Show answer').click();
+  await page.locator('.flashcard .sources summary').click();
+  await look(page, 'references-card');
+  await go(page, '#/memory');
+  assert.ok(await page.locator('.mnemonic .sources').count() > 20);
+  await button(page, 'Start 10 clues').click();
+  await button(page, 'Show the answer').click();
+  await page.locator('.clue-answer .sources summary').click();
+  await look(page, 'references-clue');
+  await go(page, '#/search');
+  await page.locator('.letter > summary').nth(1).click();
+  await page.locator('.letter[open] .sources summary').first().click();
+  await look(page, 'references-glossary');
+  await go(page, '#/search?q=elasticity');
+  await page.locator('.found .sources summary').first().click();
+  await look(page, 'references-search');
+  await page.context().close();
+});
+
+add('references: a lesson opens without the glossary and the services list', async () => {
+  const page = await open({}, true);
+  await page.route(/data\/(glossary|services)\.json/, (route) => route.fulfill({ status: 503, body: '' }));
+  await go(page, '#/learn/1.1.1');
+  await page.getByRole('region', { name: 'Official AWS references' }).waitFor();
+  assert.equal(await page.locator('.state-error').count(), 0);
+  assert.equal(await page.locator('.lesson .sources').count(), 0);
   await page.context().close();
 });
 
@@ -168,7 +222,7 @@ add('final 48 hours: weak cards and a checklist that saves', async () => {
     store.update((p) => { recordCard(p, 'F-1.1.1-02', 'again'); });
   });
   await go(page, '#/final48');
-  await page.locator('.explained summary').click();
+  await page.locator('.explained > summary').click();
   await page.locator('.checklist input').first().check();
   await look(page, 'final48');
   await page.reload();
@@ -263,6 +317,14 @@ await step('offline after one visit: every page opens, also ones never opened be
   await page.context().setOffline(false);
 });
 
+await step('a data file opened in a tab does not replace the saved site', async () => {
+  await page.goto(`${home}data/changelog.json`);
+  await page.context().setOffline(true);
+  await page.goto(`${home}#/today`);
+  await page.locator('main h1').waitFor();
+  await page.context().setOffline(false);
+});
+
 await step('online, changed content shows at once', async () => {
   changed.set('data/lessons/1.1.json', (text) => text.replace('"title": "Value of the AWS Cloud"', '"title": "Lesson CHANGED"'));
   await page.goto(`${home}#/learn/1.1.1`);
@@ -273,13 +335,38 @@ await step('online, changed content shows at once', async () => {
 await step('a server problem or a silent connection shows the saved copy', async () => {
   mode = 'broken';
   await page.reload();
-  await page.getByRole('heading', { name: 'Lesson CHANGED' }).waitFor();
+  await page.getByRole('heading', { name: 'Value of the AWS Cloud' }).waitFor();
   mode = 'silent';
   await page.goto('about:blank');
   await page.goto(`${home}#/learn/1.1.1`, { waitUntil: 'commit', timeout: 20000 });
-  await page.getByRole('heading', { name: 'Lesson CHANGED' }).waitFor({ timeout: 25000 });
+  await page.getByRole('heading', { name: 'Value of the AWS Cloud' }).waitFor({ timeout: 25000 });
   mode = 'ok';
   server.closeAllConnections(); // the browser would wait for its unanswered requests
+});
+
+await step('a new deploy that is not saved completely leaves the old copy whole', async () => {
+  version('v2');
+  failing.add('icons/icon-512.png');
+  // The new version renames a function that the pages share.
+  const renamed = ['js/core/ui.js', ...PAGES.map(({ id }) => `js/pages/${id}.js`)];
+  for (const path of renamed) changed.set(path, (text) => text.replaceAll('pageHeader', 'newHeader'));
+  await page.goto('about:blank');
+  await page.goto(`${home}?sw=1#/today`);
+  await page.locator('main h1').waitFor();
+  await page.waitForTimeout(1000);
+  assert.equal(await page.locator('.state-error').count(), 0);
+  assert.ok((await cacheNames()).includes('clfc02-v1'));
+  await page.context().setOffline(true);
+  for (const hash of ['today', 'updates', 'progress']) {
+    const later = await page.context().newPage(); // a later visit, without the scripts in the memory of the first tab
+    await later.goto(`${home}#/${hash}`);
+    await later.locator('main h1').waitFor();
+    assert.equal(await later.locator('.state-error').count(), 0, hash);
+    await later.close();
+  }
+  await page.context().setOffline(false);
+  failing.clear();
+  for (const path of renamed) changed.delete(path);
 });
 
 await step('a new deploy replaces the old version, and leaves the copy of the AIF-C01 site alone', async () => {

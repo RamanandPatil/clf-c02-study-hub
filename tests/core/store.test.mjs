@@ -52,7 +52,7 @@ test('a backup of another study site is refused, and changes nothing', () => {
   const lesson = { completedAt: '2026-12-25T10:00:00.000Z' };
   const other = (extra) => JSON.stringify({ ...emptyProgress(), ...extra });
   for (const text of [
-    other({ exam: 'AIF-C01' }), other({ lessons: { '1.1.1': lesson, '5.1.1': lesson } }),
+    other({ exam: 'AIF-C01' }), other({ exam: 'AIF-C01', version: 99 }), other({ lessons: { '1.5.1': lesson } }), other({ lessons: { '1.1.1': lesson, '5.1.1': lesson } }),
     other({ attempts: [{ itemId: 'Q-5.2.1-01', objectiveId: '5.2.1', correct: true, at: lesson.completedAt }] }),
     other({ mistakes: { 'Q-5.2.1-01': { objectiveId: '5.2.1', addedAt: lesson.completedAt, resolvedAt: null } } }),
   ]) assert.throws(() => store.importText(text), /another study site/);
@@ -126,7 +126,7 @@ test('a damaged unfinished set is dropped, and the rest of the progress stays', 
 });
 
 test('the copy of damaged progress can be read back', () => {
-  assert.equal(createStore(memoryStorage({ [STORAGE_KEY]: '{oops' })).damagedCopy(), '{oops');
-  assert.equal(createStore(memoryStorage()).damagedCopy(), null);
-  assert.equal(createStore(null).damagedCopy(), null);
+  assert.equal(createStore(memoryStorage({ [STORAGE_KEY]: '{oops' })).damagedText(), '{oops');
+  assert.equal(createStore(memoryStorage()).damagedText(), null);
+  assert.equal(createStore(null).damagedText(), null);
 });

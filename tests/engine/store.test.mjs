@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import { ProgressError, STORAGE_KEY, VERSION, createStore, emptyProgress, normalize } from '../../site/js/core/store.js';
 import { addDays, dayString, daysBetween } from '../../site/js/core/dates.js';
 import { goalOf } from '../../site/js/core/review.js';
-import { memoryStorage } from '../helpers.mjs';
+import { scoreQuestions } from '../../site/js/core/scoring.js';
+import { newAttempt, submitAttempt } from '../../site/js/pages/mock.js';
+import { memoryStorage, question } from '../helpers.mjs';
 
 // Written by version 1 of the site. Never change it.
 const VERSION_1 = {
@@ -44,10 +46,33 @@ test('version 3: a plan with the old default start moves to the day of the last 
   };
   const day = dayString(new Date('2026-12-26T04:00:00.000Z')); // local time
   const shift = daysBetween('2027-01-01', day);
-  assert.deepEqual(upgrade({ startDate: '2027-01-01', autoTarget: true }, '2027-04-26'), [day, addDays('2027-04-26', shift), 5]);
+  assert.deepEqual(upgrade({ startDate: '2027-01-01', autoTarget: true }, '2027-04-26'), [day, addDays('2027-05-14', shift), 5], 'version 6 then adds 18 days for reviews');
   assert.deepEqual(upgrade({ startDate: '2027-01-01', autoTarget: false }, '2027-04-26'), [day, '2027-04-26', 5], 'a chosen exam date never moves');
-  assert.deepEqual(upgrade({ startDate: '2027-01-15', autoTarget: true }, '2027-05-10'), ['2027-01-15', '2027-05-10', 5], 'another start stays');
-  assert.deepEqual(upgrade({ startDate: '2027-01-01', autoTarget: true }, '2027-07-07', '2027-01-20T10:00:00.000Z'), ['2027-01-01', '2027-07-07', 5], 'a plan that has started stays');
+  assert.deepEqual(upgrade({ startDate: '2027-01-15', autoTarget: true }, '2027-05-10'), ['2027-01-15', '2027-05-28', 5], 'another start stays');
+  assert.deepEqual(upgrade({ startDate: '2027-01-01', autoTarget: true }, '2027-07-07', '2027-01-20T10:00:00.000Z'), ['2027-01-01', '2027-08-03', 5], 'a plan that has started stays');
+});
+
+test('version 6: a calculated target gets more time for reviews, a chosen date stays', () => {
+  const upgrade = (autoTarget, updatedAt, days = 305) => {
+    const progress = { ...VERSION_1, version: 6, updatedAt, plan: { startDate: '2026-12-26', autoTarget }, settings: { examDate: addDays('2026-12-26', days), weeklyHours: 3, theme: 'dark' } };
+    return daysBetween('2026-12-26', normalize(progress).settings.examDate);
+  };
+  const noon = (day) => `${day}T12:00:00`;
+  assert.equal(upgrade(true, noon('2026-12-26')), 355);
+  assert.equal(upgrade(true, noon('2027-04-05')), 338, 'only the 198 days of work after 5 April grow');
+  assert.equal(upgrade(true, noon('2027-10-25')), 305, 'only the spare week is left');
+  assert.equal(upgrade(false, noon('2026-12-26')), 305);
+});
+
+test('version 6: with a chosen date, calculated hours grow and typed hours stay', () => {
+  const upgrade = (weeklyHours, keepHours) => {
+    const plan = { startDate: '2026-12-26', autoTarget: false, entered: { hours: 3, date: '2027-04-01', keepHours } };
+    const after = normalize({ ...VERSION_1, version: 6, plan, settings: { examDate: '2027-04-01', weeklyHours, theme: 'dark' } });
+    assert.equal(after.settings.examDate, '2027-04-01');
+    assert.deepEqual(after.plan, plan);
+    return after.settings.weeklyHours;
+  };
+  assert.deepEqual([upgrade(6, false), upgrade(5, false), upgrade(0.5, false), upgrade(75, false), upgrade(6, true)], [7, 6, 1, 80, 6]);
 });
 
 test('a version 1 backup can be imported', () => {
@@ -56,6 +81,8 @@ test('a version 1 backup can be imported', () => {
   assert.equal(store.get().notes['1.1'], 'my note');
 });
 
+const SCORE = { correct: 1, total: 2, percent: 50 };
+const MOCK = { ...SCORE, mockId: 'mock-1', submittedAt: '2026-12-20T10:00:00.000Z' };
 const bad = {
   'an attempt without a date': (p) => { p.attempts = [{ itemId: 'x', objectiveId: '1.1.1', correct: true }]; },
   'an attempt that is null': (p) => { p.attempts = [null]; },
@@ -69,7 +96,20 @@ const bad = {
   'a plan without a target choice': (p) => { p.plan = { startDate: '2027-01-01' }; },
   'wrong weekly hours': (p) => { p.settings.weeklyHours = 'many'; },
   'a wrong study day': (p) => { p.studyDays = [7]; },
-  'a mock without a date': (p) => { p.mocks = [{ mockId: 'mock-1' }]; },
+  'a mock without a date': (p) => { p.mocks = [{ ...SCORE, mockId: 'mock-1' }]; },
+  'a mock without a score': (p) => { p.mocks = [{ mockId: 'mock-1', submittedAt: '2026-12-20T10:00:00.000Z' }]; },
+  'a mock with a damaged domain': (p) => { p.mocks = [{ ...MOCK, byDomain: { 1: null } }]; },
+  'a mock with damaged answers': (p) => { p.mocks = [{ ...MOCK, answers: { 'M1-Q01': 7 } }]; },
+  'a mock with a damaged question list': (p) => { p.mocks = [{ ...MOCK, ids: 'x' }]; },
+  'a mistake with a damaged answer': (p) => { p.mistakes.x = { objectiveId: '1.1.1', addedAt: '2026-12-20T10:00:00.000Z', selected: {} }; },
+  'a diagnostic without a score': (p) => { p.diagnostic = { completedAt: '2026-12-20T10:00:00.000Z', byDomain: {} }; },
+  'a diagnostic with a damaged domain': (p) => { p.diagnostic = { ...SCORE, completedAt: '2026-12-20T10:00:00.000Z', byDomain: { 1: {} } }; },
+  'a wrong official result': (p) => { p.officialTests.questionSet = { day: '2026-12-20', correct: 21 }; },
+  'an official result without a day': (p) => { p.officialTests.pretest = { percent: 80 }; },
+  'official results that are a list': (p) => { p.officialTests = []; },
+  'a wrong outside exam date': (p) => { p.outsideExamPassedAt = 'not-a-date'; },
+  'a daily record with a wrong day': (p) => { p.daily = { day: 'soon', done: [] }; },
+  'a daily record with non-text steps': (p) => { p.daily = { day: '2026-12-20', done: [42] }; },
 };
 for (const [name, change] of Object.entries(bad)) {
   test(`import refuses ${name} and changes nothing`, () => {
@@ -126,3 +166,70 @@ test('a full storage is reported, and the problem goes away when saving works ag
 });
 
 test('normalize keeps empty progress as it is', () => assert.deepEqual(normalize(emptyProgress()), emptyProgress()));
+
+test('damaged progress without room for a copy: nothing writes over it, but an import or a reset may', () => {
+  for (const replace of [(store) => store.importText(JSON.stringify(emptyProgress())), (store) => store.reset()]) {
+    const storage = memoryStorage({ [STORAGE_KEY]: '{bad' });
+    const { setItem } = storage;
+    storage.setItem = (key, value) => { if (key.endsWith('.damaged')) throw new Error('quota'); setItem(key, value); };
+    const store = createStore(storage);
+    assert.equal(store.update((p) => { p.notes['1.1'] = 'new'; }), false);
+    assert.equal(storage.getItem(STORAGE_KEY), '{bad');
+    assert.equal(store.damagedText(), '{bad');
+    assert.equal(replace(store), true, 'the choice of the learner is saved');
+    assert.equal(store.problem, null);
+    assert.equal(store.update((p) => { p.notes['1.1'] = 'new'; }), true);
+    assert.equal(createStore(storage).get().notes['1.1'], 'new');
+  }
+});
+
+test('damaged progress can be downloaded, and the warning ends after an import', () => {
+  const store = createStore(memoryStorage({ [STORAGE_KEY]: '{bad' }));
+  assert.equal(store.damagedText(), '{bad');
+  assert.match(store.problem, /could not be read/);
+  store.importText(JSON.stringify(emptyProgress()));
+  assert.equal(store.problem, null);
+  assert.equal(store.damagedText(), '{bad', 'the copy stays');
+  assert.equal(createStore(memoryStorage()).damagedText(), null);
+});
+
+test('a reset also deletes the copy that could not be read', () => {
+  const storage = memoryStorage({ [STORAGE_KEY]: '{bad' });
+  const store = createStore(storage);
+  assert.equal(store.reset(), true);
+  assert.equal(store.damagedText(), null);
+  assert.equal(createStore(storage).problem, null);
+});
+
+test('a real mock and diagnostic result can be saved and imported', () => {
+  const questions = [question('M1-Q01', '1.1.1', 'One?'), question('M1-Q02', '2.1.1', 'Two?')];
+  const store = createStore(memoryStorage());
+  store.update((p) => {
+    p.mockInProgress = { ...newAttempt({ id: 'mock-1', minutes: 90, items: questions }), answers: { 'M1-Q01': ['b'] } };
+    submitAttempt(p, p.mockInProgress.startedAt, questions);
+    const { results, ...score } = scoreQuestions(questions, {});
+    p.diagnostic = { completedAt: '2026-12-20T10:00:00.000Z', ...score };
+  });
+  const text = store.exportText();
+  assert.equal(createStore(memoryStorage()).importText(text), true);
+  assert.equal(JSON.parse(text).mocks[0].total, 2);
+});
+
+test('a damaged unfinished session is dropped, and everything else is kept', () => {
+  const good = { ids: ['Q-1.1.1-01'], index: 0, seed: 'x', checked: [], answers: { 'Q-1.1.1-01': { selected: ['a'], confidence: null } } };
+  const keep = (sessions) => normalize({ ...emptyProgress(), notes: { 1.1: 'mine' }, sessions });
+  assert.deepEqual(keep({ quiz: good, labs: { 'LAB-01': ['x'] } }).sessions, { quiz: good, labs: { 'LAB-01': ['x'] } });
+  const bad = keep({ quiz: { ...good, index: 1 }, diagnostic: { ids: ['DG-01'] }, labs: { 'LAB-01': 3 }, memory: {}, final48: { done: 'x' } });
+  assert.deepEqual(bad.sessions, {});
+  assert.equal(bad.notes['1.1'], 'mine');
+});
+
+test('a damaged mockInProgress is dropped, and a valid one is kept', () => {
+  const valid = newAttempt({ id: 'mock-1', minutes: 90, items: [question('M1-Q01', '1.1.1', 'One?')] });
+  assert.deepEqual(normalize({ ...emptyProgress(), mockInProgress: valid }).mockInProgress, valid);
+  for (const damaged of ['bad', { mockId: 'mock-1' }, { ...valid, minutes: 0 }, { ...valid, answers: { 'M1-Q01': 'a' } }]) {
+    const result = normalize({ ...emptyProgress(), notes: { 1.1: 'mine' }, mockInProgress: damaged });
+    assert.equal(result.mockInProgress, null);
+    assert.equal(result.notes['1.1'], 'mine');
+  }
+});

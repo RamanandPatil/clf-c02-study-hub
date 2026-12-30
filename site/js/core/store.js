@@ -5,10 +5,12 @@
 
 import { addDays, dayString, daysBetween, isDay } from './dates.js';
 import { ID_PATTERNS } from './ids.js';
+import { mergeProgress } from './merge.js';
 import { GAPS } from './review.js';
 
 export const STORAGE_KEY = 'clfc02.progress';
-export const VERSION = 6;
+const DAMAGED_KEY = `${STORAGE_KEY}.damaged`;
+export const VERSION = 7;
 /** Only in backup files, never in the saved progress. The backup of another study site has the same form. */
 export const EXAM = 'CLF-C02';
 
@@ -22,7 +24,7 @@ export function emptyProgress() {
     plan: null,         // { startDate, autoTarget, entered? }. null: the default goal. Read it with goalOf() in review.js
     lessons: {},        // { [objectiveId]: { completedAt } }
     attempts: [],       // [{ itemId, objectiveId, source, correct, confidence, at }]
-                        //   source: check | practice | diagnostic | domain-test | mock | compare | beyond
+                        //   source: check | practice | diagnostic | domain-test | mock | compare | beyond. A free pretest is a mock here
                         //   confidence: sure | unsure | guess | null
     reviews: {},        // { [itemId]: { step, due, last, lapses } }, see review.js
     mistakes: {},       // { [itemId]: { objectiveId, addedAt, resolvedAt, kind?: wrong | guess, selected? } }
@@ -71,6 +73,22 @@ const MIGRATIONS = {
   4: (old) => old,
   // 6 adds `officialTests` and `noSubscription`, which start with their defaults, and the free tests in `mocks`.
   5: (old) => old,
+  // 7 plans 40% of the time for reviews, not 30%, so the work that is left needs 0.7 / 0.6 of the days.
+  // A calculated target moves to match. A date that the learner chose never moves: there the calculated
+  // hours grow instead. Hours that the learner typed stay.
+  6: (old) => {
+    const { plan, settings, updatedAt } = old;
+    const { examDate, weeklyHours } = settings ?? {};
+    if (!plan || !isDay(plan.startDate) || !isDay(examDate) || !(weeklyHours > 0)) return old;
+    if (!plan.autoTarget) {
+      if (plan.entered?.keepHours !== false) return old;
+      return { ...old, settings: { ...settings, weeklyHours: Math.min(Math.ceil((weeklyHours * 7) / 3) / 2, 80) } };
+    }
+    const today = isTime(updatedAt) ? dayString(new Date(updatedAt)) : dayString();
+    const from = plan.startDate > today ? plan.startDate : today;
+    const workDays = daysBetween(from, examDate) - 7; // without the spare week
+    return workDays > 0 ? { ...old, settings: { ...settings, examDate: addDays(from, Math.ceil((workDays * 7) / 6) + 7) } } : old;
+  },
 };
 
 export class ProgressError extends Error {}
@@ -83,6 +101,22 @@ const isTimeOrNull = (value) => value === null || value === undefined || isTime(
 const isEntered = (entered) => entered === undefined || (isObject(entered) && entered.hours > 0
   && (entered.date === null || isDay(entered.date)) && typeof entered.keepHours === 'boolean');
 
+const optional = (isValid) => (value) => value === undefined || isValid(value);
+const listOfTexts = (value) => Array.isArray(value) && value.every((entry) => typeof entry === 'string');
+/** A result of scoreQuestions() in scoring.js, and one of its domains. */
+const isScore = (score) => isObject(score) && [score.correct, score.total, score.percent].every(Number.isFinite);
+const isByDomain = (byDomain) => isObject(byDomain) && Object.values(byDomain).every(isScore);
+const isTimes = (times) => isObject(times) && Object.values(times).every((time) => Number.isFinite(time) && time >= 0);
+/** Fields that an attempt can lack. When they are there, the report and Progress pages use them. */
+const MOCK_FIELDS = {
+  startedAt: isTime, minutes: Number.isFinite, ids: listOfTexts, flagged: listOfTexts, reasons: isObject, byDomain: isByDomain,
+  answers: (answers) => isObject(answers) && Object.values(answers).every(listOfTexts),
+  seconds: isTimes,
+};
+
+const isMock = (entry) => isScore(entry) && typeof entry.mockId === 'string' && isTime(entry.submittedAt)
+  && Object.entries(MOCK_FIELDS).every(([key, isValid]) => optional(isValid)(entry[key]));
+
 /** What each entry must look like. Without this, one bad entry in an import could break every page. */
 const ENTRY_RULES = {
   lessons: (entry) => isObject(entry) && isTimeOrNull(entry.completedAt),
@@ -90,13 +124,23 @@ const ENTRY_RULES = {
     && typeof entry.correct === 'boolean' && isTime(entry.at),
   reviews: (entry) => isObject(entry) && Number.isInteger(entry.step) && entry.step >= 0 && entry.step < GAPS.length
     && isDay(entry.due) && isDay(entry.last),
-  mistakes: (entry) => isObject(entry) && typeof entry.objectiveId === 'string' && isTime(entry.addedAt) && isTimeOrNull(entry.resolvedAt),
-  mocks: (entry) => isObject(entry) && typeof entry.mockId === 'string' && isTime(entry.submittedAt),
+  mistakes: (entry) => isObject(entry) && typeof entry.objectiveId === 'string' && isTime(entry.addedAt) && isTimeOrNull(entry.resolvedAt)
+    && optional(listOfTexts)(entry.selected),
+  mocks: isMock,
   sessions: isObject,
   notes: (entry) => typeof entry === 'string',
   studyDays: isDay,
   readChanges: (entry) => typeof entry === 'string',
 };
+
+/** An unfinished mock exam or mini-mock, see runningAttempt() in mock.js. */
+const isMockInProgress = (attempt) => isObject(attempt) && typeof attempt.mockId === 'string' && isTime(attempt.startedAt)
+  && Number.isFinite(attempt.minutes) && attempt.minutes > 0 && listOfTexts(attempt.ids) && listOfTexts(attempt.flagged)
+  && isObject(attempt.answers) && Object.values(attempt.answers).every(listOfTexts);
+
+/** An unfinished question set, see newSession() in quiz.js. */
+const isQuestionSet = (set) => listOfTexts(set.ids) && Number.isInteger(set.index) && set.index >= 0 && set.index < set.ids.length
+  && listOfTexts(set.checked) && isObject(set.answers) && Object.values(set.answers).every((answer) => isObject(answer) && listOfTexts(answer.selected));
 
 const inRange = (value, low, high) => typeof value === 'number' && value >= low && value <= high;
 const OFFICIAL_RULES = {
@@ -104,17 +148,14 @@ const OFFICIAL_RULES = {
   pretest: ({ percent }) => inRange(percent, 0, 100),
   practiceExam: ({ passed, score }) => typeof passed === 'boolean' && (score === undefined || inRange(score, 100, 1000)),
 };
-
-const isTextList = (value) => Array.isArray(value) && value.every((entry) => typeof entry === 'string');
-const isQuestionSet = (set) => isTextList(set.ids) && set.ids.length > 0 && isTextList(set.checked) && Number.isInteger(set.index) && set.index >= 0 && set.index < set.ids.length
-  && isObject(set.answers) && Object.values(set.answers).every((answer) => isObject(answer) && isTextList(answer.selected));
+/** A damaged session is dropped and not refused: it is only a bookmark, and the rest of the progress matters more. */
 const SESSION_RULES = {
   quiz: isQuestionSet,
   diagnostic: isQuestionSet,
   domain1: isQuestionSet, domain2: isQuestionSet, domain3: isQuestionSet, domain4: isQuestionSet,
-  labs: (labs) => Object.values(labs).every(isTextList),
-  memory: (memory) => isTextList(memory.missed),
-  final48: (final48) => isTextList(final48.done),
+  labs: (labs) => Object.values(labs).every(listOfTexts),
+  memory: ({ missed }) => listOfTexts(missed),
+  final48: ({ done }) => listOfTexts(done),
 };
 
 /**
@@ -142,10 +183,11 @@ export function normalize(data, migrations = MIGRATIONS, version = VERSION) {
   for (const [key, isValid] of Object.entries(ENTRY_RULES)) {
     if (!Object.values(current[key]).every(isValid)) throw new ProgressError(`The progress file is damaged: an entry in "${key}" has the wrong form.`);
   }
-  // An unfinished set that is broken is worth less than all the rest, so only the set goes.
   for (const [key, isValid] of Object.entries(SESSION_RULES)) {
-    if (current.sessions[key] !== undefined && !isValid(current.sessions[key])) delete current.sessions[key];
+    if (current.sessions[key] && !isValid(current.sessions[key])) delete current.sessions[key];
   }
+  if (current.mockInProgress !== null && !isMockInProgress(current.mockInProgress)) current.mockInProgress = null;
+  if (current.mockInProgress?.seconds !== undefined && !isTimes(current.mockInProgress.seconds)) delete current.mockInProgress.seconds; // the exam matters more
   for (const [key, isValid] of Object.entries(OFFICIAL_RULES)) {
     const result = current.officialTests[key];
     if (result !== undefined && !(isObject(result) && isDay(result.day) && isValid(result))) throw new ProgressError('The progress file is damaged: an entry in "officialTests" has the wrong form.');
@@ -154,9 +196,10 @@ export function normalize(data, migrations = MIGRATIONS, version = VERSION) {
   current.settings = { ...defaults.settings, ...current.settings };
   const { examDate, weeklyHours } = current.settings;
   if ((examDate !== null && !isDay(examDate)) || (weeklyHours !== null && !(weeklyHours > 0))
-    || !isTimeOrNull(current.lastExportAt) || (current.diagnostic !== null && !isObject(current.diagnostic?.byDomain))
+    || !isTimeOrNull(current.lastExportAt) || !isTimeOrNull(current.outsideExamPassedAt)
+    || (current.diagnostic !== null && !(isScore(current.diagnostic) && isTime(current.diagnostic.completedAt) && isByDomain(current.diagnostic.byDomain)))
     || (current.plan !== null && !(isDay(current.plan?.startDate) && typeof current.plan.autoTarget === 'boolean' && isEntered(current.plan.entered)))
-    || (current.daily !== null && !Array.isArray(current.daily?.done))) {
+    || (current.daily !== null && !(isDay(current.daily?.day) && listOfTexts(current.daily?.done)))) {
     throw new ProgressError('The progress file is damaged: a setting has the wrong form.');
   }
   return current;
@@ -167,11 +210,14 @@ export const isMarkedBackup = (text) => JSON.parse(text).exam === EXAM;
 
 const OTHER_EXAM = 'This backup is from another study site, not from this one.';
 
-/** Refuses the backup of another exam. It would replace all progress with objectives that mean something else. */
-function refuseOtherExam({ exam }, progress) {
-  if (exam !== undefined && exam !== EXAM) throw new ProgressError(OTHER_EXAM);
+/** Tasks in Domain 1 to 4 when backups got the `exam` mark. A backup without the mark has no other ones. */
+const UNMARKED_TASKS = [4, 4, 8, 3];
+const isKnown = (id) => ID_PATTERNS.objective.test(id) && Number(id.split('.')[1]) <= UNMARKED_TASKS[id[0] - 1];
+
+/** Refuses an unmarked backup of another exam. It would replace all progress with objectives that mean something else. */
+function refuseOtherExam(progress) {
   const ids = [...Object.keys(progress.lessons), ...[...progress.attempts, ...Object.values(progress.mistakes)].map((entry) => entry.objectiveId)];
-  const unknown = ids.find((id) => !ID_PATTERNS.objective.test(id));
+  const unknown = ids.find((id) => !isKnown(id));
   if (unknown) throw new ProgressError(`${OTHER_EXAM} This exam has no objective "${unknown}".`);
 }
 
@@ -184,10 +230,12 @@ export function createStore(storage, now = () => new Date()) {
   let problem = storage ? null : BLOCKED;
   let progress = emptyProgress();
   let lastText = null; // what this tab last read or wrote
+  let unreadable = false; // the saved progress is damaged
+  let locked = false; // the damaged progress has no copy yet, so only an import or a reset may replace it
 
   /** Reads the saved progress when it changed, for example in another tab. Returns true when it did. */
   function read() {
-    if (!canSave) return false;
+    if (!canSave || locked) return false;
     let saved;
     try {
       saved = storage.getItem(STORAGE_KEY);
@@ -210,12 +258,13 @@ export function createStore(storage, now = () => new Date()) {
         problem = `${error.message} Nothing you do now is saved.`;
         return false;
       }
+      unreadable = true;
       try {
-        storage.setItem(`${STORAGE_KEY}.damaged`, saved);
+        storage.setItem(DAMAGED_KEY, saved);
         lastText = saved;
-        problem = 'Your saved progress could not be read. A copy was kept in this browser. Import your last backup in Settings.';
+        problem = 'Your saved progress could not be read. A copy was kept in this browser. In Settings you can download that copy and import your last backup.';
       } catch {
-        canSave = false; // no room for the copy, so leave the original alone
+        locked = true; // no room for the copy, so leave the original alone
         problem = 'Your saved progress could not be read, and nothing you do now is saved. Import your last backup in Settings.';
       }
       return false;
@@ -228,7 +277,7 @@ export function createStore(storage, now = () => new Date()) {
   function commit(next) {
     progress = next;
     let saved = false;
-    if (canSave) {
+    if (canSave && !locked) {
       try {
         const text = JSON.stringify(progress);
         storage.setItem(STORAGE_KEY, text);
@@ -241,6 +290,14 @@ export function createStore(storage, now = () => new Date()) {
       }
     }
     tell();
+    return saved;
+  }
+
+  /** An import or a reset is the learner's own choice, so it also replaces damaged progress. */
+  function replaceAll(next) {
+    locked = false;
+    const saved = commit(next);
+    if (saved && unreadable) { unreadable = false; problem = null; tell(); }
     return saved;
   }
 
@@ -272,27 +329,39 @@ export function createStore(storage, now = () => new Date()) {
       return JSON.stringify({ exam: EXAM, ...progress }, null, 2);
     },
 
-    /** The text of saved progress that could not be read, or null. */
-    damagedCopy() {
-      try { return storage?.getItem(`${STORAGE_KEY}.damaged`) ?? null; } catch { return null; }
-    },
-
     /** Checks a backup file and returns its progress, without changing anything. Throws ProgressError. */
     readBackup(text) {
       let data;
       try { data = JSON.parse(text); } catch { throw new ProgressError('This file is not valid JSON.'); }
+      if (isObject(data) && data.exam !== undefined && data.exam !== EXAM) throw new ProgressError(OTHER_EXAM);
       const backup = normalize(data);
-      refuseOtherExam(data, backup);
+      if (backup.exam === undefined) refuseOtherExam(backup);
       delete backup.exam;
       return backup;
     },
 
     /** Replaces all progress. Throws ProgressError and changes nothing when the file is not valid. */
     importText(text) {
-      return commit(this.readBackup(text));
+      return replaceAll(this.readBackup(text));
     },
 
-    reset: () => commit(emptyProgress()),
+    /** Adds the progress of a backup file to the progress of this device. Throws like importText(). */
+    mergeText(text) {
+      const backup = this.readBackup(text);
+      read(); // another tab may have saved since
+      return replaceAll({ ...mergeProgress(progress, backup), updatedAt: now().toISOString() });
+    },
+
+    /** Deletes everything, also the copy of progress that could not be read. */
+    reset() {
+      try { storage?.removeItem(DAMAGED_KEY); } catch { /* the browser blocks its storage, so there is no copy */ }
+      return replaceAll(emptyProgress());
+    },
+
+    /** The text of progress that could not be read, or null. */
+    damagedText() {
+      try { return storage?.getItem(DAMAGED_KEY) ?? (locked ? storage.getItem(STORAGE_KEY) : null); } catch { return null; }
+    },
 
     /** Takes over changes from another tab. */
     refresh() { if (read()) tell(); },

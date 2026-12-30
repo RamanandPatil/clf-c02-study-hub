@@ -1,11 +1,12 @@
 // Mnemonics, and the "clue word to answer" trainer: say the answer first, then look.
 import { active, loadMnemonics, loadSyllabus } from '../core/data.js';
 import { domainOf, mainObjective } from '../core/ids.js';
+import { sourceList } from '../core/references.js';
 import { shuffle } from '../core/scoring.js';
 import { store } from '../core/store.js';
 import { clear, h, inline, pageHeader, verifyBadge } from '../core/ui.js';
 import { lessonLinks, nothingYet } from './compare.js';
-import { reviewFlags, save, sourceList } from './quiz.js';
+import { reviewFlags, save } from './quiz.js';
 
 export const ROUND = 10;
 

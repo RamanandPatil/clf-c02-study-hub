@@ -11,10 +11,10 @@ import { newQuestions } from '../core/insight.js';
 import {
   dueItems, goalOf, interleave, mixingStarted, olderObjectives, pickQuestions, recordAnswer, weakObjectives,
 } from '../core/review.js';
+import { sourceList } from '../core/references.js';
 import { isCorrect, percent, scoreQuestions, shuffle } from '../core/scoring.js';
-import { sourceName } from '../core/sources.js';
 import { store } from '../core/store.js';
-import { clear, copyText, emptyState, external, h, icon, inline, notice, pageHeader, toast, verifyBadge } from '../core/ui.js';
+import { clear, copyText, emptyState, h, icon, inline, notice, pageHeader, toast, verifyBadge } from '../core/ui.js';
 
 // --- Helpers for every study page ---------------------------------------------------
 
@@ -201,13 +201,6 @@ export function questionReview(question, { selected, confidence = null, seed = '
       copyButton('Challenge this answer', () => challengePrompt(question, selected))),
     sourceList(question.sourceUrls));
 }
-
-/** Links to AWS pages: the name of each page, with its full address below. */
-export const sourceLinks = (urls) => h('ul', { class: 'source-links' }, urls.map((url) => h('li', {},
-  external(url, sourceName(url)), h('span', { class: 'address' }, url.replace('https://', '')))));
-
-/** The same links, folded. null when there are none. */
-export const sourceList = (urls = []) => (urls.length ? h('details', { class: 'sources' }, h('summary', {}, `AWS sources (${urls.length})`), sourceLinks(urls)) : null);
 
 /**
  * Runs a set of questions inside `host`.
@@ -412,7 +405,8 @@ export async function render(root, { page, params, query, navigate, isCurrent })
       complete(progress) {
         delete progress.sessions.quiz;
         if (session.kind === 'recall') {
-          if (progress.daily?.day !== today) progress.daily = { day: today, done: [] };
+          const day = dayString(); // the page can be open since yesterday
+          if (progress.daily?.day !== day) progress.daily = { day, done: [] };
           progress.daily.done.push('recall');
         }
       },

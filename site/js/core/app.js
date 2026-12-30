@@ -78,7 +78,17 @@ byId('search-form').addEventListener('submit', (event) => {
 });
 
 // --- Problems with saved progress are shown, never hidden ---
-if (store.problem) byId('notices').append(notice('warning', store.problem));
+let shownProblem = null;
+let problemNotice = null;
+function showProblem() {
+  if (store.problem === shownProblem) return;
+  shownProblem = store.problem;
+  problemNotice?.remove();
+  problemNotice = shownProblem ? notice('warning', shownProblem) : null;
+  if (problemNotice) byId('notices').append(problemNotice);
+}
+store.subscribe(showProblem);
+showProblem();
 
 // --- Ask the browser to keep the progress, as soon as there is some ---
 let asked = false;
