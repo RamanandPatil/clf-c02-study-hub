@@ -1,0 +1,2876 @@
+{
+  "schemaVersion": 1,
+  "id": "pretest-2",
+  "title": "Free practice exam",
+  "minutes": 90,
+  "complete": true,
+  "items": [
+    {
+      "id": "P2-Q01",
+      "objectiveIds": [
+        "2.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "Configuration management is a shared control. An offshore wind company runs a database on Amazon EC2, and an attacker gets in with the default password of the database software. Whose part of the shared control failed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The part of the database vendor, because shared controls divide tasks between three sides",
+          "explanation": "The model has two sides: AWS and the customer."
+        },
+        {
+          "id": "b",
+          "text": "The part of AWS, because AWS configures every program that runs in its data centers",
+          "explanation": "AWS does not configure the software that customers install on their instances."
+        },
+        {
+          "id": "c",
+          "text": "Both parts equally, because \"shared\" means that both sides do the same task together",
+          "explanation": "Shared means that each side does the task for its own layer."
+        },
+        {
+          "id": "d",
+          "text": "The part of the company, because it configures its own databases and applications",
+          "explanation": "AWS configures its infrastructure devices. Everything that the customer installs on EC2 is configured by the customer."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "Who installed the database software?"
+    },
+    {
+      "id": "P2-Q02",
+      "objectiveIds": [
+        "1.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-BYOL.html",
+        "https://docs.aws.amazon.com/license-manager/latest/userguide/license-manager.html",
+        "https://aws.amazon.com/windows/faq/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A facility manager compares two ways to run licensed database software on AWS: Bring Your Own License (BYOL) and a license included model. When is BYOL usually the better choice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The company wants to pay for the license by the hour and stop at any time",
+          "explanation": "This is the strength of the license included model."
+        },
+        {
+          "id": "b",
+          "text": "The company already owns licenses whose terms allow their use in the cloud",
+          "explanation": "The company can use what it has already paid for, instead of paying for a license again."
+        },
+        {
+          "id": "c",
+          "text": "The company wants AWS to be responsible for the license contract with the vendor",
+          "explanation": "With BYOL the company itself must follow the rules of its contract."
+        },
+        {
+          "id": "d",
+          "text": "The company has never used this software and owns no license",
+          "explanation": "There is no license to bring. A license included model is easier here."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "\"Bring\" only works with something that you already have."
+    },
+    {
+      "id": "P2-Q03",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_passwords_account-policy.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A shipping agent creates an IAM user for a person. Which TWO statements about the credentials of this user are correct? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "The password is also the encryption key for Amazon S3 objects",
+          "explanation": "A console password has nothing to do with the encryption of objects."
+        },
+        {
+          "id": "b",
+          "text": "The access key expires automatically after one hour",
+          "explanation": "Access keys of IAM users are long-term credentials. Temporary credentials expire."
+        },
+        {
+          "id": "c",
+          "text": "The secret access key can be viewed again at any time in the console",
+          "explanation": "It is shown only when it is created. If it is lost, a new access key is needed."
+        },
+        {
+          "id": "d",
+          "text": "The person can use an access key for the AWS CLI",
+          "explanation": "An access key consists of an access key ID and a secret access key, and is used for programmatic access."
+        },
+        {
+          "id": "e",
+          "text": "The person signs in to the AWS Management Console with a password",
+          "explanation": "A user name and password, ideally with MFA, are for the console."
+        }
+      ],
+      "correct": [
+        "d",
+        "e"
+      ],
+      "clue": "A password is for people at the console, and a key is for programs and commands."
+    },
+    {
+      "id": "P2-Q04",
+      "objectiveIds": [
+        "4.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/prescriptive-guidance/",
+        "https://aws.amazon.com/professional-services/",
+        "https://aws.amazon.com/about-aws/whats-new/2021/12/aws-repost-community-question-answer-service/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A coal power plant plans the move of its systems and looks for help. Which TWO pairs of need and AWS resource are correct? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "A catalog of software from other companies: AWS re:Post",
+          "explanation": "AWS re:Post is a place for questions and answers. The catalog is AWS Marketplace."
+        },
+        {
+          "id": "b",
+          "text": "Free step-by-step strategies, guides and patterns to read: AWS Prescriptive Guidance",
+          "explanation": "It is a library of proven strategies, guides and patterns from AWS and its partners."
+        },
+        {
+          "id": "c",
+          "text": "A community where users answer questions of other users: AWS Artifact",
+          "explanation": "AWS Artifact offers compliance documents. The community is AWS re:Post."
+        },
+        {
+          "id": "d",
+          "text": "AWS experts who work on the project for a fee: AWS Professional Services",
+          "explanation": "This global team of AWS experts helps customers to reach their goals on AWS."
+        },
+        {
+          "id": "e",
+          "text": "Audit reports about AWS data centers: AWS Prescriptive Guidance",
+          "explanation": "The audit reports are in AWS Artifact."
+        }
+      ],
+      "correct": [
+        "b",
+        "d"
+      ],
+      "clue": "Free to read, or people who work with you?"
+    },
+    {
+      "id": "P2-Q05",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "Before its move to AWS, a ferry company bought servers for the busiest summer weekend. They stood almost idle for the rest of the year, and once they were still too small. Which advantage of cloud computing solves BOTH problems?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stop guessing capacity",
+          "explanation": "The company uses as much or as little capacity as it needs, so it has neither idle servers nor too few."
+        },
+        {
+          "id": "b",
+          "text": "Increase speed and agility",
+          "explanation": "This is about getting resources quickly for new ideas. The problem here is a wrong forecast of the size."
+        },
+        {
+          "id": "c",
+          "text": "Benefit from massive economies of scale",
+          "explanation": "This leads to lower prices. It does not remove idle or missing capacity."
+        },
+        {
+          "id": "d",
+          "text": "Go global in minutes",
+          "explanation": "The company needs the right amount of capacity, not more countries."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Too much AND too little capacity come from the same cause."
+    },
+    {
+      "id": "P2-Q06",
+      "objectiveIds": [
+        "2.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html",
+        "https://docs.aws.amazon.com/marketplace/latest/buyerguide/buyer-paying-for-products.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "The security team of an oil company wants to run an intrusion detection product of a well-known vendor on AWS. The cost should appear on the AWS bill. Where can the team find and buy such a product?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Artifact",
+          "explanation": "It offers compliance reports of AWS. It sells no products."
+        },
+        {
+          "id": "b",
+          "text": "AWS Marketplace",
+          "explanation": "It is a catalog of third-party software, including security products, and AWS adds the charges to the AWS bill."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Inspector",
+          "explanation": "It is an AWS service that scans for vulnerabilities, not a shop for products of other vendors."
+        },
+        {
+          "id": "d",
+          "text": "AWS Service Catalog",
+          "explanation": "A company uses it to offer approved products to its own employees. It is not the shop where vendors sell their software."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "\"Product of a vendor\" and \"on the AWS bill\"."
+    },
+    {
+      "id": "P2-Q07",
+      "objectiveIds": [
+        "4.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/abuse-signal/latest/userguide/what-is-service.html",
+        "https://aws.amazon.com/aup/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A small shipping agency receives thousands of spam messages. The headers show that they come from an IP address of AWS. The agency has no AWS account. Whom should it contact?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The AWS Trust and Safety team",
+          "explanation": "It handles reports about abuse of AWS resources, such as spam, also from people without an AWS account."
+        },
+        {
+          "id": "b",
+          "text": "An AWS Technical Account Manager",
+          "explanation": "This person supports customers with certain paid support plans."
+        },
+        {
+          "id": "c",
+          "text": "An AWS Partner that sells email software",
+          "explanation": "A partner cannot stop the abuse of AWS resources by another customer."
+        },
+        {
+          "id": "d",
+          "text": "The AWS Support Center with a technical case",
+          "explanation": "A technical case is for customers with a paid plan and problems with their own resources."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Somebody misuses AWS, and the victim is not a customer."
+    },
+    {
+      "id": "P2-Q08",
+      "objectiveIds": [
+        "2.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html",
+        "https://aws.amazon.com/blogs/security/",
+        "https://aws.amazon.com/about-aws/whats-new/2023/03/aws-re-post-includes-knowledge-center-articles/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "A software developer of a railway wants to read articles with answers to common questions about AWS security settings, without an AWS account and without costs. Which source fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Trusted Advisor",
+          "explanation": "It checks an existing AWS account. It needs an account and is not a collection of articles."
+        },
+        {
+          "id": "b",
+          "text": "AWS Knowledge Center",
+          "explanation": "It has public articles and videos that answer the most common questions of AWS customers."
+        },
+        {
+          "id": "c",
+          "text": "AWS Security Hub",
+          "explanation": "It is a service that collects security findings in an AWS account."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Detective",
+          "explanation": "It helps to investigate security findings in an AWS account."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "Reading articles, not checking an account."
+    },
+    {
+      "id": "P2-Q09",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A drone operator reads: \"AWS is responsible for security OF the cloud.\" Which TWO tasks does this sentence include? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Maintaining the hosts on which the virtual machines of customers run",
+          "explanation": "The hosts are part of the infrastructure that AWS operates and protects."
+        },
+        {
+          "id": "b",
+          "text": "Encrypting the flight videos before their upload",
+          "explanation": "The operator decides how to protect its own data."
+        },
+        {
+          "id": "c",
+          "text": "Choosing strong passwords for the IAM users of the operator",
+          "explanation": "The operator manages its identities and their credentials."
+        },
+        {
+          "id": "d",
+          "text": "Closing unused ports in the security groups of the operator",
+          "explanation": "The operator configures the firewall rules of its instances."
+        },
+        {
+          "id": "e",
+          "text": "Checking the identity of visitors at the data center",
+          "explanation": "AWS controls the physical access to its facilities."
+        }
+      ],
+      "correct": [
+        "a",
+        "e"
+      ],
+      "clue": "\"Of the cloud\" means buildings, hardware and the virtualization layer."
+    },
+    {
+      "id": "P2-Q10",
+      "objectiveIds": [
+        "3.5.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html",
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+        "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A weather data company wants to offer its data to other programs. It needs a managed front door where it can publish an API, control who uses it and limit the number of requests. The program behind it runs on AWS Lambda. Which service fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon CloudFront",
+          "explanation": "It delivers content from edge locations. It is not made to publish and manage an API with its users and limits."
+        },
+        {
+          "id": "b",
+          "text": "Amazon API Gateway",
+          "explanation": "It lets developers create, publish, secure and monitor APIs, and it works together with Lambda."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Route 53",
+          "explanation": "It translates names into addresses. It does not control requests to an API."
+        },
+        {
+          "id": "d",
+          "text": "AWS Global Accelerator",
+          "explanation": "It leads traffic over the AWS network to applications. It does not manage APIs."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "\"Publish an API\" and \"control who uses it\"."
+    },
+    {
+      "id": "P2-Q11",
+      "objectiveIds": [
+        "3.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html",
+        "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/elasticache-use-cases.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A live score app for basketball reads the same results from its relational database thousands of times per second. The database is at its limit, and answers must arrive in less than a millisecond. What should the team add?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon S3 Glacier Deep Archive, to move the results out of the database",
+          "explanation": "Reading from this archive takes hours."
+        },
+        {
+          "id": "b",
+          "text": "Amazon ElastiCache, to keep the results in memory",
+          "explanation": "An in-memory cache answers repeated reads very fast and takes load from the database."
+        },
+        {
+          "id": "c",
+          "text": "AWS Backup, to make more copies of the database",
+          "explanation": "Backups are for recovery. An app cannot read from them."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Redshift, to store the results in a data warehouse",
+          "explanation": "A data warehouse is for the analysis of large data sets, not for thousands of small, fast reads."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "The same data, very often, very fast."
+    },
+    {
+      "id": "P2-Q12",
+      "objectiveIds": [
+        "3.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html",
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "Visitors of a farm shop website reach only one of three web servers, and this server is overloaded. All three run in different Availability Zones. Which AWS service should the company add to use all three servers?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Elastic Load Balancing",
+          "explanation": "It spreads incoming requests over several targets in one or more Availability Zones."
+        },
+        {
+          "id": "b",
+          "text": "AWS Batch",
+          "explanation": "It runs batch jobs. It does not spread web traffic."
+        },
+        {
+          "id": "c",
+          "text": "AWS Direct Connect",
+          "explanation": "It connects a data center with AWS. It does not distribute visitors of a website."
+        },
+        {
+          "id": "d",
+          "text": "Amazon EBS",
+          "explanation": "It provides disks for instances. It does not handle web requests."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The servers exist. Only the distribution is missing."
+    },
+    {
+      "id": "P2-Q13",
+      "objectiveIds": [
+        "1.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/userguide/tool.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A logistics company wants to compare its workload with AWS best practices. It wants a list of high-risk issues and wants to repeat the review next year to see the progress. It has no budget for consultants. What should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Professional Services",
+          "explanation": "These AWS experts help with projects for a fee, but the company has no budget for consultants."
+        },
+        {
+          "id": "b",
+          "text": "The AWS Architecture Center only",
+          "explanation": "It offers diagrams and examples to read. It does not review the workload of the company or save results."
+        },
+        {
+          "id": "c",
+          "text": "AWS Cost Explorer",
+          "explanation": "It shows costs and usage. It does not review an architecture."
+        },
+        {
+          "id": "d",
+          "text": "The AWS Well-Architected Tool",
+          "explanation": "It guides a team through questions, lists risks and saves milestones, so that progress can be measured. It has no extra charge."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "A review that a team does itself, with saved results."
+    },
+    {
+      "id": "P2-Q14",
+      "objectiveIds": [
+        "2.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html",
+        "https://docs.aws.amazon.com/artifact/latest/ug/managing-agreements.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A company that processes health data of athletes in the United States must review and accept a Business Associate Addendum (BAA) with AWS. It also needs the ISO certificates of AWS. Where can it do both?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Artifact",
+          "explanation": "It offers the compliance reports of AWS and lets customers review, accept and manage agreements such as the BAA."
+        },
+        {
+          "id": "b",
+          "text": "AWS Marketplace",
+          "explanation": "It sells third-party software. It holds no ISO certificates of AWS."
+        },
+        {
+          "id": "c",
+          "text": "AWS Audit Manager",
+          "explanation": "It collects evidence about your own use of AWS for audits. You do not accept agreements with AWS there."
+        },
+        {
+          "id": "d",
+          "text": "AWS License Manager",
+          "explanation": "It manages software licenses of vendors, not agreements about health data."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Reports AND agreements with AWS in one place."
+    },
+    {
+      "id": "P2-Q15",
+      "objectiveIds": [
+        "4.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "The finance team of a cargo company wants the MOST detailed cost data that AWS offers, with a line for each resource and hour. The files should arrive in an Amazon S3 bucket, so that the team can analyze them with its own tools. What should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Pricing Calculator",
+          "explanation": "It estimates future solutions and knows nothing about the real usage."
+        },
+        {
+          "id": "b",
+          "text": "AWS Cost and Usage Reports",
+          "explanation": "They contain the most complete set of cost and usage data and are delivered to an Amazon S3 bucket."
+        },
+        {
+          "id": "c",
+          "text": "AWS Budgets",
+          "explanation": "It watches a limit and sends alerts. It is not a source of detailed data."
+        },
+        {
+          "id": "d",
+          "text": "AWS Cost Explorer",
+          "explanation": "It shows costs in graphs and tables in the console. It does not deliver such detailed files to a bucket."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "Detailed files in a bucket, not graphs on a page."
+    },
+    {
+      "id": "P2-Q16",
+      "objectiveIds": [
+        "1.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A crane operator moves its planning application to AWS. The code stays the same, but the self-managed MySQL database is replaced by Amazon RDS for MySQL to save work. Which migration strategy is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Repurchase",
+          "explanation": "This replaces a product with another one, often software as a service. The company keeps its own application."
+        },
+        {
+          "id": "b",
+          "text": "Rehost",
+          "explanation": "This moves an application without any change. Here the database moves to a managed service."
+        },
+        {
+          "id": "c",
+          "text": "Refactor",
+          "explanation": "This changes the architecture in a major way to use cloud-native features. The code here stays the same."
+        },
+        {
+          "id": "d",
+          "text": "Replatform",
+          "explanation": "The application moves with some optimization, here a managed database, but without a new architecture."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "One useful change on the way, but no new architecture."
+    },
+    {
+      "id": "P2-Q17",
+      "objectiveIds": [
+        "3.8.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html",
+        "https://docs.aws.amazon.com/awssupport/latest/user/case-management.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A racing team has AWS Business Support+. At night, its telemetry system on Amazon EC2 is down, and the team needs technical help from an AWS engineer. What should it do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Send a report to the AWS Trust and Safety team",
+          "explanation": "This team handles abuse of AWS resources, not technical problems of a customer."
+        },
+        {
+          "id": "b",
+          "text": "Ask a question on AWS re:Post and wait for an answer",
+          "explanation": "The community can help, but it gives no guaranteed time for an answer."
+        },
+        {
+          "id": "c",
+          "text": "Call its Technical Account Manager, who comes with this plan",
+          "explanation": "A designated Technical Account Manager is part of higher plans, not of this one."
+        },
+        {
+          "id": "d",
+          "text": "Open a technical support case with the right severity in the AWS Support Center",
+          "explanation": "The plan includes technical help at all hours, and the severity tells AWS how urgent the case is."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "The plan already includes what the team needs."
+    },
+    {
+      "id": "P2-Q18",
+      "objectiveIds": [
+        "3.6.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A container port must keep customs documents in Amazon S3 for ten years. Nobody normally opens them. If an authority asks for one, an answer within two days is early enough. Which storage class has the LOWEST storage cost and still meets the need?",
+      "options": [
+        {
+          "id": "a",
+          "text": "S3 Glacier Instant Retrieval",
+          "explanation": "It returns data within milliseconds, which is not needed here, and costs more for storage."
+        },
+        {
+          "id": "b",
+          "text": "S3 Glacier Flexible Retrieval",
+          "explanation": "It returns data within minutes to 12 hours and costs more for storage than the cheapest class."
+        },
+        {
+          "id": "c",
+          "text": "S3 Glacier Deep Archive",
+          "explanation": "It is the cheapest storage class in Amazon S3 and returns data within 48 hours."
+        },
+        {
+          "id": "d",
+          "text": "S3 Standard-IA",
+          "explanation": "It returns data within milliseconds and costs much more for storage over ten years."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "Compare the allowed waiting time with each class."
+    },
+    {
+      "id": "P2-Q19",
+      "objectiveIds": [
+        "3.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A chicken farm group runs PostgreSQL on Amazon EC2. It compares this with Amazon RDS for PostgreSQL. Which TWO tasks would AWS do for the group on Amazon RDS? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Making automatic backups of the database",
+          "explanation": "Amazon RDS creates them during a backup window that can be set."
+        },
+        {
+          "id": "b",
+          "text": "Improving slow SQL queries in the application",
+          "explanation": "The queries belong to the application, so the group must improve them."
+        },
+        {
+          "id": "c",
+          "text": "Installing patches of the database software",
+          "explanation": "On Amazon RDS this is part of the managed service, in a maintenance window."
+        },
+        {
+          "id": "d",
+          "text": "Deciding which employees get a database user",
+          "explanation": "The customer controls the access to its data."
+        },
+        {
+          "id": "e",
+          "text": "Designing the tables for the data of the farms",
+          "explanation": "The design of the tables is a task of the customer with both options."
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "clue": "A managed database takes over administration, not design and access."
+    },
+    {
+      "id": "P2-Q20",
+      "objectiveIds": [
+        "2.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
+        "https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A satellite operator must keep its encryption keys in hardware security modules (HSMs) that only it uses and that it manages itself. Which AWS service fits this requirement?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS CloudHSM",
+          "explanation": "It provides HSMs for a single customer, and the customer manages the keys and the users of the HSM."
+        },
+        {
+          "id": "b",
+          "text": "AWS Secrets Manager",
+          "explanation": "It stores secrets such as passwords. It offers no HSM for one customer."
+        },
+        {
+          "id": "c",
+          "text": "AWS Certificate Manager (ACM)",
+          "explanation": "It manages TLS certificates for websites and applications."
+        },
+        {
+          "id": "d",
+          "text": "AWS Key Management Service (AWS KMS) with AWS managed keys",
+          "explanation": "KMS also protects keys with HSMs, but AWS operates them for many customers."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Only it uses\" and \"manages itself\" go beyond the usual key service."
+    },
+    {
+      "id": "P2-Q21",
+      "objectiveIds": [
+        "2.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A map publisher sorts three services by the amount of work that stays with the customer: Amazon S3, Amazon EC2 and Amazon RDS. Which order goes from the MOST customer work to the LEAST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon RDS, Amazon EC2, Amazon S3",
+          "explanation": "AWS patches the operating system and database software on RDS, so it needs less work than EC2."
+        },
+        {
+          "id": "b",
+          "text": "Amazon EC2, Amazon RDS, Amazon S3",
+          "explanation": "On EC2 the customer manages the operating system. RDS removes this, but database settings stay. With S3 only data, access and settings of the storage remain."
+        },
+        {
+          "id": "c",
+          "text": "All three need the same work, because the model is the same",
+          "explanation": "The model is the same, but the line between the two sides moves with each service."
+        },
+        {
+          "id": "d",
+          "text": "Amazon S3, Amazon RDS, Amazon EC2",
+          "explanation": "This is the reverse order. EC2 leaves the most tasks with the customer."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "The more AWS manages, the less remains for the customer."
+    },
+    {
+      "id": "P2-Q22",
+      "objectiveIds": [
+        "2.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "The owner of a small vineyard opens an AWS account. Which TWO steps should follow for the root user? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Create an access key for it and store the key in the source code",
+          "explanation": "Root access keys should not exist, and keys never belong in source code."
+        },
+        {
+          "id": "b",
+          "text": "Turn on multi-factor authentication for it",
+          "explanation": "MFA protects the account also when somebody learns the password."
+        },
+        {
+          "id": "c",
+          "text": "Delete the root user, because an administrator can replace it",
+          "explanation": "The root user belongs to the account. Some tasks need it."
+        },
+        {
+          "id": "d",
+          "text": "Create another identity with administrative access for daily work",
+          "explanation": "Daily tasks do not need the root user, so its credentials can stay in a safe place."
+        },
+        {
+          "id": "e",
+          "text": "Send its password to AWS Support, so that it cannot be lost",
+          "explanation": "AWS Support never needs the password. A lost password can be reset."
+        }
+      ],
+      "correct": [
+        "b",
+        "d"
+      ],
+      "clue": "One step makes it safer, the other makes its use rare."
+    },
+    {
+      "id": "P2-Q23",
+      "objectiveIds": [
+        "3.7.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html",
+        "https://docs.aws.amazon.com/streams/latest/dev/introduction.html",
+        "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A public transport company has data in ten different sources. A serverless AWS service should discover the data, clean it, change its format and prepare it for analysis. Which service fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Quick",
+          "explanation": "It shows data in dashboards and answers questions about it. The data must be prepared first."
+        },
+        {
+          "id": "b",
+          "text": "AWS Glue",
+          "explanation": "It is a serverless data integration service to discover, prepare, move and combine data from many sources."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Kinesis Data Streams",
+          "explanation": "It collects streams of data in real time. Cleaning and combining ten sources is not its main task."
+        },
+        {
+          "id": "d",
+          "text": "Amazon EMR on EC2",
+          "explanation": "It runs big data tools such as Apache Spark on clusters that the company sets up."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "\"Discover, clean, change\" are the steps of extract, transform and load."
+    },
+    {
+      "id": "P2-Q24",
+      "objectiveIds": [
+        "2.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A property portal uses Amazon RDS for its customer database. A former employee still has a database user and copies addresses. Which statement about the responsibility is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS is responsible, because Amazon RDS is a managed service",
+          "explanation": "AWS manages the servers, the operating system and the database software, not the users of the customer."
+        },
+        {
+          "id": "b",
+          "text": "AWS is responsible, because the data is on its disks",
+          "explanation": "The place of the data does not matter. The customer controls the access."
+        },
+        {
+          "id": "c",
+          "text": "The portal is responsible, because it manages who can access its data",
+          "explanation": "AWS manages the database service, but database users and access rights are a task of the customer."
+        },
+        {
+          "id": "d",
+          "text": "Nobody is responsible, because the user was created before the move to AWS",
+          "explanation": "The portal should remove old users at any time."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "\"Managed\" does not include your users and your data."
+    },
+    {
+      "id": "P2-Q25",
+      "objectiveIds": [
+        "3.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/architecture/what-to-consider-when-selecting-a-region-for-your-workloads/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A tomato grower in Spain normally uses the AWS Region that is closest to its customers. For one project, it chooses a Region that is farther away. Which TWO reasons can make this a good decision? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS takes over the management of user permissions in this Region",
+          "explanation": "The shared responsibility model is the same in every Region."
+        },
+        {
+          "id": "b",
+          "text": "The prices in the other Region are lower, and the project accepts a longer delay",
+          "explanation": "Prices differ between Regions. For work that is not urgent, a lower price can matter more."
+        },
+        {
+          "id": "c",
+          "text": "A Region that is farther away has a shorter delay for the customers",
+          "explanation": "The delay normally grows with the distance."
+        },
+        {
+          "id": "d",
+          "text": "Data in a Region that is farther away is encrypted more strongly",
+          "explanation": "Encryption works in the same way in all Regions. The distance has no influence."
+        },
+        {
+          "id": "e",
+          "text": "A service that the project needs is not available in the closest Region",
+          "explanation": "AWS services are not offered in every Region, so this can decide the choice."
+        }
+      ],
+      "correct": [
+        "b",
+        "e"
+      ],
+      "clue": "Think of the reasons besides distance: services, price and law."
+    },
+    {
+      "id": "P2-Q26",
+      "objectiveIds": [
+        "2.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html",
+        "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A fitness app expects one million users. They should sign up with an email address or sign in with a social account, such as Google. Which AWS service adds this to the app?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Cognito",
+          "explanation": "It gives web and mobile apps sign-up and sign-in, and it supports social identity providers."
+        },
+        {
+          "id": "b",
+          "text": "AWS Identity and Access Management (IAM) users",
+          "explanation": "IAM users are for people and programs that work with the AWS account, not for a million app users."
+        },
+        {
+          "id": "c",
+          "text": "AWS IAM Identity Center",
+          "explanation": "It is made for the workforce of a company that needs access to AWS accounts and business applications."
+        },
+        {
+          "id": "d",
+          "text": "AWS Directory Service",
+          "explanation": "It offers a managed Microsoft Active Directory for company networks."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Customers of an app are not employees."
+    },
+    {
+      "id": "P2-Q27",
+      "objectiveIds": [
+        "1.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html",
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A football club from Italy streams training videos, and most of its new fans live in Indonesia. The videos are the same for every fan. The club has a small budget and no staff for a second location. Which use of the AWS global infrastructure fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Add a second Availability Zone in the Italian Region",
+          "explanation": "This improves availability. The distance to Indonesia stays the same."
+        },
+        {
+          "id": "b",
+          "text": "Move the platform from Italy to an Asian Region",
+          "explanation": "The fans in Europe would then have the long distance."
+        },
+        {
+          "id": "c",
+          "text": "Keep one Region and deliver the videos from edge locations",
+          "explanation": "Copies of the videos are stored near the fans, and the club still operates only one location."
+        },
+        {
+          "id": "d",
+          "text": "Open a second full copy of the platform in an Asian Region",
+          "explanation": "This would also bring the videos closer, but it needs more money and more work."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "The content is the same for everybody, and the budget is small."
+    },
+    {
+      "id": "P2-Q28",
+      "objectiveIds": [
+        "3.4.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html",
+        "https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A shipping company wants to replace its Oracle database with Amazon Aurora PostgreSQL. First, the tables and the code of the database must fit the new engine. Then the data must be copied. Which AWS tools fit these two steps?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Step 1: AWS Application Migration Service. Step 2: AWS Schema Conversion Tool",
+          "explanation": "The first moves whole servers. The second converts schemas, but it is not the tool to copy all data."
+        },
+        {
+          "id": "b",
+          "text": "Step 1: Migration Evaluator. Step 2: AWS DataSync",
+          "explanation": "The first helps with a business case. The second moves files, not relational databases."
+        },
+        {
+          "id": "c",
+          "text": "Step 1: AWS Database Migration Service. Step 2: AWS Backup",
+          "explanation": "AWS Backup protects data. It does not copy data into another database engine."
+        },
+        {
+          "id": "d",
+          "text": "Step 1: AWS Schema Conversion Tool. Step 2: AWS Database Migration Service",
+          "explanation": "The first converts the schema and code to another engine. The second moves the data."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "A change of engine needs conversion first, then copying."
+    },
+    {
+      "id": "P2-Q29",
+      "objectiveIds": [
+        "1.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/pricing/",
+        "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "An energy trader pays for a Compute Savings Plan with a commitment of 5 USD per hour for one year. In August, most of its servers are switched off for three weeks. What happens to this payment?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It moves to the end of the year and makes the plan longer",
+          "explanation": "The plan ends after the agreed time, and unused hours are not added."
+        },
+        {
+          "id": "b",
+          "text": "It falls to zero, because no server is running",
+          "explanation": "This is true for On-Demand Instances. A commitment is paid in any case."
+        },
+        {
+          "id": "c",
+          "text": "It falls by half, because AWS shares the risk with the customer",
+          "explanation": "There is no such rule. The commitment does not change."
+        },
+        {
+          "id": "d",
+          "text": "It stays the same, because the commitment is due for every hour",
+          "explanation": "The trader pays the committed amount in each hour, also when it uses less."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "A commitment behaves like a fixed cost."
+    },
+    {
+      "id": "P2-Q30",
+      "objectiveIds": [
+        "3.8.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/workspaces/latest/adminguide/amazon-workspaces.html",
+        "https://docs.aws.amazon.com/appstream2/latest/developerguide/what-is-appstream.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "An architecture office has two needs. Need 1: each employee gets a complete virtual desktop in the cloud. Need 2: visitors use only one 3D program, streamed to their browser, without a full desktop. Which pair of services, with the names in the exam guide, fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Need 1: AWS Amplify. Need 2: Amazon Connect",
+          "explanation": "Amplify helps to build web and mobile apps, and Connect is a contact center."
+        },
+        {
+          "id": "b",
+          "text": "Need 1: Amazon WorkSpaces. Need 2: Amazon AppStream 2.0",
+          "explanation": "WorkSpaces provides virtual desktops. AppStream 2.0, now named Amazon WorkSpaces Applications, streams single applications."
+        },
+        {
+          "id": "c",
+          "text": "Need 1: Amazon AppStream 2.0. Need 2: Amazon WorkSpaces",
+          "explanation": "It is the other way around."
+        },
+        {
+          "id": "d",
+          "text": "Need 1: Amazon EC2 Auto Scaling. Need 2: Amazon CloudFront",
+          "explanation": "These services scale servers and deliver content. They offer no desktops and no streamed programs."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "A whole desktop or only one program?"
+    },
+    {
+      "id": "P2-Q31",
+      "objectiveIds": [
+        "4.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A start-up for farm robots has no AWS resources yet. It wants to know the monthly cost of a planned solution with three services and share the estimate with its investors. What should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Pricing Calculator",
+          "explanation": "It estimates the cost of planned solutions, and an estimate can be saved and shared."
+        },
+        {
+          "id": "b",
+          "text": "AWS Budgets",
+          "explanation": "It compares real or forecasted costs with a limit."
+        },
+        {
+          "id": "c",
+          "text": "AWS Cost and Usage Reports",
+          "explanation": "They contain detailed data about costs that already happened."
+        },
+        {
+          "id": "d",
+          "text": "AWS Cost Explorer",
+          "explanation": "It analyzes costs that already exist. This start-up has no usage yet."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"No resources yet\" and \"planned\"."
+    },
+    {
+      "id": "P2-Q32",
+      "objectiveIds": [
+        "1.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/application-portfolio-assessment-guide/directional-business-case.html",
+        "https://aws.amazon.com/economics/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A seed company calculates the real cost of its own data center. Its list has the servers, the storage systems and the network devices. Which TWO costs are missing and must be added for a fair comparison with AWS? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "The income from orders that customers place online",
+          "explanation": "Income is not a cost."
+        },
+        {
+          "id": "b",
+          "text": "The space, power and cooling of the data center",
+          "explanation": "These costs belong to on-premises servers and are included in AWS prices."
+        },
+        {
+          "id": "c",
+          "text": "The monthly fee for an AWS Support plan",
+          "explanation": "This is a possible cost on AWS, not a cost of the data center of the company."
+        },
+        {
+          "id": "d",
+          "text": "The price of the seeds that the company buys from farms",
+          "explanation": "This is a cost of the business, not of its computing."
+        },
+        {
+          "id": "e",
+          "text": "The working hours of the staff who maintain the hardware",
+          "explanation": "Installing, repairing and replacing hardware takes working time, which is part of the cost of a data center."
+        }
+      ],
+      "correct": [
+        "b",
+        "e"
+      ],
+      "clue": "Look for hidden costs around the hardware."
+    },
+    {
+      "id": "P2-Q33",
+      "objectiveIds": [
+        "3.8.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/connect/latest/adminguide/what-is-amazon-connect.html",
+        "https://docs.aws.amazon.com/ses/latest/dg/Welcome.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A moving company has two needs. Need 1: a cloud phone center where agents answer customers. Need 2: a service that sends each customer an email with the invoice. Which AWS services fit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Need 1: Amazon Connect. Need 2: Amazon SES",
+          "explanation": "Amazon Connect is a cloud contact center. Amazon Simple Email Service sends email from applications."
+        },
+        {
+          "id": "b",
+          "text": "Need 1: AWS Direct Connect. Need 2: Amazon SNS",
+          "explanation": "Direct Connect is a network connection. SNS sends notifications and is not made for formatted invoices to customers."
+        },
+        {
+          "id": "c",
+          "text": "Need 1: Amazon WorkSpaces. Need 2: Amazon SQS",
+          "explanation": "WorkSpaces offers virtual desktops, and SQS is a message queue between programs."
+        },
+        {
+          "id": "d",
+          "text": "Need 1: Amazon SES. Need 2: Amazon Connect",
+          "explanation": "It is the other way around."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Do not mix up two services with \"Connect\" in the name."
+    },
+    {
+      "id": "P2-Q34",
+      "objectiveIds": [
+        "3.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/regions.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A trading platform for electricity already runs in three Availability Zones. A new rule says that it must continue even if a natural disaster makes a whole AWS Region unavailable. What should the company do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Add a fourth Availability Zone in the same Region",
+          "explanation": "All zones of the Region could be affected by an event that hits the whole Region."
+        },
+        {
+          "id": "b",
+          "text": "Run or prepare a copy of the platform in a second Region",
+          "explanation": "Only resources outside the affected Region can take over when the whole Region is unavailable."
+        },
+        {
+          "id": "c",
+          "text": "Put Amazon CloudFront in front of the platform",
+          "explanation": "CloudFront can deliver stored content, but it does not replace servers and databases of a trading platform."
+        },
+        {
+          "id": "d",
+          "text": "Buy zonal Reserved Instances in all three zones",
+          "explanation": "They reserve capacity in the zones of the same Region. They do not protect against its loss."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "The size of the failure decides the size of the solution."
+    },
+    {
+      "id": "P2-Q35",
+      "objectiveIds": [
+        "4.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/s3/pricing/",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A sports archive moves its videos from S3 Standard to S3 Standard-IA. The storage cost falls, but a new cost appears on the bill, because editors open many videos. Which cost is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A charge for the servers that store the videos",
+          "explanation": "Amazon S3 customers never pay for single servers."
+        },
+        {
+          "id": "b",
+          "text": "A charge for each gigabyte that is uploaded from the internet",
+          "explanation": "Data transfer from the internet into Amazon S3 is free."
+        },
+        {
+          "id": "c",
+          "text": "A monthly license fee for the storage class",
+          "explanation": "There is no license fee for a storage class."
+        },
+        {
+          "id": "d",
+          "text": "A charge for each gigabyte that is retrieved",
+          "explanation": "S3 Standard-IA has a lower storage price, but each retrieval of data costs money."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "\"IA\" means infrequent access, but the editors open files often."
+    },
+    {
+      "id": "P2-Q36",
+      "objectiveIds": [
+        "1.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/foundational-capabilities.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A port authority has two problems during its move to the cloud. Problem 1: its employees fear the change and miss cloud skills. Problem 2: nobody has defined how incidents and changes of the cloud services will be handled every day. Which perspectives of the AWS Cloud Adoption Framework (AWS CAF) cover them?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Problem 1: Governance. Problem 2: People",
+          "explanation": "Governance covers the control of the program, its benefits and its risks. Daily incident handling does not belong to People."
+        },
+        {
+          "id": "b",
+          "text": "Problem 1: Business. Problem 2: Platform",
+          "explanation": "Business connects investments with business results, and Platform covers the architecture."
+        },
+        {
+          "id": "c",
+          "text": "Problem 1: Operations. Problem 2: Security",
+          "explanation": "Skills and fears are not a topic of Operations. Security covers the protection of data and workloads."
+        },
+        {
+          "id": "d",
+          "text": "Problem 1: People. Problem 2: Operations",
+          "explanation": "People covers culture, change and skills. Operations covers the daily delivery of cloud services, with incident and change management."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "One problem is about humans, the other about daily service."
+    },
+    {
+      "id": "P2-Q37",
+      "objectiveIds": [
+        "4.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-types.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A telescope operator wants a discount for three years, but it will probably change to another EC2 instance family after one year. It decides to buy Reserved Instances. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Neither fits, because a Reserved Instance ends when the instance family changes",
+          "explanation": "It does not end. The commitment continues, and the Convertible class can be exchanged."
+        },
+        {
+          "id": "b",
+          "text": "Convertible Reserved Instances fit, because they have the highest discount",
+          "explanation": "The Standard class has the higher discount. The reason for the Convertible class is flexibility."
+        },
+        {
+          "id": "c",
+          "text": "Standard Reserved Instances fit, because they can be exchanged for another instance family",
+          "explanation": "Standard Reserved Instances cannot be exchanged. Only some attributes can be modified."
+        },
+        {
+          "id": "d",
+          "text": "Convertible Reserved Instances fit, because they can be exchanged for another instance family",
+          "explanation": "They have a smaller discount than Standard Reserved Instances, but they allow an exchange with new attributes."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "The need is a change of family, and the reason in the answer must be true as well."
+    },
+    {
+      "id": "P2-Q38",
+      "objectiveIds": [
+        "3.6.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A wind turbine maker saves log files in Amazon S3. After 60 days they should move to a cheaper storage class, and after two years they should be deleted. Nobody should do this by hand. What should the company configure?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An Amazon EBS snapshot schedule",
+          "explanation": "Snapshots are for EBS volumes, not for objects in Amazon S3."
+        },
+        {
+          "id": "b",
+          "text": "S3 Versioning with a copy of each log file",
+          "explanation": "Versioning keeps old versions of objects. By itself it moves and deletes nothing on a schedule."
+        },
+        {
+          "id": "c",
+          "text": "An S3 Lifecycle configuration with a transition and an expiration",
+          "explanation": "The first action moves objects to another storage class, and the second one deletes them after the chosen time."
+        },
+        {
+          "id": "d",
+          "text": "S3 server access logs for the bucket",
+          "explanation": "They record requests to the bucket. They do not manage its objects."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "\"After 60 days\" and \"after two years\" are two rules by age."
+    },
+    {
+      "id": "P2-Q39",
+      "objectiveIds": [
+        "2.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+        "https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A mining group has 35 AWS accounts in AWS Organizations. In the test accounts, nobody may start a certain expensive service, and this must be true for account administrators too. Which feature should the group use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An AWS CloudTrail trail for all accounts",
+          "explanation": "A trail records what happened. It prevents nothing."
+        },
+        {
+          "id": "b",
+          "text": "A budget alert in AWS Budgets",
+          "explanation": "An alert informs people about costs. By itself it does not forbid a service."
+        },
+        {
+          "id": "c",
+          "text": "An IAM policy for each developer",
+          "explanation": "An account administrator could change or remove it, and it does not limit the administrators."
+        },
+        {
+          "id": "d",
+          "text": "A service control policy (SCP)",
+          "explanation": "It sets the maximum permissions for member accounts, also for their administrators."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "A limit that stands above the administrators of an account."
+    },
+    {
+      "id": "P2-Q40",
+      "objectiveIds": [
+        "3.8.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/iot-core/",
+        "https://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A company puts sensors on 20,000 fields. The sensors measure the soil and must send their data to AWS securely, and AWS must be able to send commands back to them. Which AWS service connects the sensors to AWS?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Connect",
+          "explanation": "It is a cloud contact center for phone calls and chats."
+        },
+        {
+          "id": "b",
+          "text": "AWS IoT Core",
+          "explanation": "It connects devices to AWS securely and handles messages in both directions."
+        },
+        {
+          "id": "c",
+          "text": "AWS Storage Gateway",
+          "explanation": "It connects storage in a company building with AWS storage."
+        },
+        {
+          "id": "d",
+          "text": "AWS Direct Connect",
+          "explanation": "It connects a data center to AWS over a dedicated line, not thousands of small sensors."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "Thousands of devices that send and receive."
+    },
+    {
+      "id": "P2-Q41",
+      "objectiveIds": [
+        "3.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html",
+        "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A sugar factory keeps its machine control in its own building, because the machines need an answer within a few milliseconds. Its reports and its website run on AWS, and both parts exchange data. Which deployment model is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "On-premises",
+          "explanation": "In this model, everything runs in the building of the company."
+        },
+        {
+          "id": "b",
+          "text": "Hybrid",
+          "explanation": "The company connects resources in its own building with resources in the cloud."
+        },
+        {
+          "id": "c",
+          "text": "Multi-Region",
+          "explanation": "This describes the use of several AWS Regions. It is not one of the deployment models for this question."
+        },
+        {
+          "id": "d",
+          "text": "Cloud",
+          "explanation": "In this model, all parts of the application run in the cloud."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "One part here, one part there, and a connection."
+    },
+    {
+      "id": "P2-Q42",
+      "objectiveIds": [
+        "3.5.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A sports channel may show its live stream only to people in France. Visitors from all other countries must reach a page with an explanation, even if the servers with the stream would answer them faster. Which routing policy of Amazon Route 53 fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Weighted routing",
+          "explanation": "It splits the traffic by percentages, without looking at the country."
+        },
+        {
+          "id": "b",
+          "text": "Failover routing",
+          "explanation": "It switches to a second resource only when the first one is not healthy."
+        },
+        {
+          "id": "c",
+          "text": "Latency routing",
+          "explanation": "It chooses the Region with the lowest latency. The text says that the speed must not decide."
+        },
+        {
+          "id": "d",
+          "text": "Geolocation routing",
+          "explanation": "It chooses the answer by the location of the user, such as the country."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "The country decides, not the speed."
+    },
+    {
+      "id": "P2-Q43",
+      "objectiveIds": [
+        "3.7.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/textract/latest/dg/what-is.html",
+        "https://docs.aws.amazon.com/translate/latest/dg/what-is.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A fruit exporter has no knowledge of machine learning and does not want to train a model. Which TWO pairs of task and ready-made AWS service are correct? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Build a chatbot for questions about deliveries: Amazon Textract",
+          "explanation": "Textract reads documents. Amazon Lex is made for chatbots."
+        },
+        {
+          "id": "b",
+          "text": "Offer product descriptions in twelve languages: Amazon Translate",
+          "explanation": "It translates text between languages."
+        },
+        {
+          "id": "c",
+          "text": "Read the names and amounts on scanned delivery notes: Amazon Textract",
+          "explanation": "It extracts printed and handwritten text, forms and tables from documents."
+        },
+        {
+          "id": "d",
+          "text": "Find out if customer emails are angry or friendly: Amazon Rekognition",
+          "explanation": "Rekognition analyzes images and videos. Amazon Comprehend finds the mood of a text."
+        },
+        {
+          "id": "e",
+          "text": "Turn recorded phone calls into text: Amazon Polly",
+          "explanation": "Polly speaks written text. Amazon Transcribe turns speech into text."
+        }
+      ],
+      "correct": [
+        "b",
+        "c"
+      ],
+      "clue": "Match the kind of input: document, text, speech or picture."
+    },
+    {
+      "id": "P2-Q44",
+      "objectiveIds": [
+        "2.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html",
+        "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "Amazon GuardDuty reports a suspicious finding in the account of a ticket seller. The security team now wants to investigate the cause. It wants to see how users, IP addresses and resources were connected over the last weeks. Which AWS service is made for this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Macie",
+          "explanation": "It finds sensitive data in Amazon S3."
+        },
+        {
+          "id": "b",
+          "text": "AWS Shield Advanced",
+          "explanation": "It protects against DDoS attacks. It is not a tool for the analysis of findings."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Detective",
+          "explanation": "It collects log data and shows connections and behavior over time, so that a team can find the root cause of a finding."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Inspector",
+          "explanation": "It scans workloads for software vulnerabilities. It does not analyze past behavior."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "The threat is already detected. Now somebody must investigate it."
+    },
+    {
+      "id": "P2-Q45",
+      "objectiveIds": [
+        "1.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/accelerating-business-outcomes.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "After its cloud transformation, a customs broker handles the same number of shipments with half of the manual work, and its running costs fall. Which business outcome of the AWS Cloud Adoption Framework (AWS CAF) describes this result BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Grown revenue",
+          "explanation": "This would mean new products or new customers. The number of shipments is the same."
+        },
+        {
+          "id": "b",
+          "text": "Reduced business risk",
+          "explanation": "This would mean for example fewer failures or better security. The text names neither."
+        },
+        {
+          "id": "c",
+          "text": "Improved environmental, social and governance performance",
+          "explanation": "This would mean for example a smaller environmental impact or more transparency."
+        },
+        {
+          "id": "d",
+          "text": "Increased operational efficiency",
+          "explanation": "The broker does the same work with less effort and lower running costs."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "The same result with less work."
+    },
+    {
+      "id": "P2-Q46",
+      "objectiveIds": [
+        "2.2.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/services-in-scope/",
+        "https://aws.amazon.com/compliance/programs/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "An electricity company checks compliance before it chooses AWS services. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A service can be in scope for one compliance program and not in scope for another",
+          "explanation": "AWS lists the services in scope for each program, and the lists differ."
+        },
+        {
+          "id": "b",
+          "text": "The scope depends on the AWS Support plan of the customer",
+          "explanation": "The support plan has no influence on compliance programs."
+        },
+        {
+          "id": "c",
+          "text": "When one AWS service is in scope for a program, all other services are too",
+          "explanation": "The assessment is done for each service, so the list must be checked."
+        },
+        {
+          "id": "d",
+          "text": "Only services that store data can be in scope for a compliance program",
+          "explanation": "Compute, network and other services can be in scope too."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The list exists because services differ."
+    },
+    {
+      "id": "P2-Q47",
+      "objectiveIds": [
+        "3.6.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html",
+        "https://aws.amazon.com/storagegateway/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "The office of a land registry uses a shared network drive every day. The files should be stored in Amazon S3, but employees must keep the same drive, and files in frequent use must open quickly. Which AWS service fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Storage Gateway with an S3 File Gateway",
+          "explanation": "It offers a file share in the office, stores the files as objects in Amazon S3 and keeps frequently used files in a local cache."
+        },
+        {
+          "id": "b",
+          "text": "Amazon EBS snapshots in a second Region",
+          "explanation": "Snapshots are backups of volumes. Employees cannot use them as a drive."
+        },
+        {
+          "id": "c",
+          "text": "AWS DataSync",
+          "explanation": "It copies files between storage systems and AWS. It is not a drive with a local cache for daily work."
+        },
+        {
+          "id": "d",
+          "text": "Amazon EBS",
+          "explanation": "Its volumes are attached to EC2 instances, not to computers in an office."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Same drive, local cache, storage in Amazon S3."
+    },
+    {
+      "id": "P2-Q48",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A weather service runs an application on Amazon EC2 that writes files to Amazon S3. A developer stored the access keys of an IAM user in a file on the instance. What is the MOST secure improvement?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Attach an IAM role to the instance and delete the access keys",
+          "explanation": "The application then gets temporary credentials automatically, and no long-term key can be stolen."
+        },
+        {
+          "id": "b",
+          "text": "Give the IAM user a longer console password",
+          "explanation": "The application uses access keys, not a console password."
+        },
+        {
+          "id": "c",
+          "text": "Move the file with the access keys to an encrypted EBS volume",
+          "explanation": "The long-term keys are still on the instance and work for anybody who can read them there."
+        },
+        {
+          "id": "d",
+          "text": "Use the access keys of the root user, because they never lack a permission",
+          "explanation": "AWS recommends not to create access keys for the root user at all."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "An application on EC2 needs no long-term key."
+    },
+    {
+      "id": "P2-Q49",
+      "objectiveIds": [
+        "1.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A farm machine rental company has a large old application in one piece. Each small change takes months, and the application cannot scale for the harvest season. The company accepts high effort to rebuild it from small services with cloud-native features. Which migration strategy fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Retain",
+          "explanation": "This keeps the application where it is, so nothing would improve."
+        },
+        {
+          "id": "b",
+          "text": "Replatform",
+          "explanation": "This makes a few improvements but keeps the core of the architecture, so the main problem would stay."
+        },
+        {
+          "id": "c",
+          "text": "Relocate",
+          "explanation": "This moves infrastructure to a cloud version of the same platform without changes."
+        },
+        {
+          "id": "d",
+          "text": "Refactor",
+          "explanation": "This strategy changes the architecture to gain agility, performance and scalability. It needs the most effort."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "\"Rebuild\" and \"high effort\" are accepted for a clear business reason."
+    },
+    {
+      "id": "P2-Q50",
+      "objectiveIds": [
+        "3.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/lightsail/latest/userguide/what-is-amazon-lightsail.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-compute-service.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "The owner of a small shipping agency wants a simple website with a blog. The owner has little technical knowledge and wants a virtual server with everything included for a low, predictable monthly price. Which AWS service fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Outposts",
+          "explanation": "It brings AWS hardware into the building of a customer."
+        },
+        {
+          "id": "b",
+          "text": "AWS Batch",
+          "explanation": "It runs large numbers of batch jobs. It does not host a small website."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Lightsail",
+          "explanation": "It offers virtual servers with storage, a transfer allowance and ready-made blueprints, such as WordPress, for a fixed monthly price."
+        },
+        {
+          "id": "d",
+          "text": "Amazon EKS",
+          "explanation": "It is a managed Kubernetes service for containers, which needs a lot of technical knowledge."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "\"Simple\", \"small\" and \"predictable monthly price\"."
+    },
+    {
+      "id": "P2-Q51",
+      "objectiveIds": [
+        "3.8.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/amplify/hosting/userguide/welcome.html",
+        "https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "Which need of a hiking club points to AWS Amplify?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Give each volunteer a virtual Windows desktop in the cloud",
+          "explanation": "This is a task for Amazon WorkSpaces."
+        },
+        {
+          "id": "b",
+          "text": "Publish its React web app from a Git repository, with hosting included",
+          "explanation": "Amplify Hosting builds and publishes a web app after each code change."
+        },
+        {
+          "id": "c",
+          "text": "Move 80 virtual machines from its own building to Amazon EC2",
+          "explanation": "This is a task for AWS Application Migration Service."
+        },
+        {
+          "id": "d",
+          "text": "Send readings from thousands of sensors on the trails to AWS",
+          "explanation": "This is a task for AWS IoT Core."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "Amplify is for frontend web and mobile apps."
+    },
+    {
+      "id": "P2-Q52",
+      "objectiveIds": [
+        "4.3.8"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/marketplace/latest/buyerguide/private-marketplace-current.html",
+        "https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A cruise company buys third-party software in AWS Marketplace. From now on, employees should find only products there that the purchasing team has approved. What should the company use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS License Manager for all purchased software",
+          "explanation": "It tracks the use of licenses. It does not control the catalog of products."
+        },
+        {
+          "id": "b",
+          "text": "An alert in AWS Budgets for software costs",
+          "explanation": "An alert reports costs. It does not hide products that are not approved."
+        },
+        {
+          "id": "c",
+          "text": "A cost allocation tag for each approved product",
+          "explanation": "Tags help to group costs. They do not limit which products can be bought."
+        },
+        {
+          "id": "d",
+          "text": "A private marketplace in AWS Marketplace",
+          "explanation": "Administrators create a catalog of approved products, and employees can buy only from this catalog."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "\"Only products that are approved\" is a control before the purchase."
+    },
+    {
+      "id": "P2-Q53",
+      "objectiveIds": [
+        "2.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_aws-accounts.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "An external auditor works in her own AWS account. For two weeks, she must read the settings of the account of a power plant. What is the recommended way to give her access?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A copy of the whole account for the auditor",
+          "explanation": "This is not a function of AWS, and she only needs to read the settings."
+        },
+        {
+          "id": "b",
+          "text": "An access key of the root user, sent by email",
+          "explanation": "The root user has full access, and keys must never be sent like this."
+        },
+        {
+          "id": "c",
+          "text": "The password of an administrator, which is changed after two weeks",
+          "explanation": "Shared credentials hide who did what, and they give too many permissions."
+        },
+        {
+          "id": "d",
+          "text": "An IAM role in the account of the power plant that she can assume",
+          "explanation": "The role gives temporary credentials with only the needed permissions, and it can be removed after the audit."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "Another account, a short time, only reading."
+    },
+    {
+      "id": "P2-Q54",
+      "objectiveIds": [
+        "2.2.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html",
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A stadium has a security incident. The team needs two things: a record of which IP addresses talked to a server, and the error messages that the ticket application wrote. Where can it find them, if both were set up before?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Artifact for the IP addresses, AWS CloudTrail for the application messages",
+          "explanation": "Artifact offers compliance documents, and CloudTrail does not record messages of an application."
+        },
+        {
+          "id": "b",
+          "text": "Amazon CloudWatch metrics for the IP addresses, AWS Config for the application messages",
+          "explanation": "Metrics are numbers over time, and Config records the configuration of resources."
+        },
+        {
+          "id": "c",
+          "text": "VPC Flow Logs for the IP addresses, Amazon CloudWatch Logs for the application messages",
+          "explanation": "Flow Logs record information about IP traffic. CloudWatch Logs can collect the logs of applications."
+        },
+        {
+          "id": "d",
+          "text": "AWS CloudTrail for the IP addresses, VPC Flow Logs for the application messages",
+          "explanation": "CloudTrail records API activity, not network traffic to a server. Flow Logs contain no application messages."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "Network traffic and application logs are two different sources."
+    },
+    {
+      "id": "P2-Q55",
+      "objectiveIds": [
+        "1.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/availability-and-beyond-improving-resilience/fault-tolerance-and-fault-isolation.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "The control system of a hydroelectric dam must continue without ANY interruption when a component fails. The information page for visitors may be offline for a minute while a new server takes over. Which pair of terms fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Control system: fault tolerance. Information page: high availability",
+          "explanation": "A fault-tolerant system continues without interruption. A highly available system recovers quickly after a short one."
+        },
+        {
+          "id": "b",
+          "text": "Control system: agility. Information page: durability",
+          "explanation": "Agility is about the speed of change, and durability is about not losing data."
+        },
+        {
+          "id": "c",
+          "text": "Control system: elasticity. Information page: scalability",
+          "explanation": "Both terms are about capacity. The question is about failures."
+        },
+        {
+          "id": "d",
+          "text": "Control system: high availability. Information page: fault tolerance",
+          "explanation": "It is the other way around, because high availability accepts a short interruption."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Without ANY interruption\" asks for more than a quick recovery."
+    },
+    {
+      "id": "P2-Q56",
+      "objectiveIds": [
+        "1.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/security.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Which TWO are design principles of the security pillar of the AWS Well-Architected Framework? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Scale horizontally to increase the availability of the workload",
+          "explanation": "This is a design principle of the reliability pillar."
+        },
+        {
+          "id": "b",
+          "text": "Go global in minutes to reduce the latency for users",
+          "explanation": "This is a design principle of the performance efficiency pillar."
+        },
+        {
+          "id": "c",
+          "text": "Prepare for security events",
+          "explanation": "The pillar recommends plans, exercises and tools for incidents."
+        },
+        {
+          "id": "d",
+          "text": "Measure the overall efficiency of the money that is spent",
+          "explanation": "This is a design principle of the cost optimization pillar."
+        },
+        {
+          "id": "e",
+          "text": "Apply security at all layers",
+          "explanation": "The pillar recommends several security controls, from the edge of the network to the application and its code."
+        }
+      ],
+      "correct": [
+        "c",
+        "e"
+      ],
+      "clue": "Each wrong option belongs to another pillar."
+    },
+    {
+      "id": "P2-Q57",
+      "objectiveIds": [
+        "1.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/migration-evaluator/",
+        "https://docs.aws.amazon.com/mgn/latest/ug/what-is-mgn.html",
+        "https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A shipbroker prepares its migration. Which TWO pairs of need and AWS offer are correct? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Move complete servers to Amazon EC2 without changes: AWS Application Migration Service",
+          "explanation": "It copies whole servers to AWS and starts them there."
+        },
+        {
+          "id": "b",
+          "text": "Copy a database while it stays in use: AWS Pricing Calculator",
+          "explanation": "The calculator estimates costs. AWS Database Migration Service copies databases."
+        },
+        {
+          "id": "c",
+          "text": "Build a business case from data about the current servers: Migration Evaluator",
+          "explanation": "It analyzes the current environment and helps to compare the costs."
+        },
+        {
+          "id": "d",
+          "text": "Convert an Oracle schema for Amazon Aurora PostgreSQL: AWS Backup",
+          "explanation": "AWS Backup protects data. The AWS Schema Conversion Tool helps with the conversion."
+        },
+        {
+          "id": "e",
+          "text": "Get a cost estimate for a planned solution: AWS CloudTrail",
+          "explanation": "CloudTrail records API activity. The AWS Pricing Calculator gives estimates."
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "clue": "Decide first if the need is planning, servers or databases."
+    },
+    {
+      "id": "P2-Q58",
+      "objectiveIds": [
+        "2.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
+        "https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-closing.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A soil laboratory has one standalone AWS account. Its administrator is an IAM user with full administrator permissions. For which task must the laboratory use the root user?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To restore the permissions of the only IAM administrator after they were removed by mistake",
+          "explanation": "If the only IAM administrator loses the permissions, the root user can sign in and repair them."
+        },
+        {
+          "id": "b",
+          "text": "To delete an IAM user that has left the company",
+          "explanation": "Managing IAM users is a normal task of an administrator."
+        },
+        {
+          "id": "c",
+          "text": "To see the AWS CloudTrail events of the last week",
+          "explanation": "An IAM identity with the right permissions can view them."
+        },
+        {
+          "id": "d",
+          "text": "To create an Amazon RDS database in a new Region",
+          "explanation": "An administrator can do this with IAM permissions."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "What if nobody else has permissions any more?"
+    },
+    {
+      "id": "P2-Q59",
+      "objectiveIds": [
+        "1.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "An auction house wants recommendations for better sizes of its Amazon EC2 instances and Amazon EBS volumes. The recommendations should be based on the past use of these resources. Which AWS service is made for this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Auto Scaling",
+          "explanation": "It changes the number of resources to follow the demand. It does not recommend a new size from past use."
+        },
+        {
+          "id": "b",
+          "text": "AWS Budgets",
+          "explanation": "It sends alerts when costs or usage pass a limit."
+        },
+        {
+          "id": "c",
+          "text": "AWS Compute Optimizer",
+          "explanation": "It analyzes the configuration and the usage metrics of resources and recommends better sizes."
+        },
+        {
+          "id": "d",
+          "text": "AWS Pricing Calculator",
+          "explanation": "It estimates the cost of planned resources from the values that a person enters."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "\"Recommendations\" from \"past use\"."
+    },
+    {
+      "id": "P2-Q60",
+      "objectiveIds": [
+        "3.6.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-lifetime.html",
+        "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A surveying company uses two kinds of disks with one Amazon EC2 instance: an Amazon EBS volume and an instance store volume. Which TWO statements are correct? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Files on the EBS volume are kept when the instance is stopped",
+          "explanation": "An EBS volume exists independently of the running time of the instance."
+        },
+        {
+          "id": "b",
+          "text": "Both are object storage, which is reached with web requests",
+          "explanation": "Both are block storage. Object storage is Amazon S3."
+        },
+        {
+          "id": "c",
+          "text": "Files on the instance store are copied to Amazon S3 automatically",
+          "explanation": "AWS makes no automatic copy of an instance store. The company must copy important files itself."
+        },
+        {
+          "id": "d",
+          "text": "The EBS volume can be used by instances in all Availability Zones",
+          "explanation": "A volume belongs to one Availability Zone. A snapshot can be used to create a volume in another zone."
+        },
+        {
+          "id": "e",
+          "text": "The instance store fits temporary files, such as a cache",
+          "explanation": "Its data is lost when the instance stops, so it should hold only data that can be lost or created again."
+        }
+      ],
+      "correct": [
+        "a",
+        "e"
+      ],
+      "clue": "One disk lives longer than the running instance, the other does not."
+    },
+    {
+      "id": "P2-Q61",
+      "objectiveIds": [
+        "4.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html",
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A museum guide opens a new AWS account with the free account plan to learn. Which TWO statements about this plan are correct? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "The plan sends a bill for each service that is used in the first month",
+          "explanation": "The free account plan does not create charges. This is its purpose."
+        },
+        {
+          "id": "b",
+          "text": "The account can be upgraded to the paid plan to keep its resources",
+          "explanation": "An upgrade keeps the access, and the usual pay-as-you-go prices then apply."
+        },
+        {
+          "id": "c",
+          "text": "The plan needs an AWS Enterprise Support contract",
+          "explanation": "A new customer does not need a paid support plan for it."
+        },
+        {
+          "id": "d",
+          "text": "The plan gives unlimited use of every AWS service for one year",
+          "explanation": "The plan is limited by credits and time, and some services are not included."
+        },
+        {
+          "id": "e",
+          "text": "The plan ends after six months, or earlier when the credits are used up",
+          "explanation": "The event that comes first ends the free account plan."
+        }
+      ],
+      "correct": [
+        "b",
+        "e"
+      ],
+      "clue": "Two limits, and one way to continue."
+    },
+    {
+      "id": "P2-Q62",
+      "objectiveIds": [
+        "3.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "The website of a ski resort uses Amazon EC2 Auto Scaling together with Elastic Load Balancing. Which statement describes the work of the two services correctly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both change the size of a single instance when the traffic grows",
+          "explanation": "Neither does this. Auto Scaling adds and removes instances of the group."
+        },
+        {
+          "id": "b",
+          "text": "Auto Scaling works for the web servers only, and the load balancer only for the database",
+          "explanation": "The web servers use both services here. A load balancer does not spread the queries of a database in this design."
+        },
+        {
+          "id": "c",
+          "text": "Auto Scaling changes the number of instances, and the load balancer spreads the requests over them",
+          "explanation": "The two services complete each other: one sets the capacity, the other uses it evenly."
+        },
+        {
+          "id": "d",
+          "text": "Auto Scaling spreads the requests, and the load balancer starts new instances",
+          "explanation": "It is the other way around."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "One counts servers, the other directs traffic."
+    },
+    {
+      "id": "P2-Q63",
+      "objectiveIds": [
+        "2.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
+        "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
+        "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A ticket shop has two worries. Worry 1: a stolen access key may be used from an unusual country. Worry 2: files with credit card numbers may be in the wrong Amazon S3 bucket. Which AWS services detect these problems?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Worry 1: Amazon GuardDuty. Worry 2: Amazon Macie",
+          "explanation": "GuardDuty finds unusual and harmful activity in the account. Macie finds sensitive data in Amazon S3."
+        },
+        {
+          "id": "b",
+          "text": "Worry 1: AWS WAF. Worry 2: Amazon Inspector",
+          "explanation": "WAF filters web requests. Inspector does not search for card numbers in Amazon S3."
+        },
+        {
+          "id": "c",
+          "text": "Worry 1: Amazon Inspector. Worry 2: AWS Shield",
+          "explanation": "Inspector scans for software vulnerabilities, and Shield protects against DDoS attacks."
+        },
+        {
+          "id": "d",
+          "text": "Worry 1: Amazon Macie. Worry 2: Amazon GuardDuty",
+          "explanation": "It is the other way around."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "One worry is about behavior, the other about the content of files."
+    },
+    {
+      "id": "P2-Q64",
+      "objectiveIds": [
+        "1.4.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html",
+        "https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A container terminal has 300 Amazon EC2 instances. Two administrators spend a week each month to install operating system updates by hand. Which solution lowers this work the MOST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Automate the updates with AWS Systems Manager Patch Manager",
+          "explanation": "It scans and patches many instances on a schedule, without manual work on each one."
+        },
+        {
+          "id": "b",
+          "text": "Let AWS install the updates under the shared responsibility model",
+          "explanation": "On Amazon EC2 the guest operating system is the responsibility of the customer."
+        },
+        {
+          "id": "c",
+          "text": "Hire two more administrators, so that each one has fewer servers",
+          "explanation": "The total work stays the same, and the staff costs grow."
+        },
+        {
+          "id": "d",
+          "text": "Record all updates with AWS CloudTrail",
+          "explanation": "CloudTrail shows which API calls were made. It installs nothing."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The same manual task on 300 servers."
+    },
+    {
+      "id": "P2-Q65",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/operational-excellence.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.3",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "After an update, the booking app of a sports center had an error. The team now releases small changes that it can take back quickly, and it writes down what it learned from each problem. Which pillar of the AWS Well-Architected Framework do these new habits belong to?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Security",
+          "explanation": "This pillar is about the protection of data, systems and access."
+        },
+        {
+          "id": "b",
+          "text": "Reliability",
+          "explanation": "This pillar is about a workload that recovers from failures. The new habits are about how the team changes and runs the app."
+        },
+        {
+          "id": "c",
+          "text": "Performance efficiency",
+          "explanation": "This pillar is about the efficient use of computing resources."
+        },
+        {
+          "id": "d",
+          "text": "Operational excellence",
+          "explanation": "Small, reversible changes and learning from operational events are design principles of this pillar."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "The question describes how a team works, not how a system is built."
+    }
+  ]
+}
