@@ -366,6 +366,35 @@ await step('a practice quiz can be left and continued', async () => {
   await look(page, 'quiz-result');
 });
 
+await step('the menu link of the open page starts the page again, and loses no answer', async () => {
+  const menu = await open();
+  const tap = async (name) => { await menu.locator('#menu-button').click(); await menu.locator('#menu').getByRole('link', { name, exact: true }).click(); };
+  await go(menu, '#/diagnostic');
+  await button(menu, 'Start the diagnostic').click();
+  await answer(menu);
+  await button(menu, 'Next question').click();
+  await answer(menu);
+  const before = (await saved(menu)).sessions.diagnostic;
+  await tap('Diagnostic');
+  await button(menu, 'Continue at question 2').waitFor();
+  assert.equal(await menu.locator('#menu').isVisible(), false);
+  assert.equal(await menu.evaluate(() => document.activeElement.tagName), 'H1');
+  assert.deepEqual((await saved(menu)).sessions.diagnostic, before);
+  await button(menu, 'Continue at question 2').click();
+  assert.equal(await menu.locator('.options input:checked').count() > 0, true, 'an answer that was only chosen is still there');
+
+  await go(menu, '#/quiz');
+  await menu.locator('.choices-row').getByText('5', { exact: true }).click();
+  await button(menu, 'Start quiz').click();
+  await practice(menu, [{}, {}, {}, {}, {}]);
+  await menu.locator('.score').waitFor();
+  await tap('Quiz');
+  await button(menu, 'Start quiz').waitFor();
+  assert.equal(await menu.locator('.score').count(), 0);
+  assert.equal((await saved(menu)).attempts.length, 5);
+  await menu.context().close();
+});
+
 await step('exam mode gives no feedback until the end', async () => {
   await button(page, 'New quiz').click();
   await page.locator('.choices-row').getByText('5', { exact: true }).click();
