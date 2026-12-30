@@ -10,7 +10,7 @@ import { GAPS } from './review.js';
 
 export const STORAGE_KEY = 'clfc02.progress';
 const DAMAGED_KEY = `${STORAGE_KEY}.damaged`;
-export const VERSION = 7;
+export const VERSION = 8;
 /** Only in backup files, never in the saved progress. The backup of another study site has the same form. */
 export const EXAM = 'CLF-C02';
 
@@ -32,6 +32,7 @@ export function emptyProgress() {
     sessions: {},       // unfinished question sets, so a refresh loses nothing: { quiz?, diagnostic?, domain1? to domain4? }.
                         // Also ticks and clues: { labs?: { [labId]: [text] }, memory?: { missed: [id] }, final48?: { done: [id] } }
     daily: null,        // { day, done: ['recall' | 'cards'] }, the steps of today's session
+    newCards: null,     // { day, ids: [cardId] }, the flashcards first seen on that day, for the daily limit
     mocks: [],          // [{ mockId, startedAt, submittedAt, correct, total, percent, byDomain, answers, seconds? }]
                         //   mockId: mock-<n>, mini for a mini-mock, or pretest-1 and pretest-2 for the free tests
                         //   seconds: { [questionId]: time on screen }. Missing in attempts from before version 5
@@ -89,6 +90,8 @@ const MIGRATIONS = {
     const workDays = daysBetween(from, examDate) - 7; // without the spare week
     return workDays > 0 ? { ...old, settings: { ...settings, examDate: addDays(from, Math.ceil((workDays * 7) / 6) + 7) } } : old;
   },
+  // 8 adds `newCards`, which starts with its default.
+  7: (old) => old,
 };
 
 export class ProgressError extends Error {}
@@ -199,7 +202,8 @@ export function normalize(data, migrations = MIGRATIONS, version = VERSION) {
     || !isTimeOrNull(current.lastExportAt) || !isTimeOrNull(current.outsideExamPassedAt)
     || (current.diagnostic !== null && !(isScore(current.diagnostic) && isTime(current.diagnostic.completedAt) && isByDomain(current.diagnostic.byDomain)))
     || (current.plan !== null && !(isDay(current.plan?.startDate) && typeof current.plan.autoTarget === 'boolean' && isEntered(current.plan.entered)))
-    || (current.daily !== null && !(isDay(current.daily?.day) && listOfTexts(current.daily?.done)))) {
+    || (current.daily !== null && !(isDay(current.daily?.day) && listOfTexts(current.daily?.done)))
+    || (current.newCards !== null && !(isDay(current.newCards?.day) && listOfTexts(current.newCards?.ids)))) {
     throw new ProgressError('The progress file is damaged: a setting has the wrong form.');
   }
   return current;

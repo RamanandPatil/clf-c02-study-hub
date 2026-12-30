@@ -298,6 +298,32 @@ await step('new cards: again repeats now, the keyboard works', async () => {
   await look(page, 'today-after-cards');
 });
 
+await step('20 new flashcards a day, also after a second session', async () => {
+  const cards = await open();
+  await go(cards, '#/settings');
+  await cards.evaluate(async () => {
+    const [{ store }, data] = await Promise.all([import('./js/core/store.js'), import('./js/core/data.js')]);
+    const { objectives } = data.indexSyllabus(await data.loadSyllabus());
+    store.update((p) => { for (const { id } of objectives.slice(0, 9)) p.lessons[id] = { completedAt: '2027-01-03T09:00:00.000Z' }; });
+  });
+  await go(cards, '#/today');
+  await cards.getByText('0 due, 20 new').waitFor();
+  await go(cards, '#/flashcards?session=today');
+  for (let i = 0; i < 12; i += 1) { await cards.keyboard.press('Space'); await cards.locator('.back').waitFor(); await cards.keyboard.press('3'); }
+  await go(cards, '#/today');
+  await cards.getByText('0 due, 8 new').waitFor();
+  await go(cards, '#/flashcards?session=today');
+  for (let i = 0; i < 8; i += 1) { await cards.keyboard.press('Space'); await cards.locator('.back').waitFor(); await cards.keyboard.press('3'); }
+  await cards.locator('h2', { hasText: 'All cards done' }).waitFor();
+  await go(cards, '#/today');
+  assert.match(await cards.locator('.session').innerText(), /Review flashcards\s+Done/);
+  await go(cards, '#/flashcards');
+  await button(cards, 'Start').click();
+  await cards.getByText('You have seen 20 new cards today').waitFor();
+  await look(cards, 'card-limit');
+  await cards.context().close();
+});
+
 await step('Mistakes: a retest with a different question fixes a mistake', async () => {
   await go(page, '#/mistakes');
   await look(page, 'mistakes');
