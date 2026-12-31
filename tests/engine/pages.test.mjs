@@ -396,6 +396,16 @@ test('prompts carry the topic, my text and the rules', () => {
   assert.ok(text.includes(practice[0].options[1].text));
 });
 
+test('progress text: a mock just after midnight in India has the local day', () => {
+  const before = process.env.TZ;
+  process.env.TZ = 'Asia/Kolkata';
+  try {
+    const progress = emptyProgress();
+    progress.mocks = [{ mockId: 'mock-1', submittedAt: '2026-12-20T19:00:00.000Z', total: 65, percent: 72.3, byDomain: { 1: { percent: 60 } } }]; // 00:30 on 21 December
+    assert.ok(progressText({ progress, syllabus, today }).includes('mock-1, 2026-12-21: 72.3%'));
+  } finally { if (before === undefined) delete process.env.TZ; else process.env.TZ = before; }
+});
+
 test('progress text: scores, weak objectives, mistakes, reviews and mocks', () => {
   const progress = emptyProgress();
   Object.assign(progress.settings, { examDate: '2027-01-24', weeklyHours: 8 });

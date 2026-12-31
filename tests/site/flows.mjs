@@ -121,6 +121,16 @@ const tests = {
     assert.equal((await saved(page)).mocks.length, 1);
   }),
 
+  'Today names the exam guide of this site, also when AWS has a newer one': () => visit(async ({ page, go, state }) => {
+    const files = realFiles();
+    const { guideVersion } = files['syllabus.json'];
+    state.files['monitor-status.json'] = { ...files['monitor-status.json'], guideVersion: '9.9', guidePublished: '2027-01-04' };
+    await go('#/today');
+    await page.getByText(`This site follows exam guide ${guideVersion}.`).waitFor();
+    await go('#/updates');
+    await page.getByText(`AWS published exam guide version 9.9. This site still follows version ${guideVersion}.`).waitFor();
+  }),
+
   'Updates: "I have read this" counts for the readiness check': () => visit(async ({ page, go, state }) => {
     const [first] = realFiles()['changelog.json'].entries;
     const change = { ...first, id: 'CHG-2027-01-04-01', date: '2027-01-04', kind: 'exam', level: 'high', title: 'New guide version 1.3', objectiveIds: ['1.1.1'], effectiveDate: '2027-02-04' };
