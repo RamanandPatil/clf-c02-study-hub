@@ -96,6 +96,13 @@ test('final 48 hours: the weakest cards have the most lapses', () => {
   assert.deepEqual(weakestCardIds({ 'F-1.1.1-01': record(1), 'F-1.1.1-02': record(3), 'F-1.1.1-03': record(0), 'Q-1.1.1-01': record(9) }), ['F-1.1.1-02', 'F-1.1.1-01']);
 });
 
+test('the site code never names the other exam or its storage', async () => {
+  const entries = await readdir(site, { recursive: true, withFileTypes: true });
+  for (const entry of entries.filter(({ name }) => /\.(js|css|html|webmanifest)$/.test(name))) {
+    assert.doesNotMatch(await readFile(join(entry.parentPath, entry.name), 'utf8'), /aif-?c0?1/i, entry.name);
+  }
+});
+
 test('sw.js saves every file of the site, so all of it works offline', async () => {
   const code = await readFile(new URL('sw.js', site), 'utf8');
   const listed = [...code.match(/const FILES = \[([\s\S]*?)\];/)[1].matchAll(/'([^']+)'/g)].map((match) => match[1]);
